@@ -1,0 +1,226 @@
+{
+  "canonicalization": {
+    "encoding": "UTF-8",
+    "json_options": {
+      "allow_nan": false,
+      "ensure_ascii": false,
+      "separators": [
+        ",",
+        ":"
+      ],
+      "sort_keys": true,
+      "unicode_normalization": "none"
+    },
+    "name": "project-json-v1"
+  },
+  "citation": {
+    "arxiv": "2605.09252",
+    "authors": [
+      "Chung-En Sun",
+      "Linbo Liu",
+      "Ge Yan",
+      "Zimo Wang",
+      "Tsui-Wei Weng"
+    ],
+    "title": "LLM Agents Already Know When to Call Tools -- Even Without Reasoning",
+    "year": 2026
+  },
+  "license": {
+    "copyright_notice_present": false,
+    "dataset_card_declaration": "mit",
+    "evidence_path": "README.md",
+    "normalized_spdx_id": "MIT",
+    "project_notice": {
+      "relative_path": "data/notices/WHEN2TOOL_DATASET.md",
+      "sha256": "aa740c780f0c08f81eabf593798fa30b38639cdd142b91f45f172c578951889b",
+      "size_bytes": 1408
+    },
+    "standalone_license_file_present": false,
+    "upstream_row_tracking_policy": "forbidden"
+  },
+  "manifest_version": 1,
+  "processed_artifact": {
+    "default_relative_path": "data/processed/when2tool/calculator_train_12.project-json-v1.json",
+    "format": "project-json-v1-array-with-terminal-lf",
+    "row_count": 12,
+    "sha256": "8a6cab9bad116e91537a81ddccbe873e79453229a64fa7f603a43182fb5760b3",
+    "tracking_policy": "forbidden"
+  },
+  "schema": {
+    "columns": [
+      {
+        "arrow_type": "int64",
+        "name": "id"
+      },
+      {
+        "arrow_type": "string",
+        "name": "difficulty"
+      },
+      {
+        "arrow_type": "bool",
+        "name": "multi_step"
+      },
+      {
+        "arrow_type": "string",
+        "name": "instruction"
+      },
+      {
+        "arrow_type": "string",
+        "name": "env_name"
+      },
+      {
+        "arrow_type": "string",
+        "name": "tools"
+      },
+      {
+        "arrow_type": "string",
+        "name": "parameters"
+      },
+      {
+        "arrow_type": "string",
+        "name": "answer"
+      },
+      {
+        "arrow_type": "string",
+        "name": "steps"
+      },
+      {
+        "arrow_type": "string",
+        "name": "tags"
+      }
+    ],
+    "expected_rows": 900,
+    "json_string_columns": [
+      "tools",
+      "parameters",
+      "steps",
+      "tags"
+    ],
+    "null_values_allowed": false,
+    "unique_id_required": true
+  },
+  "selection": {
+    "algorithm": "calculator-id-sort-first-n-per-difficulty-v1",
+    "candidate_count": 60,
+    "difficulty_available": {
+      "easy": 20,
+      "hard": 20,
+      "medium": 20
+    },
+    "difficulty_order": [
+      "easy",
+      "medium",
+      "hard"
+    ],
+    "environment": "CalculatorEnv",
+    "selected_ids": [
+      11001,
+      11002,
+      11003,
+      11004,
+      12001,
+      12002,
+      12003,
+      12004,
+      13001,
+      13002,
+      13003,
+      13004
+    ],
+    "selected_per_difficulty": 4,
+    "selected_rows": [
+      {
+        "difficulty": "easy",
+        "id": 11001,
+        "semantic_sha256": "d25ba72901505a75bc69521986de6b926535b324546493e37176e785a427aa78"
+      },
+      {
+        "difficulty": "easy",
+        "id": 11002,
+        "semantic_sha256": "4cc24a6654b3b2c35eba7168dfaab6960d62209388dad50d0b69ddc21c3639ae"
+      },
+      {
+        "difficulty": "easy",
+        "id": 11003,
+        "semantic_sha256": "fdec696d4ef5513c2ed47a9411b943ce61d14779a6dc3513138ffe7464914f60"
+      },
+      {
+        "difficulty": "easy",
+        "id": 11004,
+        "semantic_sha256": "990a9f240114959057d980b724dc733f0578c9ed93529b998878cd2f302dcb03"
+      },
+      {
+        "difficulty": "medium",
+        "id": 12001,
+        "semantic_sha256": "8a865a7c5cfcbccbb8f45342de0cb0138fee97a3c73a69ebe7012b948b4fec3d"
+      },
+      {
+        "difficulty": "medium",
+        "id": 12002,
+        "semantic_sha256": "9b2446790dbf196c536c5003d0c4e871e1a5d9b2238a30896c81bfbb14b8ecb1"
+      },
+      {
+        "difficulty": "medium",
+        "id": 12003,
+        "semantic_sha256": "790180fbff0a5ca44396dee8bde3bc814edb6d2cf0bffad5b66a3f5e650e870c"
+      },
+      {
+        "difficulty": "medium",
+        "id": 12004,
+        "semantic_sha256": "13f1f97b3170903940914263f3f1048354e6badd3b62b65e822082f6b9e04aec"
+      },
+      {
+        "difficulty": "hard",
+        "id": 13001,
+        "semantic_sha256": "52697663c87e3103ada2ab81a12a445d89c38cc38cd7e543a81583f18ef5f8a5"
+      },
+      {
+        "difficulty": "hard",
+        "id": 13002,
+        "semantic_sha256": "c27bbb062589563b60fe91dfe2cb3c9d64ca336978c6e47bc6ab463d0b8a375b"
+      },
+      {
+        "difficulty": "hard",
+        "id": 13003,
+        "semantic_sha256": "b123c031e2daca1944be2ed8b74c715b4479b34207f4f998eef94cba26b981e9"
+      },
+      {
+        "difficulty": "hard",
+        "id": 13004,
+        "semantic_sha256": "43daaf9eeb301af9bdc3bb9548d3d913e79f7875f2991ca89b8efc227441b741"
+      }
+    ],
+    "semantic_rows_sha256": "d9f4aeed10c86a635c4c978ce424187851126c2e70da6eb1c8b7254d5d0fab93"
+  },
+  "source": {
+    "config": "single_hop",
+    "files": [
+      {
+        "git_blob_sha1": "3a75827253aeb4f7f7303e97f1cd840d0c5de93d",
+        "lfs_sha256": null,
+        "path": "README.md",
+        "sha256": "35e3e855bd70287180efcaaeb42c022189d8b99086333da718bee22f46c2ec23",
+        "size_bytes": 2970,
+        "storage": "git"
+      },
+      {
+        "git_blob_sha1": "51c39f21c47efddebaa82b3ee082a1afed93d8ee",
+        "lfs_sha256": "9ef525737e47b02f7f94badcd9b7a64d30e0387b3406fe127091d01d81c7d430",
+        "path": "single_hop/train-00000-of-00001.parquet",
+        "sha256": "9ef525737e47b02f7f94badcd9b7a64d30e0387b3406fe127091d01d81c7d430",
+        "size_bytes": 275249,
+        "storage": "git-lfs"
+      }
+    ],
+    "repo_id": "cesun/When2Tool",
+    "repo_type": "dataset",
+    "resolved_revision": "4a6d05f2ac8fc366c9fe5760c395ebe0f0320537",
+    "revision": "4a6d05f2ac8fc366c9fe5760c395ebe0f0320537",
+    "split": "train"
+  },
+  "toolchain": {
+    "huggingface_hub": "0.36.2",
+    "pyarrow": "21.0.0",
+    "python_compatibility": "==3.11.*"
+  }
+}

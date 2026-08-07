@@ -8,10 +8,12 @@ version = "0.1.0"
 description = "Independent reproduction and evaluation of tool-necessity routing for LLM agents"
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
-# Torch and Transformers match the reference versions. NumPy and Safetensors
-# are project-local runtime pins. Data and probe dependencies are added when used.
+# Torch and Transformers match the reference versions. The remaining packages
+# are project-local runtime/data pins. Probe dependencies are added when used.
 dependencies = [
+    "huggingface-hub==0.36.2",
     "numpy==2.2.6",
+    "pyarrow==21.0.0",
     "safetensors==0.5.3",
     "torch==2.6.0",
     "transformers==4.55.2",

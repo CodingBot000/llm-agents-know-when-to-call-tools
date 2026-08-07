@@ -4,15 +4,15 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-A 완료 — Python 3.11 환경, dependency lock, MPS 진단 및 CPU fallback 정책 검증 완료**
+**Phase 1-B 완료 — 고정 When2Tool source, strict schema, 12-row manifest와 offline 검증 경로 완료**
 
-When2Tool 논문과 고정 SHA 공식 구현 분석에 이어, uv-managed Python 3.11.15와 고정 dependency를 실제 설치했다. 현재 Mac에서 PyTorch가 MPS를 감지하고 FP16 tensor 연산을 수행하는 것까지 확인했다. 아직 dataset·model weight 다운로드, Qwen inference, hidden-state extraction, probe 학습 또는 성능 재현 실험은 수행하지 않았다.
+Python/MPS runtime 기반에 이어 When2Tool dataset의 full revision SHA를 고정했다. Card와 single-hop train shard의 Hub metadata·크기·SHA-256을 검사하고, 900개 row를 strict decode한 뒤 `CalculatorEnv`에서 difficulty별 4개씩 총 12개를 ID 순으로 선택했다. 원본과 선택 row는 Git에 넣지 않고, provenance·ID·semantic hash만 manifest로 추적한다. 아직 model weight 다운로드, Qwen inference, hidden-state extraction, probe 학습 또는 성능 재현 실험은 수행하지 않았다.
 
 ## 연구 질문
 
 > LLM이 답변을 생성하기 직전의 hidden state에는 외부 도구의 필요성을 구분할 수 있는 신호가 존재하는가?
 
-원 논문은 이 신호가 linear probe로 해독된다고 보고하지만, 우리 프로젝트에서는 아직 확인하지 않았다. 다음 단계에서는 고정 When2Tool revision에서 Calculator train sample 12개를 선택하고 schema·license·manifest를 검증한다. 그 뒤 별도 단계에서 Qwen3-1.7B를 내려받아 tokenizer, label과 hidden-state extraction을 연결한다.
+원 논문은 이 신호가 linear probe로 해독된다고 보고하지만, 우리 프로젝트에서는 아직 확인하지 않았다. Dataset 입력 계약은 준비됐으며, 다음 단계에서는 고정 Qwen3-1.7B revision의 license와 artifact를 다시 확인하고 tokenizer/model load만 작은 smoke로 검증한다. Label 생성과 hidden-state extraction은 그 뒤 단계로 분리한다.
 
 ## 저장소 구조
 
@@ -21,13 +21,19 @@ When2Tool 논문과 고정 SHA 공식 구현 분석에 이어, uv-managed Python
 ├── .python-version              # uv가 선택할 CPython patch version
 ├── uv.lock                     # 정확한 transitive dependency와 artifact hash
 ├── configs/                     # 재현 가능한 모델·probe·평가 설정
-├── data/                        # 로컬 데이터셋과 데이터 관리 정책
+├── data/
+│   ├── manifests/               # source·선택 ID·hash metadata
+│   ├── notices/                 # license 선언과 재배포 경계
+│   ├── cache/                   # Hub source cache, Git 제외
+│   └── processed/               # 선택된 실제 row, Git 제외
 ├── experiments/                 # 실험 결과와 비교 보고서
 ├── scripts/
-│   └── diagnose_runtime.py      # Python/package/device/tensor 진단 CLI
+│   ├── diagnose_runtime.py      # Python/package/device/tensor 진단 CLI
+│   └── prepare_when2tool_dataset.py
 ├── src/
 │   └── agent_tool_reliability/
 │       ├── agent/               # routing, tool execution, workflow
+│       ├── datasets/            # source 검증, strict decode, selection
 │       ├── evaluation/          # metrics, harness, failure analysis
 │       ├── models/              # model loading, hidden state, probe
 │       └── utils/
@@ -49,9 +55,9 @@ uv sync --locked
 
 | 파일 | 역할 |
 |---|---|
-| `.python-version` | Python `3.11.15` 선택 |
+| `.python-version` | Python `3.11.15` version request |
 | `pyproject.toml` | 직접 사용하는 package와 허용 Python 범위 선언 |
-| `uv.lock` | Runtime의 간접 dependency, platform별 wheel과 hash까지 고정 |
+| `uv.lock` | 해결된 runtime/data dependency, platform별 wheel과 hash 고정 |
 | `.venv/` | 실제 설치 환경. Local artifact이므로 Git에서 제외 |
 
 `uv.lock`은 여러 platform의 조건을 담는 universal lock이다. 그러나 이번에 실제 설치하고 실행한 환경은 **macOS arm64 한 대뿐**이다. Linux/CUDA 호환성은 아직 측정하지 않았다.
@@ -63,7 +69,11 @@ uv lock --check
 uv sync --check
 uv pip check
 uv run --locked python -m unittest discover -s tests/unit -v
+uv run --locked python -m unittest discover -s tests/integration -v
 uv run --locked python scripts/diagnose_runtime.py
+uv run --locked python scripts/prepare_when2tool_dataset.py download
+uv run --locked python scripts/prepare_when2tool_dataset.py prepare --offline
+uv run --locked python scripts/prepare_when2tool_dataset.py verify --offline
 ```
 
 2026-08-07에 관찰한 결과:
@@ -80,9 +90,15 @@ uv run --locked python scripts/diagnose_runtime.py
 | Native extension | PyTorch·Safetensors·Tokenizers 모두 `arm64` 확인 |
 | Runtime 선택 | `mps` + `float16` |
 | Tensor smoke | `mps:0` FP16 연산 성공 |
-| Unit tests | 9개 통과 |
+| Dataset source | `cesun/When2Tool@4a6d05f...`, card와 train shard hash 일치 |
+| Dataset schema | 900 rows, 10 columns, null 0, JSON-string 4개 strict decode |
+| Calculator 선택 | 60개 중 easy/medium/hard 각 4개, 총 12개 |
+| Semantic selection hash | `d9f4aeed10c86a635c4c978ce424187851126c2e70da6eb1c8b7254d5d0fab93` |
+| Tests | Unit 17개 + integration 8개 통과 |
 
 이 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인한다. Qwen3-1.7B의 모든 operator, memory 사용량, tokenizer 또는 hidden state를 검증한 결과가 아니다.
+
+Dataset card는 `license: mit`를 선언하지만 고정 tree에는 standalone `LICENSE`와 완전한 copyright notice가 없다. 따라서 실제 upstream row는 계속 Git에서 제외하며, 재배포가 필요해지면 license notice를 다시 확인한다. Dataset Viewer는 revision parameter를 고정하지 않으므로 탐색용으로만 사용하고, 재현 경로는 full SHA와 local byte hash를 검증한다.
 
 ## 결과에 관한 주의
 

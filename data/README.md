@@ -17,4 +17,17 @@ When2Tool 재현 데이터와 ToolFailBench 외부 검증 데이터를 로컬에
 - `data/processed/`: 전처리로 생성한 데이터
 - `data/cache/`: 다시 만들 수 있는 cache
 
-향후 작은 synthetic smoke fixture와 dataset manifest는 재현성을 위해 Git에 포함할 수 있다. 정확한 위치와 schema는 Phase 1에서 정한다.
+추적하는 작은 provenance artifact는 다음 위치에 둔다.
+
+- `data/manifests/`: source revision, checksum, 선택 ID와 row hash
+- `data/notices/`: dataset card의 license 선언과 재배포 경계
+
+When2Tool Phase 1-B 준비 명령:
+
+```bash
+uv run --locked python scripts/prepare_when2tool_dataset.py download
+uv run --locked python scripts/prepare_when2tool_dataset.py prepare --offline
+uv run --locked python scripts/prepare_when2tool_dataset.py verify --offline
+```
+
+`write-manifest`는 source contract를 의도적으로 갱신하는 authoring 명령이다. 일반 재현에서는 tracked manifest를 다시 쓰지 않고 `prepare` 또는 `verify`로 비교한다.
