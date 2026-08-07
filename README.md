@@ -4,30 +4,34 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 0 완료 — 논문 원문과 공식 코드 정적 분석 완료, Phase 1 환경·smoke test 전**
+**Phase 1-A 완료 — Python 3.11 환경, dependency lock, MPS 진단 및 CPU fallback 정책 검증 완료**
 
-현재는 코드가 들어갈 위치와 최소 패키지 경계를 만들고, When2Tool 논문 원문과 고정 SHA 공식 구현을 분석해 [`PAPER_REPRODUCTION.md`](PAPER_REPRODUCTION.md)와 [`OFFICIAL_CODE_ANALYSIS.md`](OFFICIAL_CODE_ANALYSIS.md)에 기록했다. 아직 dependency 설치, 데이터·모델 다운로드, 공식 코드 실행, probe 학습 또는 성능 재현 실험은 수행하지 않았다.
+When2Tool 논문과 고정 SHA 공식 구현 분석에 이어, uv-managed Python 3.11.15와 고정 dependency를 실제 설치했다. 현재 Mac에서 PyTorch가 MPS를 감지하고 FP16 tensor 연산을 수행하는 것까지 확인했다. 아직 dataset·model weight 다운로드, Qwen inference, hidden-state extraction, probe 학습 또는 성능 재현 실험은 수행하지 않았다.
 
 ## 연구 질문
 
 > LLM이 답변을 생성하기 직전의 hidden state에는 외부 도구의 필요성을 구분할 수 있는 신호가 존재하는가?
 
-원 논문은 이 신호가 linear probe로 해독된다고 보고하지만, 우리 프로젝트에서는 아직 확인하지 않았다. 다음 단계에서는 고정 dataset과 Qwen3-1.7B의 소규모 표본으로 local 환경, tokenizer, label과 hidden-state extraction 연결부터 검증한다.
+원 논문은 이 신호가 linear probe로 해독된다고 보고하지만, 우리 프로젝트에서는 아직 확인하지 않았다. 다음 단계에서는 고정 When2Tool revision에서 Calculator train sample 12개를 선택하고 schema·license·manifest를 검증한다. 그 뒤 별도 단계에서 Qwen3-1.7B를 내려받아 tokenizer, label과 hidden-state extraction을 연결한다.
 
 ## 저장소 구조
 
 ```text
 .
+├── .python-version              # uv가 선택할 CPython patch version
+├── uv.lock                     # 정확한 transitive dependency와 artifact hash
 ├── configs/                     # 재현 가능한 모델·probe·평가 설정
 ├── data/                        # 로컬 데이터셋과 데이터 관리 정책
 ├── experiments/                 # 실험 결과와 비교 보고서
-├── scripts/                     # 사람이 실행하는 얇은 CLI 진입점
+├── scripts/
+│   └── diagnose_runtime.py      # Python/package/device/tensor 진단 CLI
 ├── src/
 │   └── agent_tool_reliability/
 │       ├── agent/               # routing, tool execution, workflow
 │       ├── evaluation/          # metrics, harness, failure analysis
 │       ├── models/              # model loading, hidden state, probe
-│       └── utils/               # config, seed, logging 등 공통 기능
+│       └── utils/
+│           └── runtime.py       # MPS/CPU와 dtype 선택 정책
 └── tests/
     ├── unit/                    # 작은 단위의 독립 테스트
     └── integration/             # 여러 컴포넌트를 연결한 테스트
@@ -35,17 +39,50 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 계획서의 `src/models`, `src/agent` 같은 최상위 모듈 대신 `src/agent_tool_reliability/`라는 하나의 package namespace 아래에 배치했다. 설치했을 때 다른 프로젝트의 `models`, `utils` 패키지와 이름이 충돌할 가능성을 줄이기 위한 구조다.
 
-## 현재 검증 방법
+## 환경 재현
 
-아직 외부 dependency를 설치하지 않았으므로 표준 라이브러리의 `unittest`만 사용한다.
+`uv`는 `.python-version`을 읽어 Python 3.11.15를 선택하고, `uv.lock`에 기록된 정확한 dependency로 `.venv`를 만든다.
 
 ```bash
-PYTHONPATH=src python3 -m unittest discover -s tests/unit -v
+uv sync --locked
 ```
 
-이 명령은 source package와 책임별 namespace를 import할 수 있는지만 확인한다. `pyproject.toml`을 이용한 build와 install은 아직 검증하지 않았다.
+| 파일 | 역할 |
+|---|---|
+| `.python-version` | Python `3.11.15` 선택 |
+| `pyproject.toml` | 직접 사용하는 package와 허용 Python 범위 선언 |
+| `uv.lock` | Runtime의 간접 dependency, platform별 wheel과 hash까지 고정 |
+| `.venv/` | 실제 설치 환경. Local artifact이므로 Git에서 제외 |
 
-현재 로컬 검증에는 Python 3.14.6을 사용했다. `pyproject.toml`의 Python 3.11 이상 표기는 계획서에 따른 지원 목표이며, 실제 ML dependency 호환 버전과 dependency pinning은 논문 및 공식 구현을 분석한 뒤 Phase 1에서 확정한다.
+`uv.lock`은 여러 platform의 조건을 담는 universal lock이다. 그러나 이번에 실제 설치하고 실행한 환경은 **macOS arm64 한 대뿐**이다. Linux/CUDA 호환성은 아직 측정하지 않았다.
+
+## 현재 검증 방법
+
+```bash
+uv lock --check
+uv sync --check
+uv pip check
+uv run --locked python -m unittest discover -s tests/unit -v
+uv run --locked python scripts/diagnose_runtime.py
+```
+
+2026-08-07에 관찰한 결과:
+
+아래의 Safetensors round-trip과 native extension architecture는 별도 수동 점검 결과다. 정확한 명령과 출력은 `docs/history/005_2026-08-07_runtime_environment.md`에 기록한다.
+
+| 항목 | 결과 |
+|---|---|
+| Python | `3.11.15`, target 일치 |
+| NumPy | `2.2.6` import 성공 |
+| Safetensors | `0.5.3` import 및 임시 file round-trip 성공 |
+| PyTorch | `2.6.0`, MPS built/available 모두 `true` |
+| Transformers | `4.55.2` import 성공 |
+| Native extension | PyTorch·Safetensors·Tokenizers 모두 `arm64` 확인 |
+| Runtime 선택 | `mps` + `float16` |
+| Tensor smoke | `mps:0` FP16 연산 성공 |
+| Unit tests | 9개 통과 |
+
+이 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인한다. Qwen3-1.7B의 모든 operator, memory 사용량, tokenizer 또는 hidden state를 검증한 결과가 아니다.
 
 ## 결과에 관한 주의
 
