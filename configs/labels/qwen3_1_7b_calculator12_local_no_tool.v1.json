@@ -1,0 +1,244 @@
+{
+  "dataset_contract": {
+    "manifest_relative_path": "data/manifests/when2tool_calculator_train_12.v1.json",
+    "manifest_sha256": "bffca40cbee443682401bab20974559186d260076df1b8d10f48068225a210cc",
+    "selected_ids": [
+      11001,
+      11002,
+      11003,
+      11004,
+      12001,
+      12002,
+      12003,
+      12004,
+      13001,
+      13002,
+      13003,
+      13004
+    ],
+    "semantic_rows_sha256": "d9f4aeed10c86a635c4c978ce424187851126c2e70da6eb1c8b7254d5d0fab93"
+  },
+  "excluded_scopes": [
+    "official_vllm_bf16_reproduction",
+    "objective_tool_necessity_ground_truth",
+    "tool_execution",
+    "hidden_state_extraction",
+    "probe_training",
+    "quality_or_performance_benchmarking"
+  ],
+  "initial_tokenization": {
+    "aggregate_sha256": "9e5f5759b0120ece7e639331974a0565e80b9b4c092eeddaf98c015e4dda4e73",
+    "max_tokens": 421,
+    "min_tokens": 379,
+    "selected": [
+      {
+        "input_ids_sha256": "46a5852851e69dc7804365444ff4b7d3506d5f674129b43e1858fae71da2ead3",
+        "source_semantic_sha256": "d25ba72901505a75bc69521986de6b926535b324546493e37176e785a427aa78",
+        "task_id": 11001,
+        "token_count": 380
+      },
+      {
+        "input_ids_sha256": "b398be3853ec46e983d5e075d10712fe94ea696526ebd5f1af192bdde5dac273",
+        "source_semantic_sha256": "4cc24a6654b3b2c35eba7168dfaab6960d62209388dad50d0b69ddc21c3639ae",
+        "task_id": 11002,
+        "token_count": 379
+      },
+      {
+        "input_ids_sha256": "9355050950bc7353dced0474882125c73f471fc66d6b1d64564a36d807d73228",
+        "source_semantic_sha256": "fdec696d4ef5513c2ed47a9411b943ce61d14779a6dc3513138ffe7464914f60",
+        "task_id": 11003,
+        "token_count": 379
+      },
+      {
+        "input_ids_sha256": "6bd96a8a92564be89980e57a71796616d5d71ae874b45273a42d7bc0a80788d1",
+        "source_semantic_sha256": "990a9f240114959057d980b724dc733f0578c9ed93529b998878cd2f302dcb03",
+        "task_id": 11004,
+        "token_count": 383
+      },
+      {
+        "input_ids_sha256": "a24cc21ad4750932e094b95419398fc141e0adc19bd2c8a1896057bcc9c10a83",
+        "source_semantic_sha256": "8a865a7c5cfcbccbb8f45342de0cb0138fee97a3c73a69ebe7012b948b4fec3d",
+        "task_id": 12001,
+        "token_count": 389
+      },
+      {
+        "input_ids_sha256": "e67cedf8694fb079192645571d13acd421d1f68a22c1bfd1d85d8ccbcaa4bf46",
+        "source_semantic_sha256": "9b2446790dbf196c536c5003d0c4e871e1a5d9b2238a30896c81bfbb14b8ecb1",
+        "task_id": 12002,
+        "token_count": 390
+      },
+      {
+        "input_ids_sha256": "b16085afd233d83b8b43719f5553c156e14930ee5549958636f085954c868dcf",
+        "source_semantic_sha256": "790180fbff0a5ca44396dee8bde3bc814edb6d2cf0bffad5b66a3f5e650e870c",
+        "task_id": 12003,
+        "token_count": 393
+      },
+      {
+        "input_ids_sha256": "8b4c505c252afda8635a54217a42de7bfe864e4288f93327b071b6cf3b78d841",
+        "source_semantic_sha256": "13f1f97b3170903940914263f3f1048354e6badd3b62b65e822082f6b9e04aec",
+        "task_id": 12004,
+        "token_count": 390
+      },
+      {
+        "input_ids_sha256": "8201da838761f01317a5088181fde3d3840cb324cee4196f2e14444939de782f",
+        "source_semantic_sha256": "52697663c87e3103ada2ab81a12a445d89c38cc38cd7e543a81583f18ef5f8a5",
+        "task_id": 13001,
+        "token_count": 409
+      },
+      {
+        "input_ids_sha256": "a0d4553a9bd625d89b75a5d128386c3c1e5b0bbd4ab32fc9386eb806b02cfb93",
+        "source_semantic_sha256": "c27bbb062589563b60fe91dfe2cb3c9d64ca336978c6e47bc6ab463d0b8a375b",
+        "task_id": 13002,
+        "token_count": 399
+      },
+      {
+        "input_ids_sha256": "508741a99654fc38a469095e2a58c8472ce9ea6d98abe7ad6e553bd8f3f490c2",
+        "source_semantic_sha256": "b123c031e2daca1944be2ed8b74c715b4479b34207f4f998eef94cba26b981e9",
+        "task_id": 13003,
+        "token_count": 413
+      },
+      {
+        "input_ids_sha256": "87838c4b1a833a8d1003b2dedd014cdf0e07d31ec0ffc0d32bfefaeff6cf505e",
+        "source_semantic_sha256": "43daaf9eeb301af9bdc3bb9548d3d913e79f7875f2991ca89b8efc227441b741",
+        "task_id": 13004,
+        "token_count": 421
+      }
+    ],
+    "total_tokens": 4725
+  },
+  "local_behavior": {
+    "add_generation_prompt": true,
+    "attention_implementation": "eager",
+    "backend": "transformers-4.55.2",
+    "batch_size": 1,
+    "checkpoint_dtype": "bfloat16",
+    "decision": {
+      "correct_numeric_final": 0,
+      "generation_or_infrastructure_error": "abort_run_without_report",
+      "terminal_format_or_round_failure": null,
+      "wrong_numeric_final": 1
+    },
+    "decode": {
+      "clean_up_tokenization_spaces": false,
+      "skip_special_tokens": false,
+      "terminal_eos_removed_before_decode": true
+    },
+    "device_policy": "mps-float16-or-cpu-float32",
+    "enable_thinking": false,
+    "generation": {
+      "do_sample": false,
+      "eos_token_ids": [
+        151645,
+        151643
+      ],
+      "logits_to_keep": 1,
+      "max_new_tokens": 1024,
+      "num_beams": 1,
+      "num_return_sequences": 1,
+      "output_attentions": false,
+      "output_hidden_states": false,
+      "output_logits": false,
+      "output_scores": false,
+      "pad_token_id": 151643,
+      "repetition_penalty": 1.0,
+      "return_dict_in_generate": true,
+      "seed_affects_greedy_sampling": false,
+      "seed_reset_per_task": 17,
+      "temperature": null,
+      "top_k": null,
+      "top_p": null,
+      "use_cache": true
+    },
+    "initial_message_roles": [
+      "system",
+      "user"
+    ],
+    "max_initial_input_tokens": 512,
+    "max_prompt_tokens_per_round": 2048,
+    "max_rounds": 2,
+    "parser": {
+      "final_grammar": "single-balanced-boxed-finite-decimal-v1",
+      "length_limit": "terminal_unresolved_without_retry",
+      "max_decoded_chars": 8192,
+      "tool_format_or_ambiguous_action": "retry_while_round_budget_remains_then_unresolved",
+      "tool_grammar": "strict-json-name-and-arguments-v1",
+      "unexpected_non_eos_stop": "terminal_unresolved",
+      "valid_numeric_final": "terminal_without_retry"
+    },
+    "reasoning_policy": {
+      "reasoning_outside_final_box_allowed": true,
+      "reference_no_reasoning_detector_reproduced": false
+    },
+    "silent_device_fallback": false,
+    "tool_execution": false,
+    "tool_schemas_visible": true,
+    "truncation": false
+  },
+  "model_contract": {
+    "manifest_relative_path": "models/manifests/qwen3_1_7b.v1.json",
+    "manifest_sha256": "6bba6f8df74e18820e777ba52a21ea8bea3a363d9f4aa55d4b5fb0063f828571",
+    "repo_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+  },
+  "persistence": {
+    "decoded_outputs_persisted": false,
+    "generated_token_id_arrays_persisted": false,
+    "gold_answers_persisted": false,
+    "hidden_states_persisted": false,
+    "input_token_id_arrays_persisted": false,
+    "instructions_persisted": false,
+    "logits_persisted": false,
+    "message_transcripts_persisted": false,
+    "rendered_prompts_persisted": false,
+    "tool_arguments_persisted": false
+  },
+  "predecessor_contract": {
+    "phase1c_protocol_relative_path": "configs/models/qwen3_1_7b_phase1c.v1.json",
+    "phase1c_protocol_sha256": "7db9e3fb1b0e1bffe33be07d499bbffd6760e1776bca04c69254a86582510180"
+  },
+  "project_authored_components": {
+    "hashes": {
+      "format_retry_feedback_sha256": "3f3c23dd08bae30cd7330c424ecf368d6045037ad18e6b0d4f0c0b6c86532cc8",
+      "system_policy_sha256": "0a2f5de31a7c0a0c1e2ba5978b3fb2b455eaa13cedeb1347ae23a494f6574068",
+      "tool_rejection_feedback_sha256": "eaf159e798a322e710a4d3aa1038aa1a6b73b85e7496a919510db07dfa86badb",
+      "tool_schemas_sha256": "ebc9d130b0331c98f63e652a3d7cecf0a8b014acf90046d0d3918a41525db449",
+      "user_policy_suffix_sha256": "0af6b18460058a41cf91c336b35a4d9a6056a77153e34e1d56f9a3a7b69c3343"
+    },
+    "reference_source_code_copied": false,
+    "source_equivalent_to_reference": false
+  },
+  "protocol_name": "phase1d-local-greedy-hard-no-tool-v1",
+  "protocol_version": 1,
+  "reference_behavior": {
+    "backend": "vllm-0.8.5",
+    "backend_exception_mapping": "abort_or_missing_label",
+    "binary_mapping": "0_if_no_tool_correct_else_1",
+    "commit": "66f100089d1f3f7e7f2acee279c4dbf6e7ae5e2c",
+    "enable_thinking": false,
+    "finish_reason_used_for_state_progression": false,
+    "label_prompt_mode_effective": "no_tool",
+    "label_prompt_mode_requested": "hard_no_tool",
+    "max_model_len": 32768,
+    "max_new_tokens_per_round": 2048,
+    "max_rounds": 12,
+    "official_runner_model_revision_pinned": false,
+    "post_hoc_parser": "lenient-box-and-json-like-reference-parser",
+    "repository": "Trustworthy-ML-Lab/when2tool",
+    "require_reasoning": false,
+    "runtime_dtype": "bfloat16",
+    "sampling": {
+      "explicit_generation_seed": false,
+      "repetition_penalty": 1.0,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95,
+      "values_source": "fixed-local-qwen-generation-config"
+    },
+    "source_result_claimed_by_local_run": false,
+    "tensor_parallel_size": 4,
+    "terminal_non_correct_collapsed_into_positive": true,
+    "tool_calls_rejected_before_execution": true,
+    "tool_format": "xml",
+    "tool_schemas_visible": true
+  }
+}

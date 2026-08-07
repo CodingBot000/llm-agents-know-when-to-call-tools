@@ -1,0 +1,95 @@
+{
+  "contracts": {
+    "dataset_manifest_sha256": "bffca40cbee443682401bab20974559186d260076df1b8d10f48068225a210cc",
+    "initial_tokenization_sha256": "9e5f5759b0120ece7e639331974a0565e80b9b4c092eeddaf98c015e4dda4e73",
+    "label_protocol_sha256": "074a0feecc3923b17449f29edfc6a36da6674ee96a46c0958a27b3c2f82b7756",
+    "model_manifest_sha256": "6bba6f8df74e18820e777ba52a21ea8bea3a363d9f4aa55d4b5fb0063f828571",
+    "phase1c_protocol_sha256": "7db9e3fb1b0e1bffe33be07d499bbffd6760e1776bca04c69254a86582510180"
+  },
+  "evidence_version": 1,
+  "implementation": {
+    "files_sha256": {
+      "scripts/generate_qwen3_labels.py": "bc3735b11a439f71faf6745415a6e3bfd79155970940ce2de426295cecebf34e",
+      "src/agent_tool_reliability/datasets/preparation.py": "f1040d3f2ff5102d188ca90a380f14c0193929c848196affce85f4fb09c2ce37",
+      "src/agent_tool_reliability/datasets/when2tool.py": "8f4443205546b9c78d212b345b761e4247c180482184d2bce48ad4e1d34cd3b8",
+      "src/agent_tool_reliability/evaluation/label_protocol.py": "3a4a7ee0d8e4b81dc6aadb9e899d98ad284cee753bdcdb4e2e7819d875586e10",
+      "src/agent_tool_reliability/models/provenance.py": "5eae3b68bcaf2ebee09daa63a06298f404a839037cf0fc4eb1770768ff177021",
+      "src/agent_tool_reliability/models/qwen3.py": "16336b76a63a3403ee3f84425c587341af399fe1e6979b1b84be648b50baaf15",
+      "src/agent_tool_reliability/models/qwen3_generation.py": "fbb4d2cc631372ccc73eff8c592ef47a07b39112b3de8ed0c6a63a54fd0e5487",
+      "src/agent_tool_reliability/utils/runtime.py": "8b44f69ff65c01e9c011d2e471ca8b655f5aefda2783c322b1bc395424125094"
+    },
+    "uv_lock_sha256": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18"
+  },
+  "report": {
+    "relative_path": "experiments/local/phase1d/qwen3_1_7b/calculator12_label_report.v1.json",
+    "sha256": "45338dd822d4ead8ff05b9a082f87c45392782344ee2b3bfbfcc3cb5d454d562"
+  },
+  "runtime": {
+    "packages": {
+      "numpy": "2.2.6",
+      "safetensors": "0.5.3",
+      "torch": "2.6.0",
+      "transformers": "4.55.2"
+    },
+    "platform": {
+      "machine": "arm64",
+      "system": "Darwin"
+    },
+    "python": {
+      "matches_target": true,
+      "target": "3.11",
+      "version": "3.11.15"
+    },
+    "selection": {
+      "device": "mps",
+      "dtype": "float16",
+      "reason": "mps_available"
+    },
+    "torch": {
+      "cuda_available": false,
+      "deterministic_algorithms_enabled": false,
+      "mps_available": true,
+      "mps_backend_present": true,
+      "mps_built": true,
+      "version": "2.6.0"
+    }
+  },
+  "scope": "phase1d-local-behavioral-no-tool-labels",
+  "summary": {
+    "ambiguous_actions": 0,
+    "binary_complete": false,
+    "difficulty_counts": {
+      "easy": 4,
+      "hard": 4,
+      "medium": 4
+    },
+    "executed_tool_calls": 0,
+    "format_failures": 0,
+    "label_counts": {
+      "tool_needed_1": 5,
+      "tool_not_needed_0": 6,
+      "unresolved_null": 1
+    },
+    "observations_sha256": "9968fe1336f340b12de8e30efc4c7a4cb942e77b4353bc18becc40ce7c0a2671",
+    "probe_eligible": false,
+    "rejected_tool_call_attempts": 0,
+    "status_counts": {
+      "correct": 6,
+      "unresolved": 1,
+      "wrong_value": 5
+    },
+    "task_count": 12,
+    "terminal_failures": 1,
+    "total_generated_tokens": 2227,
+    "total_generation_rounds": 12
+  },
+  "verification_boundary": {
+    "numeric_correctness_recomputed_on_verify": false,
+    "raw_output_persisted": false,
+    "raw_output_reparsed": false,
+    "report_bytes_anchored": true,
+    "second_round_prompt_lineage_recomputed_on_verify": false,
+    "structural_report_revalidation": true,
+    "threat_model": "accidental-or-post-anchor-report-drift"
+  }
+}
