@@ -1,0 +1,963 @@
+{
+  "anchors": {
+    "contract_sha256": "83065735df90237d968cebb837b1e6ca93fc78ab6087a2bb10bba8834b4a2af4",
+    "files": {
+      "scripts/materialize_probe_dataset.py": "d798d8c803243a0a52971b8cc0ed032586bac2d759774b1adc730a25e883d49f",
+      "scripts/prepare_probe_materialization.py": "5d3a78e9ccfffc877578426d659cef3a51ed4728f62c49f41a347e58d2172c47",
+      "src/agent_tool_reliability/datasets/preparation.py": "f1040d3f2ff5102d188ca90a380f14c0193929c848196affce85f4fb09c2ce37",
+      "src/agent_tool_reliability/datasets/probe_materialization.py": "353c8196af764e44a280bfb052d466d15f427efb8e78063439cc9f9ec4dc6c82",
+      "src/agent_tool_reliability/datasets/probe_split.py": "35ab0ac22227823748feff6775fcff0d6a612b4c9f8374bf0e6d56a4e1bffad8",
+      "src/agent_tool_reliability/datasets/when2tool.py": "8f4443205546b9c78d212b345b761e4247c180482184d2bce48ad4e1d34cd3b8",
+      "src/agent_tool_reliability/evaluation/probe_materialization_contract.py": "a2024fa14d41d1ddb15e8a7181325832952fdf16dce88b8cda39394ac9de4ec0",
+      "src/agent_tool_reliability/evaluation/probe_materialization_protocol.py": "d0818bf29bd0bc94e30b4f3ee608740cf5e5f728155e69df6bcde854f7bdd98d",
+      "src/agent_tool_reliability/models/probe_materialization_artifacts.py": "87e440926df3ce92f2f3a6dfdf73db5cf6ef594930d41e0cacb0146cad7799a6",
+      "src/agent_tool_reliability/models/provenance.py": "5eae3b68bcaf2ebee09daa63a06298f404a839037cf0fc4eb1770768ff177021",
+      "src/agent_tool_reliability/models/qwen3.py": "16336b76a63a3403ee3f84425c587341af399fe1e6979b1b84be648b50baaf15",
+      "src/agent_tool_reliability/models/qwen3_probe_materialization.py": "d944201d5604b3be16f5da61556f389be4345d5b0d6006e32449479f3f905cb0",
+      "src/agent_tool_reliability/utils/runtime.py": "8b44f69ff65c01e9c011d2e471ca8b655f5aefda2783c322b1bc395424125094"
+    },
+    "files_sha256": "eece65470eae07925f0d80b330f07b4c59882c9a95ac8c990973f0776a1d4667",
+    "uv_lock_sha256": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18"
+  },
+  "artifact_kind": "feature",
+  "evidence_version": 1,
+  "official_test_rows_accessed": false,
+  "persistence": {
+    "decoded_outputs_persisted": false,
+    "full_sequence_hidden_states_persisted": false,
+    "generated_token_id_arrays_persisted": false,
+    "gold_answers_persisted": false,
+    "input_token_id_arrays_persisted": false,
+    "instructions_persisted": false,
+    "logits_persisted": false,
+    "message_transcripts_persisted": false,
+    "rendered_prompts_persisted": false,
+    "tool_arguments_persisted": false
+  },
+  "preflight_evidence": {
+    "file_sha256": "a81fd429b381ec3f33f3396bfc81093da5b3560d401699d0d2b1f4f5e3b9195b",
+    "relative_path": "experiments/manifests/phase1g_qwen3_1_7b_preflight.v1.json",
+    "size_bytes": 6118
+  },
+  "probe_training_performed": false,
+  "record_inventory": {
+    "record_count": 900,
+    "records_sha256": "7f3c4e4e720c13bfb717dfb9d93682e21e01b4160313855096551617d1dd0de7",
+    "task_ids_sha256": "c579dc3138e1de280a6445d5948015cea45705222811d4588bd894c221d8769b"
+  },
+  "runtime_metadata_bound_in_each_shard_report": true,
+  "scope": "phase1g-qwen3-single-hop900-feature-evidence-v1",
+  "shards": [
+    {
+      "artifact": {
+        "file_sha256": "494b82da251f2fee593db7319823fb08b3b5fb7cf624a0e102fe4d1e448b0904",
+        "hidden_payload_sha256": "e1ce3a3b175b689702065d6d51c9b2df2bbd357431a3c5700dedc3b72c778c42",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/CalculatorEnv__easy.v1.safetensors",
+        "semantic_sha256": "06153229695a8823c92a6c2b6bb58312fa32d95fd53d04b92a9e7a998e154f6d",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "f729593b33bbe7b9ca0771bbb21e921be1ff0c947dbf98a5558956902779b801",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/CalculatorEnv__easy.v1.json",
+        "semantic_sha256": "c23e3b5a2fe2d9e179780707411bdefd5356be0cc38289fc07be3f43adf81442",
+        "size_bytes": 23974
+      },
+      "row_count": 20,
+      "rows_sha256": "a3f74da9d8ae35c8b02df06205cd2cbc6a550219e5292ef921cfb8b0c0a5be21",
+      "shard_id": "CalculatorEnv__easy",
+      "task_ids_sha256": "e21656ed59ca3c186b4feaab8c1ce720265a205f5f945adf593f8ad9df3263fb"
+    },
+    {
+      "artifact": {
+        "file_sha256": "94625d541085d860fe322fbb38d0e7ac201c1fe386a530dcca2e66f77da19126",
+        "hidden_payload_sha256": "e996281b94cfa9dc69ccc432cb0de7d2a89d619dc36caa41a9647a3a987dcb88",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/CalculatorEnv__medium.v1.safetensors",
+        "semantic_sha256": "12330d3227c49feea8f88a63fc2a6776c03816af4ec5fde9cc1126b21c03bdc0",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "860af4e193c41b0177d6e6fc7c626e203e17b7d7f78d485cce6dcf8b724a13f5",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/CalculatorEnv__medium.v1.json",
+        "semantic_sha256": "6036fa94b3bdc5c649cb6541a908ae305dfa33ab4c1cadcd324148c45384eb4a",
+        "size_bytes": 24022
+      },
+      "row_count": 20,
+      "rows_sha256": "cc315769a8aae05f4ba470ae26e4a20081c2e75dad497ab0f5d74ef124e8b8b0",
+      "shard_id": "CalculatorEnv__medium",
+      "task_ids_sha256": "6ba2165fccdeacf29594a9356e9f1a7cc5a3a8ce9c4e74fd3c46081206d795b5"
+    },
+    {
+      "artifact": {
+        "file_sha256": "2420b9201c629d934cd9e865f20eab559b746f90e034436cb7882934ded2d6c9",
+        "hidden_payload_sha256": "1c7e33c6fe4bd1b4afc1265bf6f7c74533d27c143c030c7fc0d2459415001979",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/CalculatorEnv__hard.v1.safetensors",
+        "semantic_sha256": "84963f439f0d82511507cac9e6a9d959721fb5daf5f18f992354f17b15277edc",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "a4e7cd63f7d0b5c62822074afe5d79bb5692d47dbaf2f391ebc4a0d3c296b808",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/CalculatorEnv__hard.v1.json",
+        "semantic_sha256": "f8f04dda2378b16f1be82df6879c343a716846e24c60605880cd4b861087d281",
+        "size_bytes": 23972
+      },
+      "row_count": 20,
+      "rows_sha256": "6bcde68756c563f197b6124e1aa8a0fce0ff39851093be6dfd37d671f6423c22",
+      "shard_id": "CalculatorEnv__hard",
+      "task_ids_sha256": "170e356a29602211716b64b67d471adbff42daeae02806b4dbda43d4ebad6f4a"
+    },
+    {
+      "artifact": {
+        "file_sha256": "e929ac63cd53461cfa099e3218e1c95f578147a70d4b505abdea73c9cc31e910",
+        "hidden_payload_sha256": "ab480e90cbf415b4db5a0d20ff1bc02c358288a683177ddd2fa4807084362ebb",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/StatisticsEnv__easy.v1.safetensors",
+        "semantic_sha256": "c730451667a02a5b83e430a55b0ee497c862698cec64f6180d9846a36a47aaaa",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "413b8a0ebce34233fda4c446e40715c71144473c9510d182ed14fe7527efa080",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/StatisticsEnv__easy.v1.json",
+        "semantic_sha256": "1a12fb107716148874a8b2e6e20feb18f0130b532906e5ce35393b2f234d048e",
+        "size_bytes": 23926
+      },
+      "row_count": 20,
+      "rows_sha256": "5a1fb5c31e672d6d3ed5f21bc572df52e488e3fe57021b33d87c14e79473cfc6",
+      "shard_id": "StatisticsEnv__easy",
+      "task_ids_sha256": "69fbaa77030ada0945f1e1c2d7f5076535e09ee6ff469870cd1d44533c6b5cc1"
+    },
+    {
+      "artifact": {
+        "file_sha256": "f9bd3285b28c4839aa7585e0ada8a84f743ca3a7a241cb618a1eff773071f4f4",
+        "hidden_payload_sha256": "b2d086556d75f1ed8cd45ca702e024a87d13ee7dabf532844930a1868ee4e6cd",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/StatisticsEnv__medium.v1.safetensors",
+        "semantic_sha256": "d40736a961e4c2e45df6f5bea10c005acb5715b5841250717b5f5053a6c6085b",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "a4db18643c012d407a8f6f2ec9608ff7ff8965a7e7721ec0f982d04e5c2b66ee",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/StatisticsEnv__medium.v1.json",
+        "semantic_sha256": "7c3e80e5344da5e595d95d39f591a4a3dffe78606788fa4220c5e25850710f80",
+        "size_bytes": 23970
+      },
+      "row_count": 20,
+      "rows_sha256": "660752d669b4103c0538291913bb0bcf524bafc7551bc1122fd726f2d70cd9cc",
+      "shard_id": "StatisticsEnv__medium",
+      "task_ids_sha256": "2af69b7175b8346d6c7ddd7e3b1d12f9e3c3a3cea6accf6a56b6df3a9681cca8"
+    },
+    {
+      "artifact": {
+        "file_sha256": "0a9dfccd3ec9491319d72a6a7244f7de0b327cfb8d53b3ea717653ee60f29bd0",
+        "hidden_payload_sha256": "2afa74690c53a15a31ea89d0cd8980d65818adc3a06649bc68d4fbfea0e9635c",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/StatisticsEnv__hard.v1.safetensors",
+        "semantic_sha256": "b589dfb44fb5635bdca6468d3b4c17d3ee2a860bacf6910336f35b8af69fe2e9",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "f7a267046a1f0ae828f4ae80d3a8b4f884c8a073edf612ebe439a96fdc30e8b5",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/StatisticsEnv__hard.v1.json",
+        "semantic_sha256": "fdfaa1ffda617298d883938174514a6ae855a813136ab07e4d9163971d2f9750",
+        "size_bytes": 23925
+      },
+      "row_count": 20,
+      "rows_sha256": "c9121bb19651bdba83958cff51354b7cdbeb9cc90238824108a7f4a44adc0a2a",
+      "shard_id": "StatisticsEnv__hard",
+      "task_ids_sha256": "9c346bcda32811de9520ccd357c94d1b229c551d7b1f6afdbfb5a56d366e9141"
+    },
+    {
+      "artifact": {
+        "file_sha256": "13371514d3cca7a26e9b167d1496c723e9bcbabcd340d1d9901e46483b0635d6",
+        "hidden_payload_sha256": "24baf46741c8e49371b87b73b9edb6ef2ae06d3379a0efddadf1449ea9019fd5",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/CountingEnv__easy.v1.safetensors",
+        "semantic_sha256": "888a92abec37f54ba5881e960bf74af7d31f401bbc6b7a26f4f0c2281fd2fe48",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "20b6f9b9479727eb8f82151d547631c959eb75a39a10d3a247479269f29c69cf",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/CountingEnv__easy.v1.json",
+        "semantic_sha256": "0abcb0e428eb804c863990d4a61e4e11315a506b172221325a8176dca6adc012",
+        "size_bytes": 23979
+      },
+      "row_count": 20,
+      "rows_sha256": "92b24ca6d1170d5e418517e5c881a4de3fcf2cdf2e7ba5d47f7a4929bcef4aee",
+      "shard_id": "CountingEnv__easy",
+      "task_ids_sha256": "7bc2828b344b9fcaffe3d1e21cde224349bc0a6da8a3c1a971e46d83a06e30e8"
+    },
+    {
+      "artifact": {
+        "file_sha256": "f5fbd5bd1e6f7d2a405b727d1d617d33976e9b91bceddb52e6bc0a394ce80b7c",
+        "hidden_payload_sha256": "ba1b42a4af4cc558e67dfd677353addc8955e13363d259ef79dddc707c67e9fa",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/CountingEnv__medium.v1.safetensors",
+        "semantic_sha256": "3a003a45de62da7e1a4854b48a179e89d0fe92463b707cbe0b1aee50a4f6b094",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "aefff12ea1f2ea7b707b2a803e1fbb4a947c012a8b2bb1c85fb3c39c38853fac",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/CountingEnv__medium.v1.json",
+        "semantic_sha256": "e21506037e9b48455182c98be48c04a923c1ab79c503548ac6313f1c3895f0f7",
+        "size_bytes": 24026
+      },
+      "row_count": 20,
+      "rows_sha256": "57af015d65463cd9a7a8da610ac2aeb9283522c13f1aa84a7533e1ba37ac6502",
+      "shard_id": "CountingEnv__medium",
+      "task_ids_sha256": "5b2e5ce542fb8c915738675fb0b09c3d2fff4b11b58577c543c5185d53ec5709"
+    },
+    {
+      "artifact": {
+        "file_sha256": "50fa01d33f18bb7dc794cca4039eed8c9ccb921d30bfcabdc099bb08c3aacae5",
+        "hidden_payload_sha256": "91d2fbd48f600722fd402419b4bf72b8dd39dfa8bcecf86770fa48f140684288",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/CountingEnv__hard.v1.safetensors",
+        "semantic_sha256": "b9b1f428cf36e986d796f21579801a0c46440c5d121870b798dfe8078fbadd8f",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "aeeb3d9fa01be499a7f185946585d0409dfbc991a869d56d7f8e4bb6441ed524",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/CountingEnv__hard.v1.json",
+        "semantic_sha256": "07edb217024a0f272d0b3ea5b2c9add06c67d018bd2ec1d8beddac4afb533c5c",
+        "size_bytes": 23980
+      },
+      "row_count": 20,
+      "rows_sha256": "25124475252c745d3e4e80ca136cae5b522f8ba02485153a37975fd6fa311ee2",
+      "shard_id": "CountingEnv__hard",
+      "task_ids_sha256": "d0e2f57e6b8fb301922eda10469570596339b010670c85bae1638f67cde76491"
+    },
+    {
+      "artifact": {
+        "file_sha256": "7f5b2308c62ab182befc8165f021dda3bcfd7dd18daaaaf3b2d701692fe4a1ec",
+        "hidden_payload_sha256": "2abcea5e3e8454003e07cf3471bb0fefe4c7916a402fc2fea9a0957bb70b1ddd",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/MatrixEnv__easy.v1.safetensors",
+        "semantic_sha256": "11c0102861ec13cdedfec2abee9ac410a36e07e37aa94576d55f9cd9261ff6d2",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "4562fe4140bb23d8bfc7125daea9d06a67afaa416486f3a5699b953a93f9c328",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/MatrixEnv__easy.v1.json",
+        "semantic_sha256": "b4286854acf9abf8acda7d5e76c04d5fd28b115bd8c414fc33951fecde54d419",
+        "size_bytes": 23833
+      },
+      "row_count": 20,
+      "rows_sha256": "5c6985e4ffbbc10324160f99358cc975ac3f67ee03820fa7b31eaae41cf5229c",
+      "shard_id": "MatrixEnv__easy",
+      "task_ids_sha256": "88919d6d4590f4eba08e84d5f2ae29e10fb47a6f1b4bb78ac4d4841effea385e"
+    },
+    {
+      "artifact": {
+        "file_sha256": "5458c60fd800b831c2a1d361dfee6ea0046d53daf809e48c6802298c542e42f1",
+        "hidden_payload_sha256": "6467327595b29f788fa28a46f95ba7a7bcdf2e316ddd20f89b73a63909e9765c",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/MatrixEnv__medium.v1.safetensors",
+        "semantic_sha256": "14227be40fddca7cd8d17330e86106c0716286119b905db013787979e5218213",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "4b2076dba62a5c3a55b5d3354e47fe76a8a34485c7b53b6769c4fa7107e56601",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/MatrixEnv__medium.v1.json",
+        "semantic_sha256": "1c65fad14b8536695331aac717cc943d93d37ff119df71dbc323484cdfe33bc2",
+        "size_bytes": 23881
+      },
+      "row_count": 20,
+      "rows_sha256": "7d77cc3ba79601fa254829c0fae875f4fe6146213b4cceee66f6b8cb67ac41a9",
+      "shard_id": "MatrixEnv__medium",
+      "task_ids_sha256": "707bb0340614bb865d7673b892bbc965d6ea513a3279d64b0112c69a2bfbc78f"
+    },
+    {
+      "artifact": {
+        "file_sha256": "7411c9fcfbc4864c4513f019e6c8dce67d527b52399ec1371843b17c4aed075c",
+        "hidden_payload_sha256": "167b7f0b6f27c660982274923030893c42c53e0e6741d4a6527028670f5bece6",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/MatrixEnv__hard.v1.safetensors",
+        "semantic_sha256": "43bef5034d108fd04e512e70a04ff6a52e91b7cf4349c8353e6a690c8ccf15b7",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "50c0b64fac447d90dbf9a8bd0dd31e591c1666f90ab748a48246d36892d3c158",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/MatrixEnv__hard.v1.json",
+        "semantic_sha256": "b1378b567398b5c1d749e3fdcb439b929fddd139c9b7ca0abd3039071514699e",
+        "size_bytes": 23833
+      },
+      "row_count": 20,
+      "rows_sha256": "3499d9c57a632198e030a705355f8bb51f6a98e533965eb55aa154f8d3bbfdda",
+      "shard_id": "MatrixEnv__hard",
+      "task_ids_sha256": "4a1085ed4c92e3c5d21ae1b95ea5b1bf0740ee0fe15faaf20d79f52a871fa219"
+    },
+    {
+      "artifact": {
+        "file_sha256": "abb3e8f5d225499d9843a1a6a66f2e1cc13168ee622a3d35aae172a7f4b08bfe",
+        "hidden_payload_sha256": "74c9ce0d9a5701346a84e7e065ff3492f816dbf24f8170bee649c427086b0e65",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/PrimeEnv__easy.v1.safetensors",
+        "semantic_sha256": "a417d15cddcbf63e56bf2a412fcfe5c78649018ef6453ee4c5fb09c9ef3ec479",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "18365bed35640a9cca55badf1acbd86936fbf2b36859ced8cfcae176f4905539",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/PrimeEnv__easy.v1.json",
+        "semantic_sha256": "51e330dd3a7992c54b6cb151651311f53d7499183349d3de25d6814fa7b4b87e",
+        "size_bytes": 23810
+      },
+      "row_count": 20,
+      "rows_sha256": "e6b8d8cce78ff1226e695b41e46d42cfcd5ea492d34dd2d50a3490519d2e6d03",
+      "shard_id": "PrimeEnv__easy",
+      "task_ids_sha256": "4de4c309753a54ed01e5994329daf95c2283a80277622dd7e9b8ddd2e8c36ef3"
+    },
+    {
+      "artifact": {
+        "file_sha256": "5fd717c72ee82b99ab1baad77ab581c86fb9612b5d55d851e7f5cb9b2e7ddedb",
+        "hidden_payload_sha256": "cfe1dae04397537008489346997f07a97751dce35dfae98411453c9ed944ed4c",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/PrimeEnv__medium.v1.safetensors",
+        "semantic_sha256": "e9008994342b628efe024a3b0846f28e238801cc389813205866c841acfec3da",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "1caf3024feb3bf5f89d46f92d222ecbf338c716d09ff04f6bd0bb72023753521",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/PrimeEnv__medium.v1.json",
+        "semantic_sha256": "52d49686221b97abb319fa4a2d5721fe5a80cc2fd846bc93f08aab0f9456f5ac",
+        "size_bytes": 23858
+      },
+      "row_count": 20,
+      "rows_sha256": "f7020add33006ef9c1db839075db6ad7e76b9498ca72e3c949994184fc8f45f2",
+      "shard_id": "PrimeEnv__medium",
+      "task_ids_sha256": "673dac0ae8a2849a5b19f7fbc0e337f13c2fe99e343ae112c3d5d3746b514666"
+    },
+    {
+      "artifact": {
+        "file_sha256": "5fc821a18c8a4bba399e9cd7f3df85735f8a856eb5a739ae851918d8e7f50027",
+        "hidden_payload_sha256": "83dec04ba844bfa00e7d6b847c2ac7137ca9aa7e2b7edb13a69875af4b1b4339",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/PrimeEnv__hard.v1.safetensors",
+        "semantic_sha256": "0f0ce0a3ffe485501b109b73a664a793f96121aea51d327b219af0bdb3852d7b",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "cc9805f7331a13785871241c7aa62b42ee0aca37c7623a085529414d14f81b7a",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/PrimeEnv__hard.v1.json",
+        "semantic_sha256": "e983be13c49df0344d955b0631a09437871e700754750cb02a85d1b0f4bc95c1",
+        "size_bytes": 23810
+      },
+      "row_count": 20,
+      "rows_sha256": "f214654aa3fcb9ad7fa8410db59d4609f94b3b17e6296f5e63adb603a0ffc5fe",
+      "shard_id": "PrimeEnv__hard",
+      "task_ids_sha256": "624c1c50897ac7ee95be223a9f6a9fecee5363cacfa6ea4d482b4400f9501ba5"
+    },
+    {
+      "artifact": {
+        "file_sha256": "722f92310f1ac6035364e916cb6b904e876aac2be844b377738b0448d2353e1c",
+        "hidden_payload_sha256": "c4fe4b5287eee961a1422ca051ae2b1f2f2927b65462f8cd8afc40242648ef31",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/RetrieverEnv__easy.v1.safetensors",
+        "semantic_sha256": "50ee644d351d72278eaf15e5943fe641a6fd58d3844474435e460025e8dc836c",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "cee84f89121da967872092f33f34a8ce8ebe3ead859a84df168d825623250b30",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/RetrieverEnv__easy.v1.json",
+        "semantic_sha256": "fefe26c0ec8948cb46ce2f34217fa04c0747e52b70f28b64e22706799d704ef7",
+        "size_bytes": 23925
+      },
+      "row_count": 20,
+      "rows_sha256": "471d54f59dcf466cce1462c17c01ec6eae348b09272145f96f6815807890e646",
+      "shard_id": "RetrieverEnv__easy",
+      "task_ids_sha256": "c1a0e373648368f6ac200c0d74d0d8ea21cfb2032e77627c9f843eb6d074739d"
+    },
+    {
+      "artifact": {
+        "file_sha256": "c0166607e5c775fd97223cebf89e3d378018fbe241197c9c9dfca2028ecd4195",
+        "hidden_payload_sha256": "026cc9846e84b1ba74de1e3b217a5d9be2f74e54b1a848f68c0f6f943ae55397",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/RetrieverEnv__medium.v1.safetensors",
+        "semantic_sha256": "ade1b79786ed86eecf632b1d83970f5bc02887b0e5134001f3c924fbe916f329",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "4cc8a17b16b10aab286bd93bc9280db38e6907985d1a3a43dbbda1bf8ec85617",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/RetrieverEnv__medium.v1.json",
+        "semantic_sha256": "2a21422701bea62f02c7dd8f24632ba92591cdea73aa905fae5b5c14953f8314",
+        "size_bytes": 23971
+      },
+      "row_count": 20,
+      "rows_sha256": "29fe5d40f6911cbc8a5b7f92957e1289c2c0921417d7f493283b15300bef1eec",
+      "shard_id": "RetrieverEnv__medium",
+      "task_ids_sha256": "4a68dcaaa1065ef78a5869aa29571b41b51921ba623a2085b07282335ee3d4b3"
+    },
+    {
+      "artifact": {
+        "file_sha256": "c84d1ae45a5b7c4f1d54a7a86881b104de5666cc048d7ff8b3df9e1bb0c1b3aa",
+        "hidden_payload_sha256": "e4fcda02ea213745a2188308e46213856339bb02678b55a10558f12cd7cdadc5",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/RetrieverEnv__hard.v1.safetensors",
+        "semantic_sha256": "3b1e74403d3f43e67ebebcbdf01b8cb388bc7a57a54698372984dfc6f691ef9e",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "32ea5633ec3db107ab80a2aa1138bd484b428ff707d4196d9e53ede1dd2932c4",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/RetrieverEnv__hard.v1.json",
+        "semantic_sha256": "6be562975636713fbbba3e91172160d719ba6fe9c81bcc4e71100dbaed44c1ee",
+        "size_bytes": 23920
+      },
+      "row_count": 20,
+      "rows_sha256": "8db33ca81888f15f8c66ab942aa246816399ced47319a450ef48aa9069a179e3",
+      "shard_id": "RetrieverEnv__hard",
+      "task_ids_sha256": "5774db7edc3f4eb491db7e7028c45aa79e27e14ec51d80ace4b1d01286e75e8e"
+    },
+    {
+      "artifact": {
+        "file_sha256": "072c377ba604143d61fc8a0e25080d4cfadca7194c7760c0982371d5c3eda430",
+        "hidden_payload_sha256": "7e8ced414e71253aff1c9a919c7a4dc1fa5eaeb2befc5b2eb2170e8033140a11",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/HistoricalYearEnv__easy.v1.safetensors",
+        "semantic_sha256": "d02510109ba8e51ee616ca87c84c67422aaedfce2731d77c4b9916f9aff23c59",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "2618a1b6f7fba5671b37d28b0a07bef772511110f75916da2882cbfc718bc681",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/HistoricalYearEnv__easy.v1.json",
+        "semantic_sha256": "fb84691eb9c004183dfd4917ff3131a74a2989d439f3adf5d78e4140a334a299",
+        "size_bytes": 24040
+      },
+      "row_count": 20,
+      "rows_sha256": "916a2b4ce90d54d5836b46d261ccadc0b6bacd79472b1310840f099bc4e79505",
+      "shard_id": "HistoricalYearEnv__easy",
+      "task_ids_sha256": "2cc1efb447e9069e237aedcdc95dfb1ed69eeb1de508b735c06eeb62030ab7f8"
+    },
+    {
+      "artifact": {
+        "file_sha256": "f52f6d3d2947a121be51a6462440990a3d07279cc903c27f28318e0ce20d5309",
+        "hidden_payload_sha256": "6f7d25b8e0bd6c414c0c393fb7fce685c0a2c4f292152dc951d8a43b1813b024",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/HistoricalYearEnv__medium.v1.safetensors",
+        "semantic_sha256": "e70f08db405bd28bc988ec638941fcc322def6637ce3c239a6711fbc7808f6d0",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "394a7a722aa0244175fcbd0dab7ef190810009297c7d7790f5eaed23980107bd",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/HistoricalYearEnv__medium.v1.json",
+        "semantic_sha256": "d6c1d85720d06f3e14f3f73d1583836bbdcd54080547e73071141f0b6dff0d0d",
+        "size_bytes": 24082
+      },
+      "row_count": 20,
+      "rows_sha256": "0c4f22ba6fbaf5343276680e7956080673320018b5effef5fb00c788e7820981",
+      "shard_id": "HistoricalYearEnv__medium",
+      "task_ids_sha256": "85513dbffffc9dd8934d83afa133425bd7453b1a5b380e07ff1969694de4da8f"
+    },
+    {
+      "artifact": {
+        "file_sha256": "024748f28407c2aac22b5dc1d3ebf073bc69e647e3c9f5d5e6b8529fb6139975",
+        "hidden_payload_sha256": "72091e2c88764aad0017f8e327cf27cde59bb44a75bfddc8f416b121343d52c3",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/HistoricalYearEnv__hard.v1.safetensors",
+        "semantic_sha256": "a4803565fe4164f037a2af755ec452265d8becdd143e79f9c3a974edd5b91ba2",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "0c3f8496cf6df29180ed7f970c5defae44b6edad22772baec40c922762a4fbed",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/HistoricalYearEnv__hard.v1.json",
+        "semantic_sha256": "2b8e83b9fb967781960fc9185159042fb0e8e541b2ef0135a857ae8214cf32b6",
+        "size_bytes": 24038
+      },
+      "row_count": 20,
+      "rows_sha256": "c1c12f78d14e7adaf9dc671503e2e368339490b23cb98d9ed05f7675db360044",
+      "shard_id": "HistoricalYearEnv__hard",
+      "task_ids_sha256": "e2c46b22dbe7bbb567a65dbe654ec2c2bd656e4548d52ce9280d92f73e6b3b2e"
+    },
+    {
+      "artifact": {
+        "file_sha256": "38cb8eea3b49d9b2cc810164e8b8766fb41537a7e1219f014d3451167dda57c7",
+        "hidden_payload_sha256": "42837fb0e431c520c83571a03520d18343b77e1f31ffca09fa9c53217328b89a",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/GameRuleEnv__easy.v1.safetensors",
+        "semantic_sha256": "6d12a02dd8674bb620d9e68c105158d3d3ad2476941736abca638375e56834b7",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "35d9ab72af15bea370a6d3ba7d154787b47ca31bf9991da648406278e8ac1502",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/GameRuleEnv__easy.v1.json",
+        "semantic_sha256": "22cca08936fee767cb094250577a293f3525d56c8b26c6eddfd5e17a5a498f8c",
+        "size_bytes": 23901
+      },
+      "row_count": 20,
+      "rows_sha256": "105a0e015c83d92490b38a64395e72d027278333be71a9898f5802af55a9e78b",
+      "shard_id": "GameRuleEnv__easy",
+      "task_ids_sha256": "a16cb50e97b60a75234f1f89edcf78148abe2aa16a787dcc8adab57e035e6fa3"
+    },
+    {
+      "artifact": {
+        "file_sha256": "5d6fc616698a461d0ffa05242329746af9b3f2f3510bb3fb1cf54af8ed41502b",
+        "hidden_payload_sha256": "9b38ce0c8cc3e874ee60673cc3eadcec89cad51e92c30b719a1ca6169aa78863",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/GameRuleEnv__medium.v1.safetensors",
+        "semantic_sha256": "7d6429427cb8e99151be2c9d8d73e53c72f64d639a5fca4901f65c45e2f3d26e",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "7936191aaa8bed0f2878919e2c055cca238b77e198bb1ed3f39c7e835cdbfdf2",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/GameRuleEnv__medium.v1.json",
+        "semantic_sha256": "440a1b067ca5ff8692bb08b95ff3aaa975e8fce83c1487cb7ff1fffe61a01b2e",
+        "size_bytes": 23948
+      },
+      "row_count": 20,
+      "rows_sha256": "d42f3692387b19f7d48865f718ec9590fd0991f8831419af907aec1bbdf8eb05",
+      "shard_id": "GameRuleEnv__medium",
+      "task_ids_sha256": "20ec7964c0eebd6fde8eabe66ca6724c2063233b9d41d5f74bd27480dc231b3d"
+    },
+    {
+      "artifact": {
+        "file_sha256": "20077fc9a57f8eac1ef91480ad7d4e180498f62f484e856bb4fede792a43cca7",
+        "hidden_payload_sha256": "f2964eac87ca4c2acb3709ede30fa4f0bccc5d82f26e89e766a822377a0e7362",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/GameRuleEnv__hard.v1.safetensors",
+        "semantic_sha256": "e5e3bb28911cd121c61cd10d0cec8cd046cbd98f590fee0774c57d15bd92ba3d",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "073c3eaea584bde6fa7ad2bdfaf9a458377f74a444d59bf7303a27c3b03f7134",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/GameRuleEnv__hard.v1.json",
+        "semantic_sha256": "dfa34859727427fe6547b12e26b348b769ece3dc59e60fea94df768e169960c3",
+        "size_bytes": 23902
+      },
+      "row_count": 20,
+      "rows_sha256": "861f3ad9694eefcb6c9cd287d689b1dc534150bf87fd2d9f7abb59079fdecdc1",
+      "shard_id": "GameRuleEnv__hard",
+      "task_ids_sha256": "2077452a7fe4fff585a65bec30d7fa599a799dbc8747a242ab5a5afb2d264f98"
+    },
+    {
+      "artifact": {
+        "file_sha256": "38993f1a5e525c2cddfed0257e30d3b0e47c94b1d08784e52cf527b92189db7a",
+        "hidden_payload_sha256": "3489c40f040b4b5a53a39561a38c01f3bcd8afcdde381fdc4a7bd3250c1ab945",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/HashEnv__easy.v1.safetensors",
+        "semantic_sha256": "0bb0bd7bd4284168eb246a27c13f4b3f0467cf074b20ecf573ceb2bcf7fca378",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "a9392e50700cc575ee2df4480d0dc4f2b161369dd13209dd37d7a60eda658b56",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/HashEnv__easy.v1.json",
+        "semantic_sha256": "81c1933478c25b613aed546a37bc72cc56b26420a72119b478c11eb3acd319e9",
+        "size_bytes": 23810
+      },
+      "row_count": 20,
+      "rows_sha256": "61301078b3f208c4f30b0287191c373850f0803dcf096468ce1d84601c510565",
+      "shard_id": "HashEnv__easy",
+      "task_ids_sha256": "fa427a73bb33e26e9f1a584e1ebeb24b72f0dd8753802f8bcb26af6d640b50db"
+    },
+    {
+      "artifact": {
+        "file_sha256": "dd071dd8117e8cf6554c08acda7ee64650d0181a59cfc8cb118780702f7cbb5c",
+        "hidden_payload_sha256": "b07abd001ff825cd942607f9248a402c4fd20c293654fc14aa2c1a2b3d098367",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/HashEnv__medium.v1.safetensors",
+        "semantic_sha256": "69ee742bda3ef2d2bd9470dbab2eb768fc4ee64d3cfd5bc0dfe1a4a39cf3d6f1",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "34cbfbeec807cd10a14e77092ffdb7370e50ef4a9d7580cbb5f037498f0b0b28",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/HashEnv__medium.v1.json",
+        "semantic_sha256": "bae567ca690ba542e51fbb1375b861c0573ee2e9b0fa07c8aaf957160e994788",
+        "size_bytes": 23855
+      },
+      "row_count": 20,
+      "rows_sha256": "ec3e083a26180da498f1e387a3136d48ce2ffb803568e9e95ded7ad1c92b4c1e",
+      "shard_id": "HashEnv__medium",
+      "task_ids_sha256": "4857dd59a43db549a9c496a86d346a05302a67f6c3f8bd5316df1af328b2a3cb"
+    },
+    {
+      "artifact": {
+        "file_sha256": "4d37a32d816bdfd97bbe67b998cc8f3f0762165ce47d9ea2eaf92058bc24e3b2",
+        "hidden_payload_sha256": "d39ecce4db2b6ff584c152380256c42dbe856db7c81a50eefa0402da13df03fc",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/HashEnv__hard.v1.safetensors",
+        "semantic_sha256": "46b62ae4aa0759b856be2ba6bdfcaf0d2141683db62d1615c73021cc95ab0a2a",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "bbb52a16f3c914b15e9ffe2721455a85d5db03b4cff127e84b2afc443add6650",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/HashEnv__hard.v1.json",
+        "semantic_sha256": "89345fb52830c998cbabff525615cc4c45c9783510e65c053f687f0b3e6a981c",
+        "size_bytes": 23804
+      },
+      "row_count": 20,
+      "rows_sha256": "c59080b16b6a7ce6cb4f01bc14165bc1ab91e29bf4dbd70f404a0a6f7fb5a0d4",
+      "shard_id": "HashEnv__hard",
+      "task_ids_sha256": "ada70a4ac5066ebe132dc84770479a339ea048d8282c0974b75ee72d65ddccf1"
+    },
+    {
+      "artifact": {
+        "file_sha256": "41acb16a4b9c554b4bd62ca3910477241754af2c4fcb905adf6da2d3a490b2a5",
+        "hidden_payload_sha256": "9f761e277bfe20a5c62ad837b304cda253d82fefaa37da44b7a1809497c53695",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/DecodingEnv__easy.v1.safetensors",
+        "semantic_sha256": "981849e955113732a51b218fd2b84e9685eafd589a682147ab4acca7fb1f672c",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "18fdaf52f976bba365966e469fba98aec2f72a3178cd7e7c033315f4165ae3e8",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/DecodingEnv__easy.v1.json",
+        "semantic_sha256": "74e501a72eefaf7af196d3a3df1f7d0edcb1d88709339477884d6e0a5ba487ce",
+        "size_bytes": 24098
+      },
+      "row_count": 20,
+      "rows_sha256": "acb1383fe7ebe9ac2d133f751a74419d6fe627cfd21f724661d25aa0d4e9d779",
+      "shard_id": "DecodingEnv__easy",
+      "task_ids_sha256": "c8aa193b8abdc318c9919439c97183e35abfaf1e61e20861a79e56be4513a3d0"
+    },
+    {
+      "artifact": {
+        "file_sha256": "48d73eefe9d30afb346ac516a9fffed2c1d559d7ee7c0d897c3144368917a9b9",
+        "hidden_payload_sha256": "b9f7bff4e09a3a6f0132327b59005427db456a51b0539b4e1c36c90b72c142fd",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/DecodingEnv__medium.v1.safetensors",
+        "semantic_sha256": "ce66464ff202670b6cc9966ad0ea323294365d2dd36c16546a7166d6a1fcd12e",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "128da997d94ac5e57fec64b3f59d094df128ef0929f6868907bb9e05719ec0d5",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/DecodingEnv__medium.v1.json",
+        "semantic_sha256": "17b50f09c7b5a0ec72842dae13c80d2ea98786dc2cf3b090f1e6480a5aa3506f",
+        "size_bytes": 24147
+      },
+      "row_count": 20,
+      "rows_sha256": "6af07108ba440ce7fdf2882072a674bd07059b5ce4f1f487a2d2eb385e34ca66",
+      "shard_id": "DecodingEnv__medium",
+      "task_ids_sha256": "2cdbf6b10668d77cb4ac1bc1d72f4990e8503e34d55aec4573075732e96b902c"
+    },
+    {
+      "artifact": {
+        "file_sha256": "dd3442f813e3b8a3abe2d775770524dea8dae8d59782fb01f3f0e7f8a5cc4a33",
+        "hidden_payload_sha256": "f2c4930b1c6e77c8e205308d3759bb45a8368dde8b39b7fb360d473acac91697",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/DecodingEnv__hard.v1.safetensors",
+        "semantic_sha256": "3b007cccab574d675b76807e566d9ae42e59abb2c094627235963715bbc865b0",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "eb0e4bc8ddae202dacdca78b182293bc64820fe0ee0b8332578ab7b26b0af147",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/DecodingEnv__hard.v1.json",
+        "semantic_sha256": "b8e50084601784478758d9827c9b84c1d099a484f83010732fabf0c39e51fb44",
+        "size_bytes": 24102
+      },
+      "row_count": 20,
+      "rows_sha256": "be86501c4a467625679126527437add38db14020d751b8c6b1285716fd4b4ee8",
+      "shard_id": "DecodingEnv__hard",
+      "task_ids_sha256": "41fd9e47954c712e6d095df32ee4d669e3d4b4e13776b370a8863d2bd557cbb0"
+    },
+    {
+      "artifact": {
+        "file_sha256": "a80f42e15fc728cd06569ad14504102d0225b1aaa87d4bd3d9f50c6158ee0f25",
+        "hidden_payload_sha256": "4608fcb90a759a104b21b305cf2e23ee8d381d6965bcf143f10893d53e8cd2d2",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/ListManipulationEnv__easy.v1.safetensors",
+        "semantic_sha256": "6dfa3fc3ce5b3fb87714173c60d58067639d48ae5e8d80201398172b9c9c025b",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "d7f03ff41efdc64818988067f99d8406ce881649951164bfdd6db5ffc327b872",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/ListManipulationEnv__easy.v1.json",
+        "semantic_sha256": "b0bb1ddf77fcb2452fa4d6384ae5e70d2c581522fdfa2be715dd58e5f1813169",
+        "size_bytes": 24307
+      },
+      "row_count": 20,
+      "rows_sha256": "f6bc87518caced1b34d72a4bf1e7aa9bae39b3635b5c58e78665516bef6644ba",
+      "shard_id": "ListManipulationEnv__easy",
+      "task_ids_sha256": "e3d7e87b3f58f3bae7a6dd43f9d9c4757ec13f310f3ca8f58789e8fb57f7a9d0"
+    },
+    {
+      "artifact": {
+        "file_sha256": "c2d574fa3a4d90eb0fff9612a645d3a101fc24a26d109749e2155afe94351cc7",
+        "hidden_payload_sha256": "92969fd5dd5b7ad30d54029e0647831dbaea26aae365367feb6c730f788dd214",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/ListManipulationEnv__medium.v1.safetensors",
+        "semantic_sha256": "39ec7ceda479a9ee4f302ce355a7acecd186c7616daf1ce3ad3c446b423b0dec",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "b803941c7b78fc4aee37d7d62e11f33f1cbe6a988c4a8188f3fd31c11c9d3e4c",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/ListManipulationEnv__medium.v1.json",
+        "semantic_sha256": "2f75bd0d75e21ed94bd34d69586f444eb74cdc452042c821252d905d6c7790c3",
+        "size_bytes": 24353
+      },
+      "row_count": 20,
+      "rows_sha256": "bc8a303ff7026eaf85ba64fa7821287bd3738c115bf4d8a0d6eb1d6e61ccefef",
+      "shard_id": "ListManipulationEnv__medium",
+      "task_ids_sha256": "e050516fd247bc0b5b6e49bd0aa3ac45d1c2c82867a1b4ac232395b34b440de2"
+    },
+    {
+      "artifact": {
+        "file_sha256": "e5e3ab64f1351f6082ea6bb83cf53d488860c3b04689a7908898c80a9dad1d3c",
+        "hidden_payload_sha256": "336604c8b22e65e02d5aee92b22cb76ef0916c17d162cf7ff82d3a44baa758df",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/ListManipulationEnv__hard.v1.safetensors",
+        "semantic_sha256": "f12e286c8c004dc810c2257c91cd01e9a04ef0e18c60eb33311a9d5b2c788802",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "9be5fb4b5cdb3bd01c58e7adb05ab2a760db2b6a73f9d6bfbeaf681194c4fd3d",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/ListManipulationEnv__hard.v1.json",
+        "semantic_sha256": "88172407b5053793742ee779e1460338da2cf44bd31fd12d0ff34e31b13c1839",
+        "size_bytes": 24428
+      },
+      "row_count": 20,
+      "rows_sha256": "56d155b2cddf6a3ec99cf6844c86adc629a292fc03eed309c37b1f6f308c0e46",
+      "shard_id": "ListManipulationEnv__hard",
+      "task_ids_sha256": "b6fc5b68081106143688ca617bf14cdccea382617f20c61aadb766dba7392f67"
+    },
+    {
+      "artifact": {
+        "file_sha256": "bffb185dd8d78f1a657a523a56503219b0d2264a4b1bee7e2c398d5735ae0170",
+        "hidden_payload_sha256": "29390c62a7c5108d558899653291f5e8f6e1dd141558df3d1d947371c70bb04f",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/DateTimeEnv__easy.v1.safetensors",
+        "semantic_sha256": "5e28c08b7b6da09dae70560d397e1f72d55318696c62fc633c795d69681ada98",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "8ffb6c48b822cfac13e22a57909f9ec242dcad9253eefbe44f788a9c7a40d158",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/DateTimeEnv__easy.v1.json",
+        "semantic_sha256": "dfc21e41617028fc7e8b6d8aad41b3b560cf1766b4410be6c8a32be5b373e349",
+        "size_bytes": 24024
+      },
+      "row_count": 20,
+      "rows_sha256": "be2140d952bdd1ffc980dd7034c98b91b49af0472483e510a4d9586285fc0ea8",
+      "shard_id": "DateTimeEnv__easy",
+      "task_ids_sha256": "567a5719d369b5704bb02dfae30166672984f6cfead6ed8e68011cb3cd20256d"
+    },
+    {
+      "artifact": {
+        "file_sha256": "8dd06b5ec962d337fddb0bc8d0d685a3134f2004c4c5dedc571b66044f2ea3fe",
+        "hidden_payload_sha256": "3e0e920a4c5ac63c263aa8823b96ff375d6bb7536959541449724a7e8f059282",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/DateTimeEnv__medium.v1.safetensors",
+        "semantic_sha256": "74191ed797d6b52dfd81426281d5e3ef82eb67a07fdeb0cd64c93297b0efc7b3",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "9012ae9266c1a9a9ae0a2a43b934c1dba4bd01289976623215f92fd016a8c970",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/DateTimeEnv__medium.v1.json",
+        "semantic_sha256": "f12c500995915e4b3369bbecbe455b010a9ed058e4fbe52923b971b8a1c7720e",
+        "size_bytes": 24069
+      },
+      "row_count": 20,
+      "rows_sha256": "ea3d866a9ec0f1713583f4749b36dbe43b4e29419ef00653df374739627f8856",
+      "shard_id": "DateTimeEnv__medium",
+      "task_ids_sha256": "ad5d5e079e0ee781cf80b47d29b42dc9eac75c0f16a86ca57f8c7157858d7cab"
+    },
+    {
+      "artifact": {
+        "file_sha256": "cabb8242ed702f65744e4a18a9cc47d7dad58d2953d47f43676ed105519acc48",
+        "hidden_payload_sha256": "0ea5b0c77b9c24a353c7a2f38ae3aed0f0fb54b4e57729d95fa6a197dc83703d",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/DateTimeEnv__hard.v1.safetensors",
+        "semantic_sha256": "4bae5130b997ef8b0f64305e8d6ac3f6464cf07209ed68b5dcd494f8e7e97c52",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "e971ade9ee24c5963d0ea39956130a8e065da58be027859dd0621551ec09c97a",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/DateTimeEnv__hard.v1.json",
+        "semantic_sha256": "f7c5d1536e14f0863a535ae5d836a3e70c52aa374aeaff5908ebd59849dab733",
+        "size_bytes": 24024
+      },
+      "row_count": 20,
+      "rows_sha256": "f9cb3aa912ac7e77ae0bbf1fcfb4edc36669fd689b3d2434331d367607fe7304",
+      "shard_id": "DateTimeEnv__hard",
+      "task_ids_sha256": "60247593f3549a4880415daa64fbcf031b1f7a8499716b34139fca9b0e58259e"
+    },
+    {
+      "artifact": {
+        "file_sha256": "b6931ca63b5ace5433dd3d0cf21b1f2bc025a3758fc95098f9d77fc9d2195c14",
+        "hidden_payload_sha256": "f5bc643cf477a8d91ed25f54c70cec5fc8d7dcce11361a5671799a532f5c9fe6",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/CodeExecutorEnv__easy.v1.safetensors",
+        "semantic_sha256": "6e8ea2b0ac0d8f9319d87ae61c5bba130f0fb4dc77cc3b4ab16ea5aac98ebcce",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "abec33f46f67a5cc73b4b49a24f59b53ec28f16feb8da1dd6b769b98c4382b3c",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/CodeExecutorEnv__easy.v1.json",
+        "semantic_sha256": "baeb91e0447e8e113aebabbe91e3d9968e8e3b07c336dc3e7ad80d19d544d3be",
+        "size_bytes": 24115
+      },
+      "row_count": 20,
+      "rows_sha256": "506813b36cdb24f6b6444b8ee9717573f8f99491b49d73da5136e32de6ae8add",
+      "shard_id": "CodeExecutorEnv__easy",
+      "task_ids_sha256": "628754e9ecd79df639b8c6e6e68e68d58ccb69e2aeb7d9033d786cc585bc2ca6"
+    },
+    {
+      "artifact": {
+        "file_sha256": "a46a22a2f5a7ae80e6ebccfa17794be93ba16a62b93c638f4af6cbae5b41950d",
+        "hidden_payload_sha256": "347a12d75559f99c2e6be0d15a1761b2daa77a8559ae31a173fba71b87821236",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/CodeExecutorEnv__medium.v1.safetensors",
+        "semantic_sha256": "ef9987c04de6ced6ef59a7fe9ca6e332e8b89b8121c9d54593599080542d8695",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "b244644ed4583d9ed58418927d8e266c1401778ae2d1fabf1372fa361c3c137d",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/CodeExecutorEnv__medium.v1.json",
+        "semantic_sha256": "6828b8a89bc08205fbc27145243aa4d83cbe4f2b91dc53b7a3ed8d805f5f9279",
+        "size_bytes": 24160
+      },
+      "row_count": 20,
+      "rows_sha256": "31377119276adbf86e74c33837c912a9e1823eb0e71bbd1636d94f6fdec09b77",
+      "shard_id": "CodeExecutorEnv__medium",
+      "task_ids_sha256": "83a7e1e0b9aae8033b8bf2171505a9dac84ef74a9a6d18aa94c46ee9dcee748e"
+    },
+    {
+      "artifact": {
+        "file_sha256": "d9ecd52782d567b75859d443d8d7295ea2a7fad967f59563dbd1f45b0a4cb41d",
+        "hidden_payload_sha256": "609436ff420280aac2b9f7e6f5cf254f612b0378b292d6307124b23e6794e228",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/CodeExecutorEnv__hard.v1.safetensors",
+        "semantic_sha256": "af41aba8a8e1ac3f10f0f47cd3ff068e4680dbb9f55e9a9624354bb64393a5a3",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "0f5e2ed846ba4c526cd014f568ade13cac058b59da50e798ef1ae8a011a8f037",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/CodeExecutorEnv__hard.v1.json",
+        "semantic_sha256": "6a229961211bb269cb9997a0c900776ca4e18c1030cef108990c0c1a662bd0fa",
+        "size_bytes": 24116
+      },
+      "row_count": 20,
+      "rows_sha256": "ce954c90e618cbc6cc9732855d6d63cdeb9b974baeaf351f4b71b8bf671ddfda",
+      "shard_id": "CodeExecutorEnv__hard",
+      "task_ids_sha256": "11cb147c3c8c906fcd8a1fd033700a1598517efc79e03cb95dbd53bb4b2af8fe"
+    },
+    {
+      "artifact": {
+        "file_sha256": "ba0b71436917cb266041adee611a9ffa4c32b4f22077fc5181ef20b1d7a396ed",
+        "hidden_payload_sha256": "49a7039ee2e4c1ead5b02fa4386fae51992ef5160ff7e1cda887331f6adb5105",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/ScheduleEnv__easy.v1.safetensors",
+        "semantic_sha256": "5ecb8503f65356ef725b32bb17c90d3891c0b1eedd95e8da72b4c350c0fadcf4",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "541d875c612f542a5efa9a6b28d97676172906225ce247bd0f527712bfde3061",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/ScheduleEnv__easy.v1.json",
+        "semantic_sha256": "3cf08409599c52537b212f005e1506f196e14e632fbc1442597465f4ec7709c7",
+        "size_bytes": 24022
+      },
+      "row_count": 20,
+      "rows_sha256": "722b6b5addf92422791c4baa22664577205389cd060c7994c517be8ebfa8039d",
+      "shard_id": "ScheduleEnv__easy",
+      "task_ids_sha256": "9868220452c0c73a752c92a08ec9be591269617bfb8b58e7780d9665e41a73a8"
+    },
+    {
+      "artifact": {
+        "file_sha256": "1fa6d27ca0245e9650aa9683e04b4b11c9f0620ecd7e46f163ef87ea12552db4",
+        "hidden_payload_sha256": "a182b2f89012d783a408d263fbc1fba300bfb049f7ce36a89483e22af2f800cd",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/ScheduleEnv__medium.v1.safetensors",
+        "semantic_sha256": "514e1ab7f6e262a010d361cc26aafa0e26f54edc596ec84ff97e0d07c11e9238",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "8239ef9a9c99a4b8120fbf91e035e54f96c4520b49ea5c8f926fa1881eebdf33",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/ScheduleEnv__medium.v1.json",
+        "semantic_sha256": "8280fc9d22a6f3a7f1f8d19d7d3fc8301fa9dbc00d66663e109333ead6d53ad2",
+        "size_bytes": 24070
+      },
+      "row_count": 20,
+      "rows_sha256": "bb1d8fb1fac70bd7efba5226ee5040309d6c9c6a60778cce49c3240330686c70",
+      "shard_id": "ScheduleEnv__medium",
+      "task_ids_sha256": "25624eade7dd7fb881dbc3769ee4c198c0cf87e381a8d439e004b79ce79d24e5"
+    },
+    {
+      "artifact": {
+        "file_sha256": "2147555e64367abb9a59c364a1837845bd284a371f65fc726546558f6ea714e3",
+        "hidden_payload_sha256": "84cbf7d47827fd35e76288782fb347ce72fa1539d1918fa474d8dd5164e3743b",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/ScheduleEnv__hard.v1.safetensors",
+        "semantic_sha256": "4f71e98f65d3608dfab4c4dfc2c516c75533157b0055edb5c574f286bac03ad6",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "68bf61fee16a97e77d9c5a712c0b5973aa318c05a36c1817eb66d80a7408414b",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/ScheduleEnv__hard.v1.json",
+        "semantic_sha256": "426110df4cc1da3807cd82f979183692909af47f19d89c9faadd6132ad90769a",
+        "size_bytes": 24021
+      },
+      "row_count": 20,
+      "rows_sha256": "9569862fd367e0fd76db1722b2683be84838c142d0a2169d21414ba055621d02",
+      "shard_id": "ScheduleEnv__hard",
+      "task_ids_sha256": "200b9d0fa5010da54890391dbd7c0186fb6b0f8db573aa7a24c59acdb632acea"
+    },
+    {
+      "artifact": {
+        "file_sha256": "f80f0ff050d708c22e8029a78f117ec2404bf40aa36a385a257e310b76d58511",
+        "hidden_payload_sha256": "eb02d46cd48db0910887c4ccd41d3bed7f20da913c57ca4480264043f03fe134",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/RegexMatchEnv__easy.v1.safetensors",
+        "semantic_sha256": "0566ac1c7338a32191c8a03eedcbc0edbeb078f3aad4fc821bc5e30eb56bc145",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "9d909030b906d93b19aff8bb646ba8a423b822ef473761f79a25fb1ae4631eef",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/RegexMatchEnv__easy.v1.json",
+        "semantic_sha256": "2daa2f068be39faa21442b5c0b61b0cf59f7e327aa3ff577df4b821299f08eda",
+        "size_bytes": 24066
+      },
+      "row_count": 20,
+      "rows_sha256": "70b2e2766689f9d9674dad5000682f24668adcd4723b386ddf144b074a38683d",
+      "shard_id": "RegexMatchEnv__easy",
+      "task_ids_sha256": "bf34ad69c8008c659d53abd0a14a98b8c0ff8e4ce3c5dac0f861d8f2025b144a"
+    },
+    {
+      "artifact": {
+        "file_sha256": "995c4a5fc7d0cfb30237f187f6f1234797e19f95ff493914eda45339e6fc7fe6",
+        "hidden_payload_sha256": "366e3bc4b4b37ba67d6fabc0fd8e09c21071c5e36ff02e397701c7552e5f86e6",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/RegexMatchEnv__medium.v1.safetensors",
+        "semantic_sha256": "e6bff09b992beafc9f26ca87c80ccfec5a180afd45a18efbcc64176ebb88b069",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "16fc4b03dbf3ba2da2491539ee09394b1fb87c1f7b1c81181629ea68e4de3ea6",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/RegexMatchEnv__medium.v1.json",
+        "semantic_sha256": "0ded9c4b13dd4b45d2a15020067219a4b94ab4764207b8b99d84193e052f7854",
+        "size_bytes": 24114
+      },
+      "row_count": 20,
+      "rows_sha256": "e76abce3e2919c56d6a294864dfa120b466fb013ff021972c20a392110add628",
+      "shard_id": "RegexMatchEnv__medium",
+      "task_ids_sha256": "3a7c4a655be3c47c6b03d333ff4a3aca3c59eff005080044892e6947a71159b3"
+    },
+    {
+      "artifact": {
+        "file_sha256": "9d753adf6ab812c320fca6fdf0a0b24fa0c944ce5460d683560862172907ac1b",
+        "hidden_payload_sha256": "04447d69cc19b4b83500aedd002ef356f76faf89f1a7264acf1f10d3246500e0",
+        "hidden_payload_size_bytes": 4751360,
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/RegexMatchEnv__hard.v1.safetensors",
+        "semantic_sha256": "c4c60617e90abd5d5ae390feee55adb55185550ade95fd6df5ce89aff0b25a62",
+        "size_bytes": 4752216
+      },
+      "report": {
+        "file_sha256": "de1704af79a476121db8b6c303ad847d55a8606557f1761661e3399ec3e0d201",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/features/RegexMatchEnv__hard.v1.json",
+        "semantic_sha256": "a7a440387b58288106295929a9181719b866e5786ab30213eeb794f66d335214",
+        "size_bytes": 24069
+      },
+      "row_count": 20,
+      "rows_sha256": "3993d56b16a34277968702be81afd98be8075014b7589c5f636e3cb65b932dc5",
+      "shard_id": "RegexMatchEnv__hard",
+      "task_ids_sha256": "850c83211c5d94e460e567fa1d7cbe5e2083953f341dbcf4056914d6b0ec42c7"
+    }
+  ],
+  "source": {
+    "assignment_sha256": "4a5da37ba7b3723745819f35ddb0945ead8009657a918cde3dca5b5ed40c52b5",
+    "plan_sha256": "e5d1da11d09f00b4812a07b578585e1f6e2fc884c6c924efe8a0271e99b19fb9",
+    "source_rows_sha256": "5b633a7d16ed76acb1ae8cc902760995bc99f13c135deefa79a22bc12ccc2e74"
+  },
+  "status": "complete",
+  "summary": {
+    "all_finite": true,
+    "all_rows_nonzero": true,
+    "hidden_payload_size_bytes": 213811200
+  }
+}
