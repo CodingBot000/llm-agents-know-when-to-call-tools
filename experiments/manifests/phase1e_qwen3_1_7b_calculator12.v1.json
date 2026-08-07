@@ -1,0 +1,100 @@
+{
+  "artifact": {
+    "relative_path": "experiments/local/phase1e/qwen3_1_7b/calculator12_last_input_all_layers.v1.safetensors",
+    "semantic_sha256": "53c6c541f6a8116bf521979e7a8318b5a361dc5b988fa16b5cfdc8134f66c05f",
+    "sha256": "67a52ff160c733a50661677f5e551c540c19ff4aef85528ef4cc6845f18c891f",
+    "size_bytes": 2851544
+  },
+  "contracts": {
+    "dataset_manifest_sha256": "bffca40cbee443682401bab20974559186d260076df1b8d10f48068225a210cc",
+    "feature_protocol_sha256": "4af87465b956530f9e96db10983791ed8af1fa2c65122b60df06a052454fed1b",
+    "feature_tokenization_sha256": "6cfdd72b4f12d35506d7e08907eea0d11f3e9c8cd605eceaeca5d3156187c34f",
+    "model_manifest_sha256": "6bba6f8df74e18820e777ba52a21ea8bea3a363d9f4aa55d4b5fb0063f828571",
+    "phase1c_protocol_sha256": "7db9e3fb1b0e1bffe33be07d499bbffd6760e1776bca04c69254a86582510180",
+    "phase1d_evidence_sha256": "5c3734665abfad13c18ca1f6097487af3ce93b30ca35cc5003c495548fb28c41",
+    "phase1d_protocol_sha256": "074a0feecc3923b17449f29edfc6a36da6674ee96a46c0958a27b3c2f82b7756",
+    "phase1d_report_sha256": "45338dd822d4ead8ff05b9a082f87c45392782344ee2b3bfbfcc3cb5d454d562"
+  },
+  "evidence_version": 1,
+  "implementation": {
+    "files_sha256": {
+      "scripts/extract_qwen3_hidden_states.py": "576a8ba665cb0f24a12fac8eb38c8856e0235fb1606907f5f779c5a28bb97077",
+      "src/agent_tool_reliability/datasets/preparation.py": "f1040d3f2ff5102d188ca90a380f14c0193929c848196affce85f4fb09c2ce37",
+      "src/agent_tool_reliability/datasets/when2tool.py": "8f4443205546b9c78d212b345b761e4247c180482184d2bce48ad4e1d34cd3b8",
+      "src/agent_tool_reliability/evaluation/feature_protocol.py": "27667e55020e5e933ad12d6f05a9f60b37026f2f893ed22ec81a6e55f6e47ce5",
+      "src/agent_tool_reliability/evaluation/label_protocol.py": "3a4a7ee0d8e4b81dc6aadb9e899d98ad284cee753bdcdb4e2e7819d875586e10",
+      "src/agent_tool_reliability/models/provenance.py": "5eae3b68bcaf2ebee09daa63a06298f404a839037cf0fc4eb1770768ff177021",
+      "src/agent_tool_reliability/models/qwen3.py": "16336b76a63a3403ee3f84425c587341af399fe1e6979b1b84be648b50baaf15",
+      "src/agent_tool_reliability/models/qwen3_generation.py": "fbb4d2cc631372ccc73eff8c592ef47a07b39112b3de8ed0c6a63a54fd0e5487",
+      "src/agent_tool_reliability/models/qwen3_hidden_states.py": "e8b6ad037b638f1887e0332bc16004f4df07b20eb5bddaf8fe20405d3b22a108",
+      "src/agent_tool_reliability/utils/runtime.py": "8b44f69ff65c01e9c011d2e471ca8b655f5aefda2783c322b1bc395424125094"
+    },
+    "uv_lock_sha256": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18"
+  },
+  "report": {
+    "relative_path": "experiments/local/phase1e/qwen3_1_7b/calculator12_hidden_state_report.v1.json",
+    "sha256": "1cbfdedab2a54858e43b067469bf44263bbbced0377616279fce17ea5d11de89"
+  },
+  "runtime": {
+    "packages": {
+      "numpy": "2.2.6",
+      "safetensors": "0.5.3",
+      "torch": "2.6.0",
+      "transformers": "4.55.2"
+    },
+    "platform": {
+      "machine": "arm64",
+      "system": "Darwin"
+    },
+    "python": {
+      "matches_target": true,
+      "target": "3.11",
+      "version": "3.11.15"
+    },
+    "selection": {
+      "device": "mps",
+      "dtype": "float16",
+      "reason": "mps_available"
+    },
+    "torch": {
+      "cuda_available": false,
+      "deterministic_algorithms_enabled": false,
+      "mps_available": true,
+      "mps_backend_present": true,
+      "mps_built": true,
+      "version": "2.6.0"
+    }
+  },
+  "scope": "phase1e-local-current-hidden-states",
+  "summary": {
+    "all_finite": true,
+    "all_rows_nonzero": true,
+    "binary_valid_count": 11,
+    "flattening_or_normalization_applied": false,
+    "hidden_payload_size_bytes": 2850816,
+    "hidden_shape": [
+      12,
+      29,
+      2048
+    ],
+    "label_counts": {
+      "tool_needed_1": 5,
+      "tool_not_needed_0": 6,
+      "unresolved_null": 1
+    },
+    "observations_sha256": "1532d544ff8cd2d506cc56c54cb96859262b2c5a4d9aa21637f81674bd5eaf4a",
+    "probe_eligible": false,
+    "task_count": 12
+  },
+  "verification_boundary": {
+    "artifact_bytes_rehashed": true,
+    "artifact_tensor_schema_revalidated": true,
+    "cross_run_numeric_hash_reproducibility_claimed": false,
+    "hidden_value_arrays_persisted_in_json": false,
+    "hidden_values_recomputed_from_model_on_verify": false,
+    "model_forward_reexecuted_on_verify": false,
+    "raw_tasks_or_prompts_persisted": false,
+    "report_structure_revalidated": true,
+    "threat_model": "accidental-or-post-anchor-artifact-drift"
+  }
+}

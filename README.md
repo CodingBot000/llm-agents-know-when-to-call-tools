@@ -4,15 +4,15 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-D 완료 — model-adaptive no-tool label protocol과 12-task MPS generation smoke 완료**
+**Phase 1-E 완료 — neutral/current last-input hidden-state 12-task MPS extraction 완료**
 
-Phase 1-C의 고정 Qwen3-1.7B와 Phase 1-B의 12개 Calculator task를 연결해, tool schema는 보이지만 실행은 금지하는 local behavioral label protocol을 만들었다. 프로젝트가 독립 작성한 prompt·tool schema·strict parser, greedy generation, 최대 2 rounds를 hash로 고정하고 실제 MPS/FP16 generation을 수행했다. 최종 관찰은 `label 0` 6개, `label 1` 5개, 1,024-token length limit으로 판정하지 않은 `null` 1개다. Strict parser가 유효 tool-call로 분류한 round와 실제 tool 실행은 0개였다. 원본 instruction·gold answer·rendered prompt·token 배열·decoded output과 machine별 report는 Git에 넣지 않고, report SHA와 실행 계약만 작은 evidence manifest로 추적한다. 아직 hidden-state 추출, probe 학습 또는 paper 성능 재현은 수행하지 않았다.
+Phase 1-D label prompt와 분리된 project-authored neutral/current prompt를 고정하고, tool schema가 보이는 12개 Calculator 입력을 Qwen3-1.7B의 내부 base transformer에 넣었다. Generation·tool 실행·LM head 계산·logits·KV cache 없이 각 task의 마지막 input token에서 embedding 포함 29개 layer의 2,048차원 hidden state만 선택했다. 계산은 MPS/FP16이고 저장은 CPU/FP32 Safetensors다. 결과 shape은 `[12, 29, 2048]`, hidden payload는 `2,850,816` bytes이며 12행 모두 finite/nonzero다. Phase 1-D의 `null` task `13001`도 삭제하거나 0/1로 바꾸지 않고 12번째 feature로 유지했다. Artifact와 machine별 report는 Git에서 제외하고 file·semantic·row hash, source/runtime/code anchor만 작은 evidence manifest로 추적한다. 아직 feature flattening·normalization·probe 학습·paper 성능 재현은 수행하지 않았다.
 
 ## 연구 질문
 
 > LLM이 답변을 생성하기 직전의 hidden state에는 외부 도구의 필요성을 구분할 수 있는 신호가 존재하는가?
 
-원 논문은 이 신호가 linear probe로 해독된다고 보고하지만, 우리 프로젝트에서는 아직 확인하지 않았다. 이번 local smoke의 label은 객관적인 tool 필요성 ground truth가 아니라, **고정한 모델·prompt·backend·dtype·generation·parser 조건에서 tool 없이 직접 정답을 냈는가**라는 행동 관찰값이다. 다음 단계에서는 이 label protocol과 구분되는 neutral/current prompt로 hidden state를 추출하는 계약을 먼저 만든다. `null` 1개를 임의로 positive로 바꾸지 않으며, 12개 smoke를 paper probe 학습 데이터로 사용하지 않는다.
+원 논문은 이 신호가 linear probe로 해독된다고 보고하지만, 우리 프로젝트에서는 아직 확인하지 않았다. 이번 local smoke의 label은 객관적인 tool 필요성 ground truth가 아니라, **고정한 모델·prompt·backend·dtype·generation·parser 조건에서 tool 없이 직접 정답을 냈는가**라는 행동 관찰값이다. Hidden state를 성공적으로 저장했다는 사실만으로 label 분리 신호가 존재한다고 말할 수 없다. `null` 1개를 임의로 positive로 바꾸지 않으며, 12개 smoke는 class balance와 표본 수가 부족하므로 paper probe 학습 데이터로 사용하지 않는다.
 
 ## 저장소 구조
 
@@ -34,7 +34,8 @@ Phase 1-C의 고정 Qwen3-1.7B와 Phase 1-B의 12개 Calculator task를 연결�
 │   ├── diagnose_runtime.py      # Python/package/device/tensor 진단 CLI
 │   ├── prepare_when2tool_dataset.py
 │   ├── prepare_qwen3_model.py   # 고정 model 검증·tokenize·forward CLI
-│   └── generate_qwen3_labels.py # local no-tool label authoring·generation·검증 CLI
+│   ├── generate_qwen3_labels.py # local no-tool label authoring·generation·검증 CLI
+│   └── extract_qwen3_hidden_states.py # current hidden-state 추출·검증 CLI
 ├── src/
 │   └── agent_tool_reliability/
 │       ├── agent/               # routing, tool execution, workflow
@@ -87,6 +88,9 @@ HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/prepare_qwen3_model.py
 HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/generate_qwen3_labels.py tokenize --offline
 HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/generate_qwen3_labels.py generate --offline --all-selected --confirm-generation
 HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/generate_qwen3_labels.py verify --offline
+HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/extract_qwen3_hidden_states.py tokenize --offline
+HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/extract_qwen3_hidden_states.py extract --offline --all-selected --confirm-extraction
+HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/extract_qwen3_hidden_states.py verify --offline
 ```
 
 2026-08-07~08에 관찰한 결과:
@@ -116,16 +120,24 @@ HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/generate_qwen3_labels.
 | Local label protocol | Transformers/MPS FP16, greedy, task별 seed reset 17(greedy sampling에는 비활성), 최대 2 rounds, 최대 1,024 new tokens |
 | Local label smoke | 0=6, 1=5, null=1(length limit), strict-valid tool-call round=0, tool execution=0, 총 2,227 generated tokens |
 | Label evidence | protocol `074a0fee…`, report `45338dd8…`, tracked evidence `5c373466…` 검증 통과 |
-| Tests | Unit 52개 + integration 10개 통과 |
+| Feature 입력 계약 | Tool-visible current prompt 12개, 입력당 338~380 tokens, 총 4,233 tokens, 마지막 boundary token ID 271 |
+| Hidden-state smoke | MPS/FP16 base `Qwen3Model`, `[12,29,2048]`을 CPU FP32로 저장, finite/nonzero 12/12 |
+| Hidden artifact | payload `2,850,816` bytes, semantic `53c6c541…`, 현재 file SHA `67a52ff1…` |
+| Feature evidence | protocol `4af87465…`, report `1cbfdeda…`, tracked evidence `ad9c91d3…` 검증 통과 |
+| Tests | Unit 74개 + integration 16개 통과 |
 
-Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. 그래도 긴 context 전반·모든 operator 조합·hidden state·학습·성능을 검증한 결과는 아니다. Label 실행 시간도 이 machine의 연결성 진단값이지 benchmark가 아니다.
+Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 
 공식 fixed code의 label path는 vLLM/BF16, tensor parallel 4, 최대 12 rounds와 round당 2,048 tokens를 사용한다. `hard_no_tool` 요청은 실제로 `no_tool` user policy가 되며 tool schema는 계속 보이고, tool call은 실행 전에 거부된다. 공개 runner는 model revision과 generation seed를 고정하지 않고 model의 sampling 설정을 상속한다. 또한 기본 no-reasoning detector와 관대한 parser/scorer를 사용한다. 이번 local protocol은 Transformers/MPS FP16, greedy, reasoning을 허용하는 독립 작성 prompt·schema·strict parser를 사용하므로 official reproduction이라고 부르지 않는다. Hard task `13001`은 1,024-token 상한에 도달했으며, 이 실패를 숨기거나 `label 1`로 바꾸지 않았다.
 
 Tracked evidence manifest는 생성과 같은 process에서 report bytes, model·dataset·protocol, 실행에 관여한 project source, `uv.lock`, Python/package/MPS 정보를 함께 hash로 고정한다. Offline verify는 이 digest와 report의 schema·state 전이를 다시 검사한다. 다만 raw output을 보존하지 않으므로 숫자 정답을 다시 parse·채점하거나 2번째 round의 prompt lineage를 재생하지는 못한다. 또한 length-limit은 내용을 parse하기 전에 종료 판정하므로 “strict-valid tool-call round 0”이 그 잘린 출력 안에 tool marker도 전혀 없었다는 뜻은 아니다. 즉 “구조 검증 + 생성 시점 digest anchor”이지 raw trace 재현은 아니다.
 
+Phase 1-E의 fixed reference extractor는 HF/BF16과 automatic device placement에서 full causal-LM forward를 수행하고 마지막 input position의 hidden tuple을 CPU FP32로 저장한다. Local adaptation은 macOS MPS 제약과 불필요한 LM head 계산·full-vocabulary logits materialization을 피하기 위해 FP16/manual placement/eager attention과 내부 base `Qwen3Model` forward를 사용한다. Causal-LM wrapper와 tied output weight 자체는 load된다. Full-sequence hidden tuple은 task별 forward 중 materialize되지만 Git에 저장하지 않으며, 마지막 token의 `[29,2048]`만 남긴다. Empty Safetensors metadata와 네 tensor의 dtype·shape·ID·layer order를 강제하고, semantic hash는 hidden뿐 아니라 task ID·token count·layer index bytes도 묶는다. Full extraction 시작 전에 contract/source/`uv.lock` hash를 캡처하고 종료 시 변경 여부를 검사한다.
+
+Feature artifact, local report, tracked evidence는 같은 process에서 **각각** candidate 검증 후 atomic replace한다. 세 파일 전체가 하나의 filesystem transaction인 것은 아니며, 중간 실패가 나면 다음 strict verify가 digest 불일치를 감지해 성공으로 취급하지 않는다. Offline verify는 저장된 tensor bytes를 다시 읽어 hash·schema·finiteness·정렬을 확인하지만 model forward를 재실행해 activation 값을 재계산하지는 않는다. MPS FP16 activation hash가 다른 machine에서도 같다고 주장하지 않는다.
+
 Dataset card는 `license: mit`를 선언하지만 고정 tree에는 standalone `LICENSE`와 완전한 copyright notice가 없다. 따라서 실제 upstream row는 계속 Git에서 제외하며, 재배포가 필요해지면 license notice를 다시 확인한다. Fixed reference code snapshot에서도 확인 가능한 `LICENSE`/`NOTICE`를 찾지 못했으므로 upstream prompt·parser·tool schema·source를 복사하지 않고 behavioral specification으로만 관찰했다. Model repository는 고정 revision의 완전한 Apache-2.0 `LICENSE`를 별도로 검증했지만, model file도 local cache에만 둔다. Dataset Viewer나 mutable `main`은 탐색용으로만 사용하고, 재현 경로는 full SHA와 local byte hash를 검증한다.
 
 ## 결과에 관한 주의
 
-12개 local behavioral label은 연결성 smoke의 관찰 결과일 뿐 논문의 accuracy, probe 성능, tool-call 감소율, latency 또는 비용을 재현한 결과가 아니다. 특히 `label 1`은 이 protocol에서 direct answer가 틀렸다는 뜻이지, tool을 실행하면 반드시 맞는다는 뜻이 아니다. 그런 성능 수치는 별도 평가 실험이 끝난 뒤에만 기록한다.
+12개 local behavioral label과 hidden-state artifact는 연결성 smoke의 관찰 결과일 뿐 논문의 accuracy, probe 성능, tool-call 감소율, latency 또는 비용을 재현한 결과가 아니다. 특히 `label 1`은 이 protocol에서 direct answer가 틀렸다는 뜻이지, tool을 실행하면 반드시 맞는다는 뜻이 아니다. Hidden rows가 서로 다르다는 사실도 label 분리 가능성을 증명하지 않는다. 그런 성능 수치는 별도 probe·평가 실험이 끝난 뒤에만 기록한다.
