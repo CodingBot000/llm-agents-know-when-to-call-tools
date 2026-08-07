@@ -4,9 +4,9 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-G-C 완료 — 재시작 가능한 runner와 15-environment MPS preflight 검증 완료**
+**Phase 1-G-D 완료 — single-hop 900행 behavioral label materialization 완료**
 
-고정된 When2Tool single-hop train 900행에 적용할 독립 materialization 계약과 재시작 가능한 runner를 작성했다. 역할은 `train=708`, 환경 단위 `validation=180`, 이미 관찰한 Calculator `development_smoke=12`로 유지한다. 새 경로는 15개 environment의 33개 tool interface를 독립 문구·bounded schema로 표현하고, 숫자뿐 아니라 boolean·text·date·hash·list·dict 같은 답을 안전하게 비교한다. Environment당 한 개의 stress row를 고른 actual Qwen3-1.7B MPS/FP16 preflight에서 label 15개와 `[15,29,2048]` feature를 생성하고 strict resume 검증까지 통과했다. 아직 900행 전체 45 label/feature shard는 실행하지 않았으므로 readiness는 미평가이며 probe training은 허용되지 않는다. Probe 학습·official test 접근·성능 재현은 수행하지 않았다.
+고정된 When2Tool single-hop train 900행에 적용할 독립 materialization 계약과 재시작 가능한 runner를 작성했다. 역할은 `train=708`, 환경 단위 `validation=180`, 이미 관찰한 Calculator `development_smoke=12`로 유지한다. Environment당 한 개의 actual Qwen3-1.7B MPS/FP16 preflight를 통과한 뒤 45개 label shard를 모두 실행했다. Local behavioral label은 `0=292`, `1=487`, `null=121`이며 null을 positive로 바꾸거나 다른 split으로 이동하지 않았다. Tool execution은 900행 전체에서 0이었다. 아직 full 900 hidden feature를 만들지 않았으므로 readiness는 미평가이며 probe training은 허용되지 않는다. Probe 학습·official test 접근·성능 재현은 수행하지 않았다.
 
 ## 연구 질문
 
@@ -98,6 +98,7 @@ HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/prepare_probe_split.py
 HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/prepare_probe_split.py verify --offline
 HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/prepare_probe_materialization.py verify-protocol --offline
 HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/materialize_probe_dataset.py preflight --offline
+HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/materialize_probe_dataset.py materialize-labels --offline
 ```
 
 2026-08-07~08에 관찰한 결과:
@@ -134,7 +135,7 @@ HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/materialize_probe_data
 | Probe split source | 고정 train 900행, 15 environments × 3 difficulties × 20, full semantic `5b633a7d…` |
 | Probe 역할 | `train=708`, `validation=180`, `development_smoke=12`; assignment `4a5da37b…` |
 | Validation environments | `CountingEnv`, `DecodingEnv`, `ListManipulationEnv` 전체 행 |
-| Probe readiness | 전체 900행 label·feature 미생성으로 미평가; probe training 미허용 |
+| Probe readiness | Label 900행 완료, feature 900행 미생성으로 미평가; probe training 미허용 |
 | 900행 materialization plan | 15 environments × 3 difficulties = 45 shards, shard당 20행, plan `e5d1da11…` |
 | Full label 입력 계약 | 900개, 267~1,958 tokens, 총 441,570, aggregate `c20de5c2…` |
 | Full feature 입력 계약 | 900개, 230~1,921 tokens, 총 408,214, aggregate `79b6f9ee…` |
@@ -142,6 +143,10 @@ HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/materialize_probe_data
 | Preflight feature | `[15,29,2048]`, CPU FP32 Safetensors, finite/nonzero 15/15 |
 | Preflight 시간·메모리 | 첫 실행 354.02초, process maximum RSS `8,760,311,808` bytes; strict-resume 재검증 5.79초 |
 | Preflight evidence | label `571dccfc…`, feature tensor `3cece06a…`, feature report `a5da9295…`, tracked evidence `a81fd429…` |
+| Full behavioral labels | 900행: 0=292, 1=487, null=121; exact 45/45 shard |
+| Label split coverage | train 215/387/106, validation 73/94/13, smoke 4/6/2 (`0/1/null`) |
+| Label execution | 11,201.90초 model 단계, process real 11,234.41초, maximum RSS `11,305,254,912` bytes |
+| Label evidence | records `cef3e4e7…`, tracked evidence `c83cea97…`; strict-resume 45/45 skip |
 | Tests | Unit 135개 + integration 35개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
