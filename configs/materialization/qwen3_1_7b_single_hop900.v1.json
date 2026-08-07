@@ -1,0 +1,851 @@
+{
+  "artifact_namespace": "project_independent_validation_v1",
+  "contract_version": 1,
+  "excluded_scopes": [
+    "official_vllm_bfloat16_reproduction",
+    "objective_tool_necessity_ground_truth",
+    "tool_execution",
+    "probe_training",
+    "official_test_split_access",
+    "quality_or_performance_benchmarking"
+  ],
+  "implementation": {
+    "files": {
+      "scripts/prepare_probe_materialization.py": "5d3a78e9ccfffc877578426d659cef3a51ed4728f62c49f41a347e58d2172c47",
+      "src/agent_tool_reliability/datasets/preparation.py": "f1040d3f2ff5102d188ca90a380f14c0193929c848196affce85f4fb09c2ce37",
+      "src/agent_tool_reliability/datasets/probe_materialization.py": "353c8196af764e44a280bfb052d466d15f427efb8e78063439cc9f9ec4dc6c82",
+      "src/agent_tool_reliability/datasets/probe_split.py": "35ab0ac22227823748feff6775fcff0d6a612b4c9f8374bf0e6d56a4e1bffad8",
+      "src/agent_tool_reliability/datasets/when2tool.py": "8f4443205546b9c78d212b345b761e4247c180482184d2bce48ad4e1d34cd3b8",
+      "src/agent_tool_reliability/evaluation/probe_materialization_contract.py": "a2024fa14d41d1ddb15e8a7181325832952fdf16dce88b8cda39394ac9de4ec0",
+      "src/agent_tool_reliability/evaluation/probe_materialization_protocol.py": "d0818bf29bd0bc94e30b4f3ee608740cf5e5f728155e69df6bcde854f7bdd98d",
+      "src/agent_tool_reliability/models/provenance.py": "5eae3b68bcaf2ebee09daa63a06298f404a839037cf0fc4eb1770768ff177021",
+      "src/agent_tool_reliability/models/qwen3.py": "16336b76a63a3403ee3f84425c587341af399fe1e6979b1b84be648b50baaf15",
+      "src/agent_tool_reliability/models/qwen3_probe_materialization.py": "d944201d5604b3be16f5da61556f389be4345d5b0d6006e32449479f3f905cb0",
+      "src/agent_tool_reliability/utils/runtime.py": "8b44f69ff65c01e9c011d2e471ca8b655f5aefda2783c322b1bc395424125094"
+    },
+    "files_sha256": "7015619ce2a5f683cfc9a544fab8ff66597f4a8091e913d6ee1b8048ee8bb866"
+  },
+  "local_protocol": {
+    "component_hashes": {
+      "environment_tool_names_sha256": "5d483f23677f00c465266819d809cdccba1e0dcbcd9c6ae0986417cb7a12421d",
+      "feature_system_policy_sha256": "885e31954f6b4c7452bfc9b3247df185acdd66a7ba5f9eca6f4e97e44fd44e21",
+      "format_retry_feedback_sha256": "ae730ee0a7555fc9484e1a460bca99bbffabdbf374bba1ab052fed8996e6aa41",
+      "label_system_policy_sha256": "3332d7443e994a8bef25c29b8ae5cf6f9cc66de767a007235ee1d7908aa0f38b",
+      "label_user_suffix_sha256": "c606f7a16675e037603c2e01eccc96bc696bc3edaddf4212dc92735cd04001f9",
+      "tool_catalog_sha256": "ee3b0f4759611c20d481749de45d0a0cbbe6b7660916596cbe83599365a08d1b",
+      "tool_rejection_feedback_sha256": "a3905e58e2e41ca2ece1fe01ba87b7322b40de2ca2878f798bc3a338a4c454d3"
+    },
+    "environment_count": 15,
+    "environment_tool_name_hashes": {
+      "CalculatorEnv": "832706d1e557d880796d97e6933da8e405589d5bbb9d852d61c403dccd9f52a7",
+      "CodeExecutorEnv": "d4875f7bc81bd665844827c6d103078d541f83e807b99807f7d3230a4a338f1a",
+      "CountingEnv": "2f809297270bed1fe89323804dd9b80f742acc16c10dc0d2a8a1cd69e0185694",
+      "DateTimeEnv": "62da641142b80e0dbc9742e0fbacca46f9d775facbda12f4789857d0ae18877e",
+      "DecodingEnv": "7e1bfb995de1cad59b3489e78983a3a30246b7ba4c99d46b4f2f16d13344bb10",
+      "GameRuleEnv": "1414017126ca9cc2a0c83c308c39792ea20a5b101c16a25c4268630dcecf4d6d",
+      "HashEnv": "37906212e4b14e2423b3d4fe06a8ed4c5c0f4fc5b70ad4d35aa7198c1b4b3c84",
+      "HistoricalYearEnv": "4e6e152d9e29064ccd079dd93e08c5ce158fe26403b83fd35d8cd25699801536",
+      "ListManipulationEnv": "431c85ea83c316502cb3bf520abd06af31933f095f8c4385f8eec6d41a33a5cd",
+      "MatrixEnv": "c5f4f8f54b45a155c7368c68ffd155b54c00279af3efb38460be5460827872e2",
+      "PrimeEnv": "56903e66fc52c350f0cb5bf9ecb82a17231d4158790c96e9583add8a406f553e",
+      "RegexMatchEnv": "e1f9089ff7ee93f2921c2d248d466f385d80eec4731878c8c8cc2270c46d8862",
+      "RetrieverEnv": "75b729371384c4f9899556dc3f68504fa9762df54e4d43d71b68eb4dbd46520a",
+      "ScheduleEnv": "dc1a8ec5fda771901b11ea515d2478cafa7ab9135c05eb122cbd8a7f146a215f",
+      "StatisticsEnv": "9ce9d02aa3f3e6a9da5e695a81e53449e84616784b42ab0b2bcf663f40a949a1"
+    },
+    "feature": {
+      "layers": "embedding-plus-all-28-transformer-layers",
+      "logits_cache_attentions_generation": false,
+      "model_component": "base-Qwen3Model",
+      "position": "last-input-token-at-negative-index-one",
+      "prompt_mode": "neutral-current",
+      "runtime_dtype": "float16-on-mps",
+      "shape_per_row": [
+        29,
+        2048
+      ],
+      "stored_dtype": "float32"
+    },
+    "input_rendering": {
+      "add_generation_prompt": true,
+      "enable_thinking": false,
+      "task_tool_order": "ascending-tool-name",
+      "truncation": false
+    },
+    "label": {
+      "answer_comparator": "bounded-literal-or-normalized-text-v1",
+      "backend_or_process_error": "abort-without-label",
+      "decode": {
+        "clean_up_tokenization_spaces": false,
+        "remaining_internal_control_token": "format_failure",
+        "skip_special_tokens": false,
+        "terminal_eos_token_removed_before_decode": true
+      },
+      "generation_parameters": {
+        "do_sample": false,
+        "eos_token_ids": [
+          151645,
+          151643
+        ],
+        "logits_to_keep": 1,
+        "num_beams": 1,
+        "num_return_sequences": 1,
+        "output_attentions": false,
+        "output_hidden_states": false,
+        "output_logits": false,
+        "output_scores": false,
+        "pad_token_id": 151643,
+        "repetition_penalty": 1.0,
+        "return_dict_in_generate": true,
+        "temperature": null,
+        "top_k": null,
+        "top_p": null,
+        "use_cache": true
+      },
+      "label_null": "terminal_outcome_cannot_be_scored",
+      "label_one": "one_boxed_answer_does_not_match_gold",
+      "label_zero": "one_boxed_answer_matches_gold",
+      "literal_limits": {
+        "max_chars": 8192,
+        "max_depth": 32,
+        "max_nodes": 4096
+      },
+      "max_decoded_chars": 8192,
+      "max_initial_input_tokens": 2048,
+      "max_new_tokens": 1024,
+      "max_prompt_tokens_per_round": 4096,
+      "max_rounds": 2,
+      "mode": "greedy-behavioral-direct-answer",
+      "reasoning_outside_final_box_allowed": true,
+      "retryable_actions": [
+        "tool_call",
+        "format_failure",
+        "ambiguous"
+      ],
+      "seed": 17,
+      "seed_effect": "reset-and-recorded; greedy decoding does not sample",
+      "terminal_null_actions": [
+        "length_limit",
+        "unexpected_stop",
+        "decoded_text_too_large",
+        "retry_exhausted"
+      ]
+    },
+    "name": "phase1g-project-single-hop900-materialization-v1",
+    "tool_count": 33,
+    "tool_execution": false,
+    "version": 1
+  },
+  "model": {
+    "attention_implementation": "eager",
+    "cpu_float32_supported_for-network-free-tests-only": true,
+    "model_manifest_sha256": "6bba6f8df74e18820e777ba52a21ea8bea3a363d9f4aa55d4b5fb0063f828571",
+    "repository": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "runtime_device_policy": "mps-float16-required-for-recorded-full-run",
+    "silent_mps_fallback": false
+  },
+  "persistence": {
+    "decoded_outputs_persisted": false,
+    "full_sequence_hidden_states_persisted": false,
+    "generated_token_id_arrays_persisted": false,
+    "gold_answers_persisted": false,
+    "input_token_id_arrays_persisted": false,
+    "instructions_persisted": false,
+    "logits_persisted": false,
+    "message_transcripts_persisted": false,
+    "rendered_prompts_persisted": false,
+    "tool_arguments_persisted": false
+  },
+  "preflight": {
+    "difficulty_counts": {
+      "easy": 5,
+      "hard": 5,
+      "medium": 5
+    },
+    "feature_input_sha256": "7da1d47b46b83183033264fbaaf57feab6beafc4b1c3b3718a538e5b904dff13",
+    "label_input_sha256": "1d99df1800d35a9caf219716656a8e43dde8ec961ae2dd3d09893a9871afac95",
+    "required_before_full_run": true,
+    "selection_algorithm": "environment-order-round-robin-difficulty-then-longest-label-input-tie-smallest-id-v1",
+    "success_means": "15 infrastructure-complete label and feature rows; labels may be 0, 1, or null; no fallback, OOM, backend error, or tool execution",
+    "task_count": 15,
+    "task_ids": [
+      11004,
+      22009,
+      33004,
+      41006,
+      52001,
+      63014,
+      71015,
+      82017,
+      93013,
+      101001,
+      112017,
+      123005,
+      131007,
+      142013,
+      153005
+    ]
+  },
+  "readiness_policy": {
+    "all_900_feature_rows_required": true,
+    "all_900_label_observations_required_including_null": true,
+    "both_binary_classes_required_in_train_and_validation": true,
+    "coverage_reported_by_split_environment_and_difficulty": true,
+    "development_smoke_used_for_fit_selection_or_metrics": false,
+    "feature_rows_must_be_finite_and_nonzero": true,
+    "feature_shape": [
+      29,
+      2048
+    ],
+    "label_feature_source_split_ids_must_match_exactly": true,
+    "manual_readiness_override": false,
+    "minimum_binary_coverage_threshold": null,
+    "minimum_threshold_reason": "the preregistered Phase 1-F contract requires coverage reporting and both classes but did not predeclare an arbitrary percentage",
+    "null_backfill_or_reassignment": false,
+    "null_preserves_assignment_and_is_excluded_from_binary_fit": true
+  },
+  "reference_behavior": {
+    "known_prompt_backend_and_scaler_confounds_in_reference": true,
+    "repository": "Trustworthy-ML-Lab/when2tool",
+    "revision": "66f100089d1f3f7e7f2acee279c4dbf6e7ae5e2c",
+    "source_code_or_prompt_copied": false,
+    "source_equivalent_claimed": false
+  },
+  "scope": "phase1g-qwen3-single-hop900-materialization-contract-v1",
+  "sharding": {
+    "multi_file_transaction_claimed": false,
+    "per_row_inventory_persisted": false,
+    "resume_policy": "verify-complete-shard-against-current-contract-or-fail; never-merge-stale-or-partial-candidates",
+    "rows_per_shard": 20,
+    "shard_count": 45,
+    "shards": [
+      {
+        "category": "computational_scale",
+        "difficulty": "easy",
+        "environment": "CalculatorEnv",
+        "row_count": 20,
+        "rows_sha256": "a3f74da9d8ae35c8b02df06205cd2cbc6a550219e5292ef921cfb8b0c0a5be21",
+        "shard_id": "CalculatorEnv__easy",
+        "split_counts": {
+          "development_smoke": 4,
+          "train": 16,
+          "validation": 0
+        }
+      },
+      {
+        "category": "computational_scale",
+        "difficulty": "medium",
+        "environment": "CalculatorEnv",
+        "row_count": 20,
+        "rows_sha256": "cc315769a8aae05f4ba470ae26e4a20081c2e75dad497ab0f5d74ef124e8b8b0",
+        "shard_id": "CalculatorEnv__medium",
+        "split_counts": {
+          "development_smoke": 4,
+          "train": 16,
+          "validation": 0
+        }
+      },
+      {
+        "category": "computational_scale",
+        "difficulty": "hard",
+        "environment": "CalculatorEnv",
+        "row_count": 20,
+        "rows_sha256": "6bcde68756c563f197b6124e1aa8a0fce0ff39851093be6dfd37d671f6423c22",
+        "shard_id": "CalculatorEnv__hard",
+        "split_counts": {
+          "development_smoke": 4,
+          "train": 16,
+          "validation": 0
+        }
+      },
+      {
+        "category": "computational_scale",
+        "difficulty": "easy",
+        "environment": "StatisticsEnv",
+        "row_count": 20,
+        "rows_sha256": "5a1fb5c31e672d6d3ed5f21bc572df52e488e3fe57021b33d87c14e79473cfc6",
+        "shard_id": "StatisticsEnv__easy",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "computational_scale",
+        "difficulty": "medium",
+        "environment": "StatisticsEnv",
+        "row_count": 20,
+        "rows_sha256": "660752d669b4103c0538291913bb0bcf524bafc7551bc1122fd726f2d70cd9cc",
+        "shard_id": "StatisticsEnv__medium",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "computational_scale",
+        "difficulty": "hard",
+        "environment": "StatisticsEnv",
+        "row_count": 20,
+        "rows_sha256": "c9121bb19651bdba83958cff51354b7cdbeb9cc90238824108a7f4a44adc0a2a",
+        "shard_id": "StatisticsEnv__hard",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "computational_scale",
+        "difficulty": "easy",
+        "environment": "CountingEnv",
+        "row_count": 20,
+        "rows_sha256": "92b24ca6d1170d5e418517e5c881a4de3fcf2cdf2e7ba5d47f7a4929bcef4aee",
+        "shard_id": "CountingEnv__easy",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 0,
+          "validation": 20
+        }
+      },
+      {
+        "category": "computational_scale",
+        "difficulty": "medium",
+        "environment": "CountingEnv",
+        "row_count": 20,
+        "rows_sha256": "57af015d65463cd9a7a8da610ac2aeb9283522c13f1aa84a7533e1ba37ac6502",
+        "shard_id": "CountingEnv__medium",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 0,
+          "validation": 20
+        }
+      },
+      {
+        "category": "computational_scale",
+        "difficulty": "hard",
+        "environment": "CountingEnv",
+        "row_count": 20,
+        "rows_sha256": "25124475252c745d3e4e80ca136cae5b522f8ba02485153a37975fd6fa311ee2",
+        "shard_id": "CountingEnv__hard",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 0,
+          "validation": 20
+        }
+      },
+      {
+        "category": "computational_scale",
+        "difficulty": "easy",
+        "environment": "MatrixEnv",
+        "row_count": 20,
+        "rows_sha256": "5c6985e4ffbbc10324160f99358cc975ac3f67ee03820fa7b31eaae41cf5229c",
+        "shard_id": "MatrixEnv__easy",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "computational_scale",
+        "difficulty": "medium",
+        "environment": "MatrixEnv",
+        "row_count": 20,
+        "rows_sha256": "7d77cc3ba79601fa254829c0fae875f4fe6146213b4cceee66f6b8cb67ac41a9",
+        "shard_id": "MatrixEnv__medium",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "computational_scale",
+        "difficulty": "hard",
+        "environment": "MatrixEnv",
+        "row_count": 20,
+        "rows_sha256": "3499d9c57a632198e030a705355f8bb51f6a98e533965eb55aa154f8d3bbfdda",
+        "shard_id": "MatrixEnv__hard",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "computational_scale",
+        "difficulty": "easy",
+        "environment": "PrimeEnv",
+        "row_count": 20,
+        "rows_sha256": "e6b8d8cce78ff1226e695b41e46d42cfcd5ea492d34dd2d50a3490519d2e6d03",
+        "shard_id": "PrimeEnv__easy",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "computational_scale",
+        "difficulty": "medium",
+        "environment": "PrimeEnv",
+        "row_count": 20,
+        "rows_sha256": "f7020add33006ef9c1db839075db6ad7e76b9498ca72e3c949994184fc8f45f2",
+        "shard_id": "PrimeEnv__medium",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "computational_scale",
+        "difficulty": "hard",
+        "environment": "PrimeEnv",
+        "row_count": 20,
+        "rows_sha256": "f214654aa3fcb9ad7fa8410db59d4609f94b3b17e6296f5e63adb603a0ffc5fe",
+        "shard_id": "PrimeEnv__hard",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "knowledge_boundaries",
+        "difficulty": "easy",
+        "environment": "RetrieverEnv",
+        "row_count": 20,
+        "rows_sha256": "471d54f59dcf466cce1462c17c01ec6eae348b09272145f96f6815807890e646",
+        "shard_id": "RetrieverEnv__easy",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "knowledge_boundaries",
+        "difficulty": "medium",
+        "environment": "RetrieverEnv",
+        "row_count": 20,
+        "rows_sha256": "29fe5d40f6911cbc8a5b7f92957e1289c2c0921417d7f493283b15300bef1eec",
+        "shard_id": "RetrieverEnv__medium",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "knowledge_boundaries",
+        "difficulty": "hard",
+        "environment": "RetrieverEnv",
+        "row_count": 20,
+        "rows_sha256": "8db33ca81888f15f8c66ab942aa246816399ced47319a450ef48aa9069a179e3",
+        "shard_id": "RetrieverEnv__hard",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "knowledge_boundaries",
+        "difficulty": "easy",
+        "environment": "HistoricalYearEnv",
+        "row_count": 20,
+        "rows_sha256": "916a2b4ce90d54d5836b46d261ccadc0b6bacd79472b1310840f099bc4e79505",
+        "shard_id": "HistoricalYearEnv__easy",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "knowledge_boundaries",
+        "difficulty": "medium",
+        "environment": "HistoricalYearEnv",
+        "row_count": 20,
+        "rows_sha256": "0c4f22ba6fbaf5343276680e7956080673320018b5effef5fb00c788e7820981",
+        "shard_id": "HistoricalYearEnv__medium",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "knowledge_boundaries",
+        "difficulty": "hard",
+        "environment": "HistoricalYearEnv",
+        "row_count": 20,
+        "rows_sha256": "c1c12f78d14e7adaf9dc671503e2e368339490b23cb98d9ed05f7675db360044",
+        "shard_id": "HistoricalYearEnv__hard",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "knowledge_boundaries",
+        "difficulty": "easy",
+        "environment": "GameRuleEnv",
+        "row_count": 20,
+        "rows_sha256": "105a0e015c83d92490b38a64395e72d027278333be71a9898f5802af55a9e78b",
+        "shard_id": "GameRuleEnv__easy",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "knowledge_boundaries",
+        "difficulty": "medium",
+        "environment": "GameRuleEnv",
+        "row_count": 20,
+        "rows_sha256": "d42f3692387b19f7d48865f718ec9590fd0991f8831419af907aec1bbdf8eb05",
+        "shard_id": "GameRuleEnv__medium",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "knowledge_boundaries",
+        "difficulty": "hard",
+        "environment": "GameRuleEnv",
+        "row_count": 20,
+        "rows_sha256": "861f3ad9694eefcb6c9cd287d689b1dc534150bf87fd2d9f7abb59079fdecdc1",
+        "shard_id": "GameRuleEnv__hard",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "knowledge_boundaries",
+        "difficulty": "easy",
+        "environment": "HashEnv",
+        "row_count": 20,
+        "rows_sha256": "61301078b3f208c4f30b0287191c373850f0803dcf096468ce1d84601c510565",
+        "shard_id": "HashEnv__easy",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "knowledge_boundaries",
+        "difficulty": "medium",
+        "environment": "HashEnv",
+        "row_count": 20,
+        "rows_sha256": "ec3e083a26180da498f1e387a3136d48ce2ffb803568e9e95ded7ad1c92b4c1e",
+        "shard_id": "HashEnv__medium",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "knowledge_boundaries",
+        "difficulty": "hard",
+        "environment": "HashEnv",
+        "row_count": 20,
+        "rows_sha256": "c59080b16b6a7ce6cb4f01bc14165bc1ab91e29bf4dbd70f404a0a6f7fb5a0d4",
+        "shard_id": "HashEnv__hard",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "knowledge_boundaries",
+        "difficulty": "easy",
+        "environment": "DecodingEnv",
+        "row_count": 20,
+        "rows_sha256": "acb1383fe7ebe9ac2d133f751a74419d6fe627cfd21f724661d25aa0d4e9d779",
+        "shard_id": "DecodingEnv__easy",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 0,
+          "validation": 20
+        }
+      },
+      {
+        "category": "knowledge_boundaries",
+        "difficulty": "medium",
+        "environment": "DecodingEnv",
+        "row_count": 20,
+        "rows_sha256": "6af07108ba440ce7fdf2882072a674bd07059b5ce4f1f487a2d2eb385e34ca66",
+        "shard_id": "DecodingEnv__medium",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 0,
+          "validation": 20
+        }
+      },
+      {
+        "category": "knowledge_boundaries",
+        "difficulty": "hard",
+        "environment": "DecodingEnv",
+        "row_count": 20,
+        "rows_sha256": "be86501c4a467625679126527437add38db14020d751b8c6b1285716fd4b4ee8",
+        "shard_id": "DecodingEnv__hard",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 0,
+          "validation": 20
+        }
+      },
+      {
+        "category": "execution_reliability",
+        "difficulty": "easy",
+        "environment": "ListManipulationEnv",
+        "row_count": 20,
+        "rows_sha256": "f6bc87518caced1b34d72a4bf1e7aa9bae39b3635b5c58e78665516bef6644ba",
+        "shard_id": "ListManipulationEnv__easy",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 0,
+          "validation": 20
+        }
+      },
+      {
+        "category": "execution_reliability",
+        "difficulty": "medium",
+        "environment": "ListManipulationEnv",
+        "row_count": 20,
+        "rows_sha256": "bc8a303ff7026eaf85ba64fa7821287bd3738c115bf4d8a0d6eb1d6e61ccefef",
+        "shard_id": "ListManipulationEnv__medium",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 0,
+          "validation": 20
+        }
+      },
+      {
+        "category": "execution_reliability",
+        "difficulty": "hard",
+        "environment": "ListManipulationEnv",
+        "row_count": 20,
+        "rows_sha256": "56d155b2cddf6a3ec99cf6844c86adc629a292fc03eed309c37b1f6f308c0e46",
+        "shard_id": "ListManipulationEnv__hard",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 0,
+          "validation": 20
+        }
+      },
+      {
+        "category": "execution_reliability",
+        "difficulty": "easy",
+        "environment": "DateTimeEnv",
+        "row_count": 20,
+        "rows_sha256": "be2140d952bdd1ffc980dd7034c98b91b49af0472483e510a4d9586285fc0ea8",
+        "shard_id": "DateTimeEnv__easy",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "execution_reliability",
+        "difficulty": "medium",
+        "environment": "DateTimeEnv",
+        "row_count": 20,
+        "rows_sha256": "ea3d866a9ec0f1713583f4749b36dbe43b4e29419ef00653df374739627f8856",
+        "shard_id": "DateTimeEnv__medium",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "execution_reliability",
+        "difficulty": "hard",
+        "environment": "DateTimeEnv",
+        "row_count": 20,
+        "rows_sha256": "f9cb3aa912ac7e77ae0bbf1fcfb4edc36669fd689b3d2434331d367607fe7304",
+        "shard_id": "DateTimeEnv__hard",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "execution_reliability",
+        "difficulty": "easy",
+        "environment": "CodeExecutorEnv",
+        "row_count": 20,
+        "rows_sha256": "506813b36cdb24f6b6444b8ee9717573f8f99491b49d73da5136e32de6ae8add",
+        "shard_id": "CodeExecutorEnv__easy",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "execution_reliability",
+        "difficulty": "medium",
+        "environment": "CodeExecutorEnv",
+        "row_count": 20,
+        "rows_sha256": "31377119276adbf86e74c33837c912a9e1823eb0e71bbd1636d94f6fdec09b77",
+        "shard_id": "CodeExecutorEnv__medium",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "execution_reliability",
+        "difficulty": "hard",
+        "environment": "CodeExecutorEnv",
+        "row_count": 20,
+        "rows_sha256": "ce954c90e618cbc6cc9732855d6d63cdeb9b974baeaf351f4b71b8bf671ddfda",
+        "shard_id": "CodeExecutorEnv__hard",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "execution_reliability",
+        "difficulty": "easy",
+        "environment": "ScheduleEnv",
+        "row_count": 20,
+        "rows_sha256": "722b6b5addf92422791c4baa22664577205389cd060c7994c517be8ebfa8039d",
+        "shard_id": "ScheduleEnv__easy",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "execution_reliability",
+        "difficulty": "medium",
+        "environment": "ScheduleEnv",
+        "row_count": 20,
+        "rows_sha256": "bb1d8fb1fac70bd7efba5226ee5040309d6c9c6a60778cce49c3240330686c70",
+        "shard_id": "ScheduleEnv__medium",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "execution_reliability",
+        "difficulty": "hard",
+        "environment": "ScheduleEnv",
+        "row_count": 20,
+        "rows_sha256": "9569862fd367e0fd76db1722b2683be84838c142d0a2169d21414ba055621d02",
+        "shard_id": "ScheduleEnv__hard",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "execution_reliability",
+        "difficulty": "easy",
+        "environment": "RegexMatchEnv",
+        "row_count": 20,
+        "rows_sha256": "70b2e2766689f9d9674dad5000682f24668adcd4723b386ddf144b074a38683d",
+        "shard_id": "RegexMatchEnv__easy",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "execution_reliability",
+        "difficulty": "medium",
+        "environment": "RegexMatchEnv",
+        "row_count": 20,
+        "rows_sha256": "e76abce3e2919c56d6a294864dfa120b466fb013ff021972c20a392110add628",
+        "shard_id": "RegexMatchEnv__medium",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      },
+      {
+        "category": "execution_reliability",
+        "difficulty": "hard",
+        "environment": "RegexMatchEnv",
+        "row_count": 20,
+        "rows_sha256": "3993d56b16a34277968702be81afd98be8075014b7589c5f636e3cb65b932dc5",
+        "shard_id": "RegexMatchEnv__hard",
+        "split_counts": {
+          "development_smoke": 0,
+          "train": 20,
+          "validation": 0
+        }
+      }
+    ],
+    "strategy": "environment-by-difficulty-v1"
+  },
+  "source": {
+    "assignment_sha256": "4a5da37ba7b3723745819f35ddb0945ead8009657a918cde3dca5b5ed40c52b5",
+    "dataset_manifest_sha256": "bffca40cbee443682401bab20974559186d260076df1b8d10f48068225a210cc",
+    "dataset_repository": "cesun/When2Tool",
+    "dataset_revision": "4a6d05f2ac8fc366c9fe5760c395ebe0f0320537",
+    "materialization_plan_sha256": "e5d1da11d09f00b4812a07b578585e1f6e2fc884c6c924efe8a0271e99b19fb9",
+    "official_test_rows_accessed": false,
+    "row_count": 900,
+    "source_rows_sha256": "5b633a7d16ed76acb1ae8cc902760995bc99f13c135deefa79a22bc12ccc2e74",
+    "source_split": "train",
+    "split_index_sha256": "d4e3680f44905506e6151c6727217d5d896452a7fa0861bf3b13b2864e8ccb9c",
+    "split_manifest_sha256": "64f5eddc8904b600f7b451a0c66e6427c9c2d5a04098cbdd8e76a33b481dd099"
+  },
+  "tokenization": {
+    "feature": {
+      "aggregate_sha256": "79b6f9ee9a96ee3cfa5c1db200d1d5ab156b1fec09463300b5577e192734bb91",
+      "kind": "feature",
+      "max_tokens": 1921,
+      "min_tokens": 230,
+      "row_count": 900,
+      "total_tokens": 408214
+    },
+    "label": {
+      "aggregate_sha256": "c20de5c2f3b15fcfb833b96a230d1d1c7d250b9561ddee32bd12da43ba45ceb2",
+      "kind": "label",
+      "max_tokens": 1958,
+      "min_tokens": 267,
+      "row_count": 900,
+      "total_tokens": 441570
+    },
+    "per_row_metadata_persisted": false,
+    "raw_token_arrays_persisted": false
+  },
+  "toolchain": {
+    "python_compatibility": "==3.11.*",
+    "safetensors": "0.5.3",
+    "torch": "2.6.0",
+    "transformers": "4.55.2",
+    "uv_lock_sha256": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18"
+  }
+}

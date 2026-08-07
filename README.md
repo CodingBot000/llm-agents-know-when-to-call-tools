@@ -4,9 +4,9 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-F 완료 — probe 학습 전 label-blind dataset role 사전 고정 완료**
+**Phase 1-G-A 완료 — 900행 materialization 계약·runtime 기반 고정 완료**
 
-고정된 When2Tool single-hop train 900행 전체의 label을 생성하기 전에 세 역할을 고정했다. 역할 결정식은 label 값을 사용하지 않으며, 이미 label을 관찰하고 개발에 사용한 Calculator 12행은 `development_smoke`로 우선 격리했다. 서로 다른 세 category에서 환경 하나씩(`CountingEnv`, `DecodingEnv`, `ListManipulationEnv`)을 통째로 `validation` 180행으로 보존하고, 나머지 708행만 향후 독립 probe의 `train` 후보로 삼는다. 이는 같은 환경의 비슷한 template가 train/validation 양쪽에 섞이는 위험을 줄이기 위한 **환경 단위 holdout**이며 IID 무작위 분할이 아니다. Split assignment와 source digest는 고정했지만, 900행 전체 label·feature는 아직 없으므로 `probe_training_allowed=false`다. Probe 학습·성능 재현은 수행하지 않았다.
+고정된 When2Tool single-hop train 900행에 적용할 독립 materialization 계약을 작성했다. 역할은 기존처럼 `train=708`, 환경 단위 `validation=180`, 이미 관찰한 Calculator `development_smoke=12`로 유지한다. 새 경로는 15개 environment의 33개 tool interface를 독립 문구·bounded schema로 표현하고, 숫자뿐 아니라 boolean·text·date·hash·list·dict 같은 답을 안전하게 비교한다. Label prompt와 neutral feature prompt를 분리하고, environment × difficulty의 45 shard(각 20행), 15-task label-blind preflight, null 비재배치와 computed readiness를 고정했다. Tokenizer로 전체 900행 입력 hash/count를 검증했지만 아직 model preflight와 전체 generation/extraction은 실행하지 않았으므로 `probe_training_allowed=false`다. Probe 학습·official test 접근·성능 재현은 수행하지 않았다.
 
 ## 연구 질문
 
@@ -36,7 +36,8 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 │   ├── prepare_qwen3_model.py   # 고정 model 검증·tokenize·forward CLI
 │   ├── generate_qwen3_labels.py # local no-tool label authoring·generation·검증 CLI
 │   ├── extract_qwen3_hidden_states.py # current hidden-state 추출·검증 CLI
-│   └── prepare_probe_split.py    # label-blind probe 역할 사전 고정·검증 CLI
+│   ├── prepare_probe_split.py    # label-blind probe 역할 사전 고정·검증 CLI
+│   └── prepare_probe_materialization.py # 900행 materialization 계약 authoring·검증
 ├── src/
 │   └── agent_tool_reliability/
 │       ├── agent/               # routing, tool execution, workflow
@@ -94,6 +95,7 @@ HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/extract_qwen3_hidden_s
 HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/extract_qwen3_hidden_states.py verify --offline
 HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/prepare_probe_split.py prepare --offline
 HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/prepare_probe_split.py verify --offline
+HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/prepare_probe_materialization.py verify-protocol --offline
 ```
 
 2026-08-07~08에 관찰한 결과:
@@ -131,7 +133,11 @@ HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/prepare_probe_split.py
 | Probe 역할 | `train=708`, `validation=180`, `development_smoke=12`; assignment `4a5da37b…` |
 | Validation environments | `CountingEnv`, `DecodingEnv`, `ListManipulationEnv` 전체 행 |
 | Probe readiness | 전체 900행 label·feature 미생성, `probe_training_allowed=false` |
-| Tests | Unit 91개 + integration 21개 통과 |
+| 900행 materialization plan | 15 environments × 3 difficulties = 45 shards, shard당 20행, plan `e5d1da11…` |
+| Full label 입력 계약 | 900개, 267~1,958 tokens, 총 441,570, aggregate `c20de5c2…` |
+| Full feature 입력 계약 | 900개, 230~1,921 tokens, 총 408,214, aggregate `79b6f9ee…` |
+| Full-run preflight | 환경당 1개, difficulty별 5개인 stress row 15개를 label 값 없이 선택; 아직 model 실행 전 |
+| Tests | Unit 123개 + integration 26개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 
