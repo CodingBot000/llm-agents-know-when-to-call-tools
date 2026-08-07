@@ -4,9 +4,9 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-G-E 완료 — single-hop 900행 hidden-feature materialization 완료**
+**Phase 1-G-F 완료 — single-hop 900행 probe readiness 검증 완료**
 
-고정된 When2Tool single-hop train 900행에 적용할 독립 materialization 계약과 재시작 가능한 runner를 작성했다. 역할은 `train=708`, 환경 단위 `validation=180`, 이미 관찰한 Calculator `development_smoke=12`로 유지한다. Environment×difficulty 45개 shard의 local behavioral label과 마지막 input-token hidden feature를 모두 만들었다. Label은 `0=292`, `1=487`, `null=121`이며, feature는 900행 모두 `[29,2048]` CPU FP32이고 finite/nonzero 검사를 통과했다. Null을 positive로 바꾸거나 다른 split으로 이동하지 않았고 tool execution은 900행 전체에서 0이었다. 아직 consolidated artifact와 readiness evidence를 만들지 않았으므로 readiness는 미평가이며 probe training은 허용되지 않는다. Probe 학습·official test 접근·성능 재현은 수행하지 않았다.
+고정된 When2Tool single-hop train 900행에 적용할 독립 materialization 계약과 재시작 가능한 runner를 작성했다. 역할은 `train=708`, 환경 단위 `validation=180`, 이미 관찰한 Calculator `development_smoke=12`로 유지한다. Environment×difficulty 45개 shard의 local behavioral label과 마지막 input-token hidden feature를 모두 만들고 consolidated artifact로 exact join했다. Label은 `0=292`, `1=487`, `null=121`이며, feature는 `[900,29,2048]` CPU FP32로 finite/nonzero 검사를 통과했다. Train과 validation의 binary-valid row에 0과 1이 모두 존재하므로 computed gate `probe_training_allowed=true`를 strict evidence로 고정했다. 이는 데이터 준비 조건이 충족됐다는 뜻이지 probe 성능이 확인됐다는 뜻은 아니다. Probe 학습·official test 접근·성능 재현은 수행하지 않았다.
 
 ## 연구 질문
 
@@ -100,6 +100,8 @@ HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/prepare_probe_material
 HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/materialize_probe_dataset.py preflight --offline
 HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/materialize_probe_dataset.py materialize-labels --offline
 HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/materialize_probe_dataset.py materialize-features --offline
+HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/materialize_probe_dataset.py readiness --offline
+HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/materialize_probe_dataset.py verify --offline
 ```
 
 2026-08-07~08에 관찰한 결과:
@@ -136,7 +138,7 @@ HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/materialize_probe_data
 | Probe split source | 고정 train 900행, 15 environments × 3 difficulties × 20, full semantic `5b633a7d…` |
 | Probe 역할 | `train=708`, `validation=180`, `development_smoke=12`; assignment `4a5da37b…` |
 | Validation environments | `CountingEnv`, `DecodingEnv`, `ListManipulationEnv` 전체 행 |
-| Probe readiness | Label·feature 각 900행 완료, compaction/readiness evidence 미생성으로 미평가; probe training 미허용 |
+| Probe readiness | Label·feature exact 900행 join, feature rows valid, primary split 양 class 존재; computed `probe_training_allowed=true` |
 | 900행 materialization plan | 15 environments × 3 difficulties = 45 shards, shard당 20행, plan `e5d1da11…` |
 | Full label 입력 계약 | 900개, 267~1,958 tokens, 총 441,570, aggregate `c20de5c2…` |
 | Full feature 입력 계약 | 900개, 230~1,921 tokens, 총 408,214, aggregate `79b6f9ee…` |
@@ -152,6 +154,9 @@ HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/materialize_probe_data
 | Feature payload | hidden values `213,811,200` bytes; input 230~1,921 tokens, 총 408,214 |
 | Feature execution | runner elapsed 531.69초, process real 537.32초, maximum RSS `11,008,049,152` bytes |
 | Feature evidence | records `7f3c4e4e…`, tracked evidence `65e51605…`; strict-resume 45/45 skip |
+| Consolidated feature | `[900,29,2048]` FP32, payload SHA `e10de3a4…`, file SHA `e8ee4719…`, metadata 없음 |
+| Readiness coverage | train 602/708 binary-valid(85.03%), validation 167/180(92.78%); null 121개 보존 |
+| Readiness evidence | report semantic `c914bd84…`, tracked evidence `6087f830…`; strict resume·full verify 통과 |
 | Tests | Unit 135개 + integration 35개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
@@ -172,4 +177,4 @@ Dataset card는 `license: mit`를 선언하지만 고정 tree에는 standalone `
 
 ## 결과에 관한 주의
 
-900개 local behavioral label과 hidden-state feature, 그리고 역할 배정은 연결성과 실험 설계의 관찰 결과일 뿐 논문의 accuracy, probe 성능, tool-call 감소율, latency 또는 비용을 재현한 결과가 아니다. 특히 `label 1`은 이 protocol에서 direct answer가 틀렸다는 뜻이지, tool을 실행하면 반드시 맞는다는 뜻이 아니다. Hidden rows가 서로 다르거나 split이 만들어졌다는 사실도 label 분리 가능성을 증명하지 않는다. 그런 성능 수치는 별도 probe·평가 protocol이 완성된 뒤에만 기록한다.
+900개 local behavioral label과 hidden-state feature, 그리고 computed readiness는 연결성과 학습 입력의 무결성을 확인한 결과일 뿐 논문의 accuracy, probe 성능, tool-call 감소율, latency 또는 비용을 재현한 결과가 아니다. 특히 `label 1`은 이 protocol에서 direct answer가 틀렸다는 뜻이지, tool을 실행하면 반드시 맞는다는 뜻이 아니다. `probe_training_allowed=true`도 hidden state에서 label을 실제로 분리할 수 있다는 뜻이 아니다. 그런 성능 수치는 별도 probe 학습·평가 protocol을 먼저 고정하고 실행한 뒤에만 기록한다.

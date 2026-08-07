@@ -1,0 +1,77 @@
+{
+  "anchors": {
+    "contract_sha256": "83065735df90237d968cebb837b1e6ca93fc78ab6087a2bb10bba8834b4a2af4",
+    "files": {
+      "scripts/materialize_probe_dataset.py": "d798d8c803243a0a52971b8cc0ed032586bac2d759774b1adc730a25e883d49f",
+      "scripts/prepare_probe_materialization.py": "5d3a78e9ccfffc877578426d659cef3a51ed4728f62c49f41a347e58d2172c47",
+      "src/agent_tool_reliability/datasets/preparation.py": "f1040d3f2ff5102d188ca90a380f14c0193929c848196affce85f4fb09c2ce37",
+      "src/agent_tool_reliability/datasets/probe_materialization.py": "353c8196af764e44a280bfb052d466d15f427efb8e78063439cc9f9ec4dc6c82",
+      "src/agent_tool_reliability/datasets/probe_split.py": "35ab0ac22227823748feff6775fcff0d6a612b4c9f8374bf0e6d56a4e1bffad8",
+      "src/agent_tool_reliability/datasets/when2tool.py": "8f4443205546b9c78d212b345b761e4247c180482184d2bce48ad4e1d34cd3b8",
+      "src/agent_tool_reliability/evaluation/probe_materialization_contract.py": "a2024fa14d41d1ddb15e8a7181325832952fdf16dce88b8cda39394ac9de4ec0",
+      "src/agent_tool_reliability/evaluation/probe_materialization_protocol.py": "d0818bf29bd0bc94e30b4f3ee608740cf5e5f728155e69df6bcde854f7bdd98d",
+      "src/agent_tool_reliability/models/probe_materialization_artifacts.py": "87e440926df3ce92f2f3a6dfdf73db5cf6ef594930d41e0cacb0146cad7799a6",
+      "src/agent_tool_reliability/models/provenance.py": "5eae3b68bcaf2ebee09daa63a06298f404a839037cf0fc4eb1770768ff177021",
+      "src/agent_tool_reliability/models/qwen3.py": "16336b76a63a3403ee3f84425c587341af399fe1e6979b1b84be648b50baaf15",
+      "src/agent_tool_reliability/models/qwen3_probe_materialization.py": "d944201d5604b3be16f5da61556f389be4345d5b0d6006e32449479f3f905cb0",
+      "src/agent_tool_reliability/utils/runtime.py": "8b44f69ff65c01e9c011d2e471ca8b655f5aefda2783c322b1bc395424125094"
+    },
+    "files_sha256": "eece65470eae07925f0d80b330f07b4c59882c9a95ac8c990973f0776a1d4667",
+    "uv_lock_sha256": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18"
+  },
+  "evidence_version": 1,
+  "local_artifacts": {
+    "feature_report": {
+      "file_sha256": "e15a7cc504fecf185113618cf89fffb30c6c5045f26fce792f3011e244d852c2",
+      "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/features.v1.json",
+      "size_bytes": 436521
+    },
+    "feature_tensors": {
+      "file_sha256": "e8ee4719d460d4b8f6c62dc71dbc3cb5eff76f04998892148ef24b33c2d19407",
+      "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/features.v1.safetensors",
+      "size_bytes": 213826144
+    },
+    "labels": {
+      "file_sha256": "9de9471ff5915e3f34418bfec1c11d75cf5f0a87b8817cf0aa8dc404a80e91a1",
+      "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/labels.v1.json",
+      "size_bytes": 304444
+    },
+    "readiness_report": {
+      "file_sha256": "423c73c8f7af509617ff4fd375edf8d5a6debf75d1eef2653a85453743930798",
+      "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/readiness.v1.json",
+      "size_bytes": 11743
+    }
+  },
+  "manual_readiness_override": false,
+  "official_test_rows_accessed": false,
+  "probe_training_performed": false,
+  "readiness": {
+    "probe_training_allowed": true,
+    "readiness_report_semantic_sha256": "c914bd84bd8d549cccd8b78b2bd9b0d0b0861c0291a27a3d4975b8d39e628648"
+  },
+  "scope": "phase1g-qwen3-single-hop900-readiness-evidence-v1",
+  "semantic_sha256": "426b90d9938b0dda30032314f84712191fc315c04024e9c27df7077f45021b36",
+  "source": {
+    "assignment_sha256": "4a5da37ba7b3723745819f35ddb0945ead8009657a918cde3dca5b5ed40c52b5",
+    "plan_sha256": "e5d1da11d09f00b4812a07b578585e1f6e2fc884c6c924efe8a0271e99b19fb9",
+    "source_rows_sha256": "5b633a7d16ed76acb1ae8cc902760995bc99f13c135deefa79a22bc12ccc2e74"
+  },
+  "status": "verified_complete",
+  "upstream_evidence": {
+    "features": {
+      "file_sha256": "65e516055e1b96a1344e7bdd069886889ac9607c1871cfb6f8cec6ee783c5f9e",
+      "relative_path": "experiments/manifests/phase1g_qwen3_1_7b_features.v1.json",
+      "size_bytes": 53168
+    },
+    "labels": {
+      "file_sha256": "c83cea970d2aa061c3d79bfd975dd1879c071b72e95aca11f8e76f0e101ad465",
+      "relative_path": "experiments/manifests/phase1g_qwen3_1_7b_labels.v1.json",
+      "size_bytes": 34583
+    },
+    "preflight": {
+      "file_sha256": "a81fd429b381ec3f33f3396bfc81093da5b3560d401699d0d2b1f4f5e3b9195b",
+      "relative_path": "experiments/manifests/phase1g_qwen3_1_7b_preflight.v1.json",
+      "size_bytes": 6118
+    }
+  }
+}
