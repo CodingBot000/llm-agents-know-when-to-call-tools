@@ -2,11 +2,12 @@
 
 ## 문서 상태
 
-- 분석 단계: Phase 0-A — 논문 원문 분석 완료
+- 분석 단계: Phase 0 — 논문 원문과 공식 코드 정적 분석 완료
 - 기준 논문: arXiv `2605.09252v2` (2026-05-20)
 - 분석일: 2026-08-07 KST
 - 공식 코드 실행 여부: 실행하지 않음
 - 우리 프로젝트의 재현 결과: 아직 없음
+- 공식 코드 정밀 분석: [`OFFICIAL_CODE_ANALYSIS.md`](OFFICIAL_CODE_ANALYSIS.md)
 
 > 이 문서의 수치는 모두 원 논문이 보고한 값이거나 원 논문 표에서 다시 계산한 값이다. 우리 프로젝트가 재현한 성능으로 해석하면 안 된다.
 
@@ -199,7 +200,7 @@ p < τ   → direct/no-tool prefill
 p ≥ τ   → use-tool prefill
 ```
 
-Soft mode는 direct 또는 tool 필요성을 암시하는 짧은 자연어 문장을 응답 앞에 넣는다. Model은 이를 무시할 수 있다. Hard mode는 direct answer 형식 또는 tool-call 시작 형식을 강제한다.
+Soft mode는 direct 또는 tool 필요성을 암시하는 짧은 자연어 문장을 응답 앞에 넣는다. Model은 이를 무시할 수 있다. 논문의 hard mode는 direct answer 또는 tool-call 시작 형식을 더 강하게 유도한다. 현재 공개 구현은 grammar-constrained decoding이나 외부 hard router가 아니라 시작 문자열을 붙이는 방식이므로 malformed continuation 가능성까지 제거하지는 않는다.
 
 이 방식은 별도 LangGraph router가 model의 경로를 직접 차단하는 구조가 아니다. 특히 soft mode에서는 probe와 다른 행동을 model이 선택할 수 있다.
 
@@ -244,7 +245,7 @@ Appendix에서는 Search-o1 external evaluation과 supervised fine-tuning도 비
 - Llama-3.1-8B-Instruct
 - Llama-3.3-70B-Instruct
 
-공식 repository의 현재 Hugging Face mapping은 Qwen 4B에 `Qwen/Qwen3-4B-Instruct-2507`을 사용한다. 논문 figure 일부의 `Inst-0527` 표기와 일치하지 않으므로 다음 코드 분석 단계에서 실제 실행 ID를 고정해야 한다.
+공식 repository의 현재 Hugging Face mapping은 Qwen 4B에 `Qwen/Qwen3-4B-Instruct-2507`을 사용한다. 논문 figure 일부의 `Inst-0527` 표기와 일치하지 않는다. Phase 1에서는 실제 선택한 model의 immutable revision까지 manifest에 고정한다.
 
 근거: [논문 Section 3.1](https://arxiv.org/html/2605.09252v2), [공식 repository supported models](https://github.com/Trustworthy-ML-Lab/when2tool#supported-models).
 
@@ -369,9 +370,9 @@ Tool 결과를 무시하는 Result-Ignore와 결과에 없는 내용을 만드�
 
 근거: [ToolFailBench arXiv paper](https://arxiv.org/abs/2607.04686).
 
-## 15. Provisional reproduction scope
+## 15. Reproduction scope
 
-아래 범위는 공식 코드 정밀 분석과 hardware 확인 전의 초안이다.
+Phase 0의 논문·공식 코드·local hardware 분석을 바탕으로 다음 경계를 정했다. Runtime 가능 여부는 Phase 1 smoke test에서 실제로 확인한다. 상세 조건은 [`OFFICIAL_CODE_ANALYSIS.md`](OFFICIAL_CODE_ANALYSIS.md)를 따른다.
 
 | 구분 | 이 프로젝트에서의 의미 |
 |---|---|
@@ -405,10 +406,10 @@ PyTorch probe가 sklearn reference와 수치적으로 같은 문제를 학습하
 - [x] 원 논문의 baseline과 probe 차이 설명
 - [x] Input/output 초안 작성
 - [x] 계획서와 원 논문의 차이 식별
-- [ ] 공식 code를 고정 SHA에서 파일별로 정밀 분석
-- [ ] Reference로 재사용할 부분과 독립 재구현할 부분 최종 확정
-- [ ] Model·hardware 제약을 반영한 최초 reproduction 범위 확정
-- [ ] Phase 1 smoke-test 계획 작성
+- [x] 공식 code를 고정 SHA에서 파일별로 정밀 분석
+- [x] Reference로 재사용할 부분과 독립 재구현할 부분 최종 확정
+- [x] Model·hardware 제약을 반영한 최초 smoke 범위 확정
+- [x] Phase 1 smoke-test 계획 작성
 
 ## 18. Primary sources
 

@@ -4,15 +4,15 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 0 진행 중 — 저장소 골격과 논문 원문 분석 완료, 공식 코드 정밀 분석 전**
+**Phase 0 완료 — 논문 원문과 공식 코드 정적 분석 완료, Phase 1 환경·smoke test 전**
 
-현재는 코드가 들어갈 위치와 최소 패키지 경계를 만들고, When2Tool 논문 원문을 분석해 [`PAPER_REPRODUCTION.md`](PAPER_REPRODUCTION.md)에 기록했다. 아직 공식 코드 실행, 데이터 다운로드, 모델 실행, probe 학습 또는 성능 재현 실험은 수행하지 않았다.
+현재는 코드가 들어갈 위치와 최소 패키지 경계를 만들고, When2Tool 논문 원문과 고정 SHA 공식 구현을 분석해 [`PAPER_REPRODUCTION.md`](PAPER_REPRODUCTION.md)와 [`OFFICIAL_CODE_ANALYSIS.md`](OFFICIAL_CODE_ANALYSIS.md)에 기록했다. 아직 dependency 설치, 데이터·모델 다운로드, 공식 코드 실행, probe 학습 또는 성능 재현 실험은 수행하지 않았다.
 
 ## 연구 질문
 
 > LLM이 답변을 생성하기 직전의 hidden state에는 외부 도구의 필요성을 구분할 수 있는 신호가 존재하는가?
 
-원 논문은 이 신호가 linear probe로 해독된다고 보고하지만, 우리 프로젝트에서는 아직 확인하지 않았다. 다음 단계에서 공식 구현의 실제 실행 경로를 분석해 재현 조건을 구체화하고, 이후 실제 실험으로 검증한다.
+원 논문은 이 신호가 linear probe로 해독된다고 보고하지만, 우리 프로젝트에서는 아직 확인하지 않았다. 다음 단계에서는 고정 dataset과 Qwen3-1.7B의 소규모 표본으로 local 환경, tokenizer, label과 hidden-state extraction 연결부터 검증한다.
 
 ## 저장소 구조
 
