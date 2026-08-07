@@ -31,3 +31,15 @@ uv run --locked python scripts/prepare_when2tool_dataset.py verify --offline
 ```
 
 `write-manifest`는 source contract를 의도적으로 갱신하는 authoring 명령이다. 일반 재현에서는 tracked manifest를 다시 쓰지 않고 `prepare` 또는 `verify`로 비교한다.
+
+When2Tool Phase 1-F probe split 사전 고정 명령:
+
+```bash
+HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/prepare_probe_split.py prepare --offline
+HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/prepare_probe_split.py verify --offline
+```
+
+- `data/manifests/when2tool_single_hop_probe_split.v1.json`: Git으로 추적하는 label-blind split 정책, count, source·assignment digest다. Upstream row text와 model label·hidden 값은 포함하지 않는다.
+- `data/processed/when2tool/single_hop_probe_split_index.v1.json`: 900개 ID, 환경, difficulty, 역할, row semantic hash를 담는 상세 index다. 재생성 가능한 local artifact이므로 Git에서 제외한다.
+
+현재 독립 실험 역할은 `train=708`, 환경 단위 `validation=180`, 이미 label을 관찰하고 개발에 사용한 `development_smoke=12`다. 전체 900행 label을 생성하기 전에 label 값을 역할 결정식에 넣지 않고 assignment를 고정했으며, 관찰된 12행은 우선 격리했다. 이는 전체 label·feature를 만들었다는 뜻이 아니므로 아직 probe를 학습하면 안 된다. 공개 코드의 train 900/test 2,250/no-validation 경로는 `official_as_coded`라는 별도 namespace로 유지한다. Official test row bytes는 이 단계에서 다운로드하거나 읽지 않았다.

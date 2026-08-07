@@ -4,9 +4,9 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-E 완료 — neutral/current last-input hidden-state 12-task MPS extraction 완료**
+**Phase 1-F 완료 — probe 학습 전 label-blind dataset role 사전 고정 완료**
 
-Phase 1-D label prompt와 분리된 project-authored neutral/current prompt를 고정하고, tool schema가 보이는 12개 Calculator 입력을 Qwen3-1.7B의 내부 base transformer에 넣었다. Generation·tool 실행·LM head 계산·logits·KV cache 없이 각 task의 마지막 input token에서 embedding 포함 29개 layer의 2,048차원 hidden state만 선택했다. 계산은 MPS/FP16이고 저장은 CPU/FP32 Safetensors다. 결과 shape은 `[12, 29, 2048]`, hidden payload는 `2,850,816` bytes이며 12행 모두 finite/nonzero다. Phase 1-D의 `null` task `13001`도 삭제하거나 0/1로 바꾸지 않고 12번째 feature로 유지했다. Artifact와 machine별 report는 Git에서 제외하고 file·semantic·row hash, source/runtime/code anchor만 작은 evidence manifest로 추적한다. 아직 feature flattening·normalization·probe 학습·paper 성능 재현은 수행하지 않았다.
+고정된 When2Tool single-hop train 900행 전체의 label을 생성하기 전에 세 역할을 고정했다. 역할 결정식은 label 값을 사용하지 않으며, 이미 label을 관찰하고 개발에 사용한 Calculator 12행은 `development_smoke`로 우선 격리했다. 서로 다른 세 category에서 환경 하나씩(`CountingEnv`, `DecodingEnv`, `ListManipulationEnv`)을 통째로 `validation` 180행으로 보존하고, 나머지 708행만 향후 독립 probe의 `train` 후보로 삼는다. 이는 같은 환경의 비슷한 template가 train/validation 양쪽에 섞이는 위험을 줄이기 위한 **환경 단위 holdout**이며 IID 무작위 분할이 아니다. Split assignment와 source digest는 고정했지만, 900행 전체 label·feature는 아직 없으므로 `probe_training_allowed=false`다. Probe 학습·성능 재현은 수행하지 않았다.
 
 ## 연구 질문
 
@@ -35,7 +35,8 @@ Phase 1-D label prompt와 분리된 project-authored neutral/current prompt를 �
 │   ├── prepare_when2tool_dataset.py
 │   ├── prepare_qwen3_model.py   # 고정 model 검증·tokenize·forward CLI
 │   ├── generate_qwen3_labels.py # local no-tool label authoring·generation·검증 CLI
-│   └── extract_qwen3_hidden_states.py # current hidden-state 추출·검증 CLI
+│   ├── extract_qwen3_hidden_states.py # current hidden-state 추출·검증 CLI
+│   └── prepare_probe_split.py    # label-blind probe 역할 사전 고정·검증 CLI
 ├── src/
 │   └── agent_tool_reliability/
 │       ├── agent/               # routing, tool execution, workflow
@@ -91,6 +92,8 @@ HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/generate_qwen3_labels.
 HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/extract_qwen3_hidden_states.py tokenize --offline
 HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/extract_qwen3_hidden_states.py extract --offline --all-selected --confirm-extraction
 HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/extract_qwen3_hidden_states.py verify --offline
+HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/prepare_probe_split.py prepare --offline
+HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/prepare_probe_split.py verify --offline
 ```
 
 2026-08-07~08에 관찰한 결과:
@@ -124,7 +127,11 @@ HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/extract_qwen3_hidden_s
 | Hidden-state smoke | MPS/FP16 base `Qwen3Model`, `[12,29,2048]`을 CPU FP32로 저장, finite/nonzero 12/12 |
 | Hidden artifact | payload `2,850,816` bytes, semantic `53c6c541…`, 현재 file SHA `67a52ff1…` |
 | Feature evidence | protocol `4af87465…`, report `1cbfdeda…`, tracked evidence `ad9c91d3…` 검증 통과 |
-| Tests | Unit 74개 + integration 16개 통과 |
+| Probe split source | 고정 train 900행, 15 environments × 3 difficulties × 20, full semantic `5b633a7d…` |
+| Probe 역할 | `train=708`, `validation=180`, `development_smoke=12`; assignment `4a5da37b…` |
+| Validation environments | `CountingEnv`, `DecodingEnv`, `ListManipulationEnv` 전체 행 |
+| Probe readiness | 전체 900행 label·feature 미생성, `probe_training_allowed=false` |
+| Tests | Unit 91개 + integration 21개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 
@@ -136,8 +143,12 @@ Phase 1-E의 fixed reference extractor는 HF/BF16과 automatic device placement�
 
 Feature artifact, local report, tracked evidence는 같은 process에서 **각각** candidate 검증 후 atomic replace한다. 세 파일 전체가 하나의 filesystem transaction인 것은 아니며, 중간 실패가 나면 다음 strict verify가 digest 불일치를 감지해 성공으로 취급하지 않는다. Offline verify는 저장된 tensor bytes를 다시 읽어 hash·schema·finiteness·정렬을 확인하지만 model forward를 재실행해 activation 값을 재계산하지는 않는다. MPS FP16 activation hash가 다른 machine에서도 같다고 주장하지 않는다.
 
+Phase 1-F의 **역할 결정식**은 model label, hidden state, 정답 값을 기준으로 사용하지 않는다. 다만 고정 source가 바뀌지 않았는지 확인하는 full-row integrity hash에는 answer를 포함한 원본 row 전체가 들어간다. Category 안에서 고정 salt·dataset revision·environment 이름을 SHA-256으로 순위화하고 같은 순위의 environment 세 개를 하나의 fold로 묶은 뒤 fold 0을 validation으로 선택했다. 12개 smoke ID는 이보다 먼저 `development_smoke`로 분리한다. Tracked manifest에는 정책·count·ID hash만 두고, 900개 ID와 row semantic hash가 들어 있는 상세 index는 `data/processed/`에 두어 Git에서 제외한다. Official test 2,250행은 dataset card와 논문이 보고한 수일 뿐 이 단계에서 row bytes를 다운로드하거나 읽지 않았다.
+
+`official_as_coded`와 우리 `project_independent_validation_v1`은 서로 다른 실험 namespace다. 공개 코드는 별도 validation 없이 train 900개로 sklearn probe를 학습하고, 성공적으로 생성·채점된 row에서 no-tool direct answer가 맞으면 0, 틀리면 1로 만드는 binary label을 사용하므로 `null` label type이 없다. Output이 아예 없거나 backend가 실패한 경우는 유효한 label row로 간주하지 않는다. 우리 경로는 length limit처럼 판정 불가능한 terminal outcome을 `null`로 보존하고 binary fit/metric에서 제외하되 원래 split을 바꾸거나 다른 행으로 채우지 않는다. Backend·generation process error는 label이 아니라 실행 실패다. Validation 180행은 layer·regularization·threshold 같은 선택에 쓰일 수 있으므로 편향 없는 OOD 최종평가가 아니다. Test를 열기 전에는 refit, seed, null coverage, temperature, threshold와 단 한 번의 test 접근 절차를 별도 protocol로 먼저 고정해야 한다.
+
 Dataset card는 `license: mit`를 선언하지만 고정 tree에는 standalone `LICENSE`와 완전한 copyright notice가 없다. 따라서 실제 upstream row는 계속 Git에서 제외하며, 재배포가 필요해지면 license notice를 다시 확인한다. Fixed reference code snapshot에서도 확인 가능한 `LICENSE`/`NOTICE`를 찾지 못했으므로 upstream prompt·parser·tool schema·source를 복사하지 않고 behavioral specification으로만 관찰했다. Model repository는 고정 revision의 완전한 Apache-2.0 `LICENSE`를 별도로 검증했지만, model file도 local cache에만 둔다. Dataset Viewer나 mutable `main`은 탐색용으로만 사용하고, 재현 경로는 full SHA와 local byte hash를 검증한다.
 
 ## 결과에 관한 주의
 
-12개 local behavioral label과 hidden-state artifact는 연결성 smoke의 관찰 결과일 뿐 논문의 accuracy, probe 성능, tool-call 감소율, latency 또는 비용을 재현한 결과가 아니다. 특히 `label 1`은 이 protocol에서 direct answer가 틀렸다는 뜻이지, tool을 실행하면 반드시 맞는다는 뜻이 아니다. Hidden rows가 서로 다르다는 사실도 label 분리 가능성을 증명하지 않는다. 그런 성능 수치는 별도 probe·평가 실험이 끝난 뒤에만 기록한다.
+12개 local behavioral label과 hidden-state artifact, 그리고 900행 역할 배정은 연결성과 실험 설계의 관찰 결과일 뿐 논문의 accuracy, probe 성능, tool-call 감소율, latency 또는 비용을 재현한 결과가 아니다. 특히 `label 1`은 이 protocol에서 direct answer가 틀렸다는 뜻이지, tool을 실행하면 반드시 맞는다는 뜻이 아니다. Hidden rows가 서로 다르거나 split이 만들어졌다는 사실도 label 분리 가능성을 증명하지 않는다. 그런 성능 수치는 전체 label·feature와 별도 probe·평가 protocol이 완성된 뒤에만 기록한다.

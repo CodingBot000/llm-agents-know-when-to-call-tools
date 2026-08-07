@@ -10,3 +10,5 @@
 - `prepare_when2tool_dataset.py`: 고정 revision의 When2Tool card/train shard만 내려받고, metadata-only manifest와 ignored 12-row processed artifact를 생성·검증한다.
 - `prepare_qwen3_model.py`: 고정 revision의 Qwen3-1.7B metadata·artifact·license를 검증하고, verified dataset 입력을 tokenize한 뒤 opt-in full-model forward smoke와 ignored local report를 생성·검증한다. Download 뒤 단계는 `--offline`을 강제한다.
 - `generate_qwen3_labels.py`: 고정 model/dataset에서 project-authored no-tool label protocol을 authoring하고, 명시적 확인 뒤 MPS/CPU generation을 실행한다. Full run은 같은 process에서 ignored metadata-only report와 tracked digest evidence를 차례로 만들고, 각각 후보를 검증한 뒤 원자 교체한다. Verify는 구조·state·digest를 검사한다. 모든 command는 `--offline`을 강제한다.
+- `extract_qwen3_hidden_states.py`: 고정된 neutral/current input에서 base `Qwen3Model`의 마지막 input-token hidden state를 추출한다. Local tensor artifact와 report는 Git에서 제외하고 digest evidence만 추적하며 모든 command는 `--offline`을 강제한다.
+- `prepare_probe_split.py`: 고정 single-hop train 900행을 label-blind 방식으로 `train`, 환경 단위 `validation`, `development_smoke` 역할에 사전 배정한다. Tracked metadata manifest를 먼저 검증한 뒤 raw-free 상세 index를 ignored `data/processed/`에 원자 작성한다.

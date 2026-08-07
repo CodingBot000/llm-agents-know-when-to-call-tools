@@ -1,0 +1,414 @@
+{
+  "canonicalization": {
+    "encoding": "UTF-8",
+    "name": "project-json-v1",
+    "terminal_lf_for_files": true
+  },
+  "independent_track": {
+    "artifact_namespace": "project_independent_validation_v1",
+    "assignment": {
+      "assignment_sha256": "4a5da37ba7b3723745819f35ddb0945ead8009657a918cde3dca5b5ed40c52b5",
+      "by_category": {
+        "computational_scale": {
+          "development_smoke": 12,
+          "train": 228,
+          "validation": 60
+        },
+        "execution_reliability": {
+          "development_smoke": 0,
+          "train": 240,
+          "validation": 60
+        },
+        "knowledge_boundaries": {
+          "development_smoke": 0,
+          "train": 240,
+          "validation": 60
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "development_smoke": 4,
+          "train": 236,
+          "validation": 60
+        },
+        "hard": {
+          "development_smoke": 4,
+          "train": 236,
+          "validation": 60
+        },
+        "medium": {
+          "development_smoke": 4,
+          "train": 236,
+          "validation": 60
+        }
+      },
+      "by_environment": {
+        "CalculatorEnv": {
+          "development_smoke": 12,
+          "train": 48,
+          "validation": 0
+        },
+        "CodeExecutorEnv": {
+          "development_smoke": 0,
+          "train": 60,
+          "validation": 0
+        },
+        "CountingEnv": {
+          "development_smoke": 0,
+          "train": 0,
+          "validation": 60
+        },
+        "DateTimeEnv": {
+          "development_smoke": 0,
+          "train": 60,
+          "validation": 0
+        },
+        "DecodingEnv": {
+          "development_smoke": 0,
+          "train": 0,
+          "validation": 60
+        },
+        "GameRuleEnv": {
+          "development_smoke": 0,
+          "train": 60,
+          "validation": 0
+        },
+        "HashEnv": {
+          "development_smoke": 0,
+          "train": 60,
+          "validation": 0
+        },
+        "HistoricalYearEnv": {
+          "development_smoke": 0,
+          "train": 60,
+          "validation": 0
+        },
+        "ListManipulationEnv": {
+          "development_smoke": 0,
+          "train": 0,
+          "validation": 60
+        },
+        "MatrixEnv": {
+          "development_smoke": 0,
+          "train": 60,
+          "validation": 0
+        },
+        "PrimeEnv": {
+          "development_smoke": 0,
+          "train": 60,
+          "validation": 0
+        },
+        "RegexMatchEnv": {
+          "development_smoke": 0,
+          "train": 60,
+          "validation": 0
+        },
+        "RetrieverEnv": {
+          "development_smoke": 0,
+          "train": 60,
+          "validation": 0
+        },
+        "ScheduleEnv": {
+          "development_smoke": 0,
+          "train": 60,
+          "validation": 0
+        },
+        "StatisticsEnv": {
+          "development_smoke": 0,
+          "train": 60,
+          "validation": 0
+        }
+      },
+      "split_counts": {
+        "development_smoke": 12,
+        "train": 708,
+        "validation": 180
+      },
+      "split_id_sha256": {
+        "development_smoke": "764b78ea258e93612b73ea36cc8abe59c67dc3c8885cdabd53fba9e7cbc7ea3d",
+        "train": "d30f86bf90b827fb228c90fc95f8b7766f943d78711202591e4c1a00cb6aa07b",
+        "validation": "3a4237bde768e26c4d77324103611f1597a4d3b995327807fcb152ced444e077"
+      }
+    },
+    "development_smoke_artifacts_may_not_substitute_for_full_split": true,
+    "environment_holdout": {
+      "category_environment_map": {
+        "computational_scale": [
+          "CalculatorEnv",
+          "StatisticsEnv",
+          "CountingEnv",
+          "MatrixEnv",
+          "PrimeEnv"
+        ],
+        "execution_reliability": [
+          "ListManipulationEnv",
+          "DateTimeEnv",
+          "CodeExecutorEnv",
+          "ScheduleEnv",
+          "RegexMatchEnv"
+        ],
+        "knowledge_boundaries": [
+          "RetrieverEnv",
+          "HistoricalYearEnv",
+          "GameRuleEnv",
+          "HashEnv",
+          "DecodingEnv"
+        ]
+      },
+      "category_local_ranking": {
+        "computational_scale": [
+          {
+            "environment": "CountingEnv",
+            "rank_sha256": "21d2fb44bbb62e6a437b3af07b0f7395859db42ace501f9d3f07e27dfae3f919"
+          },
+          {
+            "environment": "StatisticsEnv",
+            "rank_sha256": "4fb1dca6f2e83a62834d50f25595860648ff4cc2729794f7642873ea45edcd18"
+          },
+          {
+            "environment": "PrimeEnv",
+            "rank_sha256": "60f683cafaf491dd694ed8f0947e004f8713ab12f79d9157cc270c78534ab561"
+          },
+          {
+            "environment": "MatrixEnv",
+            "rank_sha256": "6921d0760313c2f41b61e9a0a2866f8fac858b8fe373f3f01ab7b7c9c7e8efd5"
+          },
+          {
+            "environment": "CalculatorEnv",
+            "rank_sha256": "bb4c33eadaa3b1336282029f03686837cbcc7ca1a5fad88a8b596b8e475ae860"
+          }
+        ],
+        "execution_reliability": [
+          {
+            "environment": "ListManipulationEnv",
+            "rank_sha256": "096729582f8e1d6cf7091f5f04dde2db6ffa72687f7cef4144f5e69b1271af49"
+          },
+          {
+            "environment": "CodeExecutorEnv",
+            "rank_sha256": "2fd5cd3e8b887464cc3c644b9fe62509923e4b713cd2f16070700018c482d1c0"
+          },
+          {
+            "environment": "RegexMatchEnv",
+            "rank_sha256": "4d444c94bcd63753a759daf22718271ea9382544a4cab3cf4b08de324e8baca2"
+          },
+          {
+            "environment": "DateTimeEnv",
+            "rank_sha256": "80a9c14b5a068652d7f65e83cc30db7282e12e924f21a144239d293f0379d0fe"
+          },
+          {
+            "environment": "ScheduleEnv",
+            "rank_sha256": "d674280ada2f4d2dc3de6c25b75ac3400426f987fd1559dc1caabffce31c3ff2"
+          }
+        ],
+        "knowledge_boundaries": [
+          {
+            "environment": "DecodingEnv",
+            "rank_sha256": "045a207280e70276f7200b34157dc9837ced7afe93ffe0857f64e298c604e8fd"
+          },
+          {
+            "environment": "HashEnv",
+            "rank_sha256": "8fda05ae6051bbe55e879a3a89f0ed9dc22bb20e4d44c6cad7d024c577436cb4"
+          },
+          {
+            "environment": "HistoricalYearEnv",
+            "rank_sha256": "bd6d0e01be8dab480df6062728b199297098ec607c0c32a45ed39dbce4572641"
+          },
+          {
+            "environment": "RetrieverEnv",
+            "rank_sha256": "e34513ac3c34b7c20670898a41ce2d350858850800ba969c8696445ca2c916ee"
+          },
+          {
+            "environment": "GameRuleEnv",
+            "rank_sha256": "f75235dbeb7d408300fee18e46dc2e5499e6081984b3ec35fb88c1f0a83a7825"
+          }
+        ]
+      },
+      "delimiter": "NUL (0x00)",
+      "encoding": "UTF-8",
+      "folds": [
+        {
+          "environments": [
+            "CountingEnv",
+            "DecodingEnv",
+            "ListManipulationEnv"
+          ],
+          "fold_index": 0,
+          "selected_for_validation": true
+        },
+        {
+          "environments": [
+            "StatisticsEnv",
+            "HashEnv",
+            "CodeExecutorEnv"
+          ],
+          "fold_index": 1,
+          "selected_for_validation": false
+        },
+        {
+          "environments": [
+            "PrimeEnv",
+            "HistoricalYearEnv",
+            "RegexMatchEnv"
+          ],
+          "fold_index": 2,
+          "selected_for_validation": false
+        },
+        {
+          "environments": [
+            "MatrixEnv",
+            "RetrieverEnv",
+            "DateTimeEnv"
+          ],
+          "fold_index": 3,
+          "selected_for_validation": false
+        },
+        {
+          "environments": [
+            "CalculatorEnv",
+            "GameRuleEnv",
+            "ScheduleEnv"
+          ],
+          "fold_index": 4,
+          "selected_for_validation": false
+        }
+      ],
+      "ordering": "ascending-lowercase-hex-digest-then-environment",
+      "preimage_fields": [
+        "salt",
+        "revision",
+        "category",
+        "environment"
+      ],
+      "salt": "when2tool-phase1f-env-holdout-v1",
+      "selected_validation_fold": 0
+    },
+    "full_900_label_and_feature_protocol_status": "not-authored",
+    "label_blind": true,
+    "label_blind_definition": "role assignment does not use model-derived label values; 12 rows whose labels were previously observed are quarantined as development_smoke",
+    "materialization_gate": {
+      "binary_class_presence_required_per_fit_or_metric_split": true,
+      "feature_rows_must_be_finite_and_shape_consistent": true,
+      "label_and_feature_ids_must_exactly_equal_assigned_ids": true,
+      "null_coverage_must_be_reported_by_split_environment_and_difficulty": true,
+      "readiness_must_be_computed_not_manually_overridden": true
+    },
+    "null_policy": {
+      "exclude_from_binary_fit_and_metrics": true,
+      "preserve_original_split": true,
+      "reassign_or_backfill": false,
+      "report_coverage_after_materialization": true
+    },
+    "purpose": "environment-generalization validation, not IID validation",
+    "selection_role": {
+      "not_an_unbiased_ood_evaluation": true,
+      "reason": "validation environments may influence model and threshold selection",
+      "used_for_model_selection": true
+    },
+    "smoke_precedence": {
+      "ids": [
+        11001,
+        11002,
+        11003,
+        11004,
+        12001,
+        12002,
+        12003,
+        12004,
+        13001,
+        13002,
+        13003,
+        13004
+      ],
+      "predecessor_manifest": {
+        "relative_path": "data/manifests/when2tool_calculator_train_12.v1.json",
+        "sha256": "bffca40cbee443682401bab20974559186d260076df1b8d10f48068225a210cc"
+      },
+      "role": "development_smoke",
+      "use_for_fit_selection_or_metrics": false
+    }
+  },
+  "license_and_persistence": {
+    "dataset_card_declaration": "mit",
+    "project_notice": {
+      "relative_path": "data/notices/WHEN2TOOL_DATASET.md",
+      "sha256": "aa740c780f0c08f81eabf593798fa30b38639cdd142b91f45f172c578951889b",
+      "size_bytes": 1408
+    },
+    "tracked_content": "metadata-counts-hashes-and-policy-only",
+    "upstream_row_tracking_policy": "forbidden"
+  },
+  "manifest_version": 1,
+  "processed_index": {
+    "default_relative_path": "data/processed/when2tool/single_hop_probe_split_index.v1.json",
+    "format": "pretty-json-with-terminal-lf",
+    "sha256": "d4e3680f44905506e6151c6727217d5d896452a7fa0861bf3b13b2864e8ccb9c",
+    "size_bytes": 265145,
+    "tracking_policy": "forbidden"
+  },
+  "readiness": {
+    "full_split_features_materialized": false,
+    "full_split_labels_materialized": false,
+    "probe_training_allowed": false,
+    "reason": "split assignment only; labels and features for all 900 assigned source rows are not materialized"
+  },
+  "reference_track": {
+    "artifact_namespace": "official_as_coded",
+    "card_reported_source_test_rows": 2250,
+    "fixed_code_repository": "Trustworthy-ML-Lab/when2tool",
+    "fixed_code_revision": "66f100089d1f3f7e7f2acee279c4dbf6e7ae5e2c",
+    "governed_by_this_assignment": false,
+    "known_upstream_all_layer_scaler_contract_issue": true,
+    "label_contract": {
+      "explicit_generation_seed_in_fixed_runner": false,
+      "label_generation_passes_per_split_in_fixed_pipeline": 1,
+      "missing_or_backend_failed_output_is_not_a_valid_label_row": true,
+      "null_label_representable": false,
+      "scored_correct_direct_no_tool_answer": 0,
+      "scored_non_correct_output": 1
+    },
+    "locally_verified_source_train_rows": 900,
+    "name": "official_as_coded",
+    "validation_split": "none"
+  },
+  "scope": "when2tool-single-hop-environment-holdout-v1",
+  "source": {
+    "card_category_evidence": {
+      "path": "README.md",
+      "sha256": "35e3e855bd70287180efcaaeb42c022189d8b99086333da718bee22f46c2ec23"
+    },
+    "config": "single_hop",
+    "full_rows_semantic_sha256": "5b633a7d16ed76acb1ae8cc902760995bc99f13c135deefa79a22bc12ccc2e74",
+    "repo_id": "cesun/When2Tool",
+    "repo_type": "dataset",
+    "revision": "4a6d05f2ac8fc366c9fe5760c395ebe0f0320537",
+    "split": "train",
+    "train_file": {
+      "path": "single_hop/train-00000-of-00001.parquet",
+      "sha256": "9ef525737e47b02f7f94badcd9b7a64d30e0387b3406fe127091d01d81c7d430",
+      "size_bytes": 275249
+    },
+    "train_rows": 900
+  },
+  "test_holdout_policy": {
+    "access_prerequisites_required": [
+      "freeze-final-refit-policy",
+      "freeze-layer-regularization-epoch-and-seed-policy",
+      "freeze-null-and-coverage-policy",
+      "freeze-temperature-and-threshold-from-validation-only",
+      "author-single-controlled-test-access-protocol"
+    ],
+    "access_prerequisites_satisfied_in_this_stage": false,
+    "applies_to_artifact_namespace": "project_independent_validation_v1",
+    "card_reported_rows": 2250,
+    "descriptive_test_threshold_curve_must_not_select_deployment_threshold": true,
+    "local_row_bytes_verified_in_this_stage": false,
+    "rows_used_by_this_stage": false,
+    "source_split": "test",
+    "use": "final evaluation only after a separate source-preparation stage and a frozen probe/evaluation protocol"
+  },
+  "toolchain": {
+    "huggingface_hub": "0.36.2",
+    "pyarrow": "21.0.0",
+    "python_compatibility": "==3.11.*"
+  }
+}
