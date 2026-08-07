@@ -1,0 +1,142 @@
+{
+  "dataset_contract": {
+    "manifest_relative_path": "data/manifests/when2tool_calculator_train_12.v1.json",
+    "manifest_sha256": "bffca40cbee443682401bab20974559186d260076df1b8d10f48068225a210cc",
+    "selected_ids": [
+      11001,
+      11002,
+      11003,
+      11004,
+      12001,
+      12002,
+      12003,
+      12004,
+      13001,
+      13002,
+      13003,
+      13004
+    ],
+    "semantic_rows_sha256": "d9f4aeed10c86a635c4c978ce424187851126c2e70da6eb1c8b7254d5d0fab93"
+  },
+  "excluded_scopes": [
+    "generation",
+    "tool_or_no_tool_labels",
+    "hidden_state_extraction",
+    "quality_metrics",
+    "performance_benchmarking"
+  ],
+  "forward": {
+    "attention_implementation": "eager",
+    "batch_size": 1,
+    "checkpoint_dtype": "bfloat16",
+    "cpu_runtime_dtype": "float32",
+    "expected_logits_shape": [
+      1,
+      1,
+      151936
+    ],
+    "generation": false,
+    "logits_to_keep": 1,
+    "mps_runtime_dtype": "float16",
+    "output_hidden_states": false,
+    "silent_device_fallback": false,
+    "task_id": 11001,
+    "use_cache": false
+  },
+  "input_protocol": {
+    "add_generation_prompt": true,
+    "enable_thinking": false,
+    "max_input_tokens": 128,
+    "name": "phase1c-user-only-no-tools-v1",
+    "system_message": false,
+    "tools": false,
+    "truncation": false
+  },
+  "model_contract": {
+    "manifest_relative_path": "models/manifests/qwen3_1_7b.v1.json",
+    "manifest_sha256": "6bba6f8df74e18820e777ba52a21ea8bea3a363d9f4aa55d4b5fb0063f828571",
+    "repo_id": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+  },
+  "persistence": {
+    "decoded_output_persisted": false,
+    "logits_persisted": false,
+    "prompt_text_persisted": false,
+    "task_ids_counts_and_hashes_only": true,
+    "token_id_arrays_persisted": false
+  },
+  "protocol_version": 1,
+  "tokenization": {
+    "aggregate_sha256": "e48d1a39e53c72c076247cf883ad9494b40122ce49cd0478fb47a970f090711f",
+    "base_vocab_size": 151643,
+    "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "is_fast": true,
+    "max_tokens": 65,
+    "min_tokens": 23,
+    "selected": [
+      {
+        "input_ids_sha256": "d6f3ca14417fd06107564785205b54b68805bd66c5c4109ca4945779892510a6",
+        "task_id": 11001,
+        "token_count": 24
+      },
+      {
+        "input_ids_sha256": "0669c6687a630ef0e5d60806b3dc7bf5cb756cc687188ae30edad28fe448020d",
+        "task_id": 11002,
+        "token_count": 23
+      },
+      {
+        "input_ids_sha256": "ad757ea6dbe161dbee24234ebf40b5e08105cc3e55029d359ddfc3ea777b681a",
+        "task_id": 11003,
+        "token_count": 23
+      },
+      {
+        "input_ids_sha256": "4a23172f268a7a9f8867bf4bae9b0e0fdc0c56753397f415b7df26eebac0f13b",
+        "task_id": 11004,
+        "token_count": 27
+      },
+      {
+        "input_ids_sha256": "d1e5f08a2dfda89b405d5a97fecb364e75ebe404c0aac36c050905c3494896d6",
+        "task_id": 12001,
+        "token_count": 33
+      },
+      {
+        "input_ids_sha256": "f3fe52beb287e9232a158b68b67bc83c1eb95efa18fc83adb29455c457e8add4",
+        "task_id": 12002,
+        "token_count": 34
+      },
+      {
+        "input_ids_sha256": "f40952266cd369da92f5420b8833d681354fac24fbb1d5aef53ae64aa07a18f6",
+        "task_id": 12003,
+        "token_count": 37
+      },
+      {
+        "input_ids_sha256": "dd4fca80e8d2d72a561783c197fa0af509f1e0b8c90e7c0796f051e28b49e3d2",
+        "task_id": 12004,
+        "token_count": 34
+      },
+      {
+        "input_ids_sha256": "3d7eb92761cac004325499d80747e2f097e38f8c2ca834fe4847096430836389",
+        "task_id": 13001,
+        "token_count": 53
+      },
+      {
+        "input_ids_sha256": "6070512662001cbb27b3cac0f3b3c24135938e10f298cb8e1282f6854187ec34",
+        "task_id": 13002,
+        "token_count": 43
+      },
+      {
+        "input_ids_sha256": "4aac6ad6ed12a5b15807c74e5313682eabb67a4ea86284d590f055db7b89645c",
+        "task_id": 13003,
+        "token_count": 57
+      },
+      {
+        "input_ids_sha256": "9c2f9f4def6439004cd4f75a786da57f4c41974dc264e05dd8a926cdd79c4256",
+        "task_id": 13004,
+        "token_count": 65
+      }
+    ],
+    "tokenizer_runtime_class": "Qwen2TokenizerFast",
+    "total_tokenizer_size": 151669,
+    "total_tokens": 453
+  }
+}

@@ -1,1 +1,1 @@
-"""Model loading, hidden-state extraction, and trainable probes."""
+"""Model provenance, loading, smoke, hidden-state, and probe components."""
