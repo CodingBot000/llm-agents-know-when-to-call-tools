@@ -1,2 +1,29 @@
+# Local learning history (kept outside Git by project decision)
 /docs/
+
+# macOS
 .DS_Store
+
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Test, type-check, and lint caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Python build artifacts
+build/
+dist/
+*.egg-info/
+
+# Downloaded and generated datasets are local artifacts.
+# Small fixtures and manifests may still be tracked outside these directories.
+/data/raw/
+/data/processed/
+/data/cache/

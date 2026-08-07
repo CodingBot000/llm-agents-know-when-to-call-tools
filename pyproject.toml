@@ -1,0 +1,16 @@
+[build-system]
+# Provisional until the Phase 1 environment and lock strategy are defined.
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-tool-reliability"
+version = "0.1.0"
+description = "Independent reproduction and evaluation of tool-necessity routing for LLM agents"
+readme = "README.md"
+# Target from the project plan; dependency compatibility is verified in Phase 1.
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
