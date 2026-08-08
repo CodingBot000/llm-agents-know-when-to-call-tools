@@ -62,5 +62,6 @@ validation 결과를 이미 본 **validation-informed, official-test-performance
 
 Dataset card가 보고한 test 2,250행은 아직 local row bytes로 확인하지 않았다. Contract author와
 verify는 standard library만 사용하며 test download/read, fit, prediction, metric, network를
-실행하지 않는다. 실제 row access 전에 이 contract가 먼저 commit되고, 별도 fixed-path runner가
-후속 clean descendant commit에서 synthetic-only 검증을 통과해야 한다.
+실행하지 않는다. 이 contract의 후속 clean descendant에서 fixed-path runner를 구현하고 tiny
+synthetic fixture로 state machine·schema·no-clobber·strict replay를 검증했다. 실제 row access는
+여전히 0회이며, 다음 단계는 `index-source` 한 단계만 허용한다.

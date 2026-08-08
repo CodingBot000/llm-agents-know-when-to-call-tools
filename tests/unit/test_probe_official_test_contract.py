@@ -199,19 +199,17 @@ class ProbeOfficialTestContractTests(unittest.TestCase):
         self.assertEqual(summary.semantic_sha256, self.expected["semantic_sha256"])
         self.assertEqual(summary.file_sha256, contract._sha256_bytes(CONTRACT_PATH.read_bytes()))
 
-    def test_verify_is_read_only_and_future_paths_are_absent(self) -> None:
+    def test_verify_is_read_only_after_runner_implementation(self) -> None:
         before = (CONTRACT_PATH.read_bytes(), CONTRACT_PATH.stat().st_mtime_ns)
-        contract.assert_official_test_preregistration_state_clean()
         contract.verify_official_test_contract()
         after = (CONTRACT_PATH.read_bytes(), CONTRACT_PATH.stat().st_mtime_ns)
         self.assertEqual(before, after)
-        for relative in (
-            *contract.FUTURE_RUNNER_RELATIVE_PATHS,
-            *contract.FUTURE_OUTPUT_RELATIVE_PATHS,
-        ):
+        for relative in contract.FUTURE_RUNNER_RELATIVE_PATHS:
+            self.assertTrue((PROJECT_ROOT / relative).is_file(), relative)
+        for relative in contract.FUTURE_OUTPUT_RELATIVE_PATHS:
             self.assertFalse((PROJECT_ROOT / relative).exists(), relative)
 
-    def test_public_writer_has_no_path_override_and_is_idempotent(self) -> None:
+    def test_public_writer_is_closed_after_runner_implementation(self) -> None:
         import inspect
 
         self.assertEqual(
@@ -219,10 +217,13 @@ class ProbeOfficialTestContractTests(unittest.TestCase):
             [],
         )
         before = (CONTRACT_PATH.read_bytes(), CONTRACT_PATH.stat().st_mtime_ns)
-        result = contract.write_official_test_contract_atomic()
+        with self.assertRaisesRegex(
+            contract.ProbeOfficialTestContractError,
+            "future official-test path must be absent",
+        ):
+            contract.write_official_test_contract_atomic()
         after = (CONTRACT_PATH.read_bytes(), CONTRACT_PATH.stat().st_mtime_ns)
         self.assertEqual(before, after)
-        self.assertEqual(result.file_sha256, contract._sha256_bytes(before[0]))
 
     def test_internal_no_clobber_writer_preserves_distinct_and_orphan_bytes(self) -> None:
         with TemporaryDirectory() as directory:
