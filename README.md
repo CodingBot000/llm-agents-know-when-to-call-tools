@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-H-D-A 완료 — 별도 warning diagnostic 계약 사전등록, numerical 실행 전**
+**Phase 1-H-D-B 완료 — 별도 warning diagnostic 실행기 동결, numerical 실행 전**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC, log loss, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -13,6 +13,8 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 정적 조사에서는 현재 Mac의 M4 + Accelerate + 고정 NumPy 2.2.6 조합이 가장 유력한 가설이다. NumPy에는 정상 `matmul`에도 허위 `RuntimeWarning`을 만들 수 있는 [M4 issue](https://github.com/numpy/numpy/issues/28687)가 있었고, [2.3.1 release notes](https://numpy.org/doc/stable/release/2.3.1-notes.html)는 M4 Accelerate runtime-warning fix를 명시한다. 이번 candidate도 matrix multiply를 실행하므로 경로는 정합적이지만, 원 warning message·line이 유실되어 동일 버그였다고 확정할 수는 없다. NumPy upgrade나 warning 처리 변경 역시 새 failure-informed protocol을 먼저 고정하기 전에는 적용하지 않는다.
 
 별도 `warning_diagnostic_v1` namespace의 계약을 작성해 v1과 같은 scaler·`C=1.0` candidate 0 경로와 기존 memory-only state/output 검증을 14개 fixed operation으로 분리했다. 첫 warning에서 category·exact message/hash·정규화 source/line·sanitized trace만 저장하고 즉시 종료한다. Warning이 없더라도 한 번으로 종료하며 coefficient·scaler state·logit·probability·metric·winner는 저장하거나 연구 결과로 사용하지 않는다. Contract 작성 전에 synthetic `15×15 identity @ identity`에서 정확한 결과와 함께 M4 runtime warning 3종을 이미 본 사실도 prior observation으로 고정했다. Diagnostic numerical attempt는 아직 0회다.
+
+이 계약만 소비하는 별도 runner를 구현하고 synthetic first-warning·crash/orphan·resume·no-clobber·raw-free evidence 경계를 검증했다. Production `verify-input`은 고정 contract/runtime/입력 900행과 train 602·validation 167 join만 다시 확인했으며 diagnostic numerical path를 호출하지 않았다. Runner commit 전에는 production `run`을 금지하고, commit 뒤에도 별도 diagnostic namespace에서 정확히 한 번만 실행한다. 기존 linear-probe v1 marker와 실패 evidence는 수정·삭제·이동하지 않는다.
 
 ## 연구 질문
 
@@ -50,7 +52,8 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 │   ├── prepare_probe_training.py # no-fit linear-probe 학습·선택 계약 authoring·검증
 │   ├── train_probe.py            # 고정 계약 실행·resume·structural/no-fit replay CLI
 │   ├── record_probe_training_failure.py # 보존된 v1 실패 marker의 raw-free evidence
-│   └── prepare_probe_warning_diagnostic.py # failure-informed diagnostic 계약 authoring·검증
+│   ├── prepare_probe_warning_diagnostic.py # failure-informed diagnostic 계약 authoring·검증
+│   └── run_probe_warning_diagnostic.py # 별도 one-shot first-warning 진단·검증
 ├── src/
 │   └── agent_tool_reliability/
 │       ├── agent/               # routing, tool execution, workflow
@@ -128,6 +131,9 @@ uv run --locked --offline python scripts/prepare_probe_training.py verify-contra
 uv run --locked --offline python scripts/prepare_probe_warning_diagnostic.py verify-contract --offline
 PYTHONHASHSEED=17 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
   uv run --project environments/probe --locked --offline --no-build --python 3.11.15 \
+  python scripts/run_probe_warning_diagnostic.py verify-input --offline
+PYTHONHASHSEED=17 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
+  uv run --project environments/probe --locked --offline --no-build --python 3.11.15 \
   python -m unittest discover -s tests/probe -v
 PYTHONHASHSEED=17 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
   uv run --project environments/probe --locked --offline --no-build --python 3.11.15 \
@@ -203,6 +209,7 @@ PYTHONHASHSEED=17 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VEC
 | 실패 후 conditioning 진단 | 별도 사전등록 없이 train hidden의 pure NumPy 요약을 1회 계산함(모델/scaler API fit·prediction·metric 없음): raw -311~1,452, zero-variance 2,048 features, standardized max-abs 10.237; warning 원인을 증명하지 않으며 향후 protocol은 이 관찰을 이미 봤다고 명시해야 함 |
 | Pre-contract synthetic warning | NumPy 2.2.6 `identity(15) @ identity(15)` 1회에서 divide-by-zero/overflow/invalid `RuntimeWarning`; 결과는 exact identity, max error 0.0 |
 | Warning diagnostic contract | 별도 namespace, 14개 fixed operation, first-warning-stop/no-retry, contract SHA `021dba2c…`; numerical diagnostic attempt 0회 |
+| Warning diagnostic runner | 고정 입력·runtime·v1 실패 상태를 재검증하고 첫 warning의 bounded metadata만 report/evidence로 남기는 one-shot transaction; production `verify-input`만 실행, numerical attempt 0회 |
 | Tests | Root unit 176개 + integration 43개(격리 probe 환경에서만 실행되는 1개는 root 환경에서 의도적으로 skip), probe 전용 29개 + CLI integration 8개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
@@ -223,4 +230,4 @@ Dataset card는 `license: mit`를 선언하지만 고정 tree에는 standalone `
 
 ## 결과에 관한 주의
 
-900개 local behavioral label과 hidden-state feature, computed readiness, 사전등록한 학습 계약, 그리고 synthetic으로 검증한 실행기는 연결성과 입력·선택 규칙의 무결성을 확인한 결과일 뿐 논문의 accuracy, probe 성능, tool-call 감소율, latency 또는 비용을 재현한 결과가 아니다. 특히 `label 1`은 이 protocol에서 direct answer가 틀렸다는 뜻이지, tool을 실행하면 반드시 맞는다는 뜻이 아니다. `probe_training_allowed=true`도 hidden state에서 label을 실제로 분리할 수 있다는 뜻이 아니다. 최초 production attempt는 metric 전에 실패했으므로 model-selection validation 수치도 아직 없다. 현 v1 실패를 지우거나 재실행하지 않고, warning 원문을 보존하는 별도 diagnostic protocol을 성능을 보기 전에 먼저 고정해야 한다.
+900개 local behavioral label과 hidden-state feature, computed readiness, 사전등록한 학습 계약, 그리고 synthetic으로 검증한 실행기는 연결성과 입력·선택 규칙의 무결성을 확인한 결과일 뿐 논문의 accuracy, probe 성능, tool-call 감소율, latency 또는 비용을 재현한 결과가 아니다. 특히 `label 1`은 이 protocol에서 direct answer가 틀렸다는 뜻이지, tool을 실행하면 반드시 맞는다는 뜻이 아니다. `probe_training_allowed=true`도 hidden state에서 label을 실제로 분리할 수 있다는 뜻이 아니다. 최초 production attempt는 metric 전에 실패했으므로 model-selection validation 수치도 아직 없다. 현 v1 실패를 지우거나 재실행하지 않고, warning 원문을 보존하는 별도 diagnostic contract와 실행기를 먼저 동결한 뒤 그 namespace의 numerical path만 정확히 한 번 실행한다.
