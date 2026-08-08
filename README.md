@@ -4,9 +4,11 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-H-A 완료 — 누수 없는 첫 linear-probe 학습·선택 계약 사전등록**
+**Phase 1-H-B 완료 — 사전등록 계약의 실행기·체크포인트·no-fit replay 검증**
 
-900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC, log loss, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다. Label 분포와 materialization 구조는 이미 알고 있었지만 probe fit·prediction·train/validation metric은 아직 한 번도 계산하지 않은 **performance-blind preregistration**이다.
+900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC, log loss, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
+
+이번 단계에서는 그 계약을 바꾸지 않고 실행할 core·CLI·체크포인트 검증기를 먼저 만들었다. 첫 scaler fit 전에 durable attempt marker를 기록하고, 중간 실패 흔적이 있으면 자동 삭제·재학습하지 않는다. 여섯 후보의 scaler·계수를 metadata 없는 Safetensors에 함께 저장하며, structural verify와 저장 parameter로 metric·선택을 다시 계산하는 **no-fit strict replay**를 분리했다. 실제 고정 입력은 `verify-input`으로만 재검증했으며 production fit·prediction·metric은 여전히 0회다. 즉 지금까지는 **performance-blind preregistration과 실행기 검증**이고, 다음 단계가 규칙을 바꾸지 않는 최초의 실제 baseline 실행이다.
 
 ## 연구 질문
 
@@ -41,7 +43,8 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 │   ├── prepare_probe_split.py    # label-blind probe 역할 사전 고정·검증 CLI
 │   ├── prepare_probe_materialization.py # 900행 materialization 계약 authoring·검증
 │   ├── materialize_probe_dataset.py # preflight, 45-shard 실행, compaction, readiness
-│   └── prepare_probe_training.py # no-fit linear-probe 학습·선택 계약 authoring·검증
+│   ├── prepare_probe_training.py # no-fit linear-probe 학습·선택 계약 authoring·검증
+│   └── train_probe.py            # 고정 계약 실행·resume·structural/no-fit replay CLI
 ├── src/
 │   └── agent_tool_reliability/
 │       ├── agent/               # routing, tool execution, workflow
@@ -52,7 +55,8 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 │           └── runtime.py       # MPS/CPU와 dtype 선택 정책
 └── tests/
     ├── unit/                    # 작은 단위의 독립 테스트
-    └── integration/             # 여러 컴포넌트를 연결한 테스트
+    ├── integration/             # 여러 컴포넌트를 연결한 테스트
+    └── probe/                   # 격리된 sklearn 환경의 synthetic probe 테스트
 ```
 
 계획서의 `src/models`, `src/agent` 같은 최상위 모듈 대신 `src/agent_tool_reliability/`라는 하나의 package namespace 아래에 배치했다. 설치했을 때 다른 프로젝트의 `models`, `utils` 패키지와 이름이 충돌할 가능성을 줄이기 위한 구조다.
@@ -115,6 +119,12 @@ HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/materialize_probe_data
 HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/materialize_probe_dataset.py readiness --offline
 HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/materialize_probe_dataset.py verify --offline
 uv run --locked --offline python scripts/prepare_probe_training.py verify-contract --offline
+PYTHONHASHSEED=17 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
+  uv run --project environments/probe --locked --offline --no-build --python 3.11.15 \
+  python -m unittest discover -s tests/probe -v
+PYTHONHASHSEED=17 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
+  uv run --project environments/probe --locked --offline --no-build --python 3.11.15 \
+  python scripts/train_probe.py verify-input --offline
 ```
 
 2026-08-07~08에 관찰한 결과:
@@ -175,7 +185,11 @@ uv run --locked --offline python scripts/prepare_probe_training.py verify-contra
 | Probe candidate contract | sklearn 1.9.0 L2/lbfgs, `C={1,0.1,0.01,0.001,0.0001,0.00001}`, `tol=1e-6`, `max_iter=5000`; warning·미수렴 시 전체 실패 |
 | Probe selection contract | Validation logit AUROC q12 최대 → log loss q12 최소 → 더 작은 C; threshold `p1>=0.5` |
 | Probe contract evidence | Contract `406bdf05…`; fit·prediction·metric·refit·official test 접근 0회 |
-| Tests | Unit 150개 + integration 35개 통과 |
+| Probe runner preflight | 고정 contract·5개 input bytes·구현·lock·runtime 재검증; 900/train602/validation167, fit·prediction·metric 0회 |
+| Probe persistence boundary | 첫 fit 전 durable marker, 8-tensor metadata-free checkpoint, directory 단위 atomic publish, 실패 후 auto-retry 금지 |
+| Probe replay boundary | structural verify와 saved scaler·6 candidate parameter 기반 no-fit metric/selection replay 분리 |
+| Probe synthetic tests | 격리 환경 core/artifact 29개 + CLI integration 8개 통과; production bundle/evidence는 아직 없음 |
+| Tests | Root unit 150개 + integration 43개(격리 probe 환경에서만 실행되는 1개는 root 환경에서 의도적으로 skip), probe 전용 29개 + CLI integration 8개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 
@@ -195,4 +209,4 @@ Dataset card는 `license: mit`를 선언하지만 고정 tree에는 standalone `
 
 ## 결과에 관한 주의
 
-900개 local behavioral label과 hidden-state feature, computed readiness, 그리고 사전등록한 학습 계약은 연결성과 입력·선택 규칙의 무결성을 확인한 결과일 뿐 논문의 accuracy, probe 성능, tool-call 감소율, latency 또는 비용을 재현한 결과가 아니다. 특히 `label 1`은 이 protocol에서 direct answer가 틀렸다는 뜻이지, tool을 실행하면 반드시 맞는다는 뜻이 아니다. `probe_training_allowed=true`도 hidden state에서 label을 실제로 분리할 수 있다는 뜻이 아니다. 다음 단계에서 이 고정 계약을 구현·synthetic 검증한 뒤, 규칙을 바꾸지 않고 최초 baseline을 실행해야만 model-selection validation 수치를 기록할 수 있다. 그 validation 수치도 final unbiased test 성능은 아니다.
+900개 local behavioral label과 hidden-state feature, computed readiness, 사전등록한 학습 계약, 그리고 synthetic으로 검증한 실행기는 연결성과 입력·선택 규칙의 무결성을 확인한 결과일 뿐 논문의 accuracy, probe 성능, tool-call 감소율, latency 또는 비용을 재현한 결과가 아니다. 특히 `label 1`은 이 protocol에서 direct answer가 틀렸다는 뜻이지, tool을 실행하면 반드시 맞는다는 뜻이 아니다. `probe_training_allowed=true`도 hidden state에서 label을 실제로 분리할 수 있다는 뜻이 아니다. 다음 단계에서 규칙을 바꾸지 않고 최초 baseline을 실행해야만 model-selection validation 수치를 기록할 수 있다. 그 validation 수치도 final unbiased test 성능은 아니다.

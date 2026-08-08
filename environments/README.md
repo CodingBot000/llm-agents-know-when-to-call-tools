@@ -33,5 +33,5 @@ Cold machine에서는 필요한 wheel을 먼저 검증된 network 단계에서 c
 않고 실패한다.
 
 Probe code는 repository root에서 실행하며 `src/`를 명시적으로 import path에 추가한다.
-학습 result evidence는 이 환경의 project·lock hash와 실제로 import한 project source
-hash를 별도로 고정해야 한다.
+Probe 실행기는 result evidence에 이 환경의 project·lock·Python pin, 실제 import한
+project source, 그리고 고정 Phase 1-G input 5개 파일의 hash를 함께 기록한다.

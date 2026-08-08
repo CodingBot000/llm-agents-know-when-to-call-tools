@@ -15,3 +15,4 @@
 - `prepare_probe_materialization.py`: 고정 900행·45 shard에 적용할 15-environment label/feature protocol을 tokenizer로 authoring·검증한다. Prompt/token array/answer와 행별 metadata를 저장하지 않고 aggregate count/hash만 고정하며, model generation과 hidden extraction은 수행하지 않는다.
 - `materialize_probe_dataset.py`: 고정 contract로 preflight, 45개 label/feature shard, compaction, readiness를 실행·재개·검증한다. Detailed artifact는 local/ignored이고 raw-free digest evidence만 추적한다.
 - `prepare_probe_training.py`: 완료된 readiness와 두 개의 분리된 dependency lock을 검증하고, 실제 fit이나 metric 계산 없이 첫 linear-probe의 전처리·candidate·selection·중단 규칙을 사전등록한다. 모든 command는 `--offline`을 강제한다.
+- `train_probe.py`: 격리된 probe 환경에서 고정 입력·계약·runtime을 다시 검증하고, 확인된 한 번의 train transaction 또는 no-fit verify/replay만 수행한다. 첫 fit 전 durable marker, 실패 후 no-auto-retry, JSON+Safetensors bundle의 directory 단위 atomic publish와 raw-free tracked evidence를 강제한다. Root Phase 1-G strict verify는 별도 선행 명령이며 이 CLI가 subprocess로 대신 실행하지 않는다.
