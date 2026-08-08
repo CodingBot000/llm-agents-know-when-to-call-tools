@@ -1,0 +1,229 @@
+{
+  "anchors": {
+    "compact_feature_report_sha256": "e15a7cc504fecf185113618cf89fffb30c6c5045f26fce792f3011e244d852c2",
+    "compact_feature_tensors_sha256": "e8ee4719d460d4b8f6c62dc71dbc3cb5eff76f04998892148ef24b33c2d19407",
+    "compact_labels_sha256": "9de9471ff5915e3f34418bfec1c11d75cf5f0a87b8817cf0aa8dc404a80e91a1",
+    "contract_sha256": "dd45f8488c71b9d323717ae6162f5a5c1e7e7b50af41538720b5d51c4025ed20",
+    "files": {
+      "scripts/train_probe_v2.py": "eb4235077fcfd18308452df81e1c0be4a1b5897743d69ce84d557cc7c7106f99",
+      "src/agent_tool_reliability/models/probe_training_artifacts_v2.py": "e6d0ffea90c09db7a329588e34f7ba0f66a988c6b3c54fbe499e98e77b689565",
+      "src/agent_tool_reliability/models/probe_training_v2.py": "55380a44d310578fc8230d454657e15a79110bdb7f3c17cb14c93219c24e4325"
+    },
+    "files_sha256": "f5576b8dff83b536e8035ad17e8af5f572910f5f171d9a2618d9a099df448144",
+    "probe_environment": {
+      "blas_lapack": "Apple Accelerate",
+      "environment_variables": {
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONHASHSEED": "17",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "machine_model": "Apple M4 Max",
+      "network_access_allowed": false,
+      "offline": true,
+      "packages": {
+        "joblib": "1.5.3",
+        "narwhals": "2.24.0",
+        "numpy": "2.3.1",
+        "safetensors": "0.5.3",
+        "scikit-learn": "1.9.0",
+        "scipy": "1.17.1",
+        "threadpoolctl": "3.6.0"
+      },
+      "platform_machine": "arm64",
+      "python": "3.11.15",
+      "sys_platform": "darwin",
+      "threadpools": [
+        {
+          "architecture": null,
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libomp",
+          "user_api": "openmp",
+          "version": null
+        }
+      ],
+      "uv": "0.11.19"
+    },
+    "probe_project_sha256": "0245afb766398c6adf2d084e6f53daef2a51df28d587e29ff4a276d48e9ae15c",
+    "probe_python_version_sha256": "db82937e1f1830581a9553c7814f5c5fcacb6dfdef8310b43e9a812c887acaf5",
+    "probe_uv_lock_sha256": "03de3dced4afb3bc5fd618310e55fb603c769040540c0db5909d9fb8dea7beaa",
+    "readiness_evidence_sha256": "6087f83038a0dfeccd05f21d6c94bb76dc0ff65327ce2b8ca045311b35c74e47",
+    "readiness_report_sha256": "423c73c8f7af509617ff4fd375edf8d5a6debf75d1eef2653a85453743930798",
+    "root_uv_lock_sha256": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18",
+    "warning_diagnostic_evidence_sha256": "9c64f01ea15902fe3c8250b4ce7e412873a36109ead7e81fcf0a7d5451b68bae",
+    "warning_diagnostic_report_sha256": "1265faf0356e21b14c67b90388776154854c50ee437ab576e53c9b9e88dd59c3"
+  },
+  "artifact_namespace": "project_independent_validation_v2",
+  "attempt_marker": {
+    "file_sha256": "0e4877de8efb861ca7320d641b65151bdd1450c4b06c26d0d3a0a6b5523a4851",
+    "relative_path": "experiments/local/phase1h/qwen3_1_7b/.linear_probe_v2.candidate/attempt.v2.json",
+    "semantic_sha256": "e6277793e76ae1661acd207ebd3da77a82b99a1949ff61fa5cea23ae06063577",
+    "status": "fit_boundary_armed"
+  },
+  "boundaries": {
+    "final_refit_performed": false,
+    "official_test_rows_accessed": false,
+    "per_row_values_persisted": false,
+    "strict_replay_verified": true
+  },
+  "candidate_metrics_q12": [
+    {
+      "c": 1.0,
+      "candidate_index": 0,
+      "validation_auroc_q12": "0.700670358496",
+      "validation_log_loss_q12": "4.785274667209"
+    },
+    {
+      "c": 0.1,
+      "candidate_index": 1,
+      "validation_auroc_q12": "0.711891576800",
+      "validation_log_loss_q12": "3.182848251364"
+    },
+    {
+      "c": 0.01,
+      "candidate_index": 2,
+      "validation_auroc_q12": "0.738268726319",
+      "validation_log_loss_q12": "1.598270341593"
+    },
+    {
+      "c": 0.001,
+      "candidate_index": 3,
+      "validation_auroc_q12": "0.782716409210",
+      "validation_log_loss_q12": "0.681048517075"
+    },
+    {
+      "c": 0.0001,
+      "candidate_index": 4,
+      "validation_auroc_q12": "0.931069658992",
+      "validation_log_loss_q12": "0.415378056377"
+    },
+    {
+      "c": 1e-05,
+      "candidate_index": 5,
+      "validation_auroc_q12": "0.929029437482",
+      "validation_log_loss_q12": "0.520780089341"
+    }
+  ],
+  "contract": {
+    "file_sha256": "dd45f8488c71b9d323717ae6162f5a5c1e7e7b50af41538720b5d51c4025ed20",
+    "relative_path": "configs/probes/qwen3_1_7b_single_hop900_linear_probe.v2.json"
+  },
+  "dataset": {
+    "excluded_development_smoke_count": 12,
+    "semantic_sha256": "8f10a542c10e7a009daa597062f16a13aee119ae115426fb683b08be6aedd6db",
+    "source_row_count": 900,
+    "train": {
+      "assigned_count": 708,
+      "binary_valid_count": 602,
+      "feature_payload_sha256": "8819e1a3aea1565cb37861b1752f952e3080a06ff18cff7d47ebe2de20b53947",
+      "id_array_sha256": "fd2572d0903c2f9128f5320f9eee6c8a0c15d09f0a89a544586a0a1437894b01",
+      "id_label_pairs_sha256": "593ef9b25344da7dd5b3004de7738d78821408f9a097e500469f7e739fab0cff",
+      "label_payload_sha256": "8bd3aa289eab54e6a7807bc7c4d0cfe7bda361ae4e6b480f7f91aa5c26ece59a"
+    },
+    "unresolved_null_count": 121,
+    "validation": {
+      "assigned_count": 180,
+      "binary_valid_count": 167,
+      "feature_payload_sha256": "c5152fbc88d877ec299ba1c1d90c89a7fe892b709b2c6a8d341179382a6fb5b3",
+      "id_array_sha256": "beeee9b69800e05975a73562a1deac375249f4ac52115934d98497e47f818fcb",
+      "id_label_pairs_sha256": "3dca0aa201fc9abb19420f2d277ea3574b4de02e16d128e30f4ab1b3adba29c8",
+      "label_payload_sha256": "992935055f634470c03dc1e7f034ba14f4295ebbc75d5d4c84b88b116e686809"
+    }
+  },
+  "evidence_version": 2,
+  "git_provenance": {
+    "contract_and_environment_bytes_match_preregistration_tree": true,
+    "execution_commit": "f50004b83063063704357818c436d3cb65b019c1",
+    "execution_tree": "87bdf11d71603cd7b20225a08f3ff6ffbcbee347",
+    "planned_runner_paths_absent_in_preregistration_tree": true,
+    "preregistration_commit": "9368d85214ddad88120e3bbd9e8cf3abcbe10676",
+    "preregistration_files": {
+      "configs/probes/qwen3_1_7b_single_hop900_linear_probe.v2.json": "dd45f8488c71b9d323717ae6162f5a5c1e7e7b50af41538720b5d51c4025ed20",
+      "environments/probe_v2/.python-version": "db82937e1f1830581a9553c7814f5c5fcacb6dfdef8310b43e9a812c887acaf5",
+      "environments/probe_v2/pyproject.toml": "0245afb766398c6adf2d084e6f53daef2a51df28d587e29ff4a276d48e9ae15c",
+      "environments/probe_v2/uv.lock": "03de3dced4afb3bc5fd618310e55fb603c769040540c0db5909d9fb8dea7beaa",
+      "scripts/prepare_probe_training_v2.py": "ac21e1bf6b377e58e7c24eefa9e1d778ea7ce57cb7e8289c5bf8977ed2fef25c",
+      "src/agent_tool_reliability/evaluation/probe_training_contract_v2.py": "afc4bb09ac44413d36ee28893f60566ca018b436ff82a231c26080551e74d757"
+    },
+    "preregistration_files_sha256": "dc2d04d62dd0e02b93a354124afb8ce48f75c2ac7912549525d89444273dbe5c",
+    "preregistration_is_ancestor_of_execution": true,
+    "preregistration_tree": "cc46ff3c51545da2d932209b1c66c677f0169ed3",
+    "tracked_worktree_clean": true
+  },
+  "local_bundle": {
+    "checkpoint": {
+      "file_sha256": "9b596fbdaff432b2af0eb8003c475f59956765fb3b659961a41dc6171bf50d9b",
+      "relative_path": "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2/checkpoint.v2.safetensors",
+      "semantic_sha256": "20188750ec435214ad26949bcdd020a8a7187271a4672d76dffd7e62c88c00a5",
+      "size_bytes": 4276968
+    },
+    "report": {
+      "file_sha256": "a15109cb52abdaae5ea35fb1ec9951055284c5f30e46bf35d113dd5d60f764f2",
+      "relative_path": "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2/report.v2.json",
+      "semantic_sha256": "84c5f85179cb3ce23802b9eed43934d3c1594e6a60aa47a2f9d33467451c6771",
+      "size_bytes": 164151
+    }
+  },
+  "preflight": {
+    "evidence": {
+      "file_sha256": "4df8989f57b15b7239c915706cd1b2b22b756ab23a62730efa9d0309af18febe",
+      "relative_path": "experiments/manifests/phase1h_qwen3_1_7b_linear_probe_preflight.v2.json",
+      "semantic_sha256": "a459dc6b66e17edc5656758b02638619fff257ad967a593e8decec5c626e9eb8",
+      "size_bytes": 6951
+    },
+    "outcome": "preflight-passed",
+    "report": {
+      "file_sha256": "c7c1c2595ed8ed6a0619f64e801e8a83ac988809d2b5c2c3b122b3a98871fc38",
+      "relative_path": "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2_preflight/preflight.v2.json",
+      "semantic_sha256": "f1a9de42e0dfd8f64506a2b30fbfff12fe980cc91d2eb7d8a7645c0515cbbdc7",
+      "size_bytes": 6616
+    }
+  },
+  "runtime_identity": {
+    "blas_lapack": "Apple Accelerate",
+    "environment_variables": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONHASHSEED": "17",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "machine_model": "Apple M4 Max",
+    "network_access_allowed": false,
+    "offline": true,
+    "packages": {
+      "joblib": "1.5.3",
+      "narwhals": "2.24.0",
+      "numpy": "2.3.1",
+      "safetensors": "0.5.3",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.17.1",
+      "threadpoolctl": "3.6.0"
+    },
+    "platform_machine": "arm64",
+    "python": "3.11.15",
+    "sys_platform": "darwin",
+    "threadpools": [
+      {
+        "architecture": null,
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libomp",
+        "user_api": "openmp",
+        "version": null
+      }
+    ],
+    "uv": "0.11.19"
+  },
+  "scope": "phase1h-qwen3-linear-probe-evidence-v2",
+  "selection": {
+    "selected_c": 0.0001,
+    "selected_candidate_index": 4
+  },
+  "semantic_sha256": "01895289a1f1d643c28b972213e8291cd1a9d096c5064a4dadf143e9212cf504",
+  "status": "verified_complete"
+}

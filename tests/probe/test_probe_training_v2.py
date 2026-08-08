@@ -19,6 +19,26 @@ def _sha(character: str) -> str:
     return character * 64
 
 
+def _filesystem_snapshot(path: Path) -> tuple[object, ...]:
+    try:
+        stat = path.lstat()
+    except FileNotFoundError:
+        return ("absent",)
+    identity = (stat.st_ino, stat.st_mode, stat.st_size, stat.st_mtime_ns)
+    if path.is_symlink():
+        return ("symlink", identity, os.readlink(path))
+    if path.is_dir():
+        return (
+            "directory",
+            identity,
+            tuple(
+                (child.name, _filesystem_snapshot(child))
+                for child in sorted(path.iterdir(), key=lambda item: item.name)
+            ),
+        )
+    return ("file", identity, path.read_bytes())
+
+
 def _context() -> artifacts.ProbeV2ExecutionContext:
     files = {
         relative: _sha(str(index + 1))
@@ -1544,8 +1564,8 @@ class ProbeV2TrainingTransactionTests(unittest.TestCase):
 
     def test_production_publish_capability_rejects_direct_call_without_writes(self) -> None:
         paths = artifacts.ProbeTrainingArtifactPaths.production()
-        for leaf in (paths.candidate_bundle, paths.final_bundle, paths.tracked_evidence):
-            self.assertFalse(leaf.exists() or leaf.is_symlink())
+        leaves = (paths.candidate_bundle, paths.final_bundle, paths.tracked_evidence)
+        before = tuple(_filesystem_snapshot(leaf) for leaf in leaves)
         with self.assertRaisesRegex(
             artifacts.ProbeTrainingArtifactError, "publish authorization"
         ):
@@ -1558,8 +1578,7 @@ class ProbeV2TrainingTransactionTests(unittest.TestCase):
                 require_production=True,
                 policy=artifacts.PRODUCTION_ARTIFACT_POLICY,
             )
-        for leaf in (paths.candidate_bundle, paths.final_bundle, paths.tracked_evidence):
-            self.assertFalse(leaf.exists() or leaf.is_symlink())
+        self.assertEqual(tuple(_filesystem_snapshot(leaf) for leaf in leaves), before)
 
     def test_strict_candidate_failure_preserves_marker_before_unlink(self) -> None:
         original = artifacts.strict_replay_probe_training

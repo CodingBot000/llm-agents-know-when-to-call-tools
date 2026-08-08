@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-H-E-C 완료 — NumPy-only `linear_probe_v2` one-shot identity preflight 통과**
+**Phase 1-H-E-D 완료 — NumPy-only `linear_probe_v2` 최초 one-shot baseline 성공**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -16,15 +16,17 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 Split과 제외 규칙, `[29,2048] → [59392]` C-order FP64 representation, train-only `StandardScaler`, scikit-learn·SciPy·solver·C grid·selection tie-break, threshold `0.5`, any-warning fatal 정책은 v1과 같다. Train+validation refit, threshold sweep, official test 접근도 계속 금지한다. 즉 NumPy fix와 무관한 학습·선택 규칙을 성능에 맞춰 조정할 수 없다.
 
-계약과 실행기 commit 뒤 v2 환경에서 durable one-shot `identity(15) @ identity(15)` preflight를 정확히 한 번 실행했다. 결과는 `preflight-passed`였다. Warning은 0개였고, 결과 shape `[15,15]`, dtype `float64`, 모든 값 finite, `numpy.array_equal(result, identity)=true` 검사가 모두 통과했다. 이 결과는 NumPy 2.3.1의 고정 synthetic matmul gate가 현재 runtime에서 통과했다는 뜻일 뿐 production classifier fit이 성공하거나 성능이 좋다는 증거는 아니다.
+계약과 실행기 commit 뒤 v2 환경에서 durable one-shot `identity(15) @ identity(15)` preflight를 정확히 한 번 실행했다. 결과는 `preflight-passed`였다. Warning은 0개였고, 결과 shape `[15,15]`, dtype `float64`, 모든 값 finite, `numpy.array_equal(result, identity)=true` 검사가 모두 통과했다.
 
-그 계약만 소비하는 `train_probe_v2.py`와 별도 core/artifact transaction은 앞 단계에서 먼저 구현·commit했다. Fixed CLI는 `verify-input`, `preflight`, `verify-preflight`, `train`, `verify`, `strict-replay` 여섯 command만 제공하며 path override가 없다. Synthetic/temp fixture에서 marker-before-numerics, first-warning terminal, crash/orphan no-retry, no-clobber, evidence-only recovery, preflight-success-before-training, dataset·subgroup·count·confusion·Q12 winner 결속을 검증했다. 이번 preflight의 local report는 `c7c1c259…`, tracked evidence는 `4df8989f…`이며 strict `verify-preflight`가 통과했다. **Production data load, scaler/classifier fit, prediction, project metric, selection, refit, official test 접근은 계속 0회다.** 이 preflight evidence를 Git에 commit해 다시 clean 상태가 된 뒤에만 별도 one-shot production training marker를 만들 수 있다.
+Preflight evidence를 별도 commit한 깨끗한 상태에서 사전등록된 production `train`을 정확히 한 번 실행했다. Train 602행에만 scaler를 fit했고 고정 C 여섯 개가 warning 없이 모두 수렴했다. 사전등록한 q12 total order는 candidate 4, `C=0.0001`을 선택했다. Model-selection validation 167행에서 AUROC `0.931069658992`, log loss `0.415378056377`, threshold 0.5 accuracy `0.8562874251`, balanced accuracy `0.8585689303`, confusion `(TN,FP,FN,TP)=(64,9,15,79)`였다. Majority-class accuracy `0.5628742515`보다 높지만, 이 validation은 C 선택에 사용됐으므로 unbiased final evaluation이 아니다.
+
+Local metadata-free Safetensors에는 scaler와 여섯 candidate의 exact 8 tensors만 저장했고, tracked raw-free evidence는 SHA `0a39dab6…`이다. Structural `verify`와 저장 parameter만 사용하는 no-fit `strict-replay`가 모두 통과했으며 selected C와 metric을 재현했다. 전체 one-shot CLI process는 real 63.01초, maximum RSS `1,512,325,120` bytes였다. Train+validation refit, threshold sweep, per-row prediction 저장, official test 접근은 모두 하지 않았다. 기존 v1 marker·failure evidence와 H-D diagnostic도 그대로 보존했다.
 
 ## 연구 질문
 
 > LLM이 답변을 생성하기 직전의 hidden state에는 외부 도구의 필요성을 구분할 수 있는 신호가 존재하는가?
 
-원 논문은 이 신호가 linear probe로 해독된다고 보고하지만, 우리 프로젝트에서는 아직 확인하지 않았다. 이번 local label은 객관적인 tool 필요성 ground truth가 아니라, **고정한 모델·prompt·backend·dtype·generation·parser 조건에서 tool 없이 직접 정답을 냈는가**라는 행동 관찰값이다. Hidden state를 성공적으로 저장했거나 학습 계약을 작성했다는 사실만으로 label 분리 신호가 존재한다고 말할 수 없다. Null을 임의로 0/1로 바꾸지 않고, 12개 smoke도 학습·선택·metric에서 제외한다.
+이번 최초 baseline은 사전등록한 model-selection validation에서 AUROC `0.931069658992`를 보여, 이 고정 조건의 hidden representation에 local binary label을 선형적으로 구분하는 신호가 있다는 근거를 제공한다. 다만 이번 local label은 객관적인 tool 필요성 ground truth가 아니라, **고정한 모델·prompt·backend·dtype·generation·parser 조건에서 tool 없이 직접 정답을 냈는가**라는 행동 관찰값이다. Validation은 candidate 선택에 이미 사용됐고 official test는 열지 않았으므로, 논문 성능 재현이나 편향 없는 일반화 성능으로 해석하지 않는다. Null을 임의로 0/1로 바꾸지 않았고 12개 smoke도 학습·선택·metric에서 제외했다.
 
 ## 저장소 구조
 
@@ -167,6 +169,12 @@ PYTHONHASHSEED=17 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VEC
 PYTHONHASHSEED=17 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
   uv run --project environments/probe_v2 --locked --offline --no-build --python 3.11.15 \
   python scripts/train_probe_v2.py verify-preflight --offline
+PYTHONHASHSEED=17 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
+  uv run --project environments/probe_v2 --locked --offline --no-build --python 3.11.15 \
+  python scripts/train_probe_v2.py verify --offline
+PYTHONHASHSEED=17 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
+  uv run --project environments/probe_v2 --locked --offline --no-build --python 3.11.15 \
+  python scripts/train_probe_v2.py strict-replay --offline
 ```
 
 2026-08-07~08에 관찰한 결과:
@@ -245,6 +253,10 @@ PYTHONHASHSEED=17 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VEC
 | Probe v2 one-shot preflight | NumPy 2.3.1 `identity(15) @ identity(15)` 정확히 1회; warning 0, shape `[15,15]`, FP64, finite, exact identity 모두 통과; outcome `preflight-passed` |
 | Probe v2 preflight evidence | Local report 6,616 bytes, SHA `c7c1c259…`, semantic `f1a9de42…`; tracked evidence 6,951 bytes, SHA `4df8989f…`, semantic `a459dc6b…`; strict verify 통과 |
 | Probe v2 preflight boundary | 전체 process real 7.72초, maximum RSS `133,414,912` bytes; production data·fit·prediction·metric·selection·refit·official test 0회 |
+| Probe v2 one-shot production | 정확히 1회; train-only scaler + fixed C 6개 모두 warning 없이 수렴, selected candidate 4 / `C=0.0001`; refit·threshold sweep·official test 없음 |
+| Probe v2 selected validation | Binary-valid 167행; AUROC q12 `0.931069658992`, log loss q12 `0.415378056377`, accuracy `0.8562874251`, balanced accuracy `0.8585689303`, confusion `64/9/15/79` |
+| Probe v2 training evidence | Checkpoint 4,276,968 bytes SHA `9b596fbd…`; report 164,151 bytes SHA `a15109cb…`; tracked evidence 9,682 bytes SHA `0a39dab6…`; structural verify와 no-fit strict replay 통과 |
+| Probe v2 production runtime | 전체 process real 63.01초, maximum RSS `1,512,325,120` bytes; strict replay real 6.18초, fit 0회 |
 | Tests | Root unit 196개 + integration 57개(격리 probe 환경에서만 실행되는 1개는 root 환경에서 의도적으로 skip), 기존 isolated-probe regression 46개와 v2 synthetic regression 52개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
@@ -265,4 +277,4 @@ Dataset card는 `license: mit`를 선언하지만 고정 tree에는 standalone `
 
 ## 결과에 관한 주의
 
-900개 local behavioral label과 hidden-state feature, computed readiness, 사전등록한 학습 계약, 그리고 synthetic으로 검증한 실행기는 연결성과 입력·선택 규칙의 무결성을 확인한 결과일 뿐 논문의 accuracy, probe 성능, tool-call 감소율, latency 또는 비용을 재현한 결과가 아니다. 특히 `label 1`은 이 protocol에서 direct answer가 틀렸다는 뜻이지, tool을 실행하면 반드시 맞는다는 뜻이 아니다. `probe_training_allowed=true`도 hidden state에서 label을 실제로 분리할 수 있다는 뜻이 아니다. 최초 production attempt는 metric 전에 실패했으므로 model-selection validation 수치도 아직 없다. 별도 diagnostic 1회로 warning의 proximate operation·message·source는 확인했지만 저수준 root cause는 확정하지 않았다. 동일 v1 또는 동일 diagnostic을 재실행하지 않는다. `linear_probe_v2` one-shot identity preflight는 통과했지만 이는 작은 synthetic NumPy gate 결과일 뿐이며, production fit과 validation 성능은 아직 전혀 관찰하지 않았다.
+900개 local behavioral label과 hidden-state feature, computed readiness, 사전등록한 학습 계약과 최초 `linear_probe_v2` baseline은 이 독립 protocol의 model-selection validation에서 hidden representation의 선형 분리 신호를 확인한 결과다. 그러나 논문의 official accuracy, tool-call 감소율, latency 또는 비용을 재현한 결과는 아니다. 특히 `label 1`은 이 protocol에서 direct answer가 틀렸다는 뜻이지, tool을 실행하면 반드시 맞는다는 뜻이 아니다. Selected validation AUROC `0.931069658992`도 같은 validation으로 C를 골랐기 때문에 편향 없는 최종 성능이 아니다. `knowledge_boundaries` validation subgroup은 한 class뿐이라 AUROC가 정의되지 않고, hard subgroup AUROC는 `0.5`였다. Aggregate가 좋은 값을 보였다는 이유로 subgroup 차이를 숨기거나 threshold·C를 사후 조정하지 않는다. 별도 diagnostic 1회로 warning의 proximate operation·message·source는 확인했지만 저수준 root cause는 확정하지 않았고, 동일 v1 또는 diagnostic을 재실행하지 않는다. 다음 성능 단계 전에는 official test 접근·null 처리·checkpoint 사용·단 한 번의 평가 절차를 별도 사전등록해야 한다.
