@@ -44,3 +44,23 @@ identity를 반환해야만 v2 training을 한 번 시작할 수 있다. 기존 
 
 이번 config authoring·verify 단계에서는 실제 v2 numerical preflight, production fit,
 prediction, project metric, selection, refit, official test 접근을 실행하지 않는다.
+
+`qwen3_1_7b_single_hop_official_test_evaluation.v1.json`은 위 v2 baseline 결과를 본 뒤,
+official test row와 metric을 보기 전에 첫 local final-evaluation 규칙을 고정한다. 이 계약은
+validation 결과를 이미 본 **validation-informed, official-test-performance-blind** 사전등록이다.
+
+- Selected train-only candidate 4, `C=0.0001`, train 602행 scaler를 그대로 사용
+- Train+validation refit, scaler refit, calibration, threshold search 금지
+- Positive class 1, threshold `p1>=0.5`; equality는 class 1
+- Primary metric은 binary-valid 전체 test logit AUROC
+- Log loss, threshold 지표, prevalence, majority baseline, coverage와 null count를 함께 보고
+- Category, environment, difficulty subgroup은 descriptive-only
+- One-class AUROC와 zero denominator는 `null`과 고정 reason으로 보존
+- Test null을 0/1로 대체·backfill·재배정하지 않음
+- 한 번의 versioned source-materialization campaign과 한 번의 terminal metric attempt
+- Raw row·per-row label/feature/prediction은 local-only, tracked evidence는 aggregate raw-free
+
+Dataset card가 보고한 test 2,250행은 아직 local row bytes로 확인하지 않았다. Contract author와
+verify는 standard library만 사용하며 test download/read, fit, prediction, metric, network를
+실행하지 않는다. 실제 row access 전에 이 contract가 먼저 commit되고, 별도 fixed-path runner가
+후속 clean descendant commit에서 synthetic-only 검증을 통과해야 한다.
