@@ -1,0 +1,155 @@
+{
+  "artifact_namespace": "project_independent_validation_v1",
+  "attempt_anchors": {
+    "compact_feature_report_sha256": "e15a7cc504fecf185113618cf89fffb30c6c5045f26fce792f3011e244d852c2",
+    "compact_feature_tensors_sha256": "e8ee4719d460d4b8f6c62dc71dbc3cb5eff76f04998892148ef24b33c2d19407",
+    "compact_labels_sha256": "9de9471ff5915e3f34418bfec1c11d75cf5f0a87b8817cf0aa8dc404a80e91a1",
+    "contract_sha256": "406bdf056ad7f369116782d765146621c7f25d02fc32920feb435e00ff76d644",
+    "files": {
+      "scripts/train_probe.py": "474f3eb525856cc69f253e16fe6d23cdf54552c23cacefc9ca1f106c2daf18b4",
+      "src/agent_tool_reliability/models/probe_training.py": "ad9992b47dc7d7360f4699c8efee1fe4af9ad2fe8da8a9fb5a76a080a327d9cb",
+      "src/agent_tool_reliability/models/probe_training_artifacts.py": "fc5900d0a77a548925b24dd52ec87d7617113ca708864a9c063d1152ef7499ff"
+    },
+    "files_sha256": "c532b901691d6322eb87418892a5df91d6e2a0115356f834c5a9c557937af113",
+    "probe_environment": {
+      "environment": {
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONHASHSEED": "17",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "packages": {
+        "joblib": "1.5.3",
+        "narwhals": "2.24.0",
+        "numpy": "2.2.6",
+        "safetensors": "0.5.3",
+        "scikit-learn": "1.9.0",
+        "scipy": "1.17.1",
+        "threadpoolctl": "3.6.0"
+      },
+      "platform_machine": "arm64",
+      "python": "3.11.15",
+      "sys_platform": "darwin",
+      "threadpools": [
+        {
+          "architecture": null,
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libomp",
+          "version": null
+        }
+      ]
+    },
+    "probe_project_sha256": "15a5d97522843ae2cebc8539128bce24638afc75d43077463c28c04cf6c76218",
+    "probe_python_version_sha256": "db82937e1f1830581a9553c7814f5c5fcacb6dfdef8310b43e9a812c887acaf5",
+    "probe_uv_lock_sha256": "14d6bbbc7befe4de378542eb487c078e39740ca9bc8770ee2bcdb5aed4314aee",
+    "readiness_evidence_sha256": "6087f83038a0dfeccd05f21d6c94bb76dc0ff65327ce2b8ca045311b35c74e47",
+    "readiness_report_sha256": "423c73c8f7af509617ff4fd375edf8d5a6debf75d1eef2653a85453743930798",
+    "root_uv_lock_sha256": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18"
+  },
+  "code_path_conclusions": {
+    "candidate_indices_not_attempted": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "candidate_zero_c": 1.0,
+    "candidate_zero_fit_call_entered": true,
+    "candidate_zero_fit_completion_known": false,
+    "candidate_zero_parameter_state_persisted": false,
+    "candidate_zero_score_generation_completion_known": false,
+    "official_test_rows_accessed": false,
+    "project_metric_evaluation_started": false,
+    "scaler_fit_transform_and_state_checks_completed": true,
+    "v1_retry_allowed": false,
+    "warning_cause_established": false,
+    "warning_exact_operation_known": false,
+    "winner_selected": false
+  },
+  "durable_state": {
+    "candidate_directory": {
+      "inventory": [
+        "attempt.v1.json"
+      ],
+      "mode": "0700",
+      "relative_path": "experiments/local/phase1h/qwen3_1_7b/.linear_probe_v1.candidate"
+    },
+    "marker": {
+      "file_sha256": "31c415b83363d3b2c3e8e1d2f63ec4be71dc1fc75cec80b3dbe7482a7963779a",
+      "mode": "0600",
+      "relative_path": "experiments/local/phase1h/qwen3_1_7b/.linear_probe_v1.candidate/attempt.v1.json",
+      "semantic_sha256": "ffedde22c616d00a0608545584a6b1e8c66cfca39ce973dd3d28e4e82101a424",
+      "size_bytes": 3874,
+      "status": "fit_boundary_armed"
+    },
+    "output_state": {
+      "candidate_checkpoint": "absent",
+      "candidate_report": "absent",
+      "final_bundle": "absent",
+      "final_checkpoint": "absent",
+      "final_report": "absent",
+      "tracked_success_evidence": "absent"
+    }
+  },
+  "failure_evidence_version": 1,
+  "process_observation": {
+    "attempt_number": 1,
+    "capture_kind": "operator-captured-process-observation-not-marker-derived",
+    "exit_code": 2,
+    "maximum_resident_set_size_bytes": 1364819968,
+    "normalized_error": "candidate 0 emitted fatal RuntimeWarning",
+    "original_warning_message_preserved": false,
+    "timing_seconds": {
+      "real_elapsed": 2.65,
+      "system_cpu": 0.45,
+      "user_cpu": 1.96
+    }
+  },
+  "recording_boundaries": {
+    "automatic_retry_performed": false,
+    "candidate_marker_modified": false,
+    "final_refit_performed": false,
+    "model_or_scaler_api_fit_called": false,
+    "official_test_rows_accessed": false,
+    "prediction_or_project_metric_called": false,
+    "raw_or_per_row_values_persisted": false
+  },
+  "recording_implementation": {
+    "files": {
+      "scripts/record_probe_training_failure.py": "3427d0a2ddeb0dd5aea2327579957cdc730f112bde0ada58a6d355e1a6ce6544",
+      "src/agent_tool_reliability/evaluation/probe_training_failure.py": "ba60f815144df4e4aee2bd1ca6fcccc5b1fbf709a234d3a2c8d34965018820ee"
+    },
+    "files_sha256": "6bba283e443a1e2a80e0fe24a41f1c09519087ab9f59bb0cc0fc2051325d7637"
+  },
+  "scope": "phase1h-qwen3-linear-probe-attempt1-failure-v1",
+  "semantic_sha256": "65203ae7eb8f0116b4708e63495050b1d82de9222b1a011308b6c901fc3cb2fe",
+  "status": "failed_attempt_recorded",
+  "unpreregistered_diagnostic_observation": {
+    "computation_count": 1,
+    "conditioning_summary_only": true,
+    "model_api_fit_called": false,
+    "performed_after_failed_attempt": true,
+    "prediction_called": false,
+    "preregistered": false,
+    "project_metric_called": false,
+    "scaler_api_fit_called": false,
+    "source_partition": "binary-valid-train-602",
+    "summary": {
+      "feature_value_maximum": 1452.0,
+      "feature_value_minimum": -311.0,
+      "positive_variance_maximum": 31854.694196945948,
+      "positive_variance_minimum": 4.787521862767659e-05,
+      "scale_maximum": 178.4788340306658,
+      "scale_minimum": 0.0069191920502090845,
+      "standardized_maximum_absolute_value": 10.237038148565311,
+      "standardized_row_l2_maximum": 461.34089688891845,
+      "standardized_row_l2_median": 216.84346579406315,
+      "zero_variance_feature_count": 2048
+    },
+    "warning_cause_established": false
+  }
+}

@@ -4,11 +4,13 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-H-B 완료 — 사전등록 계약의 실행기·체크포인트·no-fit replay 검증**
+**Phase 1-H-C 최초 실행 실패 기록 — v1 baseline은 fail-closed했고 재시도하지 않음**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC, log loss, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
-이번 단계에서는 그 계약을 바꾸지 않고 실행할 core·CLI·체크포인트 검증기를 먼저 만들었다. 첫 scaler fit 전에 durable attempt marker를 기록하고, 중간 실패 흔적이 있으면 자동 삭제·재학습하지 않는다. 여섯 후보의 scaler·계수를 metadata 없는 Safetensors에 함께 저장하며, structural verify와 저장 parameter로 metric·선택을 다시 계산하는 **no-fit strict replay**를 분리했다. 실제 고정 입력은 `verify-input`으로만 재검증했으며 production fit·prediction·metric은 여전히 0회다. 즉 지금까지는 **performance-blind preregistration과 실행기 검증**이고, 다음 단계가 규칙을 바꾸지 않는 최초의 실제 baseline 실행이다.
+그 계약과 실행기 commit을 동결한 뒤 production `train`을 정확히 한 번 호출했다. Train-only `StandardScaler` fit·transform과 상태 검증은 통과했지만, 첫 `C=1.0` candidate의 fit 또는 직후 prediction 구간에서 fatal `RuntimeWarning`이 발생해 전체 run이 2.65초 만에 중단됐다. Candidate 1~5, project metric 계산, winner selection, checkpoint, final bundle, tracked result evidence는 생성되지 않았다. 첫 fit 전에 기록한 durable candidate marker는 그대로 보존했고 자동·수동 재시도는 금지했다. 원 warning 본문을 v1 실행기가 보존하지 않아 exact 원인은 아직 미확정이며, 다음 단계는 결과 조정이 아니라 **별도 versioned failure-diagnostic protocol을 먼저 사전등록하는 것**이다.
+
+정적 조사에서는 현재 Mac의 M4 + Accelerate + 고정 NumPy 2.2.6 조합이 가장 유력한 가설이다. NumPy에는 정상 `matmul`에도 허위 `RuntimeWarning`을 만들 수 있는 [M4 issue](https://github.com/numpy/numpy/issues/28687)가 있었고, [2.3.1 release notes](https://numpy.org/doc/stable/release/2.3.1-notes.html)는 M4 Accelerate runtime-warning fix를 명시한다. 이번 candidate도 matrix multiply를 실행하므로 경로는 정합적이지만, 원 warning message·line이 유실되어 동일 버그였다고 확정할 수는 없다. NumPy upgrade나 warning 처리 변경 역시 새 failure-informed protocol을 먼저 고정하기 전에는 적용하지 않는다.
 
 ## 연구 질문
 
@@ -44,7 +46,8 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 │   ├── prepare_probe_materialization.py # 900행 materialization 계약 authoring·검증
 │   ├── materialize_probe_dataset.py # preflight, 45-shard 실행, compaction, readiness
 │   ├── prepare_probe_training.py # no-fit linear-probe 학습·선택 계약 authoring·검증
-│   └── train_probe.py            # 고정 계약 실행·resume·structural/no-fit replay CLI
+│   ├── train_probe.py            # 고정 계약 실행·resume·structural/no-fit replay CLI
+│   └── record_probe_training_failure.py # 보존된 v1 실패 marker의 raw-free evidence
 ├── src/
 │   └── agent_tool_reliability/
 │       ├── agent/               # routing, tool execution, workflow
@@ -188,8 +191,13 @@ PYTHONHASHSEED=17 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VEC
 | Probe runner preflight | 고정 contract·5개 input bytes·구현·lock·runtime 재검증; 900/train602/validation167, fit·prediction·metric 0회 |
 | Probe persistence boundary | 첫 fit 전 durable marker, 8-tensor metadata-free checkpoint, directory 단위 atomic publish, 실패 후 auto-retry 금지 |
 | Probe replay boundary | structural verify와 saved scaler·6 candidate parameter 기반 no-fit metric/selection replay 분리 |
-| Probe synthetic tests | 격리 환경 core/artifact 29개 + CLI integration 8개 통과; production bundle/evidence는 아직 없음 |
-| Tests | Root unit 150개 + integration 43개(격리 probe 환경에서만 실행되는 1개는 root 환경에서 의도적으로 skip), probe 전용 29개 + CLI integration 8개 통과 |
+| Probe synthetic tests | 격리 환경 core/artifact 29개 + CLI integration 8개 통과 |
+| Probe v1 최초 production attempt | 1회; scaler 단계 통과 뒤 `C=1.0` candidate 0 fit/prediction 구간의 fatal `RuntimeWarning`으로 fail-closed, real 2.65초, maximum RSS `1,364,819,968` bytes |
+| Probe v1 failure marker | `attempt.v1.json` 3,874 bytes, file SHA `31c415b8…`, semantic `ffedde22…`; `automatic_retry_after_marker=false` |
+| Probe v1 failure evidence | Raw-free tracked file 6,229 bytes, file SHA `ef92768a…`, semantic `65203ae7…`; marker/current hash·부재 산출물·retrospective process 관찰을 구분해 검증 |
+| Probe v1 미생성 산출물 | Candidate checkpoint/report, final bundle, tracked **success** evidence 모두 없음; candidate 1~5·metric·winner·official test 접근 없음 |
+| 실패 후 conditioning 진단 | 별도 사전등록 없이 train hidden의 pure NumPy 요약을 1회 계산함(모델/scaler API fit·prediction·metric 없음): raw -311~1,452, zero-variance 2,048 features, standardized max-abs 10.237; warning 원인을 증명하지 않으며 향후 protocol은 이 관찰을 이미 봤다고 명시해야 함 |
+| Tests | Root unit 159개 + integration 43개(격리 probe 환경에서만 실행되는 1개는 root 환경에서 의도적으로 skip), probe 전용 29개 + CLI integration 8개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 
@@ -209,4 +217,4 @@ Dataset card는 `license: mit`를 선언하지만 고정 tree에는 standalone `
 
 ## 결과에 관한 주의
 
-900개 local behavioral label과 hidden-state feature, computed readiness, 사전등록한 학습 계약, 그리고 synthetic으로 검증한 실행기는 연결성과 입력·선택 규칙의 무결성을 확인한 결과일 뿐 논문의 accuracy, probe 성능, tool-call 감소율, latency 또는 비용을 재현한 결과가 아니다. 특히 `label 1`은 이 protocol에서 direct answer가 틀렸다는 뜻이지, tool을 실행하면 반드시 맞는다는 뜻이 아니다. `probe_training_allowed=true`도 hidden state에서 label을 실제로 분리할 수 있다는 뜻이 아니다. 다음 단계에서 규칙을 바꾸지 않고 최초 baseline을 실행해야만 model-selection validation 수치를 기록할 수 있다. 그 validation 수치도 final unbiased test 성능은 아니다.
+900개 local behavioral label과 hidden-state feature, computed readiness, 사전등록한 학습 계약, 그리고 synthetic으로 검증한 실행기는 연결성과 입력·선택 규칙의 무결성을 확인한 결과일 뿐 논문의 accuracy, probe 성능, tool-call 감소율, latency 또는 비용을 재현한 결과가 아니다. 특히 `label 1`은 이 protocol에서 direct answer가 틀렸다는 뜻이지, tool을 실행하면 반드시 맞는다는 뜻이 아니다. `probe_training_allowed=true`도 hidden state에서 label을 실제로 분리할 수 있다는 뜻이 아니다. 최초 production attempt는 metric 전에 실패했으므로 model-selection validation 수치도 아직 없다. 현 v1 실패를 지우거나 재실행하지 않고, warning 원문을 보존하는 별도 diagnostic protocol을 성능을 보기 전에 먼저 고정해야 한다.
