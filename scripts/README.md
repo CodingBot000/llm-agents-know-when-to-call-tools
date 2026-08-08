@@ -13,3 +13,5 @@
 - `extract_qwen3_hidden_states.py`: 고정된 neutral/current input에서 base `Qwen3Model`의 마지막 input-token hidden state를 추출한다. Local tensor artifact와 report는 Git에서 제외하고 digest evidence만 추적하며 모든 command는 `--offline`을 강제한다.
 - `prepare_probe_split.py`: 고정 single-hop train 900행을 label-blind 방식으로 `train`, 환경 단위 `validation`, `development_smoke` 역할에 사전 배정한다. Tracked metadata manifest를 먼저 검증한 뒤 raw-free 상세 index를 ignored `data/processed/`에 원자 작성한다.
 - `prepare_probe_materialization.py`: 고정 900행·45 shard에 적용할 15-environment label/feature protocol을 tokenizer로 authoring·검증한다. Prompt/token array/answer와 행별 metadata를 저장하지 않고 aggregate count/hash만 고정하며, model generation과 hidden extraction은 수행하지 않는다.
+- `materialize_probe_dataset.py`: 고정 contract로 preflight, 45개 label/feature shard, compaction, readiness를 실행·재개·검증한다. Detailed artifact는 local/ignored이고 raw-free digest evidence만 추적한다.
+- `prepare_probe_training.py`: 완료된 readiness와 두 개의 분리된 dependency lock을 검증하고, 실제 fit이나 metric 계산 없이 첫 linear-probe의 전처리·candidate·selection·중단 규칙을 사전등록한다. 모든 command는 `--offline`을 강제한다.

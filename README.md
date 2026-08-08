@@ -4,15 +4,15 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-G-F 완료 — single-hop 900행 probe readiness 검증 완료**
+**Phase 1-H-A 완료 — 누수 없는 첫 linear-probe 학습·선택 계약 사전등록**
 
-고정된 When2Tool single-hop train 900행에 적용할 독립 materialization 계약과 재시작 가능한 runner를 작성했다. 역할은 `train=708`, 환경 단위 `validation=180`, 이미 관찰한 Calculator `development_smoke=12`로 유지한다. Environment×difficulty 45개 shard의 local behavioral label과 마지막 input-token hidden feature를 모두 만들고 consolidated artifact로 exact join했다. Label은 `0=292`, `1=487`, `null=121`이며, feature는 `[900,29,2048]` CPU FP32로 finite/nonzero 검사를 통과했다. Train과 validation의 binary-valid row에 0과 1이 모두 존재하므로 computed gate `probe_training_allowed=true`를 strict evidence로 고정했다. 이는 데이터 준비 조건이 충족됐다는 뜻이지 probe 성능이 확인됐다는 뜻은 아니다. Probe 학습·official test 접근·성능 재현은 수행하지 않았다.
+900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC, log loss, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다. Label 분포와 materialization 구조는 이미 알고 있었지만 probe fit·prediction·train/validation metric은 아직 한 번도 계산하지 않은 **performance-blind preregistration**이다.
 
 ## 연구 질문
 
 > LLM이 답변을 생성하기 직전의 hidden state에는 외부 도구의 필요성을 구분할 수 있는 신호가 존재하는가?
 
-원 논문은 이 신호가 linear probe로 해독된다고 보고하지만, 우리 프로젝트에서는 아직 확인하지 않았다. 이번 local smoke의 label은 객관적인 tool 필요성 ground truth가 아니라, **고정한 모델·prompt·backend·dtype·generation·parser 조건에서 tool 없이 직접 정답을 냈는가**라는 행동 관찰값이다. Hidden state를 성공적으로 저장했다는 사실만으로 label 분리 신호가 존재한다고 말할 수 없다. `null` 1개를 임의로 positive로 바꾸지 않으며, 12개 smoke는 class balance와 표본 수가 부족하므로 paper probe 학습 데이터로 사용하지 않는다.
+원 논문은 이 신호가 linear probe로 해독된다고 보고하지만, 우리 프로젝트에서는 아직 확인하지 않았다. 이번 local label은 객관적인 tool 필요성 ground truth가 아니라, **고정한 모델·prompt·backend·dtype·generation·parser 조건에서 tool 없이 직접 정답을 냈는가**라는 행동 관찰값이다. Hidden state를 성공적으로 저장했거나 학습 계약을 작성했다는 사실만으로 label 분리 신호가 존재한다고 말할 수 없다. Null을 임의로 0/1로 바꾸지 않고, 12개 smoke도 학습·선택·metric에서 제외한다.
 
 ## 저장소 구조
 
@@ -29,6 +29,8 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 ├── experiments/
 │   ├── manifests/               # local report SHA·runtime·code evidence, Git 추적
 │   └── local/                   # machine별 smoke report, Git 제외
+├── environments/
+│   └── probe/                   # root materialization lock과 분리한 sklearn 환경
 ├── models/                      # model provenance manifest와 license notice
 ├── scripts/
 │   ├── diagnose_runtime.py      # Python/package/device/tensor 진단 CLI
@@ -38,7 +40,8 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 │   ├── extract_qwen3_hidden_states.py # current hidden-state 추출·검증 CLI
 │   ├── prepare_probe_split.py    # label-blind probe 역할 사전 고정·검증 CLI
 │   ├── prepare_probe_materialization.py # 900행 materialization 계약 authoring·검증
-│   └── materialize_probe_dataset.py # preflight, 45-shard 실행, compaction, readiness
+│   ├── materialize_probe_dataset.py # preflight, 45-shard 실행, compaction, readiness
+│   └── prepare_probe_training.py # no-fit linear-probe 학습·선택 계약 authoring·검증
 ├── src/
 │   └── agent_tool_reliability/
 │       ├── agent/               # routing, tool execution, workflow
@@ -71,6 +74,15 @@ uv sync --locked
 
 `uv.lock`은 여러 platform의 조건을 담는 universal lock이다. 그러나 이번에 실제 설치하고 실행한 환경은 **macOS arm64 한 대뿐**이다. Linux/CUDA 호환성은 아직 측정하지 않았다.
 
+Phase 1-G evidence가 root `uv.lock`을 materialization 실행환경으로 고정하므로 이 파일은 변경하지 않았다. Probe 전용 dependency는 `environments/probe/`에 격리했다.
+
+```bash
+uv lock --project environments/probe --check --offline --no-build --python 3.11.15
+uv sync --project environments/probe --locked --offline --no-build --python 3.11.15 --check
+```
+
+Probe 환경은 macOS arm64, Python 3.11.15, uv 0.11.19, scikit-learn 1.9.0과 그 exact dependency graph를 고정한다. `package=false`와 `no-build=true`로 local package 설치와 source build를 막는다. Cold machine에서는 검증된 wheel을 먼저 cache에 준비해야 offline 실행이 가능하다.
+
 ## 현재 검증 방법
 
 ```bash
@@ -102,6 +114,7 @@ HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/materialize_probe_data
 HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/materialize_probe_dataset.py materialize-features --offline
 HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/materialize_probe_dataset.py readiness --offline
 HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/materialize_probe_dataset.py verify --offline
+uv run --locked --offline python scripts/prepare_probe_training.py verify-contract --offline
 ```
 
 2026-08-07~08에 관찰한 결과:
@@ -157,7 +170,12 @@ HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/materialize_probe_data
 | Consolidated feature | `[900,29,2048]` FP32, payload SHA `e10de3a4…`, file SHA `e8ee4719…`, metadata 없음 |
 | Readiness coverage | train 602/708 binary-valid(85.03%), validation 167/180(92.78%); null 121개 보존 |
 | Readiness evidence | report semantic `c914bd84…`, tracked evidence `6087f830…`; strict resume·full verify 통과 |
-| Tests | Unit 135개 + integration 35개 통과 |
+| Probe training input | Fit train 602(0=215, 1=387), selection validation 167(0=73, 1=94); null 121·smoke 12 제외 |
+| Probe representation | `[29,2048]` C-order flatten → 59,392 FP64 features; train-only StandardScaler 1회 |
+| Probe candidate contract | sklearn 1.9.0 L2/lbfgs, `C={1,0.1,0.01,0.001,0.0001,0.00001}`, `tol=1e-6`, `max_iter=5000`; warning·미수렴 시 전체 실패 |
+| Probe selection contract | Validation logit AUROC q12 최대 → log loss q12 최소 → 더 작은 C; threshold `p1>=0.5` |
+| Probe contract evidence | Contract `406bdf05…`; fit·prediction·metric·refit·official test 접근 0회 |
+| Tests | Unit 150개 + integration 35개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 
@@ -177,4 +195,4 @@ Dataset card는 `license: mit`를 선언하지만 고정 tree에는 standalone `
 
 ## 결과에 관한 주의
 
-900개 local behavioral label과 hidden-state feature, 그리고 computed readiness는 연결성과 학습 입력의 무결성을 확인한 결과일 뿐 논문의 accuracy, probe 성능, tool-call 감소율, latency 또는 비용을 재현한 결과가 아니다. 특히 `label 1`은 이 protocol에서 direct answer가 틀렸다는 뜻이지, tool을 실행하면 반드시 맞는다는 뜻이 아니다. `probe_training_allowed=true`도 hidden state에서 label을 실제로 분리할 수 있다는 뜻이 아니다. 그런 성능 수치는 별도 probe 학습·평가 protocol을 먼저 고정하고 실행한 뒤에만 기록한다.
+900개 local behavioral label과 hidden-state feature, computed readiness, 그리고 사전등록한 학습 계약은 연결성과 입력·선택 규칙의 무결성을 확인한 결과일 뿐 논문의 accuracy, probe 성능, tool-call 감소율, latency 또는 비용을 재현한 결과가 아니다. 특히 `label 1`은 이 protocol에서 direct answer가 틀렸다는 뜻이지, tool을 실행하면 반드시 맞는다는 뜻이 아니다. `probe_training_allowed=true`도 hidden state에서 label을 실제로 분리할 수 있다는 뜻이 아니다. 다음 단계에서 이 고정 계약을 구현·synthetic 검증한 뒤, 규칙을 바꾸지 않고 최초 baseline을 실행해야만 model-selection validation 수치를 기록할 수 있다. 그 validation 수치도 final unbiased test 성능은 아니다.

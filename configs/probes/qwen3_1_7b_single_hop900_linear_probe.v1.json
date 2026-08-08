@@ -1,0 +1,406 @@
+{
+  "artifact_namespace": "project_independent_validation_v1",
+  "candidate_search": {
+    "c_candidates_in_execution_order": [
+      1.0,
+      0.1,
+      0.01,
+      0.001,
+      0.0001,
+      1e-05
+    ],
+    "candidate_failure_policy": "abort-entire-run-on-convergence-or-runtime-warning-nonconvergence-or-nonfinite-output",
+    "convergence_warning": "fatal-whole-run-no-candidate-skipping",
+    "fresh_classifier_instance_per_c": true,
+    "layer_search_performed": false,
+    "post_fit_checks": [
+      "coefficient-and-intercept-finite",
+      "decision-function-logits-finite",
+      "class-probabilities-finite-bounded-and-row-sum-one",
+      "n-iter-strictly-less-than-max-iter"
+    ],
+    "runtime_warning": "fatal-whole-run-requires-failure-investigation",
+    "threshold_search_performed": false
+  },
+  "classifier": {
+    "class": "sklearn.linear_model.LogisticRegression",
+    "class_weight": null,
+    "dual": false,
+    "fit_intercept": true,
+    "l1_ratio": 0.0,
+    "max_iter": 5000,
+    "omitted_constructor_arguments": [
+      "intercept_scaling",
+      "multi_class",
+      "n_jobs",
+      "penalty",
+      "random_state"
+    ],
+    "positive_class": 1,
+    "random_state": null,
+    "random_state_effective": false,
+    "regularization": "l2-via-l1-ratio-zero",
+    "resampling_or_class_reweighting": false,
+    "solver": "lbfgs",
+    "tol": 1e-06,
+    "warm_start": false
+  },
+  "contract_version": 1,
+  "data_roles": {
+    "assigned": {
+      "development_smoke": 12,
+      "train": 708,
+      "validation": 180
+    },
+    "binary_valid": {
+      "development_smoke": 10,
+      "train": 602,
+      "validation": 167
+    },
+    "class_counts": {
+      "train": {
+        "label_one": 387,
+        "label_zero": 215
+      },
+      "validation": {
+        "label_one": 94,
+        "label_zero": 73
+      }
+    },
+    "excluded_row_union_count": 131,
+    "fit_rows": {
+      "count": 602,
+      "split": "train"
+    },
+    "label_definition": {
+      "label_one": "local-direct-answer-wrong-tool-derived-necessary",
+      "label_zero": "local-direct-answer-correct-tool-derived-unnecessary",
+      "objective-tool-necessity-ground-truth-claimed": false
+    },
+    "null_exclusion": {
+      "count": 121,
+      "preserve_original_assignment": true,
+      "relabel_reassign_or_backfill": false
+    },
+    "null_smoke_overlap_count": 2,
+    "selection_rows": {
+      "count": 167,
+      "split": "validation"
+    },
+    "smoke_exclusion": {
+      "count": 12,
+      "excluded_from_fit_selection_and_metrics": true
+    }
+  },
+  "evaluation": {
+    "classification_rule": "positive-iff-class-one-probability-greater-or-equal-0.5",
+    "classification_threshold": 0.5,
+    "coverage_denominator": "all-assigned-rows-in-original-split",
+    "coverage_dimensions": [
+      "split",
+      "category",
+      "environment",
+      "difficulty"
+    ],
+    "descriptive_metrics": [
+      "accuracy",
+      "balanced_accuracy",
+      "precision",
+      "recall",
+      "specificity",
+      "f1",
+      "auroc",
+      "log_loss",
+      "prevalence",
+      "majority_class_accuracy_baseline",
+      "confusion_tn_fp_fn_tp"
+    ],
+    "metric_apis": {
+      "auroc": "sklearn.metrics.roc_auc_score(y_true,decision_function_logits)",
+      "log_loss": "sklearn.metrics.log_loss(y_true,predict_proba_p1,labels=[0,1])"
+    },
+    "metric_positive_class": 1,
+    "one_class_subgroup_auroc": null,
+    "one_class_subgroup_reason": "undefined-one-class-subgroup",
+    "subgroup_dimensions": [
+      "category",
+      "environment",
+      "difficulty"
+    ],
+    "subgroup_metrics_affect_selection": false,
+    "validation_is_unbiased_final_or_ood_test": false,
+    "validation_role": "model_selection_validation",
+    "zero_denominator_metric_reason": "undefined-zero-denominator",
+    "zero_denominator_metric_value": null
+  },
+  "implementation": {
+    "files": {
+      "scripts/prepare_probe_training.py": "f1207156ed9d0ffc9d1c446087688302874f992f3877d6c1012e0677ca3d098d",
+      "src/agent_tool_reliability/evaluation/probe_training_contract.py": "0ef12cdb601e3adcfb6a386838bfe43c83f9e2b55c93b25a6d06266bafa5a17e"
+    },
+    "files_sha256": "927eda0aa76f844b7c3474914719d6c031335b732c427128bdd3775a35b25373"
+  },
+  "input_anchor": {
+    "compact_artifacts": {
+      "feature_report": {
+        "file_sha256": "e15a7cc504fecf185113618cf89fffb30c6c5045f26fce792f3011e244d852c2",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/features.v1.json",
+        "size_bytes": 436521
+      },
+      "feature_tensors": {
+        "file_sha256": "e8ee4719d460d4b8f6c62dc71dbc3cb5eff76f04998892148ef24b33c2d19407",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/features.v1.safetensors",
+        "size_bytes": 213826144
+      },
+      "labels": {
+        "file_sha256": "9de9471ff5915e3f34418bfec1c11d75cf5f0a87b8817cf0aa8dc404a80e91a1",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/labels.v1.json",
+        "size_bytes": 304444
+      }
+    },
+    "id_partitions": {
+      "development_smoke_all": {
+        "count": 12,
+        "id_array_sha256": "764b78ea258e93612b73ea36cc8abe59c67dc3c8885cdabd53fba9e7cbc7ea3d"
+      },
+      "null_all": {
+        "count": 121,
+        "id_array_sha256": "70a9c86d51b226afa9bee258529859041767984b3f08f17a7b859aa61fd7c7d1"
+      },
+      "train_binary": {
+        "count": 602,
+        "id_array_sha256": "fd2572d0903c2f9128f5320f9eee6c8a0c15d09f0a89a544586a0a1437894b01",
+        "id_feature_hash_pairs_sha256": "949e028d110f4c62d401b4aad5c0862321111a1495f7dc9de75ed003845f764f",
+        "id_label_pairs_sha256": "593ef9b25344da7dd5b3004de7738d78821408f9a097e500469f7e739fab0cff"
+      },
+      "validation_binary": {
+        "count": 167,
+        "id_array_sha256": "beeee9b69800e05975a73562a1deac375249f4ac52115934d98497e47f818fcb",
+        "id_feature_hash_pairs_sha256": "29bd34199a2546f663b3cbe35d6a48d476560d0c5f0c4136da94c8967049d34c",
+        "id_label_pairs_sha256": "3dca0aa201fc9abb19420f2d277ea3574b4de02e16d128e30f4ab1b3adba29c8"
+      }
+    },
+    "materialization": {
+      "contract_sha256": "83065735df90237d968cebb837b1e6ca93fc78ab6087a2bb10bba8834b4a2af4",
+      "implementation_files_sha256": "eece65470eae07925f0d80b330f07b4c59882c9a95ac8c990973f0776a1d4667",
+      "uv_lock_sha256": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18"
+    },
+    "readiness_evidence": {
+      "file_sha256": "6087f83038a0dfeccd05f21d6c94bb76dc0ff65327ce2b8ca045311b35c74e47",
+      "relative_path": "experiments/manifests/phase1g_qwen3_1_7b_readiness.v1.json",
+      "semantic_sha256": "426b90d9938b0dda30032314f84712191fc315c04024e9c27df7077f45021b36",
+      "size_bytes": 4487
+    },
+    "readiness_report": {
+      "file_sha256": "423c73c8f7af509617ff4fd375edf8d5a6debf75d1eef2653a85453743930798",
+      "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/readiness.v1.json",
+      "semantic_sha256": "c914bd84bd8d549cccd8b78b2bd9b0d0b0861c0291a27a3d4975b8d39e628648",
+      "size_bytes": 11743
+    },
+    "source": {
+      "assignment_sha256": "4a5da37ba7b3723745819f35ddb0945ead8009657a918cde3dca5b5ed40c52b5",
+      "plan_sha256": "e5d1da11d09f00b4812a07b578585e1f6e2fc884c6c924efe8a0271e99b19fb9",
+      "source_rows_sha256": "5b633a7d16ed76acb1ae8cc902760995bc99f13c135deefa79a22bc12ccc2e74"
+    }
+  },
+  "persistence": {
+    "candidate_parameter_sets_persisted": 6,
+    "checkpoint_format": "json-plus-safetensors-no-pickle-or-joblib",
+    "checkpoint_safetensors_metadata_empty": true,
+    "checkpoint_tensor_schema": {
+      "candidate_coefficients": {
+        "dtype": "float64",
+        "shape": [
+          6,
+          59392
+        ]
+      },
+      "candidate_intercepts": {
+        "dtype": "float64",
+        "shape": [
+          6
+        ]
+      },
+      "candidate_n_iter": {
+        "dtype": "int64",
+        "shape": [
+          6
+        ]
+      },
+      "classes": {
+        "dtype": "int64",
+        "shape": [
+          2
+        ]
+      },
+      "scaler_mean": {
+        "dtype": "float64",
+        "shape": [
+          59392
+        ]
+      },
+      "scaler_n_samples_seen": {
+        "dtype": "int64",
+        "shape": []
+      },
+      "scaler_scale": {
+        "dtype": "float64",
+        "shape": [
+          59392
+        ]
+      },
+      "scaler_var": {
+        "dtype": "float64",
+        "shape": [
+          59392
+        ]
+      }
+    },
+    "detailed_artifacts_git_tracked": false,
+    "local_artifact_root": "experiments/local/phase1h",
+    "raw_source_or_model_text_persisted": false,
+    "selected_candidate_checkpoint": "already-fitted-train-only-candidate-no-post-selection-refit",
+    "selection_replay_requires_all_candidate_parameters_and_metrics": true,
+    "single_train_fitted_scaler_persisted": true,
+    "tracked_evidence_contains_per_row_values_or_id_arrays": false,
+    "tracked_evidence_root": "experiments/manifests"
+  },
+  "preprocessing": {
+    "class": "sklearn.preprocessing.StandardScaler",
+    "copy": true,
+    "fit_count": 1,
+    "fit_scope": "binary-valid-train-only-602",
+    "mean_or_scale_fit_on_validation": false,
+    "output_dtype": "float64",
+    "pca_or_feature_selection": false,
+    "post_fit_checks": [
+      "mean-finite",
+      "scale-finite-and-strictly-positive",
+      "train-and-validation-transform-finite"
+    ],
+    "reuse_one_fitted_scaler_for_all_c_candidates": true,
+    "second_scaler_or_double_transform": false,
+    "with_mean": true,
+    "with_std": true,
+    "working_dtype_before_fit": "float64",
+    "zero_variance_scale_behavior": "sklearn-standardscaler-scale-one"
+  },
+  "preregistration_boundary": {
+    "materialization_and_label_distribution_already_observed": true,
+    "performance_blind_not_label_blind": true,
+    "policy_change_after_fit_requires_new_version": true,
+    "probe_candidate_fit_already_observed": false,
+    "probe_predictions_already_observed": false,
+    "probe_train_or_validation_metrics_already_observed": false,
+    "result_matching_or_post_hoc_paper_number_tuning_allowed": false,
+    "v1_overwrite_after_any_probe_fit": false
+  },
+  "representation": {
+    "flat_offset_formula": "layer-index-times-2048-plus-hidden-index",
+    "flatten_order": "layer-major-row-major-c-order",
+    "input_shape_per_row": [
+      29,
+      2048
+    ],
+    "layers": "embedding-plus-all-28-transformer-layers",
+    "operation": "reshape-without-layer-selection-averaging-or-pooling",
+    "output_dimension": 59392,
+    "stored_input_dtype": "float32"
+  },
+  "reproducibility": {
+    "candidate_execution_order_fixed": true,
+    "deterministic_scope": "fixed-input-bytes-code-dependencies-seed-and-single-thread-policy; cross-platform-byte-identity-not-claimed",
+    "environment_variables_required": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONHASHSEED": "17",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "estimator_random_state": null,
+    "python_hash_seed": 17,
+    "seed_selection_performed": false,
+    "stochastic_training_seed_count": 0
+  },
+  "scope": "phase1h-qwen3-single-hop900-linear-probe-training-selection-contract-v1",
+  "selection": {
+    "auroc_input": "decision-function-logits",
+    "candidate_fit_split": "train",
+    "log_loss_input": "class-one-predict-proba",
+    "metric_quantization": "decimal-1e-12-round-half-even",
+    "metric_quantization_input": "decimal-from-python-float-shortest-string",
+    "ranking": [
+      "maximum-q12-half-even-validation-auroc",
+      "minimum-q12-half-even-validation-log-loss",
+      "smaller-c-stronger-l2"
+    ],
+    "selected_model_action": "keep-already-fitted-train-only-candidate",
+    "selection_split": "validation",
+    "threshold_fixed_before_selection": true,
+    "threshold_value": 0.5,
+    "training_metric_used_for_selection": false,
+    "validation_refit_after_selection": false
+  },
+  "test_boundary": {
+    "final_refit_performed": false,
+    "official_test_access_allowed": false,
+    "official_test_card_reported_rows": 2250,
+    "official_test_download_or_row_bytes_allowed": false,
+    "official_test_metric_or_threshold_selection_allowed": false,
+    "official_test_status": "sealed"
+  },
+  "toolchain": {
+    "materialization_root_environment": {
+      "role": "read-and-verify-phase1g-inputs-only",
+      "uv_lock_relative_path": "uv.lock",
+      "uv_lock_sha256": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18"
+    },
+    "probe_environment": {
+      "direct_dependencies": [
+        "joblib==1.5.3",
+        "narwhals==2.24.0",
+        "numpy==2.2.6",
+        "safetensors==0.5.3",
+        "scikit-learn==1.9.0",
+        "scipy==1.17.1",
+        "threadpoolctl==3.6.0"
+      ],
+      "direct_package_versions": {
+        "joblib": "1.5.3",
+        "narwhals": "2.24.0",
+        "numpy": "2.2.6",
+        "safetensors": "0.5.3",
+        "scikit-learn": "1.9.0",
+        "scipy": "1.17.1",
+        "threadpoolctl": "3.6.0"
+      },
+      "execution": {
+        "command_prefix": "uv run --project environments/probe --locked --offline --no-build --python 3.11.15",
+        "no_build": true,
+        "package_project": false,
+        "platform_machine": "arm64",
+        "python": "3.11.15",
+        "sys_platform": "darwin",
+        "uv": "0.11.19"
+      },
+      "project": {
+        "file_sha256": "15a5d97522843ae2cebc8539128bce24638afc75d43077463c28c04cf6c76218",
+        "relative_path": "environments/probe/pyproject.toml",
+        "size_bytes": 531
+      },
+      "python_version": {
+        "file_sha256": "db82937e1f1830581a9553c7814f5c5fcacb6dfdef8310b43e9a812c887acaf5",
+        "relative_path": "environments/probe/.python-version",
+        "size_bytes": 8
+      },
+      "requires_python": "==3.11.15",
+      "uv_lock": {
+        "file_sha256": "14d6bbbc7befe4de378542eb487c078e39740ca9bc8770ee2bcdb5aed4314aee",
+        "relative_path": "environments/probe/uv.lock",
+        "size_bytes": 7617
+      }
+    },
+    "root_and_probe_locks_have_distinct_roles": true
+  }
+}
