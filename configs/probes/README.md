@@ -19,3 +19,28 @@
 이 config는 label 분포와 materialization 결과를 이미 확인한 뒤 작성했다. 따라서
 label-blind 사전등록은 아니지만, probe fit·prediction·metric을 한 번도 계산하기 전의
 performance-blind 사전등록이다. Config authoring과 verify는 실제 모델을 학습하지 않는다.
+
+`qwen3_1_7b_single_hop900_linear_probe.v2.json`은 v1의 one-shot runtime 실패와 별도
+warning diagnostic 결과를 확인한 뒤 만드는 failure-informed `linear_probe_v2` 계약이다.
+Validation metric은 아직 보지 않았으므로 validation-metric-blind이지만 hypothesis-blind는
+아니다.
+
+v2의 scientific/runtime 변수 변경은 NumPy `2.2.6 → 2.3.1` 하나뿐이다. 별도
+`environments/probe_v2/`와 `project_independent_validation_v2` namespace를 사용하고 다음 v1
+규칙은 그대로 유지한다.
+
+- Train 602행과 model-selection validation 167행, null·development smoke 제외
+- 29×2,048 C-order FP64 flatten과 train-only `StandardScaler` 1회
+- scikit-learn 1.9.0, SciPy 1.17.1, L2/lbfgs, 동일한 여섯 `C`와 fresh estimator
+- Validation AUROC, log loss, 더 작은 C 순서의 selection과 threshold `0.5`
+- Any-warning·미수렴·non-finite 전체 실패
+- Train+validation refit, threshold sweep, official test 접근 금지
+- Attempt limit 1, output no-clobber, 실패·crash 뒤 자동 재시도 금지
+
+계약 commit 뒤 production training보다 먼저, v2 NumPy 환경에서 정확히 한 번 수행할 durable
+preflight도 고정한다. `identity(15) @ identity(15)`가 warning을 하나도 내지 않고 exact
+identity를 반환해야만 v2 training을 한 번 시작할 수 있다. 기존 v1/H-D artifact와 계약은
+수정하지 않는다.
+
+이번 config authoring·verify 단계에서는 실제 v2 numerical preflight, production fit,
+prediction, project metric, selection, refit, official test 접근을 실행하지 않는다.

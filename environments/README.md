@@ -3,7 +3,7 @@
 이미 생성한 artifact의 provenance를 보존하면서 후속 단계에만 필요한 dependency를
 추가하기 위한 실행환경을 둔다.
 
-## `probe/`
+## `probe/` — 보존된 v1 환경
 
 `probe/`는 Phase 1-H linear-probe 학습·검증 전용 환경이다. 기존 root
 `uv.lock`은 Phase 1-G materialization evidence가 생성 시점 dependency로
@@ -35,3 +35,36 @@ Cold machine에서는 필요한 wheel을 먼저 검증된 network 단계에서 c
 Probe code는 repository root에서 실행하며 `src/`를 명시적으로 import path에 추가한다.
 Probe 실행기는 result evidence에 이 환경의 project·lock·Python pin, 실제 import한
 project source, 그리고 고정 Phase 1-G input 5개 파일의 hash를 함께 기록한다.
+
+`probe/`는 NumPy 2.2.6에서 종료된 `linear_probe_v1`과 one-shot warning diagnostic의
+immutable runtime evidence다. NumPy를 이 환경 안에서 upgrade하거나 기존 lock을 다시 만들지
+않는다.
+
+## `probe_v2/` — NumPy-only correction 환경
+
+`probe_v2/`는 failure-informed `linear_probe_v2`를 위한 별도 환경이다. Python, platform,
+uv, build 정책과 dependency version을 v1과 같게 유지하고 scientific/runtime 변수는 NumPy만
+`2.2.6`에서 `2.3.1`로 변경한다.
+
+| 항목 | v1 `probe/` | v2 `probe_v2/` |
+|---|---|---|
+| Python / platform / uv | 3.11.15 / macOS arm64 / 0.11.19 | 동일 |
+| NumPy | 2.2.6 | 2.3.1 |
+| scikit-learn / SciPy | 1.9.0 / 1.17.1 | 동일 |
+| joblib / narwhals | 1.5.3 / 2.24.0 | 동일 |
+| Safetensors / threadpoolctl | 0.5.3 / 3.6.0 | 동일 |
+| Package/build 정책 | `package=false`, `no-build=true` | 동일 |
+
+```bash
+uv lock --project environments/probe_v2 --check --offline --no-build \
+  --python 3.11.15
+uv sync --project environments/probe_v2 --locked --offline --no-build \
+  --python 3.11.15 --check
+uv pip check --python environments/probe_v2/.venv/bin/python
+```
+
+이 명령은 lock과 설치 일관성만 확인한다. v2 계약 commit 전후의 성능 수치를 만들지 않으며,
+사전등록한 `identity(15) @ identity(15)` numerical preflight도 실행하지 않는다. 실제
+preflight는 commit 뒤 durable one-shot transaction으로 한 번만 수행하고, warning 0개와 exact
+identity가 확인돼야 production training으로 넘어갈 수 있다. Preflight 실패·crash 뒤에는 자동
+재시도하거나 output을 덮어쓰지 않는다.

@@ -1,0 +1,1694 @@
+{
+  "artifact_namespace": "project_independent_validation_v2",
+  "attempt_protocol": {
+    "attempt_limit": {
+      "automatic_retry_allowed": false,
+      "manual_retry_allowed": false,
+      "production_attempts": 1,
+      "retry_after_any_armed_marker_requires_new_contract": true
+    },
+    "execution_binding": {
+      "exact_planned_file_inventory": [
+        "scripts/train_probe_v2.py",
+        "src/agent_tool_reliability/models/probe_training_v2.py",
+        "src/agent_tool_reliability/models/probe_training_artifacts_v2.py"
+      ],
+      "future_runner_hashes_not_observed_at_preregistration": true,
+      "hash_all_runner_files_before_each_marker_and_after_numeric_path": true,
+      "hashes_bound_in_markers_reports_and_evidence": true,
+      "runner_implemented_only_after_contract_freeze": true,
+      "source_change_after_marker": "fatal-no-retry"
+    },
+    "fixed_paths": {
+      "preflight": {
+        "candidate_directory": "experiments/local/phase1h/qwen3_1_7b/.linear_probe_v2_preflight.candidate",
+        "candidate_report": "experiments/local/phase1h/qwen3_1_7b/.linear_probe_v2_preflight.candidate/preflight.v2.json",
+        "final_directory": "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2_preflight",
+        "final_report": "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2_preflight/preflight.v2.json",
+        "marker": "experiments/local/phase1h/qwen3_1_7b/.linear_probe_v2_preflight.candidate/attempt.v2.json",
+        "tracked_evidence": "experiments/manifests/phase1h_qwen3_1_7b_linear_probe_preflight.v2.json"
+      },
+      "production": {
+        "candidate_checkpoint": "experiments/local/phase1h/qwen3_1_7b/.linear_probe_v2.candidate/checkpoint.v2.safetensors",
+        "candidate_directory": "experiments/local/phase1h/qwen3_1_7b/.linear_probe_v2.candidate",
+        "candidate_report": "experiments/local/phase1h/qwen3_1_7b/.linear_probe_v2.candidate/report.v2.json",
+        "final_checkpoint": "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2/checkpoint.v2.safetensors",
+        "final_directory": "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2",
+        "final_report": "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2/report.v2.json",
+        "marker": "experiments/local/phase1h/qwen3_1_7b/.linear_probe_v2.candidate/attempt.v2.json",
+        "tracked_evidence": "experiments/manifests/phase1h_qwen3_1_7b_linear_probe.v2.json"
+      }
+    },
+    "marker_lifecycle": {
+      "candidate_directory_presence_is_no_retry_signal": true,
+      "complete_payload_file_fsync_and_strict_verify_before_marker_unlink": true,
+      "existing_distinct_leaf_never_overwritten": true,
+      "final_directory_created_by_single_no_replace_directory_rename": true,
+      "marker_reference_in_terminal_artifacts_is_historical": true,
+      "marker_unlink_does_not_rearm_retry": true,
+      "parent_directory_fsync_after_publish": true,
+      "post_unlink_candidate_directory_fsync": true,
+      "preflight_candidate_inventory_after_marker": [
+        "attempt.v2.json"
+      ],
+      "preflight_candidate_inventory_before_marker_unlink": [
+        "attempt.v2.json",
+        "preflight.v2.json"
+      ],
+      "preflight_final_inventory": [
+        "preflight.v2.json"
+      ],
+      "production_candidate_inventory_after_marker": [
+        "attempt.v2.json"
+      ],
+      "production_candidate_inventory_before_marker_unlink": [
+        "attempt.v2.json",
+        "checkpoint.v2.safetensors",
+        "report.v2.json"
+      ],
+      "production_final_inventory": [
+        "checkpoint.v2.safetensors",
+        "report.v2.json"
+      ],
+      "symlink_components_forbidden": true,
+      "tracked_evidence_written_last": true
+    },
+    "preflight_state_machine": {
+      "absent": "verify-exact-runtime-identity-then-arm-durable-preflight-marker-before-identity-matmul",
+      "candidate_or_partial": "terminal-blocked-no-retry",
+      "failed_final": "terminal-failed-production-marker-forbidden",
+      "final_report_and_evidence_complete": "verify-and-no-op",
+      "final_report_without_evidence": "finalize-evidence-only-no-reexecution",
+      "passed_final": "production-marker-eligible-after-strict-verification",
+      "terminal_outcomes": [
+        "preflight-passed",
+        "preflight-failed-warning",
+        "preflight-failed-result"
+      ]
+    },
+    "preregistration_commit_gate": {
+      "commit_must_predate_every_numeric_preflight_operation": true,
+      "contract_authoring_cannot_fill_future_commit_identity": true,
+      "exact_files_required_in_preregistration_tree": [
+        "configs/probes/qwen3_1_7b_single_hop900_linear_probe.v2.json",
+        "scripts/prepare_probe_training_v2.py",
+        "src/agent_tool_reliability/evaluation/probe_training_contract_v2.py",
+        "environments/probe_v2/pyproject.toml",
+        "environments/probe_v2/.python-version",
+        "environments/probe_v2/uv.lock"
+      ],
+      "git_object_format": "sha1-lowercase-40-hex",
+      "planned_numeric_runner_paths_absent_in_preregistration_tree": true,
+      "preflight_marker_binds_preregistration_commit_and_tree": true,
+      "preflight_report_and_evidence_repeat_exact_git_provenance": true,
+      "preregistration_commit_is_ancestor_of_execution_commit": true,
+      "preregistration_tree_bytes_must_match_current_contract_and_env": true,
+      "production_marker_reverifies_and_repeats_exact_git_provenance": true,
+      "runner_execution_commit_is_later_and_separately_anchored": true,
+      "tracked_worktree_must_be_clean_before_each_marker": true
+    },
+    "production_gate": {
+      "preflight_contract_and_environment_match_required": true,
+      "preflight_final_inventory_report_only_required": true,
+      "preflight_outcome_required": "preflight-passed",
+      "preflight_report_and_evidence_strict_verification_required": true,
+      "production_marker_before_preflight_pass_allowed": false,
+      "runtime_identity_reverified_before_production_marker": true
+    },
+    "production_state_machine": {
+      "absent_after_passed_preflight": "arm-durable-production-marker-before-scaler-fit",
+      "candidate_or_partial": "terminal-blocked-no-retry",
+      "final_bundle_and_evidence_complete": "verify-and-no-op",
+      "final_bundle_without_evidence": "finalize-evidence-only-no-fit",
+      "marker_or_numeric_failure": "preserve-candidate-and-marker-no-retry-new-failure-protocol-required"
+    },
+    "production_warning_policy": {
+      "all_warning_subclasses_fatal": true,
+      "candidate_skip_after_warning_allowed": false,
+      "first_warning_terminates_numeric_path": true,
+      "scope": "every-scaler-fit-transform-classifier-fit-predict-metric-state-validation-and-strict-replay-numeric-operation",
+      "warning_after_marker_leaves_terminal-no-retry-candidate": true,
+      "warning_filter_or_suppression_allowed": false
+    },
+    "runtime_gate": {
+      "preflight_marker_requires_exact_runtime_policy": true,
+      "preflight_report_and_evidence_repeat_exact_runtime_identity": true,
+      "production_marker_requires_fresh_exact_runtime_policy_check": true,
+      "production_report_and_evidence_repeat_exact_runtime_identity": true,
+      "runtime_mismatch_before_marker_is_fatal_without_arming_attempt": true
+    }
+  },
+  "authoring_boundary": {
+    "feature_tensor_values_decoded": false,
+    "identity_matmul_preflight_executed": false,
+    "model_or_scaler_fit_called": false,
+    "network_access_allowed": false,
+    "numeric_packages_imported": false,
+    "official_test_rows_accessed": false,
+    "prediction_api_called": false,
+    "preregistration_git_commit_existed_at_contract_authoring": false,
+    "project_metric_api_called": false,
+    "subprocess_execution_allowed": false
+  },
+  "candidate_search": {
+    "c_candidates_in_execution_order": [
+      1.0,
+      0.1,
+      0.01,
+      0.001,
+      0.0001,
+      1e-05
+    ],
+    "candidate_failure_policy": "abort-entire-run-on-convergence-or-runtime-warning-nonconvergence-or-nonfinite-output",
+    "convergence_warning": "fatal-whole-run-no-candidate-skipping",
+    "fresh_classifier_instance_per_c": true,
+    "layer_search_performed": false,
+    "post_fit_checks": [
+      "coefficient-and-intercept-finite",
+      "decision-function-logits-finite",
+      "class-probabilities-finite-bounded-and-row-sum-one",
+      "n-iter-strictly-less-than-max-iter"
+    ],
+    "runtime_warning": "fatal-whole-run-requires-failure-investigation",
+    "threshold_search_performed": false
+  },
+  "change_control": {
+    "allowed_scientific_runtime_change_count": 1,
+    "allowed_scientific_runtime_change_exact": "numpy==2.2.6-to-numpy==2.3.1",
+    "candidate_grid_unchanged": true,
+    "causal_attribution_to_specific_upstream_code_change_established": false,
+    "classifier_unchanged": true,
+    "data_and_id_partitions_unchanged": true,
+    "evaluation_and_selection_unchanged": true,
+    "feature_bytes_and_representation_unchanged": true,
+    "no_refit_and_test_boundary_unchanged": true,
+    "non_numpy_dependencies_unchanged": true,
+    "numpy_release_contains_other_changes": true,
+    "persistence_schema_unchanged": true,
+    "preprocessing_and_scaler_unchanged": true,
+    "runtime_warning_policy_unchanged": true,
+    "single_change_means_one_package_version_variable_not_one_upstream_code_hunk": true,
+    "source_change_after_preregistration_requires_new_contract": true,
+    "v1_inherited_policy_sections_sha256": "d83d54e6bb7f33d98252c96333a54579cb4b78fdbd94f55e142d3045a6be3147",
+    "versioned_namespace_contract_runner_and_provenance_changes_are_bookkeeping": true
+  },
+  "classifier": {
+    "class": "sklearn.linear_model.LogisticRegression",
+    "class_weight": null,
+    "dual": false,
+    "fit_intercept": true,
+    "l1_ratio": 0.0,
+    "max_iter": 5000,
+    "omitted_constructor_arguments": [
+      "intercept_scaling",
+      "multi_class",
+      "n_jobs",
+      "penalty",
+      "random_state"
+    ],
+    "positive_class": 1,
+    "random_state": null,
+    "random_state_effective": false,
+    "regularization": "l2-via-l1-ratio-zero",
+    "resampling_or_class_reweighting": false,
+    "solver": "lbfgs",
+    "tol": 1e-06,
+    "warm_start": false
+  },
+  "contract_version": 2,
+  "data_roles": {
+    "assigned": {
+      "development_smoke": 12,
+      "train": 708,
+      "validation": 180
+    },
+    "binary_valid": {
+      "development_smoke": 10,
+      "train": 602,
+      "validation": 167
+    },
+    "class_counts": {
+      "train": {
+        "label_one": 387,
+        "label_zero": 215
+      },
+      "validation": {
+        "label_one": 94,
+        "label_zero": 73
+      }
+    },
+    "excluded_row_union_count": 131,
+    "fit_rows": {
+      "count": 602,
+      "split": "train"
+    },
+    "label_definition": {
+      "label_one": "local-direct-answer-wrong-tool-derived-necessary",
+      "label_zero": "local-direct-answer-correct-tool-derived-unnecessary",
+      "objective-tool-necessity-ground-truth-claimed": false
+    },
+    "null_exclusion": {
+      "count": 121,
+      "preserve_original_assignment": true,
+      "relabel_reassign_or_backfill": false
+    },
+    "null_smoke_overlap_count": 2,
+    "selection_rows": {
+      "count": 167,
+      "split": "validation"
+    },
+    "smoke_exclusion": {
+      "count": 12,
+      "excluded_from_fit_selection_and_metrics": true
+    }
+  },
+  "evaluation": {
+    "classification_rule": "positive-iff-class-one-probability-greater-or-equal-0.5",
+    "classification_threshold": 0.5,
+    "coverage_denominator": "all-assigned-rows-in-original-split",
+    "coverage_dimensions": [
+      "split",
+      "category",
+      "environment",
+      "difficulty"
+    ],
+    "descriptive_metrics": [
+      "accuracy",
+      "balanced_accuracy",
+      "precision",
+      "recall",
+      "specificity",
+      "f1",
+      "auroc",
+      "log_loss",
+      "prevalence",
+      "majority_class_accuracy_baseline",
+      "confusion_tn_fp_fn_tp"
+    ],
+    "metric_apis": {
+      "auroc": "sklearn.metrics.roc_auc_score(y_true,decision_function_logits)",
+      "log_loss": "sklearn.metrics.log_loss(y_true,predict_proba_p1,labels=[0,1])"
+    },
+    "metric_positive_class": 1,
+    "one_class_subgroup_auroc": null,
+    "one_class_subgroup_reason": "undefined-one-class-subgroup",
+    "subgroup_dimensions": [
+      "category",
+      "environment",
+      "difficulty"
+    ],
+    "subgroup_metrics_affect_selection": false,
+    "validation_is_unbiased_final_or_ood_test": false,
+    "validation_role": "model_selection_validation",
+    "zero_denominator_metric_reason": "undefined-zero-denominator",
+    "zero_denominator_metric_value": null
+  },
+  "failure_justification": {
+    "allowed_remediation": {
+      "dependency": "numpy",
+      "from_version": "2.2.6",
+      "reason": "fixed diagnostic localized a RuntimeWarning to classifier_fit at sklearn/_linear_loss.py matrix multiplication; a precontract identity matmul reproduced spurious warnings under NumPy 2.2.6",
+      "to_version": "2.3.1"
+    },
+    "diagnostic_fact": {
+      "category": "builtins.RuntimeWarning",
+      "message_exact": "divide by zero encountered in matmul",
+      "message_sha256": "896264c2d6d90ee8375ce85842e1c5826f9e959da136d30cba59148772e60f0b",
+      "operation": "classifier_fit",
+      "source_line": 219,
+      "source_path_normalized": "environments/probe/.venv/lib/python3.11/site-packages/sklearn/linear_model/_linear_loss.py"
+    },
+    "epistemic_boundary": {
+      "diagnostic_classifier_fit_matmul_warning_localized": true,
+      "diagnostic_support_for_runtime_anomaly_is_strong": true,
+      "m4_accelerate_low_level_root_cause_established": false,
+      "original_v1_exact_warning_cause_established": false,
+      "paper_result_matching_used_as_justification": false,
+      "validation_performance_observed": false
+    },
+    "failure_informed_not_result_tuned": true,
+    "historical_reference_keys": [
+      "linear_probe_v1_contract",
+      "linear_probe_v1_failure_evidence",
+      "linear_probe_v1_marker",
+      "warning_diagnostic_contract",
+      "warning_diagnostic_report",
+      "warning_diagnostic_evidence"
+    ],
+    "official_primary_sources": [
+      {
+        "claim": "NumPy issue 28687 reports that identity(15) matmul on macOS M4 emits divide-by-zero, overflow, and invalid-value RuntimeWarnings while identity(14) does not",
+        "local_production_cause_established": false,
+        "source_kind": "official-numpy-github-issue",
+        "url": "https://github.com/numpy/numpy/issues/28687"
+      },
+      {
+        "claim": "NumPy 2.3.1 release notes list a fix for Accelerate runtime warnings on M4 hardware and include backport PR 29235",
+        "local_production_cause_established": false,
+        "source_kind": "official-numpy-release-notes",
+        "url": "https://numpy.org/doc/stable/release/2.3.1-notes.html"
+      }
+    ],
+    "source_handling": {
+      "checked_before_contract_freeze": true,
+      "network_refetch_during_offline_author_or_verify_allowed": false,
+      "source_claims_are_justification_not_local_cause_proof": true
+    }
+  },
+  "implementation": {
+    "files": {
+      "scripts/prepare_probe_training_v2.py": "ac21e1bf6b377e58e7c24eefa9e1d778ea7ce57cb7e8289c5bf8977ed2fef25c",
+      "src/agent_tool_reliability/evaluation/probe_training_contract_v2.py": "afc4bb09ac44413d36ee28893f60566ca018b436ff82a231c26080551e74d757"
+    },
+    "files_sha256": "6405eea5308913f36be02c0f9d1857a4b4469b2e4ef2a4201e808ec9e51aa4e5"
+  },
+  "input_anchors": {
+    "historical_chain": {
+      "current_v1_failure_state": {
+        "candidate_inventory": [
+          "attempt.v1.json"
+        ],
+        "final_success_bundle_absent": true,
+        "final_success_bundle_relative_path": "experiments/local/phase1h/qwen3_1_7b/linear_probe_v1",
+        "tracked_success_evidence_absent": true,
+        "tracked_success_evidence_relative_path": "experiments/manifests/phase1h_qwen3_1_7b_linear_probe.v1.json"
+      },
+      "references": {
+        "linear_probe_v1_contract": {
+          "file_sha256": "406bdf056ad7f369116782d765146621c7f25d02fc32920feb435e00ff76d644",
+          "relative_path": "configs/probes/qwen3_1_7b_single_hop900_linear_probe.v1.json",
+          "size_bytes": 14049
+        },
+        "linear_probe_v1_failure_evidence": {
+          "file_sha256": "ef92768aa29213f55b85bed55e5b1c29dfe484e3fb3439aef64bdafa91fa7074",
+          "relative_path": "experiments/manifests/phase1h_qwen3_1_7b_linear_probe_attempt1_failure.v1.json",
+          "semantic_sha256": "65203ae7eb8f0116b4708e63495050b1d82de9222b1a011308b6c901fc3cb2fe",
+          "size_bytes": 6229
+        },
+        "linear_probe_v1_marker": {
+          "file_sha256": "31c415b83363d3b2c3e8e1d2f63ec4be71dc1fc75cec80b3dbe7482a7963779a",
+          "relative_path": "experiments/local/phase1h/qwen3_1_7b/.linear_probe_v1.candidate/attempt.v1.json",
+          "semantic_sha256": "ffedde22c616d00a0608545584a6b1e8c66cfca39ce973dd3d28e4e82101a424",
+          "size_bytes": 3874
+        },
+        "warning_diagnostic_contract": {
+          "file_sha256": "021dba2c9424861450ba575afe4968514cf470792d7ebc94a5b7849c8c611cfc",
+          "relative_path": "configs/probes/qwen3_1_7b_single_hop900_warning_diagnostic.v1.json",
+          "size_bytes": 33142
+        },
+        "warning_diagnostic_evidence": {
+          "file_sha256": "9c64f01ea15902fe3c8250b4ce7e412873a36109ead7e81fcf0a7d5451b68bae",
+          "relative_path": "experiments/manifests/phase1h_qwen3_1_7b_warning_diagnostic.v1.json",
+          "semantic_sha256": "e137286400b699b5ca14a302cc8a9ab9502390d58f747fd7899b49b1bb3a95d8",
+          "size_bytes": 6688
+        },
+        "warning_diagnostic_report": {
+          "file_sha256": "1265faf0356e21b14c67b90388776154854c50ee437ab576e53c9b9e88dd59c3",
+          "relative_path": "experiments/local/phase1h/qwen3_1_7b/warning_diagnostic_v1/diagnostic.v1.json",
+          "semantic_sha256": "b7fb6923d4f197ad3f8847089b8e180fcafdeee4524553e44ea0234db3094992",
+          "size_bytes": 6357
+        }
+      },
+      "warning_diagnostic_execution_files_sha256": "727332ec62f9f848cfa020c4804d828d260a8c264df14cfb6dbd41d524a12f62"
+    },
+    "phase1g_and_probe_v1": {
+      "phase1g": {
+        "five_input_files": {
+          "compact_feature_report": {
+            "file_sha256": "e15a7cc504fecf185113618cf89fffb30c6c5045f26fce792f3011e244d852c2",
+            "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/features.v1.json",
+            "size_bytes": 436521
+          },
+          "compact_feature_tensors": {
+            "file_sha256": "e8ee4719d460d4b8f6c62dc71dbc3cb5eff76f04998892148ef24b33c2d19407",
+            "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/features.v1.safetensors",
+            "size_bytes": 213826144
+          },
+          "compact_labels": {
+            "file_sha256": "9de9471ff5915e3f34418bfec1c11d75cf5f0a87b8817cf0aa8dc404a80e91a1",
+            "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/labels.v1.json",
+            "size_bytes": 304444
+          },
+          "readiness_evidence": {
+            "file_sha256": "6087f83038a0dfeccd05f21d6c94bb76dc0ff65327ce2b8ca045311b35c74e47",
+            "relative_path": "experiments/manifests/phase1g_qwen3_1_7b_readiness.v1.json",
+            "semantic_sha256": "426b90d9938b0dda30032314f84712191fc315c04024e9c27df7077f45021b36",
+            "size_bytes": 4487
+          },
+          "readiness_report": {
+            "file_sha256": "423c73c8f7af509617ff4fd375edf8d5a6debf75d1eef2653a85453743930798",
+            "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/readiness.v1.json",
+            "semantic_sha256": "c914bd84bd8d549cccd8b78b2bd9b0d0b0861c0291a27a3d4975b8d39e628648",
+            "size_bytes": 11743
+          }
+        },
+        "id_partitions": {
+          "development_smoke_all": {
+            "count": 12,
+            "id_array_sha256": "764b78ea258e93612b73ea36cc8abe59c67dc3c8885cdabd53fba9e7cbc7ea3d"
+          },
+          "null_all": {
+            "count": 121,
+            "id_array_sha256": "70a9c86d51b226afa9bee258529859041767984b3f08f17a7b859aa61fd7c7d1"
+          },
+          "train_binary": {
+            "count": 602,
+            "id_array_sha256": "fd2572d0903c2f9128f5320f9eee6c8a0c15d09f0a89a544586a0a1437894b01",
+            "id_feature_hash_pairs_sha256": "949e028d110f4c62d401b4aad5c0862321111a1495f7dc9de75ed003845f764f",
+            "id_label_pairs_sha256": "593ef9b25344da7dd5b3004de7738d78821408f9a097e500469f7e739fab0cff"
+          },
+          "validation_binary": {
+            "count": 167,
+            "id_array_sha256": "beeee9b69800e05975a73562a1deac375249f4ac52115934d98497e47f818fcb",
+            "id_feature_hash_pairs_sha256": "29bd34199a2546f663b3cbe35d6a48d476560d0c5f0c4136da94c8967049d34c",
+            "id_label_pairs_sha256": "3dca0aa201fc9abb19420f2d277ea3574b4de02e16d128e30f4ab1b3adba29c8"
+          }
+        }
+      },
+      "probe_v1": {
+        "contract": {
+          "file_sha256": "406bdf056ad7f369116782d765146621c7f25d02fc32920feb435e00ff76d644",
+          "relative_path": "configs/probes/qwen3_1_7b_single_hop900_linear_probe.v1.json",
+          "size_bytes": 14049
+        },
+        "execution": {
+          "files": {
+            "scripts/train_probe.py": "474f3eb525856cc69f253e16fe6d23cdf54552c23cacefc9ca1f106c2daf18b4",
+            "src/agent_tool_reliability/models/probe_training.py": "ad9992b47dc7d7360f4699c8efee1fe4af9ad2fe8da8a9fb5a76a080a327d9cb",
+            "src/agent_tool_reliability/models/probe_training_artifacts.py": "fc5900d0a77a548925b24dd52ec87d7617113ca708864a9c063d1152ef7499ff"
+          },
+          "files_sha256": "c532b901691d6322eb87418892a5df91d6e2a0115356f834c5a9c557937af113"
+        },
+        "failed_attempt": {
+          "failure_evidence": {
+            "file_sha256": "ef92768aa29213f55b85bed55e5b1c29dfe484e3fb3439aef64bdafa91fa7074",
+            "relative_path": "experiments/manifests/phase1h_qwen3_1_7b_linear_probe_attempt1_failure.v1.json",
+            "semantic_sha256": "65203ae7eb8f0116b4708e63495050b1d82de9222b1a011308b6c901fc3cb2fe",
+            "size_bytes": 6229
+          },
+          "marker": {
+            "automatic_retry_after_marker": false,
+            "candidate_directory_inventory": [
+              "attempt.v1.json"
+            ],
+            "file_sha256": "31c415b83363d3b2c3e8e1d2f63ec4be71dc1fc75cec80b3dbe7482a7963779a",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/.linear_probe_v1.candidate/attempt.v1.json",
+            "semantic_sha256": "ffedde22c616d00a0608545584a6b1e8c66cfca39ce973dd3d28e4e82101a424",
+            "size_bytes": 3874,
+            "status": "fit_boundary_armed"
+          },
+          "normalized_failure": {
+            "candidate_indices_not_attempted": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "candidate_zero_c": 1.0,
+            "candidate_zero_fit_call_entered": true,
+            "candidate_zero_fit_completion_known": false,
+            "candidate_zero_score_generation_completion_known": false,
+            "candidate_zero_state_persisted": false,
+            "exact_warning_message_preserved": false,
+            "exact_warning_operation_known": false,
+            "normalized_error": "candidate 0 emitted fatal RuntimeWarning",
+            "official_test_rows_accessed": false,
+            "project_metric_evaluation_started": false,
+            "validation_metric_observed": false,
+            "warning_cause_established": false,
+            "winner_selected": false
+          },
+          "output_state": {
+            "candidate_checkpoint": "absent",
+            "candidate_report": "absent",
+            "final_bundle": "absent",
+            "final_checkpoint": "absent",
+            "final_report": "absent",
+            "tracked_success_evidence": "absent"
+          },
+          "v1_retry_allowed": false
+        }
+      },
+      "toolchain": {
+        "materialization_root_environment": {
+          "role": "verify-phase1g-inputs-only",
+          "uv_lock": {
+            "file_sha256": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18",
+            "relative_path": "uv.lock",
+            "size_bytes": 59475
+          }
+        },
+        "probe_environment": {
+          "direct_dependencies": [
+            "joblib==1.5.3",
+            "narwhals==2.24.0",
+            "numpy==2.2.6",
+            "safetensors==0.5.3",
+            "scikit-learn==1.9.0",
+            "scipy==1.17.1",
+            "threadpoolctl==3.6.0"
+          ],
+          "direct_package_versions": {
+            "joblib": "1.5.3",
+            "narwhals": "2.24.0",
+            "numpy": "2.2.6",
+            "safetensors": "0.5.3",
+            "scikit-learn": "1.9.0",
+            "scipy": "1.17.1",
+            "threadpoolctl": "3.6.0"
+          },
+          "execution": {
+            "command_prefix": "uv run --project environments/probe --locked --offline --no-build --python 3.11.15",
+            "no_build": true,
+            "package_project": false,
+            "platform_machine": "arm64",
+            "python": "3.11.15",
+            "sys_platform": "darwin",
+            "uv": "0.11.19"
+          },
+          "project": {
+            "file_sha256": "15a5d97522843ae2cebc8539128bce24638afc75d43077463c28c04cf6c76218",
+            "relative_path": "environments/probe/pyproject.toml",
+            "size_bytes": 531
+          },
+          "python_version": {
+            "file_sha256": "db82937e1f1830581a9553c7814f5c5fcacb6dfdef8310b43e9a812c887acaf5",
+            "relative_path": "environments/probe/.python-version",
+            "size_bytes": 8
+          },
+          "requires_python": "==3.11.15",
+          "uv_lock": {
+            "file_sha256": "14d6bbbc7befe4de378542eb487c078e39740ca9bc8770ee2bcdb5aed4314aee",
+            "relative_path": "environments/probe/uv.lock",
+            "size_bytes": 7617
+          }
+        },
+        "root_and_probe_locks_have_distinct_roles": true
+      }
+    },
+    "v1_inherited_policy": {
+      "canonical_sections": [
+        "input_anchor",
+        "candidate_search",
+        "classifier",
+        "data_roles",
+        "evaluation",
+        "persistence",
+        "preprocessing",
+        "representation",
+        "reproducibility",
+        "selection",
+        "test_boundary"
+      ],
+      "sections_sha256": "d83d54e6bb7f33d98252c96333a54579cb4b78fdbd94f55e142d3045a6be3147"
+    },
+    "v1_input_anchor": {
+      "compact_artifacts": {
+        "feature_report": {
+          "file_sha256": "e15a7cc504fecf185113618cf89fffb30c6c5045f26fce792f3011e244d852c2",
+          "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/features.v1.json",
+          "size_bytes": 436521
+        },
+        "feature_tensors": {
+          "file_sha256": "e8ee4719d460d4b8f6c62dc71dbc3cb5eff76f04998892148ef24b33c2d19407",
+          "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/features.v1.safetensors",
+          "size_bytes": 213826144
+        },
+        "labels": {
+          "file_sha256": "9de9471ff5915e3f34418bfec1c11d75cf5f0a87b8817cf0aa8dc404a80e91a1",
+          "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/labels.v1.json",
+          "size_bytes": 304444
+        }
+      },
+      "id_partitions": {
+        "development_smoke_all": {
+          "count": 12,
+          "id_array_sha256": "764b78ea258e93612b73ea36cc8abe59c67dc3c8885cdabd53fba9e7cbc7ea3d"
+        },
+        "null_all": {
+          "count": 121,
+          "id_array_sha256": "70a9c86d51b226afa9bee258529859041767984b3f08f17a7b859aa61fd7c7d1"
+        },
+        "train_binary": {
+          "count": 602,
+          "id_array_sha256": "fd2572d0903c2f9128f5320f9eee6c8a0c15d09f0a89a544586a0a1437894b01",
+          "id_feature_hash_pairs_sha256": "949e028d110f4c62d401b4aad5c0862321111a1495f7dc9de75ed003845f764f",
+          "id_label_pairs_sha256": "593ef9b25344da7dd5b3004de7738d78821408f9a097e500469f7e739fab0cff"
+        },
+        "validation_binary": {
+          "count": 167,
+          "id_array_sha256": "beeee9b69800e05975a73562a1deac375249f4ac52115934d98497e47f818fcb",
+          "id_feature_hash_pairs_sha256": "29bd34199a2546f663b3cbe35d6a48d476560d0c5f0c4136da94c8967049d34c",
+          "id_label_pairs_sha256": "3dca0aa201fc9abb19420f2d277ea3574b4de02e16d128e30f4ab1b3adba29c8"
+        }
+      },
+      "materialization": {
+        "contract_sha256": "83065735df90237d968cebb837b1e6ca93fc78ab6087a2bb10bba8834b4a2af4",
+        "implementation_files_sha256": "eece65470eae07925f0d80b330f07b4c59882c9a95ac8c990973f0776a1d4667",
+        "uv_lock_sha256": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18"
+      },
+      "readiness_evidence": {
+        "file_sha256": "6087f83038a0dfeccd05f21d6c94bb76dc0ff65327ce2b8ca045311b35c74e47",
+        "relative_path": "experiments/manifests/phase1g_qwen3_1_7b_readiness.v1.json",
+        "semantic_sha256": "426b90d9938b0dda30032314f84712191fc315c04024e9c27df7077f45021b36",
+        "size_bytes": 4487
+      },
+      "readiness_report": {
+        "file_sha256": "423c73c8f7af509617ff4fd375edf8d5a6debf75d1eef2653a85453743930798",
+        "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/readiness.v1.json",
+        "semantic_sha256": "c914bd84bd8d549cccd8b78b2bd9b0d0b0861c0291a27a3d4975b8d39e628648",
+        "size_bytes": 11743
+      },
+      "source": {
+        "assignment_sha256": "4a5da37ba7b3723745819f35ddb0945ead8009657a918cde3dca5b5ed40c52b5",
+        "plan_sha256": "e5d1da11d09f00b4812a07b578585e1f6e2fc884c6c924efe8a0271e99b19fb9",
+        "source_rows_sha256": "5b633a7d16ed76acb1ae8cc902760995bc99f13c135deefa79a22bc12ccc2e74"
+      }
+    },
+    "warning_diagnostic_result": {
+      "boundary": {
+        "diagnostic_warning_localization_established": true,
+        "m4_accelerate_low_level_root_cause_established": false,
+        "original_v1_warning_same_cause_established": false,
+        "production_v1_warning_cause_established": false,
+        "train_or_validation_performance_observed": false
+      },
+      "exact_localization": {
+        "category": "builtins.RuntimeWarning",
+        "message_exact": "divide by zero encountered in matmul",
+        "message_sha256": "896264c2d6d90ee8375ce85842e1c5826f9e959da136d30cba59148772e60f0b",
+        "operation": "classifier_fit",
+        "source_line": 219,
+        "source_path_normalized": "environments/probe/.venv/lib/python3.11/site-packages/sklearn/linear_model/_linear_loss.py"
+      },
+      "prior_observations": {
+        "external_runtime_hypothesis_context": {
+          "already_observed_before_contract": true,
+          "diagnostic_design_informed": true,
+          "production_warning_cause_established": false,
+          "sources": [
+            "https://github.com/numpy/numpy/issues/28687",
+            "https://numpy.org/doc/stable/release/2.3.1-notes.html",
+            "https://github.com/scikit-learn/scikit-learn/issues/31395"
+          ],
+          "status": "source-backed-hypothesis-not-production-cause-proof",
+          "summary": "M4-Accelerate matrix operations can emit false floating-point RuntimeWarnings in nearby NumPy/scikit-learn environments"
+        },
+        "precontract_synthetic_runtime_reproduction": {
+          "diagnostic_design_informed": true,
+          "execution_count": 1,
+          "operation": "numpy.matmul-identity15-by-identity15",
+          "performed_before_contract": true,
+          "preregistered": false,
+          "production_access": {
+            "fit_calls": 0,
+            "input_file_accesses": 0,
+            "marker_accesses": 0,
+            "prediction_calls": 0,
+            "project_metric_calls": 0
+          },
+          "production_warning_cause_established": false,
+          "result": {
+            "dtype": "float64",
+            "exact_identity": true,
+            "finite": true,
+            "maximum_absolute_error": 0.0,
+            "shape": [
+              15,
+              15
+            ]
+          },
+          "runtime": {
+            "blas_lapack": "Apple Accelerate",
+            "environment": "locked-probe-environment",
+            "machine_model": "Apple M4 Max",
+            "numpy": "2.2.6",
+            "platform_machine": "arm64",
+            "sys_platform": "darwin"
+          },
+          "source_kind": "precontract_synthetic_runtime_reproduction",
+          "source_location": {
+            "line": 8,
+            "path": "<string>"
+          },
+          "warnings_in_emission_order": [
+            {
+              "category": "RuntimeWarning",
+              "message": "divide by zero encountered in matmul"
+            },
+            {
+              "category": "RuntimeWarning",
+              "message": "overflow encountered in matmul"
+            },
+            {
+              "category": "RuntimeWarning",
+              "message": "invalid value encountered in matmul"
+            }
+          ]
+        },
+        "production_v1_failure": {
+          "candidate_zero_boundary_entered": true,
+          "diagnostic_design_informed": true,
+          "exact_warning_message_preserved": false,
+          "exact_warning_operation_known": false,
+          "normalized_error": "candidate 0 emitted fatal RuntimeWarning",
+          "performed_before_contract": true,
+          "production_warning_cause_established": false,
+          "validation_metric_observed": false
+        },
+        "unpreregistered_train_conditioning_summary": {
+          "computation_count": 1,
+          "conditioning_summary_only": true,
+          "model_api_fit_called": false,
+          "performed_after_failed_attempt": true,
+          "prediction_called": false,
+          "preregistered": false,
+          "project_metric_called": false,
+          "scaler_api_fit_called": false,
+          "source_partition": "binary-valid-train-602",
+          "summary": {
+            "feature_value_maximum": 1452.0,
+            "feature_value_minimum": -311.0,
+            "positive_variance_maximum": 31854.694196945948,
+            "positive_variance_minimum": 4.787521862767659e-05,
+            "scale_maximum": 178.4788340306658,
+            "scale_minimum": 0.0069191920502090845,
+            "standardized_maximum_absolute_value": 10.237038148565311,
+            "standardized_row_l2_maximum": 461.34089688891845,
+            "standardized_row_l2_median": 216.84346579406315,
+            "zero_variance_feature_count": 2048
+          },
+          "warning_cause_established": false
+        }
+      }
+    }
+  },
+  "persistence": {
+    "candidate_parameter_sets_persisted": 6,
+    "checkpoint_format": "json-plus-safetensors-no-pickle-or-joblib",
+    "checkpoint_safetensors_metadata_empty": true,
+    "checkpoint_tensor_schema": {
+      "candidate_coefficients": {
+        "dtype": "float64",
+        "shape": [
+          6,
+          59392
+        ]
+      },
+      "candidate_intercepts": {
+        "dtype": "float64",
+        "shape": [
+          6
+        ]
+      },
+      "candidate_n_iter": {
+        "dtype": "int64",
+        "shape": [
+          6
+        ]
+      },
+      "classes": {
+        "dtype": "int64",
+        "shape": [
+          2
+        ]
+      },
+      "scaler_mean": {
+        "dtype": "float64",
+        "shape": [
+          59392
+        ]
+      },
+      "scaler_n_samples_seen": {
+        "dtype": "int64",
+        "shape": []
+      },
+      "scaler_scale": {
+        "dtype": "float64",
+        "shape": [
+          59392
+        ]
+      },
+      "scaler_var": {
+        "dtype": "float64",
+        "shape": [
+          59392
+        ]
+      }
+    },
+    "detailed_artifacts_git_tracked": false,
+    "local_artifact_root": "experiments/local/phase1h",
+    "raw_source_or_model_text_persisted": false,
+    "selected_candidate_checkpoint": "already-fitted-train-only-candidate-no-post-selection-refit",
+    "selection_replay_requires_all_candidate_parameters_and_metrics": true,
+    "single_train_fitted_scaler_persisted": true,
+    "tracked_evidence_contains_per_row_values_or_id_arrays": false,
+    "tracked_evidence_root": "experiments/manifests"
+  },
+  "preflight": {
+    "attempt": {
+      "attempt_limit": 1,
+      "automatic_retry_allowed": false,
+      "manual_retry_allowed": false,
+      "preflight_executed_during_contract_authoring_or_verification": false,
+      "relationship_to_production": "mandatory-one-shot-gate-before-production-attempt-marker"
+    },
+    "checks": {
+      "all_finite_required": true,
+      "dtype_required": "float64",
+      "exact_identity_comparator": "numpy.array_equal",
+      "exact_identity_required": true,
+      "shape_required": [
+        15,
+        15
+      ],
+      "warning_count_required": 0
+    },
+    "failure_policy": {
+      "any_warning_category_is_fatal": true,
+      "first_warning_capture_only_then_stop": true,
+      "preflight_failure_is_terminal_for_v2": true,
+      "production_attempt_marker_allowed_after_failure": false,
+      "result_mismatch_is_fatal": true,
+      "retry_requires_new_contract_version": true,
+      "unexpected_exception_leaves_durable_orphan_and_blocks_retry": true,
+      "warning_suppression_allowed": false
+    },
+    "operation": {
+      "call_count": 1,
+      "left_operand": "numpy.identity(15,dtype=numpy.float64)",
+      "operator": "numpy.matmul-via-at",
+      "result_use": "fixed-aggregate-checks-only",
+      "right_operand": "numpy.identity(15,dtype=numpy.float64)",
+      "warning_capture": {
+        "display_origin_fields_used": [
+          "filename",
+          "lineno"
+        ],
+        "first_warning_hook_raises_private_terminal_sentinel": true,
+        "hook_signature": "showwarning(message,category,filename,lineno,file=None,line=None)",
+        "record_and_continue_allowed": false,
+        "source_is_traceback_exception_origin": false,
+        "source_is_warnings_showwarning_display_origin": true,
+        "warning_filter": "always-for-every-Warning-subclass",
+        "warning_hook_installed_before_identity-allocation": true,
+        "warning_ignored_or_suppressed": false
+      }
+    },
+    "persistence": {
+      "array_or_per_element_value_persisted": false,
+      "elapsed_or_resource_timing_persisted": false,
+      "fixed_aggregate_boolean_checks_only": true,
+      "raw_text_or_production_data_persisted": false
+    },
+    "required_runner_synthetic_tests": [
+      "stacklevel-display-origin-preserved",
+      "first-warning-terminal-no-second-operation",
+      "warning-free-exact-identity-pass",
+      "warning-free-result-mismatch-terminal"
+    ]
+  },
+  "preprocessing": {
+    "class": "sklearn.preprocessing.StandardScaler",
+    "copy": true,
+    "fit_count": 1,
+    "fit_scope": "binary-valid-train-only-602",
+    "mean_or_scale_fit_on_validation": false,
+    "output_dtype": "float64",
+    "pca_or_feature_selection": false,
+    "post_fit_checks": [
+      "mean-finite",
+      "scale-finite-and-strictly-positive",
+      "train-and-validation-transform-finite"
+    ],
+    "reuse_one_fitted_scaler_for_all_c_candidates": true,
+    "second_scaler_or_double_transform": false,
+    "with_mean": true,
+    "with_std": true,
+    "working_dtype_before_fit": "float64",
+    "zero_variance_scale_behavior": "sklearn-standardscaler-scale-one"
+  },
+  "preregistration_boundary": {
+    "diagnostic_warning_metadata_already_observed": true,
+    "failure_and_diagnostic_informed": true,
+    "label_distribution_already_observed": true,
+    "result_matching_or_post_hoc_paper_number_tuning_allowed": false,
+    "v1_candidate_zero_fit_call_already_observed": true,
+    "v1_overwrite_or_retry_allowed": false,
+    "v1_train_or_validation_performance_already_observed": false,
+    "v2_candidate_fit_already_observed": false,
+    "v2_identity_preflight_already_observed": false,
+    "v2_predictions_already_observed": false,
+    "v2_train_or_validation_metrics_already_observed": false,
+    "v2_warning_outcome_already_observed": false,
+    "validation_metric_blind_not_label_or_failure_blind": true
+  },
+  "representation": {
+    "flat_offset_formula": "layer-index-times-2048-plus-hidden-index",
+    "flatten_order": "layer-major-row-major-c-order",
+    "input_shape_per_row": [
+      29,
+      2048
+    ],
+    "layers": "embedding-plus-all-28-transformer-layers",
+    "operation": "reshape-without-layer-selection-averaging-or-pooling",
+    "output_dimension": 59392,
+    "stored_input_dtype": "float32"
+  },
+  "reproducibility": {
+    "candidate_execution_order_fixed": true,
+    "deterministic_scope": "fixed-input-bytes-code-dependencies-seed-and-single-thread-policy; cross-platform-byte-identity-not-claimed",
+    "environment_variables_required": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONHASHSEED": "17",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "estimator_random_state": null,
+    "python_hash_seed": 17,
+    "seed_selection_performed": false,
+    "stochastic_training_seed_count": 0
+  },
+  "result_contract": {
+    "common": {
+      "dataset_anchor_exact_fields": [
+        "excluded_development_smoke_count",
+        "semantic_sha256",
+        "source_row_count",
+        "train",
+        "unresolved_null_count",
+        "validation"
+      ],
+      "execution_anchors_exact_fields": [
+        "compact_feature_report_sha256",
+        "compact_feature_tensors_sha256",
+        "compact_labels_sha256",
+        "contract_sha256",
+        "files",
+        "files_sha256",
+        "probe_environment",
+        "probe_project_sha256",
+        "probe_python_version_sha256",
+        "probe_uv_lock_sha256",
+        "readiness_evidence_sha256",
+        "readiness_report_sha256",
+        "root_uv_lock_sha256",
+        "warning_diagnostic_evidence_sha256",
+        "warning_diagnostic_report_sha256"
+      ],
+      "file_reference_exact_fields": [
+        "file_sha256",
+        "relative_path",
+        "semantic_sha256",
+        "size_bytes"
+      ],
+      "forbidden_field_names_recursive": [
+        "answer",
+        "answers",
+        "candidate_coefficients",
+        "candidate_intercepts",
+        "classes",
+        "coefficient",
+        "coefficients",
+        "decoded_output",
+        "feature_payload",
+        "feature_values",
+        "features",
+        "generated_text",
+        "hidden_state",
+        "hidden_states",
+        "hidden_values",
+        "input_ids",
+        "instruction",
+        "instructions",
+        "intercept",
+        "intercepts",
+        "label",
+        "label_payload",
+        "label_values",
+        "labels",
+        "logits",
+        "messages",
+        "observations",
+        "predictions",
+        "probabilities",
+        "prompt",
+        "prompts",
+        "raw_rows",
+        "records",
+        "row_ids",
+        "scaler_mean",
+        "scaler_n_samples_seen",
+        "scaler_scale",
+        "scaler_var",
+        "task_id",
+        "task_ids",
+        "token_ids"
+      ],
+      "git_provenance_exact_fields": [
+        "contract_and_environment_bytes_match_preregistration_tree",
+        "execution_commit",
+        "execution_tree",
+        "planned_runner_paths_absent_in_preregistration_tree",
+        "preregistration_commit",
+        "preregistration_files",
+        "preregistration_files_sha256",
+        "preregistration_is_ancestor_of_execution",
+        "preregistration_tree",
+        "tracked_worktree_clean"
+      ],
+      "git_provenance_value_constraints": {
+        "contract_and_environment_bytes_match_preregistration_tree": true,
+        "planned_runner_paths_absent_in_preregistration_tree": true,
+        "preregistration_is_ancestor_of_execution": true,
+        "tracked_worktree_clean": true
+      },
+      "historical_marker_reference_exact_fields": [
+        "file_sha256",
+        "relative_path",
+        "semantic_sha256",
+        "status"
+      ],
+      "preflight_gate_reference_exact_fields": [
+        "evidence",
+        "outcome",
+        "report"
+      ],
+      "runtime_identity_exact_fields": [
+        "blas_lapack",
+        "environment_variables",
+        "machine_model",
+        "network_access_allowed",
+        "offline",
+        "packages",
+        "platform_machine",
+        "python",
+        "sys_platform",
+        "threadpools",
+        "uv"
+      ],
+      "runtime_identity_exact_value": {
+        "blas_lapack": "Apple Accelerate",
+        "environment_variables": {
+          "MKL_NUM_THREADS": "1",
+          "NUMEXPR_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PYTHONHASHSEED": "17",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "machine_model": "Apple M4 Max",
+        "network_access_allowed": false,
+        "offline": true,
+        "packages": {
+          "joblib": "1.5.3",
+          "narwhals": "2.24.0",
+          "numpy": "2.3.1",
+          "safetensors": "0.5.3",
+          "scikit-learn": "1.9.0",
+          "scipy": "1.17.1",
+          "threadpoolctl": "3.6.0"
+        },
+        "platform_machine": "arm64",
+        "python": "3.11.15",
+        "sys_platform": "darwin",
+        "threadpools": [
+          {
+            "architecture": null,
+            "internal_api": "openmp",
+            "num_threads": 1,
+            "prefix": "libomp",
+            "user_api": "openmp",
+            "version": null
+          }
+        ],
+        "uv": "0.11.19"
+      },
+      "runtime_identity_must_equal_contract_runtime_policy": true,
+      "semantic_hash_rule": "sha256-canonical-json-object-with-semantic-sha256-field-omitted",
+      "split_dataset_anchor_exact_fields": [
+        "assigned_count",
+        "binary_valid_count",
+        "feature_payload_sha256",
+        "id_array_sha256",
+        "id_label_pairs_sha256",
+        "label_payload_sha256"
+      ],
+      "timing_or_rss_fields_allowed": false,
+      "undefined_reasons_policy": {
+        "allowed_metric_keys": [
+          "auroc",
+          "balanced_accuracy",
+          "f1",
+          "precision",
+          "recall",
+          "specificity"
+        ],
+        "allowed_reason_values": [
+          "undefined-one-class-subgroup",
+          "undefined-zero-denominator"
+        ],
+        "extra_keys_allowed": false,
+        "reason_present_iff_corresponding_metric_is_null": true
+      },
+      "warning_metadata_policy": {
+        "absolute_source_paths_allowed": false,
+        "category_is_module_qualified_class_name": true,
+        "control_characters_or_newlines_allowed": false,
+        "message_maximum_utf8_bytes": 2048,
+        "message_sha256_required": true,
+        "source_line_is_positive_integer": true,
+        "source_path_must_be_normalized": true
+      }
+    },
+    "preflight": {
+      "attempt_marker": {
+        "exact_fields": [
+          "artifact_namespace",
+          "attempt_number",
+          "attempt_version",
+          "boundary",
+          "contract",
+          "execution_anchors",
+          "git_provenance",
+          "input_anchors_sha256",
+          "runtime_identity",
+          "scope",
+          "semantic_sha256",
+          "status"
+        ],
+        "fixed_identity": {
+          "artifact_namespace": "project_independent_validation_v2",
+          "attempt_number": 1,
+          "attempt_version": 2,
+          "scope": "phase1h-qwen3-linear-probe-preflight-attempt-v2",
+          "status": "preflight_boundary_armed"
+        },
+        "runtime_identity_must_equal_common_exact_value": true
+      },
+      "boundaries": {
+        "array_or_per_element_value_persisted": false,
+        "elapsed_or_resource_timing_persisted": false,
+        "official_test_rows_accessed": false,
+        "production_data_loaded": false,
+        "production_marker_armed": false,
+        "project_metric_api_called": false,
+        "scaler_or_classifier_fit_called": false
+      },
+      "checks_exact_fields": [
+        "all_finite",
+        "dtype_is_float64",
+        "exact_identity",
+        "shape_is_15_by_15",
+        "warning_count"
+      ],
+      "local_report": {
+        "exact_top_level_fields": [
+          "artifact_namespace",
+          "attempt_marker",
+          "attempt_number",
+          "boundaries",
+          "contract",
+          "execution_anchors",
+          "git_provenance",
+          "input_anchors_sha256",
+          "outcome",
+          "preflight_version",
+          "runtime_identity",
+          "scope",
+          "semantic_sha256",
+          "status"
+        ],
+        "fixed_identity": {
+          "artifact_namespace": "project_independent_validation_v2",
+          "attempt_number": 1,
+          "preflight_version": 2,
+          "scope": "phase1h-qwen3-linear-probe-preflight-result-v2",
+          "status": "complete"
+        },
+        "runtime_identity_must_equal_common_exact_value": true
+      },
+      "outcomes": {
+        "preflight-failed-result": {
+          "all_listed_checks_true_is_invalid": true,
+          "at_least_one_false_required_among": [
+            "all_finite",
+            "dtype_is_float64",
+            "exact_identity",
+            "shape_is_15_by_15"
+          ],
+          "exact_fields": [
+            "checks",
+            "kind",
+            "operation"
+          ],
+          "kind": "preflight-failed-result",
+          "operation": "numpy.identity15-matmul-identity15",
+          "warning_count_must_equal_zero": true
+        },
+        "preflight-failed-warning": {
+          "exact_fields": [
+            "kind",
+            "operation",
+            "warning"
+          ],
+          "kind": "preflight-failed-warning",
+          "operation": "numpy.identity15-matmul-identity15",
+          "warning_metadata_exact_fields": [
+            "category",
+            "message_exact",
+            "message_sha256",
+            "source_line",
+            "source_path_normalized"
+          ]
+        },
+        "preflight-passed": {
+          "checks": {
+            "all_finite": true,
+            "dtype_is_float64": true,
+            "exact_identity": true,
+            "shape_is_15_by_15": true,
+            "warning_count": 0
+          },
+          "exact_fields": [
+            "checks",
+            "kind",
+            "operation"
+          ],
+          "kind": "preflight-passed",
+          "operation": "numpy.identity15-matmul-identity15"
+        }
+      },
+      "tracked_evidence": {
+        "exact_top_level_fields": [
+          "artifact_namespace",
+          "attempt_marker",
+          "attempt_number",
+          "boundaries",
+          "contract",
+          "evidence_version",
+          "execution_anchors",
+          "git_provenance",
+          "input_anchors_sha256",
+          "outcome",
+          "runtime_identity",
+          "scope",
+          "semantic_sha256",
+          "status",
+          "terminal_report"
+        ],
+        "fixed_identity": {
+          "artifact_namespace": "project_independent_validation_v2",
+          "attempt_number": 1,
+          "evidence_version": 2,
+          "scope": "phase1h-qwen3-linear-probe-preflight-evidence-v2",
+          "status": "recorded"
+        },
+        "outcome_and_boundaries_identical_to_local_report": true,
+        "runtime_identity_must_equal_common_exact_value": true,
+        "written_only_after_final_report": true
+      }
+    },
+    "production": {
+      "attempt_marker": {
+        "exact_fields": [
+          "anchors",
+          "artifact_namespace",
+          "attempt_number",
+          "attempt_version",
+          "boundary",
+          "dataset",
+          "git_provenance",
+          "preflight",
+          "runtime_identity",
+          "scope",
+          "semantic_sha256",
+          "status"
+        ],
+        "fixed_identity": {
+          "artifact_namespace": "project_independent_validation_v2",
+          "attempt_number": 1,
+          "attempt_version": 2,
+          "scope": "phase1h-qwen3-linear-probe-attempt-v2",
+          "status": "fit_boundary_armed"
+        },
+        "runtime_identity_must_equal_common_exact_value": true
+      },
+      "checkpoint": {
+        "format": "safetensors-no-pickle-or-joblib",
+        "metadata_empty": true,
+        "reference_exact_fields": [
+          "file_sha256",
+          "relative_path",
+          "semantic_sha256",
+          "size_bytes"
+        ],
+        "tensor_schema": {
+          "candidate_coefficients": {
+            "dtype": "float64",
+            "shape": [
+              6,
+              59392
+            ]
+          },
+          "candidate_intercepts": {
+            "dtype": "float64",
+            "shape": [
+              6
+            ]
+          },
+          "candidate_n_iter": {
+            "dtype": "int64",
+            "shape": [
+              6
+            ]
+          },
+          "classes": {
+            "dtype": "int64",
+            "shape": [
+              2
+            ]
+          },
+          "scaler_mean": {
+            "dtype": "float64",
+            "shape": [
+              59392
+            ]
+          },
+          "scaler_n_samples_seen": {
+            "dtype": "int64",
+            "shape": []
+          },
+          "scaler_scale": {
+            "dtype": "float64",
+            "shape": [
+              59392
+            ]
+          },
+          "scaler_var": {
+            "dtype": "float64",
+            "shape": [
+              59392
+            ]
+          }
+        }
+      },
+      "local_report": {
+        "candidate_count": 6,
+        "candidate_exact_fields": [
+          "c",
+          "candidate_index",
+          "n_iter",
+          "train_metrics",
+          "validation_auroc_q12",
+          "validation_log_loss_q12",
+          "validation_metrics"
+        ],
+        "exact_top_level_fields": [
+          "anchors",
+          "artifact_namespace",
+          "attempt_marker",
+          "boundaries",
+          "candidates",
+          "checkpoint",
+          "contract",
+          "dataset",
+          "git_provenance",
+          "persistence",
+          "preflight",
+          "report_version",
+          "runtime_identity",
+          "scope",
+          "selection",
+          "semantic_sha256",
+          "status"
+        ],
+        "fixed_boundaries": {
+          "final_refit_performed": false,
+          "official_test_rows_accessed": false,
+          "predictions_persisted": false,
+          "probe_training_performed": true,
+          "raw_text_persisted": false,
+          "strict_replay_uses_saved_parameters_without_fit": true
+        },
+        "fixed_identity": {
+          "artifact_namespace": "project_independent_validation_v2",
+          "report_version": 2,
+          "scope": "phase1h-qwen3-linear-probe-report-v2",
+          "status": "complete"
+        },
+        "fixed_persistence": {
+          "candidate_parameter_sets_persisted": 6,
+          "checkpoint_format": "safetensors-no-pickle-or-joblib",
+          "metadata_empty": true,
+          "per_row_values_persisted": false,
+          "single_train_fitted_scaler_persisted": true
+        },
+        "metric_exact_fields": [
+          "accuracy",
+          "assigned_count",
+          "auroc",
+          "balanced_accuracy",
+          "binary_coverage",
+          "binary_valid_count",
+          "confusion_tn_fp_fn_tp",
+          "f1",
+          "log_loss",
+          "majority_class_accuracy_baseline",
+          "precision",
+          "prevalence",
+          "recall",
+          "specificity",
+          "undefined_reasons"
+        ],
+        "runtime_identity_must_equal_common_exact_value": true,
+        "selection_exact_fields": [
+          "selected_c",
+          "selected_candidate_index",
+          "validation_auroc_q12",
+          "validation_log_loss_q12"
+        ],
+        "split_evaluation_exact_fields": [
+          "overall",
+          "subgroups"
+        ],
+        "subgroup_exact_fields": [
+          "dimension",
+          "metrics",
+          "value"
+        ]
+      },
+      "tracked_evidence": {
+        "candidate_metric_count": 6,
+        "candidate_metric_exact_fields": [
+          "c",
+          "candidate_index",
+          "validation_auroc_q12",
+          "validation_log_loss_q12"
+        ],
+        "exact_top_level_fields": [
+          "anchors",
+          "artifact_namespace",
+          "attempt_marker",
+          "boundaries",
+          "candidate_metrics_q12",
+          "contract",
+          "dataset",
+          "evidence_version",
+          "git_provenance",
+          "local_bundle",
+          "preflight",
+          "runtime_identity",
+          "scope",
+          "selection",
+          "semantic_sha256",
+          "status"
+        ],
+        "fixed_boundaries": {
+          "final_refit_performed": false,
+          "official_test_rows_accessed": false,
+          "per_row_values_persisted": false,
+          "strict_replay_verified": true
+        },
+        "fixed_identity": {
+          "artifact_namespace": "project_independent_validation_v2",
+          "evidence_version": 2,
+          "scope": "phase1h-qwen3-linear-probe-evidence-v2",
+          "status": "verified_complete"
+        },
+        "local_bundle_exact_fields": [
+          "checkpoint",
+          "report"
+        ],
+        "runtime_identity_must_equal_common_exact_value": true,
+        "selection_exact_fields": [
+          "selected_c",
+          "selected_candidate_index"
+        ],
+        "written_only_after_final_bundle": true
+      }
+    }
+  },
+  "runtime_policy": {
+    "blas_lapack": "Apple Accelerate",
+    "environment_variables": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONHASHSEED": "17",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "machine_model": "Apple M4 Max",
+    "network_access_allowed": false,
+    "offline": true,
+    "packages": {
+      "joblib": "1.5.3",
+      "narwhals": "2.24.0",
+      "numpy": "2.3.1",
+      "safetensors": "0.5.3",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.17.1",
+      "threadpoolctl": "3.6.0"
+    },
+    "platform_machine": "arm64",
+    "python": "3.11.15",
+    "sys_platform": "darwin",
+    "threadpools": [
+      {
+        "architecture": null,
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libomp",
+        "user_api": "openmp",
+        "version": null
+      }
+    ],
+    "uv": "0.11.19"
+  },
+  "scope": "phase1h-qwen3-single-hop900-linear-probe-training-selection-contract-v2",
+  "selection": {
+    "auroc_input": "decision-function-logits",
+    "candidate_fit_split": "train",
+    "log_loss_input": "class-one-predict-proba",
+    "metric_quantization": "decimal-1e-12-round-half-even",
+    "metric_quantization_input": "decimal-from-python-float-shortest-string",
+    "ranking": [
+      "maximum-q12-half-even-validation-auroc",
+      "minimum-q12-half-even-validation-log-loss",
+      "smaller-c-stronger-l2"
+    ],
+    "selected_model_action": "keep-already-fitted-train-only-candidate",
+    "selection_split": "validation",
+    "threshold_fixed_before_selection": true,
+    "threshold_value": 0.5,
+    "training_metric_used_for_selection": false,
+    "validation_refit_after_selection": false
+  },
+  "test_boundary": {
+    "final_refit_performed": false,
+    "official_test_access_allowed": false,
+    "official_test_card_reported_rows": 2250,
+    "official_test_download_or_row_bytes_allowed": false,
+    "official_test_metric_or_threshold_selection_allowed": false,
+    "official_test_status": "sealed"
+  },
+  "toolchain": {
+    "materialization_root_environment": {
+      "role": "verify-frozen-phase1g-inputs-only",
+      "uv_lock": {
+        "file_sha256": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18",
+        "relative_path": "uv.lock",
+        "size_bytes": 59475
+      }
+    },
+    "probe_v1_failure_runtime": {
+      "direct_package_versions": {
+        "joblib": "1.5.3",
+        "narwhals": "2.24.0",
+        "numpy": "2.2.6",
+        "safetensors": "0.5.3",
+        "scikit-learn": "1.9.0",
+        "scipy": "1.17.1",
+        "threadpoolctl": "3.6.0"
+      },
+      "project": {
+        "file_sha256": "15a5d97522843ae2cebc8539128bce24638afc75d43077463c28c04cf6c76218",
+        "relative_path": "environments/probe/pyproject.toml",
+        "size_bytes": 531
+      },
+      "python_version": {
+        "file_sha256": "db82937e1f1830581a9553c7814f5c5fcacb6dfdef8310b43e9a812c887acaf5",
+        "relative_path": "environments/probe/.python-version",
+        "size_bytes": 8
+      },
+      "role": "historical-failed-v1-and-diagnostic-runtime-only",
+      "uv_lock": {
+        "file_sha256": "14d6bbbc7befe4de378542eb487c078e39740ca9bc8770ee2bcdb5aed4314aee",
+        "relative_path": "environments/probe/uv.lock",
+        "size_bytes": 7617
+      }
+    },
+    "probe_v2_planned_runtime": {
+      "change": {
+        "allowed_dependency_change_count": 1,
+        "from": "numpy==2.2.6",
+        "non_numpy_direct_versions_unchanged": true,
+        "package_names_and_dependency_edges_unchanged": true,
+        "to": "numpy==2.3.1"
+      },
+      "direct_dependencies": [
+        "joblib==1.5.3",
+        "narwhals==2.24.0",
+        "numpy==2.3.1",
+        "safetensors==0.5.3",
+        "scikit-learn==1.9.0",
+        "scipy==1.17.1",
+        "threadpoolctl==3.6.0"
+      ],
+      "direct_package_versions": {
+        "joblib": "1.5.3",
+        "narwhals": "2.24.0",
+        "numpy": "2.3.1",
+        "safetensors": "0.5.3",
+        "scikit-learn": "1.9.0",
+        "scipy": "1.17.1",
+        "threadpoolctl": "3.6.0"
+      },
+      "execution": {
+        "command_prefix": "uv run --project environments/probe_v2 --locked --offline --no-build --python 3.11.15",
+        "no_build": true,
+        "package_project": false,
+        "platform_machine": "arm64",
+        "python": "3.11.15",
+        "sys_platform": "darwin",
+        "uv": "0.11.19"
+      },
+      "installed_numpy_wheel_required": {
+        "sha256": "0bb3a4a61e1d327e035275d2a993c96fa786e4913aa089843e6a2d9dd205c66a",
+        "size_bytes": 5378989,
+        "tag": "cp311-cp311-macosx_14_0_arm64"
+      },
+      "project": {
+        "file_sha256": "0245afb766398c6adf2d084e6f53daef2a51df28d587e29ff4a276d48e9ae15c",
+        "relative_path": "environments/probe_v2/pyproject.toml",
+        "size_bytes": 531
+      },
+      "python_version": {
+        "file_sha256": "db82937e1f1830581a9553c7814f5c5fcacb6dfdef8310b43e9a812c887acaf5",
+        "relative_path": "environments/probe_v2/.python-version",
+        "size_bytes": 8
+      },
+      "requires_python": "==3.11.15",
+      "uv_lock": {
+        "file_sha256": "03de3dced4afb3bc5fd618310e55fb603c769040540c0db5909d9fb8dea7beaa",
+        "relative_path": "environments/probe_v2/uv.lock",
+        "size_bytes": 7934
+      }
+    },
+    "root_v1_and_v2_locks_have_distinct_roles": true
+  }
+}

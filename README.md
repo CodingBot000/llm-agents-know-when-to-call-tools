@@ -4,19 +4,19 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-H-D-C 완료 — 별도 one-shot diagnostic에서 exact warning 위치 포착**
+**Phase 1-H-E-A 완료 — NumPy-only `linear_probe_v2` 계약 사전등록**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC, log loss, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
-그 계약과 실행기 commit을 동결한 뒤 production `train`을 정확히 한 번 호출했다. Train-only `StandardScaler` fit·transform과 상태 검증은 통과했지만, 첫 `C=1.0` candidate의 fit 또는 직후 prediction 구간에서 fatal `RuntimeWarning`이 발생해 전체 run이 2.65초 만에 중단됐다. Candidate 1~5, project metric 계산, winner selection, checkpoint, final bundle, tracked result evidence는 생성되지 않았다. 첫 fit 전에 기록한 durable candidate marker는 그대로 보존했고 자동·수동 재시도는 금지했다. 원 warning 본문을 v1 실행기가 보존하지 않아 exact 원인은 아직 미확정이며, 다음 단계는 결과 조정이 아니라 **별도 versioned failure-diagnostic protocol을 먼저 사전등록하는 것**이다.
+그 계약과 실행기 commit을 동결한 뒤 production `train`을 정확히 한 번 호출했다. Train-only `StandardScaler` 단계는 통과했지만 첫 `C=1.0` candidate에서 fatal `RuntimeWarning`이 발생해 전체 run이 중단됐다. 기존 `linear_probe_v1` marker와 failure evidence는 그대로 보존하며 v1을 재시도하지 않는다.
 
-정적 조사에서는 현재 Mac의 M4 + Accelerate + 고정 NumPy 2.2.6 조합이 가장 유력한 가설이다. NumPy에는 정상 `matmul`에도 허위 `RuntimeWarning`을 만들 수 있는 [M4 issue](https://github.com/numpy/numpy/issues/28687)가 있었고, [2.3.1 release notes](https://numpy.org/doc/stable/release/2.3.1-notes.html)는 M4 Accelerate runtime-warning fix를 명시한다. 이번 candidate도 matrix multiply를 실행하므로 경로는 정합적이지만, 원 warning message·line이 유실되어 동일 버그였다고 확정할 수는 없다. NumPy upgrade나 warning 처리 변경 역시 새 failure-informed protocol을 먼저 고정하기 전에는 적용하지 않는다.
+별도 `warning_diagnostic_v1`도 먼저 사전등록하고 runner를 동결한 뒤 정확히 한 번 실행했다. 첫 warning은 `classifier_fit`의 scikit-learn `_linear_loss.py:219`, `X @ weights_xp + intercept_xp`에서 발생한 `builtins.RuntimeWarning: divide by zero encountered in matmul`이었다. 이 결과는 [NumPy M4 issue](https://github.com/numpy/numpy/issues/28687)와 [NumPy 2.3.1 release notes](https://numpy.org/doc/stable/release/2.3.1-notes.html)에 기록된 M4/Accelerate runtime-warning 문제와 정합적이지만, 저수준 원인을 직접 확정한 것은 아니다. Diagnostic에서는 candidate 1~5, project metric, selection, checkpoint, refit, official test에 도달하지 않았다.
 
-별도 `warning_diagnostic_v1` namespace의 계약을 작성해 v1과 같은 scaler·`C=1.0` candidate 0 경로와 기존 memory-only state/output 검증을 14개 fixed operation으로 분리했다. 첫 warning에서 category·exact message/hash·정규화 source/line·sanitized trace만 저장하고 즉시 종료한다. Warning이 없더라도 한 번으로 종료하며 coefficient·scaler state·logit·probability·metric·winner는 저장하거나 연구 결과로 사용하지 않는다. Contract 작성 전에 synthetic `15×15 identity @ identity`에서 정확한 결과와 함께 M4 runtime warning 3종을 이미 본 사실도 prior observation으로 고정했다. Contract 사전등록과 runner 동결 시점의 production diagnostic numerical attempt는 0회였다.
+이 failure evidence를 근거로 별도 `linear_probe_v2` 계약을 성능 관찰 전에 사전등록한다. v2는 **validation-metric-blind이지만 v1-runtime-failure-informed**다. `environments/probe_v2/`와 별도 `project_independent_validation_v2` namespace를 사용하고, scientific/runtime 변수의 유일한 변경을 NumPy `2.2.6 → 2.3.1`로 고정한다. 기존 `environments/probe/`, v1 계약·marker·failure evidence, H-D contract·diagnostic report/evidence는 수정하거나 대체하지 않는다.
 
-이 계약만 소비하는 별도 runner를 구현하고 synthetic first-warning·crash/orphan·resume·no-clobber·raw-free evidence 경계를 검증했다. Production `verify-input`은 고정 contract/runtime/입력 900행과 train 602·validation 167 join만 다시 확인했으며 diagnostic numerical path를 호출하지 않았다. Runner를 별도 commit으로 동결한 뒤 production diagnostic을 정확히 한 번 실행했다. 기존 linear-probe v1 marker와 실패 evidence는 수정·삭제·이동하지 않았다.
+Split과 제외 규칙, `[29,2048] → [59392]` C-order FP64 representation, train-only `StandardScaler`, scikit-learn·SciPy·solver·C grid·selection tie-break, threshold `0.5`, any-warning fatal 정책은 v1과 같다. Train+validation refit, threshold sweep, official test 접근도 계속 금지한다. 즉 NumPy fix와 무관한 학습·선택 규칙을 성능에 맞춰 조정할 수 없다.
 
-단 한 번의 diagnostic은 `classifier_fit`에서 `builtins.RuntimeWarning: divide by zero encountered in matmul`을 포착하고 즉시 종료했다. Display origin은 scikit-learn `_linear_loss.py:219`의 `X @ weights_xp + intercept_xp`이며, trace는 L-BFGS의 첫 loss/gradient 경로와 일치한다. 이 exact symptom은 앞서 고정한 M4/Accelerate/NumPy 2.2.x 가설을 강하게 지지하지만, diagnostic은 fit 결과를 보존하지 않았으므로 원본 v1 warning과 동일한 저수준 원인이라고 확정하지 않는다. Candidate 1~5, metric, selection, refit, checkpoint, official test 접근은 모두 0회다.
+계약 commit 뒤에는 v2 환경에서 `identity(15) @ identity(15)`가 warning 0개와 exact identity를 반환하는지 durable one-shot preflight로 먼저 확인해야 한다. Preflight가 terminal success일 때만 별도 v2 production training을 최대 한 번 허용하며, warning·crash·unexpected output은 fail-closed하고 자동 재시도나 overwrite를 허용하지 않는다. **이번 사전등록 단계에서는 실제 v2 preflight, production fit, prediction, project metric, selection, refit, official test 접근을 모두 실행하지 않는다.**
 
 ## 연구 질문
 
@@ -40,7 +40,8 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 │   ├── manifests/               # local report SHA·runtime·code evidence, Git 추적
 │   └── local/                   # machine별 smoke report, Git 제외
 ├── environments/
-│   └── probe/                   # root materialization lock과 분리한 sklearn 환경
+│   ├── probe/                   # 보존된 linear_probe_v1 sklearn/NumPy 2.2.6 환경
+│   └── probe_v2/                # NumPy만 2.3.1로 바꾼 별도 v2 환경
 ├── models/                      # model provenance manifest와 license notice
 ├── scripts/
 │   ├── diagnose_runtime.py      # Python/package/device/tensor 진단 CLI
@@ -52,6 +53,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 │   ├── prepare_probe_materialization.py # 900행 materialization 계약 authoring·검증
 │   ├── materialize_probe_dataset.py # preflight, 45-shard 실행, compaction, readiness
 │   ├── prepare_probe_training.py # no-fit linear-probe 학습·선택 계약 authoring·검증
+│   ├── prepare_probe_training_v2.py # NumPy-only v2 계약 authoring·검증
 │   ├── train_probe.py            # 고정 계약 실행·resume·structural/no-fit replay CLI
 │   ├── record_probe_training_failure.py # 보존된 v1 실패 marker의 raw-free evidence
 │   ├── prepare_probe_warning_diagnostic.py # failure-informed diagnostic 계약 authoring·검증
@@ -89,7 +91,7 @@ uv sync --locked
 
 `uv.lock`은 여러 platform의 조건을 담는 universal lock이다. 그러나 이번에 실제 설치하고 실행한 환경은 **macOS arm64 한 대뿐**이다. Linux/CUDA 호환성은 아직 측정하지 않았다.
 
-Phase 1-G evidence가 root `uv.lock`을 materialization 실행환경으로 고정하므로 이 파일은 변경하지 않았다. Probe 전용 dependency는 `environments/probe/`에 격리했다.
+Phase 1-G evidence가 root `uv.lock`을 materialization 실행환경으로 고정하므로 이 파일은 변경하지 않았다. 최초 probe dependency는 `environments/probe/`에 격리했고, 실패 뒤 NumPy fix만 적용하는 v2는 `environments/probe_v2/`에 다시 분리했다.
 
 ```bash
 uv lock --project environments/probe --check --offline --no-build --python 3.11.15
@@ -97,6 +99,17 @@ uv sync --project environments/probe --locked --offline --no-build --python 3.11
 ```
 
 Probe 환경은 macOS arm64, Python 3.11.15, uv 0.11.19, scikit-learn 1.9.0과 그 exact dependency graph를 고정한다. `package=false`와 `no-build=true`로 local package 설치와 source build를 막는다. Cold machine에서는 검증된 wheel을 먼저 cache에 준비해야 offline 실행이 가능하다.
+
+`probe_v2`는 같은 Python·platform·uv·wheel-only 정책과 package graph를 유지하고 NumPy만
+`2.2.6`에서 `2.3.1`로 바꾼다.
+
+```bash
+uv lock --project environments/probe_v2 --check --offline --no-build --python 3.11.15
+uv sync --project environments/probe_v2 --locked --offline --no-build --python 3.11.15 --check
+```
+
+이 환경 확인은 실제 `identity(15)` numerical preflight가 아니다. 그 preflight는 v2 계약을
+commit한 뒤 별도 durable one-shot 경로에서만 실행한다.
 
 ## 현재 검증 방법
 
@@ -130,6 +143,7 @@ HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/materialize_probe_data
 HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/materialize_probe_dataset.py readiness --offline
 HF_HUB_OFFLINE=1 uv run --locked --offline python scripts/materialize_probe_dataset.py verify --offline
 uv run --locked --offline python scripts/prepare_probe_training.py verify-contract --offline
+uv run --locked --offline python scripts/prepare_probe_training_v2.py verify-contract --offline
 uv run --locked --offline python scripts/prepare_probe_warning_diagnostic.py verify-contract --offline
 PYTHONHASHSEED=17 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
   uv run --project environments/probe --locked --offline --no-build --python 3.11.15 \
@@ -216,7 +230,8 @@ PYTHONHASHSEED=17 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VEC
 | Warning diagnostic contract | 별도 namespace, 14개 fixed operation, first-warning-stop/no-retry, contract SHA `021dba2c…`; 사전등록 시 numerical diagnostic attempt 0회 |
 | Warning diagnostic runner | 고정 입력·runtime·v1 실패 상태를 재검증하고 첫 warning의 bounded metadata만 report/evidence로 남기는 one-shot transaction; runner commit 시 numerical attempt 0회 |
 | Warning diagnostic result | 정확히 1회 실행; `classifier_fit`, `divide by zero encountered in matmul`, scikit-learn `_linear_loss.py:219`; report `1265faf0…`, evidence `9c64f01e…`; 후속 numeric/metric/selection/test 0회 |
-| Tests | Root unit 176개 + integration 43개(격리 probe 환경에서만 실행되는 1개는 root 환경에서 의도적으로 skip), probe 전용 29개 + CLI integration 8개 통과 |
+| Probe v2 preregistration | 별도 환경·config·namespace에 NumPy `2.2.6 → 2.3.1`만 변경; contract `dd45f848…`, v2 lock `03de3dce…`; 실제 v2 preflight·fit·prediction·metric·selection·official test 접근 0회 |
+| Tests | Root unit 196개 + integration 50개(격리 probe 환경에서만 실행되는 1개는 root 환경에서 의도적으로 skip), 기존 isolated-probe regression 46개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 
@@ -236,4 +251,4 @@ Dataset card는 `license: mit`를 선언하지만 고정 tree에는 standalone `
 
 ## 결과에 관한 주의
 
-900개 local behavioral label과 hidden-state feature, computed readiness, 사전등록한 학습 계약, 그리고 synthetic으로 검증한 실행기는 연결성과 입력·선택 규칙의 무결성을 확인한 결과일 뿐 논문의 accuracy, probe 성능, tool-call 감소율, latency 또는 비용을 재현한 결과가 아니다. 특히 `label 1`은 이 protocol에서 direct answer가 틀렸다는 뜻이지, tool을 실행하면 반드시 맞는다는 뜻이 아니다. `probe_training_allowed=true`도 hidden state에서 label을 실제로 분리할 수 있다는 뜻이 아니다. 최초 production attempt는 metric 전에 실패했으므로 model-selection validation 수치도 아직 없다. 별도 diagnostic 1회로 warning의 proximate operation·message·source는 확인했지만 저수준 root cause는 확정하지 않았다. 동일 v1 또는 동일 diagnostic을 재실행하지 않으며, 다음 baseline은 NumPy/runtime 변경을 포함한 새 failure-informed protocol을 성능 관찰 전에 별도로 사전등록해야 한다.
+900개 local behavioral label과 hidden-state feature, computed readiness, 사전등록한 학습 계약, 그리고 synthetic으로 검증한 실행기는 연결성과 입력·선택 규칙의 무결성을 확인한 결과일 뿐 논문의 accuracy, probe 성능, tool-call 감소율, latency 또는 비용을 재현한 결과가 아니다. 특히 `label 1`은 이 protocol에서 direct answer가 틀렸다는 뜻이지, tool을 실행하면 반드시 맞는다는 뜻이 아니다. `probe_training_allowed=true`도 hidden state에서 label을 실제로 분리할 수 있다는 뜻이 아니다. 최초 production attempt는 metric 전에 실패했으므로 model-selection validation 수치도 아직 없다. 별도 diagnostic 1회로 warning의 proximate operation·message·source는 확인했지만 저수준 root cause는 확정하지 않았다. 동일 v1 또는 동일 diagnostic을 재실행하지 않는다. `linear_probe_v2` 역시 현재는 NumPy-only 변경과 실행 순서를 사전등록한 상태일 뿐 preflight나 성능 결과가 아니다.

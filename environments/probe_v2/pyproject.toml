@@ -1,0 +1,22 @@
+[project]
+name = "agent-tool-reliability-probe-environment"
+version = "0.1.0"
+description = "Isolated, wheel-only runtime for the preregistered linear probe"
+requires-python = "==3.11.15"
+dependencies = [
+    "joblib==1.5.3",
+    "narwhals==2.24.0",
+    "numpy==2.3.1",
+    "safetensors==0.5.3",
+    "scikit-learn==1.9.0",
+    "scipy==1.17.1",
+    "threadpoolctl==3.6.0",
+]
+
+[tool.uv]
+package = false
+no-build = true
+required-version = "==0.11.19"
+environments = [
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
