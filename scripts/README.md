@@ -17,3 +17,4 @@
 - `prepare_probe_training.py`: 완료된 readiness와 두 개의 분리된 dependency lock을 검증하고, 실제 fit이나 metric 계산 없이 첫 linear-probe의 전처리·candidate·selection·중단 규칙을 사전등록한다. 모든 command는 `--offline`을 강제한다.
 - `train_probe.py`: 격리된 probe 환경에서 고정 입력·계약·runtime을 다시 검증하고, 확인된 한 번의 train transaction 또는 no-fit verify/replay만 수행한다. 첫 fit 전 durable marker, 실패 후 no-auto-retry, JSON+Safetensors bundle의 directory 단위 atomic publish와 raw-free tracked evidence를 강제한다. Root Phase 1-G strict verify는 별도 선행 명령이며 이 CLI가 subprocess로 대신 실행하지 않는다.
 - `record_probe_training_failure.py`: v1 최초 production attempt 뒤 보존된 candidate marker와 미생성 산출물 상태를 stdlib-only로 확인해 raw-free tracked failure evidence를 author·verify한다. Fit·prediction·metric을 import하거나 호출하지 않고 marker를 수정하지 않는다.
+- `prepare_probe_warning_diagnostic.py`: v1을 재시도하지 않고 같은 numerical path의 첫 warning 위치만 별도 namespace에서 한 번 포착하기 위한 failure-informed diagnostic 계약을 author·verify한다. Contract 단계는 feature tensor를 읽거나 fit·prediction·metric을 실행하지 않는다.
