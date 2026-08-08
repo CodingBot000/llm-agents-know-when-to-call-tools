@@ -1,0 +1,172 @@
+{
+  "artifact_namespace": "project_independent_validation_v1_warning_diagnostic_v1",
+  "attempt_marker": {
+    "file_sha256": "cff672f3d1d794b50db5a37ae23e09f067d027c8dbb3c977ce3eb4c7e9bc1285",
+    "relative_path": "experiments/local/phase1h/qwen3_1_7b/.warning_diagnostic_v1.candidate/attempt.v1.json",
+    "semantic_sha256": "da9e08808f8ef838f3724288e547b544d4ca1de30d857eb63ae4eb739734c685",
+    "status": "diagnostic_boundary_armed"
+  },
+  "attempt_number": 1,
+  "boundaries": {
+    "candidate_indices_one_through_five_executed": false,
+    "candidate_or_scaler_state_persisted": false,
+    "checkpoint_persisted": false,
+    "coefficient_or_intercept_persisted": false,
+    "official_test_rows_accessed": false,
+    "output_array_persisted_or_used_as_result": false,
+    "post_warning_numeric_operation_continuation_performed": false,
+    "production_v1_warning_cause_established": false,
+    "project_metric_api_called": false,
+    "selection_or_refit_performed": false,
+    "timing_or_rss_persisted": false
+  },
+  "contract": {
+    "file_sha256": "021dba2c9424861450ba575afe4968514cf470792d7ebc94a5b7849c8c611cfc",
+    "relative_path": "configs/probes/qwen3_1_7b_single_hop900_warning_diagnostic.v1.json"
+  },
+  "evidence_version": 1,
+  "execution_anchors": {
+    "files": {
+      "scripts/run_probe_warning_diagnostic.py": "78e82cad8c06e82fba6406e6dba59808da3c94ea75e34e7830f9554460450f8b",
+      "src/agent_tool_reliability/models/probe_warning_diagnostic.py": "91f638e7cc5906be760a0870ad3b9217821d66335eab94eda21b374a096425ec"
+    },
+    "files_sha256": "727332ec62f9f848cfa020c4804d828d260a8c264df14cfb6dbd41d524a12f62"
+  },
+  "input_anchors_sha256": "d077e4a10caf0caba1fa5337bdd6138e1049d217f9ef42535d6772e80640b156",
+  "outcome": {
+    "kind": "warning-captured",
+    "warning": {
+      "category": "builtins.RuntimeWarning",
+      "message_exact": "divide by zero encountered in matmul",
+      "message_sha256": "896264c2d6d90ee8375ce85842e1c5826f9e959da136d30cba59148772e60f0b",
+      "operation": "classifier_fit",
+      "sanitized_trace": [
+        {
+          "function": "fit_candidate_zero",
+          "line": 1094,
+          "path_normalized": "src/agent_tool_reliability/models/probe_warning_diagnostic.py"
+        },
+        {
+          "function": "wrapper",
+          "line": 1403,
+          "path_normalized": "environments/probe/.venv/lib/python3.11/site-packages/sklearn/base.py"
+        },
+        {
+          "function": "fit",
+          "line": 1545,
+          "path_normalized": "environments/probe/.venv/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py"
+        },
+        {
+          "function": "_logistic_regression_path",
+          "line": 584,
+          "path_normalized": "environments/probe/.venv/lib/python3.11/site-packages/sklearn/linear_model/_logistic.py"
+        },
+        {
+          "function": "minimize",
+          "line": 784,
+          "path_normalized": "environments/probe/.venv/lib/python3.11/site-packages/scipy/optimize/_minimize.py"
+        },
+        {
+          "function": "_minimize_lbfgsb",
+          "line": 413,
+          "path_normalized": "environments/probe/.venv/lib/python3.11/site-packages/scipy/optimize/_lbfgsb_py.py"
+        },
+        {
+          "function": "_prepare_scalar_function",
+          "line": 310,
+          "path_normalized": "environments/probe/.venv/lib/python3.11/site-packages/scipy/optimize/_optimize.py"
+        },
+        {
+          "function": "__init__",
+          "line": 283,
+          "path_normalized": "environments/probe/.venv/lib/python3.11/site-packages/scipy/optimize/_differentiable_functions.py"
+        },
+        {
+          "function": "_update_fun",
+          "line": 362,
+          "path_normalized": "environments/probe/.venv/lib/python3.11/site-packages/scipy/optimize/_differentiable_functions.py"
+        },
+        {
+          "function": "__call__",
+          "line": 603,
+          "path_normalized": "environments/probe/.venv/lib/python3.11/site-packages/scipy/_lib/_util.py"
+        },
+        {
+          "function": "__call__",
+          "line": 80,
+          "path_normalized": "environments/probe/.venv/lib/python3.11/site-packages/scipy/optimize/_optimize.py"
+        },
+        {
+          "function": "_compute_if_needed",
+          "line": 74,
+          "path_normalized": "environments/probe/.venv/lib/python3.11/site-packages/scipy/optimize/_optimize.py"
+        },
+        {
+          "function": "loss_gradient",
+          "line": 337,
+          "path_normalized": "environments/probe/.venv/lib/python3.11/site-packages/sklearn/linear_model/_linear_loss.py"
+        },
+        {
+          "function": "weight_intercept_raw",
+          "line": 219,
+          "path_normalized": "environments/probe/.venv/lib/python3.11/site-packages/sklearn/linear_model/_linear_loss.py"
+        },
+        {
+          "function": "_showwarnmsg",
+          "line": 110,
+          "path_normalized": "python-stdlib/warnings.py"
+        },
+        {
+          "function": "stop_at_first_warning",
+          "line": 913,
+          "path_normalized": "src/agent_tool_reliability/models/probe_warning_diagnostic.py"
+        }
+      ],
+      "source_line": 219,
+      "source_path_normalized": "environments/probe/.venv/lib/python3.11/site-packages/sklearn/linear_model/_linear_loss.py"
+    }
+  },
+  "runtime_identity": {
+    "blas_lapack": "Apple Accelerate",
+    "environment_variables": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONHASHSEED": "17",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "machine_model": "Apple M4 Max",
+    "packages": {
+      "joblib": "1.5.3",
+      "narwhals": "2.24.0",
+      "numpy": "2.2.6",
+      "safetensors": "0.5.3",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.17.1",
+      "threadpoolctl": "3.6.0"
+    },
+    "platform_machine": "arm64",
+    "python": "3.11.15",
+    "sys_platform": "darwin",
+    "threadpools": [
+      {
+        "architecture": null,
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libomp",
+        "user_api": "openmp",
+        "version": null
+      }
+    ]
+  },
+  "scope": "phase1h-qwen3-warning-diagnostic-evidence-v1",
+  "semantic_sha256": "e137286400b699b5ca14a302cc8a9ab9502390d58f747fd7899b49b1bb3a95d8",
+  "status": "recorded",
+  "terminal_report": {
+    "file_sha256": "1265faf0356e21b14c67b90388776154854c50ee437ab576e53c9b9e88dd59c3",
+    "relative_path": "experiments/local/phase1h/qwen3_1_7b/warning_diagnostic_v1/diagnostic.v1.json",
+    "semantic_sha256": "b7fb6923d4f197ad3f8847089b8e180fcafdeee4524553e44ea0234db3094992",
+    "size_bytes": 6357
+  }
+}
