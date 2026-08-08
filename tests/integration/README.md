@@ -13,5 +13,6 @@
 - Calculator·Hash synthetic task와 tiny Qwen3를 이용한 materialization label/feature runtime, task별 schema·token/source join과 cleanup 경계. 15개 environment schema 전체 coverage는 network-free unit test가 담당한다.
 - Probe CLI의 standard-library-first 환경 검사, offline/confirm gate, 네 command의 비중첩 dispatch, synthetic train→strict-resume에서 추가 fit 0회인 경계. 실제 sklearn transaction 연결 test는 `environments/probe`에서만 실행한다.
 - Warning diagnostic CLI의 standard-library-first 환경 검사, offline/confirm gate, 세 command의 비중첩 dispatch와 production numeric API가 환경 검사 전 import되지 않는 경계. 실제 900행 diagnostic run은 integration test에서 실행하지 않는다.
+- Linear-probe v2 CLI의 standard-library-first 환경 검사, exact six-command dispatch, offline과 서로 배타적인 preflight/training confirmation, path·official-test surface 부재, completed skip의 fit/prediction/metric 0 보고 경계. Production preflight나 900행 training은 integration test에서 실행하지 않는다.
 
 고정 Qwen tokenizer·실제 upstream 입력, 3.8 GiB가 넘는 weight download와 MPS 실행은 기본 test suite에서 제외하고 opt-in CLI smoke로 분리한다. Integration fixture는 upstream row 원문을 복사하지 않으며 network를 사용하지 않는다. Label generation에서는 hidden state를 반환하지 않는다고 검사하고, hidden-state extraction에서는 내부 base model만 호출해 logits·generation을 만들지 않는다고 검사한다.
