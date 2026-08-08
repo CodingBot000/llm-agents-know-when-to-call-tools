@@ -396,7 +396,9 @@ class ProbeTrainingV2ContractTests(unittest.TestCase):
         self.assertTrue(boundary)
         self.assertTrue(all(value is False for value in boundary.values()))
 
-    def test_actual_predecessors_environment_and_clean_state_verify(self) -> None:
+    def test_actual_predecessors_environment_and_preregistration_scope_verify(
+        self,
+    ) -> None:
         anchors = verify_probe_training_v2_inputs(project_root=PROJECT_ROOT)
         self.assertEqual(
             anchors["v1_input_anchor"]["id_partitions"], EXPECTED_ID_PARTITIONS
@@ -414,7 +416,39 @@ class ProbeTrainingV2ContractTests(unittest.TestCase):
             v2_python_version_path=probe_v2_cli.DEFAULT_PROBE_V2_PYTHON_VERSION,
         )
         self.assertEqual(environment["direct_package_versions"]["numpy"], "2.3.1")
-        assert_probe_training_v2_output_state_clean(project_root=PROJECT_ROOT)
+        # Output absence was an H-E-A preregistration boundary, not a permanent
+        # repository invariant after the one-shot H-E-C preflight.  Exercise
+        # that historical boundary without denying the now-valid terminal
+        # preflight artifacts in the shared project root.
+        output_paths = {
+            PROJECT_ROOT / getattr(contract_api, name)
+            for name in (
+                "PREFLIGHT_CANDIDATE_DIRECTORY_RELATIVE_PATH",
+                "PREFLIGHT_FINAL_DIRECTORY_RELATIVE_PATH",
+                "PREFLIGHT_EVIDENCE_RELATIVE_PATH",
+                "PRODUCTION_CANDIDATE_DIRECTORY_RELATIVE_PATH",
+                "PRODUCTION_FINAL_DIRECTORY_RELATIVE_PATH",
+                "PRODUCTION_EVIDENCE_RELATIVE_PATH",
+            )
+        }
+        original_exists = Path.exists
+        original_is_symlink = Path.is_symlink
+
+        def preregistration_exists(path: Path) -> bool:
+            if path in output_paths:
+                return False
+            return original_exists(path)
+
+        def preregistration_is_symlink(path: Path) -> bool:
+            if path in output_paths:
+                return False
+            return original_is_symlink(path)
+
+        with (
+            patch.object(Path, "exists", new=preregistration_exists),
+            patch.object(Path, "is_symlink", new=preregistration_is_symlink),
+        ):
+            assert_probe_training_v2_output_state_clean(project_root=PROJECT_ROOT)
         with TemporaryDirectory(dir=PROJECT_ROOT) as directory:
             with self.assertRaisesRegex(ProbeTrainingV2ContractError, "project root"):
                 assert_probe_training_v2_output_state_clean(

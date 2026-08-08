@@ -1,0 +1,158 @@
+{
+  "artifact_namespace": "project_independent_validation_v2",
+  "attempt_marker": {
+    "file_sha256": "428342f114253f2f0b70f1cb5620d5341d5786969c2e44343e720e930c006379",
+    "relative_path": "experiments/local/phase1h/qwen3_1_7b/.linear_probe_v2_preflight.candidate/attempt.v2.json",
+    "semantic_sha256": "2785c9c50c83e66a76dcab09220ee15887276c3ca12f4bc76e795ffe3425e6f7",
+    "status": "preflight_boundary_armed"
+  },
+  "attempt_number": 1,
+  "boundaries": {
+    "array_or_per_element_value_persisted": false,
+    "elapsed_or_resource_timing_persisted": false,
+    "official_test_rows_accessed": false,
+    "production_data_loaded": false,
+    "production_marker_armed": false,
+    "project_metric_api_called": false,
+    "scaler_or_classifier_fit_called": false
+  },
+  "contract": {
+    "file_sha256": "dd45f8488c71b9d323717ae6162f5a5c1e7e7b50af41538720b5d51c4025ed20",
+    "relative_path": "configs/probes/qwen3_1_7b_single_hop900_linear_probe.v2.json"
+  },
+  "evidence_version": 2,
+  "execution_anchors": {
+    "compact_feature_report_sha256": "e15a7cc504fecf185113618cf89fffb30c6c5045f26fce792f3011e244d852c2",
+    "compact_feature_tensors_sha256": "e8ee4719d460d4b8f6c62dc71dbc3cb5eff76f04998892148ef24b33c2d19407",
+    "compact_labels_sha256": "9de9471ff5915e3f34418bfec1c11d75cf5f0a87b8817cf0aa8dc404a80e91a1",
+    "contract_sha256": "dd45f8488c71b9d323717ae6162f5a5c1e7e7b50af41538720b5d51c4025ed20",
+    "files": {
+      "scripts/train_probe_v2.py": "eb4235077fcfd18308452df81e1c0be4a1b5897743d69ce84d557cc7c7106f99",
+      "src/agent_tool_reliability/models/probe_training_artifacts_v2.py": "e6d0ffea90c09db7a329588e34f7ba0f66a988c6b3c54fbe499e98e77b689565",
+      "src/agent_tool_reliability/models/probe_training_v2.py": "55380a44d310578fc8230d454657e15a79110bdb7f3c17cb14c93219c24e4325"
+    },
+    "files_sha256": "f5576b8dff83b536e8035ad17e8af5f572910f5f171d9a2618d9a099df448144",
+    "probe_environment": {
+      "blas_lapack": "Apple Accelerate",
+      "environment_variables": {
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONHASHSEED": "17",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "machine_model": "Apple M4 Max",
+      "network_access_allowed": false,
+      "offline": true,
+      "packages": {
+        "joblib": "1.5.3",
+        "narwhals": "2.24.0",
+        "numpy": "2.3.1",
+        "safetensors": "0.5.3",
+        "scikit-learn": "1.9.0",
+        "scipy": "1.17.1",
+        "threadpoolctl": "3.6.0"
+      },
+      "platform_machine": "arm64",
+      "python": "3.11.15",
+      "sys_platform": "darwin",
+      "threadpools": [
+        {
+          "architecture": null,
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libomp",
+          "user_api": "openmp",
+          "version": null
+        }
+      ],
+      "uv": "0.11.19"
+    },
+    "probe_project_sha256": "0245afb766398c6adf2d084e6f53daef2a51df28d587e29ff4a276d48e9ae15c",
+    "probe_python_version_sha256": "db82937e1f1830581a9553c7814f5c5fcacb6dfdef8310b43e9a812c887acaf5",
+    "probe_uv_lock_sha256": "03de3dced4afb3bc5fd618310e55fb603c769040540c0db5909d9fb8dea7beaa",
+    "readiness_evidence_sha256": "6087f83038a0dfeccd05f21d6c94bb76dc0ff65327ce2b8ca045311b35c74e47",
+    "readiness_report_sha256": "423c73c8f7af509617ff4fd375edf8d5a6debf75d1eef2653a85453743930798",
+    "root_uv_lock_sha256": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18",
+    "warning_diagnostic_evidence_sha256": "9c64f01ea15902fe3c8250b4ce7e412873a36109ead7e81fcf0a7d5451b68bae",
+    "warning_diagnostic_report_sha256": "1265faf0356e21b14c67b90388776154854c50ee437ab576e53c9b9e88dd59c3"
+  },
+  "git_provenance": {
+    "contract_and_environment_bytes_match_preregistration_tree": true,
+    "execution_commit": "ce8efedb65506c81ec9ded974f8b7fd7ea9bd136",
+    "execution_tree": "9f485513c0b0d2e9a95e3c31b34c738bb3a8a007",
+    "planned_runner_paths_absent_in_preregistration_tree": true,
+    "preregistration_commit": "9368d85214ddad88120e3bbd9e8cf3abcbe10676",
+    "preregistration_files": {
+      "configs/probes/qwen3_1_7b_single_hop900_linear_probe.v2.json": "dd45f8488c71b9d323717ae6162f5a5c1e7e7b50af41538720b5d51c4025ed20",
+      "environments/probe_v2/.python-version": "db82937e1f1830581a9553c7814f5c5fcacb6dfdef8310b43e9a812c887acaf5",
+      "environments/probe_v2/pyproject.toml": "0245afb766398c6adf2d084e6f53daef2a51df28d587e29ff4a276d48e9ae15c",
+      "environments/probe_v2/uv.lock": "03de3dced4afb3bc5fd618310e55fb603c769040540c0db5909d9fb8dea7beaa",
+      "scripts/prepare_probe_training_v2.py": "ac21e1bf6b377e58e7c24eefa9e1d778ea7ce57cb7e8289c5bf8977ed2fef25c",
+      "src/agent_tool_reliability/evaluation/probe_training_contract_v2.py": "afc4bb09ac44413d36ee28893f60566ca018b436ff82a231c26080551e74d757"
+    },
+    "preregistration_files_sha256": "dc2d04d62dd0e02b93a354124afb8ce48f75c2ac7912549525d89444273dbe5c",
+    "preregistration_is_ancestor_of_execution": true,
+    "preregistration_tree": "cc46ff3c51545da2d932209b1c66c677f0169ed3",
+    "tracked_worktree_clean": true
+  },
+  "input_anchors_sha256": "495b444cfded52441b6c825b17b2bb15e2b5ce3173b0de8cb8370d1a8d7e410e",
+  "outcome": {
+    "checks": {
+      "all_finite": true,
+      "dtype_is_float64": true,
+      "exact_identity": true,
+      "shape_is_15_by_15": true,
+      "warning_count": 0
+    },
+    "kind": "preflight-passed",
+    "operation": "numpy.identity15-matmul-identity15"
+  },
+  "runtime_identity": {
+    "blas_lapack": "Apple Accelerate",
+    "environment_variables": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONHASHSEED": "17",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "machine_model": "Apple M4 Max",
+    "network_access_allowed": false,
+    "offline": true,
+    "packages": {
+      "joblib": "1.5.3",
+      "narwhals": "2.24.0",
+      "numpy": "2.3.1",
+      "safetensors": "0.5.3",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.17.1",
+      "threadpoolctl": "3.6.0"
+    },
+    "platform_machine": "arm64",
+    "python": "3.11.15",
+    "sys_platform": "darwin",
+    "threadpools": [
+      {
+        "architecture": null,
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libomp",
+        "user_api": "openmp",
+        "version": null
+      }
+    ],
+    "uv": "0.11.19"
+  },
+  "scope": "phase1h-qwen3-linear-probe-preflight-evidence-v2",
+  "semantic_sha256": "a459dc6b66e17edc5656758b02638619fff257ad967a593e8decec5c626e9eb8",
+  "status": "recorded",
+  "terminal_report": {
+    "file_sha256": "c7c1c2595ed8ed6a0619f64e801e8a83ac988809d2b5c2c3b122b3a98871fc38",
+    "relative_path": "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2_preflight/preflight.v2.json",
+    "semantic_sha256": "f1a9de42e0dfd8f64506a2b30fbfff12fe980cc91d2eb7d8a7645c0515cbbdc7",
+    "size_bytes": 6616
+  }
+}
