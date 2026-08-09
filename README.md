@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-H-F-F-A 종료 — official-test source-index v2 계약 사전등록**
+**Phase 1-H-F-F-B 종료 — official-test source-index v2 fixed-path runner**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -50,7 +50,11 @@ Runner 단계의 operation과 persistence 검증은 저장소와 분리된 임�
 
 그 다음 경계로 `project_independent_official_test_source_index_v2` 계약을 별도 사전등록했다. 입력은 regular-HTTP preflight가 검증한 exact `513,056`-byte blob 하나로 고정하고, 후속 runner가 수행할 순서를 blob 재검증 → exact Arrow schema/null 검사 → 전체 2,250행 strict decode → dataset invariant 검사 → local raw index 작성으로 고정했다. 예상 2,250행·15 environments·3 difficulties·45 groups는 아직 dataset card 기반 기대값이며, local 확인값으로 승격하지 않았다.
 
-후속 source-index campaign은 새 v2 candidate/final/evidence namespace에서 최대 한 번만 허용한다. PyArrow import와 첫 row read보다 durable marker가 먼저 fsync되어야 하고, 모든 warning은 첫 발생에서 terminal stop하며 crash·orphan 뒤 자동 재시도하지 않는다. Raw instruction·answer·tools·parameters·steps·tags와 row별 ID는 local ignored index에만 둘 수 있고 tracked evidence에는 count와 digest만 남긴다. 이번 계약 commit에서는 verified blob의 바이트 SHA만 다시 계산했으며 PyArrow import, Parquet open, official-test row value 접근, source index, Qwen, prediction, metric은 모두 0회다. 다음 단계는 이 계약을 소비하는 fixed-path runner를 synthetic fixture로 구현·검증하는 것이다.
+후속 source-index campaign은 새 v2 candidate/final/evidence namespace에서 최대 한 번만 허용한다. PyArrow import와 첫 row read보다 durable marker가 먼저 fsync되어야 하고, 모든 warning은 첫 발생에서 terminal stop하며 crash·orphan 뒤 자동 재시도하지 않는다. Raw instruction·answer·tools·parameters·steps·tags와 row별 ID는 local ignored index에만 둘 수 있고 tracked evidence에는 count와 digest만 남긴다.
+
+그 계약을 소비하는 fixed-path runner를 별도 단계로 구현했다. CLI는 row-free `verify-input --offline`, 명시적 확인이 필요한 one-shot `index --offline --confirm-source-access`, row-free structural `verify --offline` 세 command만 제공한다. Runner는 preregistration commit의 clean descendant·exact source bytes와 verified blob을 marker 전에 검증하고, marker가 durable해진 뒤에만 PyArrow import → exact schema/null 검사 → full row decode → invariant 검사 → local index build를 고정 순서로 수행한다. Candidate/orphan은 보존하고, final directory는 exclusive rename, tracked raw-free evidence는 hard-link no-clobber로 마지막에 게시한다. Final만 있고 evidence가 없으면 Parquet·row를 다시 읽지 않고 evidence만 복구한다.
+
+이 runner의 실제 operation·persistence 검증은 저장소와 분리된 6행 synthetic Parquet에서만 수행했다. 다섯 operation 각각의 first-warning terminal stop, marker-before-reader, crash/no-retry, success/failure inventory, evidence-only recovery, symlink·production namespace escape, final/evidence race와 raw evidence 변조를 확인했다. Production Parquet open, official-test row value 접근, source index build, Qwen, prediction, metric은 이번 구현 단계에서도 모두 0회다. 따라서 2,250행·45-group은 아직 local 측정 사실이 아니며, 다음 단계는 clean runner commit을 검증한 뒤 one-shot source index를 정확히 한 번 실행하는 것이다.
 
 ## 연구 질문
 

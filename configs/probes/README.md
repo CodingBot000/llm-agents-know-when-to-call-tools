@@ -148,3 +148,10 @@ offline source-index campaign을 별도 version으로 사전등록한다.
 Contract author·verify는 blob 바이트의 SHA-256만 확인하며 PyArrow를 import하거나 Parquet을 열지
 않는다. 실제 첫 row access는 이 계약 commit의 clean descendant에서 별도 fixed-path runner를 먼저
 구현·검증한 뒤에만 허용한다.
+
+그 fixed-path runner는 후속 clean descendant 단계에서 구현됐다. `verify-input`, `index`, `verify`
+세 command와 고정 source/output path만 제공하고, `index`에만 `--confirm-source-access`를 요구한다.
+Durable marker 전에는 PyArrow·row parser를 import하지 않으며, marker 뒤 contract의 다섯 operation을
+정확한 순서로 실행한다. Success index의 raw row는 ignored local JSON에만 두고 terminal report와
+tracked evidence에는 count·digest·파일 reference만 저장한다. Synthetic Parquet 회귀만 실행했으므로
+production 2,250행·schema·group inventory는 다음 one-shot stage 전까지 미관찰 상태다.

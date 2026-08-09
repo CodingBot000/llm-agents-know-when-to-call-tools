@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import ast
 import copy
-import json
 import os
 from pathlib import Path
 import shutil
@@ -20,12 +19,12 @@ from agent_tool_reliability.evaluation import (
 class OfficialTestSourceIndexContractTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.inputs = contract.capture_source_index_inputs()
-        cls.implementation = contract.capture_contract_implementation()
-        cls.value = contract.build_source_index_contract(
-            input_anchors=cls.inputs,
-            implementation=cls.implementation,
+        cls.value = contract._strict_json(
+            contract.PROJECT_ROOT / contract.CONTRACT_RELATIVE_PATH,
+            "tracked source-index contract",
         )
+        cls.inputs = cls.value["anchors"]
+        cls.implementation = cls.value["implementation"]
 
     def assert_rejected(self, value: object) -> None:
         with self.assertRaises(contract.OfficialTestSourceIndexContractError):
@@ -35,13 +34,17 @@ class OfficialTestSourceIndexContractTests(unittest.TestCase):
                 expected_implementation=self.implementation,
             )
 
-    def test_tracked_contract_matches_fresh_derivation(self) -> None:
-        tracked = contract.assert_source_index_contract_matches(
-            contract.PROJECT_ROOT / contract.CONTRACT_RELATIVE_PATH
+    def test_tracked_contract_matches_frozen_derivation(self) -> None:
+        contract.validate_source_index_contract(
+            self.value,
+            expected_inputs=self.inputs,
+            expected_implementation=self.implementation,
         )
         self.assertEqual(
-            contract.canonical_json_bytes(tracked),
-            contract.canonical_json_bytes(self.value),
+            contract.sha256_file(
+                contract.PROJECT_ROOT / contract.CONTRACT_RELATIVE_PATH
+            ),
+            "1544609046dd40af2e33a0811d43c14e69d5774a745c0a13118bb7f4aef712b7",
         )
 
     def test_predecessors_and_verified_blob_are_exact(self) -> None:
@@ -219,11 +222,12 @@ class OfficialTestSourceIndexContractTests(unittest.TestCase):
         forged["semantic_sha256"] = contract.semantic_sha256(forged)
         self.assert_rejected(forged)
 
-    def test_future_runner_and_outputs_are_absent(self) -> None:
-        for relative_path in (
-            *contract.PLANNED_RUNNER_RELATIVE_PATHS,
-            *contract.SOURCE_V2_OUTPUT_RELATIVE_PATHS,
-        ):
+    def test_future_runner_landed_but_outputs_remain_absent(self) -> None:
+        for relative_path in contract.PLANNED_RUNNER_RELATIVE_PATHS:
+            path = contract.PROJECT_ROOT / relative_path
+            self.assertTrue(path.is_file())
+            self.assertFalse(path.is_symlink())
+        for relative_path in contract.SOURCE_V2_OUTPUT_RELATIVE_PATHS:
             path = contract.PROJECT_ROOT / relative_path
             self.assertFalse(path.exists())
             self.assertFalse(path.is_symlink())
@@ -272,7 +276,7 @@ class OfficialTestSourceIndexContractTests(unittest.TestCase):
         )
         self.assertEqual(completed.stdout.strip(), "False")
 
-    def test_cli_requires_offline_and_verify_is_row_free(self) -> None:
+    def test_authoring_cli_is_sealed_after_runner_lands(self) -> None:
         script = contract.PROJECT_ROOT / contract.IMPLEMENTATION_RELATIVE_PATHS[0]
         missing = subprocess.run(
             [sys.executable, str(script), "verify"],
@@ -285,15 +289,11 @@ class OfficialTestSourceIndexContractTests(unittest.TestCase):
         completed = subprocess.run(
             [sys.executable, str(script), "verify", "--offline"],
             cwd=contract.PROJECT_ROOT,
-            check=True,
             capture_output=True,
             text=True,
         )
-        summary = json.loads(completed.stdout)
-        self.assertEqual(summary["action"], "verified")
-        self.assertFalse(summary["pyarrow_or_row_parser_imported"])
-        self.assertFalse(summary["official_test_row_values_read"])
-        self.assertFalse(summary["official_test_metric_or_performance_observed"])
+        self.assertEqual(completed.returncode, 2)
+        self.assertIn("future runner", completed.stderr)
 
     def test_public_verifier_rejects_arbitrary_path(self) -> None:
         with TemporaryDirectory() as temporary:
