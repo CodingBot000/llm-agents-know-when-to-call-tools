@@ -86,3 +86,9 @@ origin을 별도 namespace에서 최대 한 번 관찰하기 위한 failure-info
 Contract author·verify는 standard library만 사용하며 Hugging Face Hub import, network,
 subprocess, row read, fit·prediction·metric을 실행하지 않는다. Diagnostic 결과에 따른 fix는 이
 계약에 포함하지 않으며, 결과를 본 뒤 별도 versioned 계약으로만 고정할 수 있다.
+
+후속 clean descendant에는 이 계약을 그대로 소비하는 fixed-path runner를 구현했다. Runner의
+세 command는 offline `verify-input`, 명시적 확인이 필요한 단 한 번의 online `run`, offline
+`verify`로 고정되며, synthetic fixture로 marker 선행·첫 warning terminal·crash/orphan
+no-retry·exclusive publish·evidence-only recovery를 검증한다. Runner 구현 단계에서는 실제
+Hub metadata/download와 official-test row 접근을 수행하지 않는다.

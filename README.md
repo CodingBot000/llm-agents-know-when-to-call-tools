@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-H-F-D-A 종료 — source-download warning diagnostic 사전등록**
+**Phase 1-H-F-D-B 종료 — source-download warning diagnostic runner 동결**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -30,7 +30,9 @@ Local metadata-free Safetensors에는 scaler와 여섯 candidate의 exact 8 tens
 
 Marker SHA `4b9062de…`와 raw-free failure evidence SHA `3aaf9068…`를 보존했다. 같은 v1 source campaign의 자동·수동 재실행은 금지되며 preflight와 이후 단계도 계속 금지된다. 따라서 공식 test의 `2,250`은 여전히 dataset card가 보고한 값이고 local row count·row values·performance는 미확인이다.
 
-별도 `official_test_source_download_diagnostic_v1` 계약을 network나 row access 전에 고정했다. 새 diagnostic은 기존 v1 cache와 marker를 건드리지 않고 별도 ignored cache를 사용하며, durable marker를 metadata lookup보다 먼저 기록한 뒤 고정 `dataset_info`와 고정 shard `hf_hub_download`를 각각 최대 한 번만 호출한다. 모든 warning은 첫 `showwarning` display origin에서 terminal stop하고 exact category·message·normalized source·sanitized stack만 raw-free report/evidence에 남긴다. Warning이 없더라도 file size와 SHA가 remote LFS metadata와 같은지만 확인하고 Parquet parser·row schema·row value에는 접근하지 않는다. 별도 실행에서 같은 warning이 잡히더라도 원 v1 warning과 동일한 원인이라는 사실까지 확정하지 않는다. 이번 단계에서는 이 network diagnostic 자체를 실행하지 않았고, dependency 변경이나 warning suppression도 선택하지 않았다. 다음 단계는 이 계약 commit을 조상으로 하는 fixed-path diagnostic runner를 synthetic-only로 구현·검증하는 것이다.
+별도 `official_test_source_download_diagnostic_v1` 계약을 network나 row access 전에 고정했다. 새 diagnostic은 기존 v1 cache와 marker를 건드리지 않고 별도 ignored cache를 사용하며, durable marker를 metadata lookup보다 먼저 기록한 뒤 고정 `dataset_info`와 고정 shard `hf_hub_download`를 각각 최대 한 번만 호출한다. 모든 warning은 첫 `showwarning` display origin에서 terminal stop하고 exact category·message·normalized source·sanitized stack만 raw-free report/evidence에 남긴다. Warning이 없더라도 file size와 SHA가 remote LFS metadata와 같은지만 확인하고 Parquet parser·row schema·row value에는 접근하지 않는다. 별도 실행에서 같은 warning이 잡히더라도 원 v1 warning과 동일한 원인이라는 사실까지 확정하지 않는다.
+
+그 사전등록 commit을 조상으로 하는 fixed-path runner도 구현했다. CLI는 `verify-input --offline`, 단 한 번의 online `run --confirm-diagnostic`, `verify --offline` 세 command만 제공한다. Marker-before-Hub-import/network, first-warning terminal stop, candidate/orphan 보존, final directory exclusive rename, evidence-last no-clobber, final-without-evidence의 network 없는 복구를 tiny synthetic fixture로 검증했다. Production Hugging Face metadata/download, Parquet import·row read, source index, preflight, fit·prediction·metric은 이번 단계에서 모두 0회다. 다음 단계는 clean runner commit의 `verify-input` 결과를 확인한 뒤 이 별도 network diagnostic을 정확히 한 번 실행하는 것이다.
 
 ## 연구 질문
 
@@ -77,7 +79,8 @@ Marker SHA `4b9062de…`와 raw-free failure evidence SHA `3aaf9068…`를 보�
 │   ├── materialize_probe_official_test.py # source·preflight·label·feature·readiness runner
 │   ├── evaluate_probe_official_test.py # frozen checkpoint의 terminal 평가·replay runner
 │   ├── record_official_test_source_failure.py # 보존 marker의 raw-free 실패 evidence
-│   └── prepare_official_test_source_diagnostic.py # source warning diagnostic 계약 authoring·검증
+│   ├── prepare_official_test_source_diagnostic.py # source warning diagnostic 계약 authoring·검증
+│   └── run_official_test_source_diagnostic.py # 별도 one-shot source warning 진단·검증
 ├── src/
 │   └── agent_tool_reliability/
 │       ├── agent/               # routing, tool execution, workflow
@@ -192,6 +195,7 @@ PYTHONHASHSEED=17 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VEC
   python scripts/train_probe_v2.py strict-replay --offline
 uv run --locked --offline python scripts/prepare_probe_official_test.py verify --offline
 uv run --locked --offline python scripts/record_official_test_source_failure.py verify --offline
+uv run --locked --offline python scripts/run_official_test_source_diagnostic.py verify-input --offline
 ```
 
 2026-08-07~08에 관찰한 결과:

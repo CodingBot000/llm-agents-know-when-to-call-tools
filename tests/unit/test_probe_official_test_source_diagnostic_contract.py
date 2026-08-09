@@ -25,7 +25,11 @@ from agent_tool_reliability.evaluation import (  # noqa: E402
 class OfficialTestSourceDiagnosticContractTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.inputs = contract.verify_source_diagnostic_inputs()
+        # The authoring verifier intentionally requires the future runner paths
+        # to be absent.  After the separately committed runner stage begins,
+        # rederive the immutable contract from its already-verified anchors
+        # without weakening that preregistration-only production guard.
+        cls.inputs = contract._expected_input_anchors()
         cls.implementation = contract.capture_contract_implementation()
         cls.value = contract.build_source_diagnostic_contract(
             input_anchors=cls.inputs,
