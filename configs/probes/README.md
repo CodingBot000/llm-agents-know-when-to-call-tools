@@ -190,3 +190,11 @@ shard별 count와 digest만 둔다. Contract author/verify는 Qwen·tokenizer·n
 재시도하지 않으며 Qwen model weight·generation·label·feature·prediction·metric은 실행되지 않았다.
 후속 변경은 과학적 정책이 아니라 official-test `501..550` ordinal과 기존 shard-local validator의
 ID domain을 연결하는 결정적 adapter 한 개로 한정한 별도 versioned 계약으로 사전등록한다.
+
+`qwen3_1_7b_single_hop_official_test_materialization.v3.json`은 그 adapter만 사전등록한다.
+Actual source 45 groups 각각의 ordinal `501..550`을 검증하고 preflight 1개와 full shard 135개에 대한
+original/transient mapping digest를 raw-free로 고정했다. 실행기는 각 operation 직전에만
+`prefix+501..550 → prefix+1..row_count`를 적용하고, Qwen 결과의 task ID·source hash를 original로
+복원한 후에만 저장해야 한다. Prompt, tool schema, model/runtime, generation/label, feature, null,
+preflight/shard membership, readiness·selection·threshold·no-refit 정책은 v2와 같다. 이 계약 작성 단계에서
+adapter·model/tokenizer·label/feature·prediction/metric은 실행하지 않았다.
