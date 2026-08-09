@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-H-F-D-C 종료 — source-download warning diagnostic 결과 동결**
+**Phase 1-H-F-E-A 종료 — HTTP transport preflight v2 계약 사전등록**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -36,7 +36,11 @@ Marker SHA `4b9062de…`와 raw-free failure evidence SHA `3aaf9068…`를 보�
 
 Clean runner commit에서 별도 online diagnostic을 정확히 한 번 실행했다. Metadata lookup과 validation은 완료되어 고정 shard의 remote size `513,056` bytes와 LFS SHA-256 `d8e4997b…`를 확인했다. `shard_download`의 Xet 경로에서 첫 `builtins.DeprecationWarning`이 terminal stop했다. Exact message는 `hf_xet.download_files() is deprecated. Use XetSession().new_file_download_group().start_download_file() instead.`이고, display origin은 `huggingface_hub/file_download.py:1727`이다. 설치 조합은 `huggingface-hub==0.36.2`, `hf-xet==1.6.0`이다.
 
-이는 현재 고정 runtime에서 Hugging Face Hub가 deprecated hf-xet API를 호출한다는 proximate compatibility 문제를 확정한다. 하지만 원래 v1에서 유실된 warning과 exact identity·low-level cause가 같았다는 직접 증거까지 만들지는 않으므로 그 경계는 계속 `false`다. Warning 직후 중단했기 때문에 downloaded shard SHA/size, local row count·schema·value, source index, preflight와 performance는 여전히 미확인이다. Local report SHA는 `271e70a5…`, tracked raw-free evidence SHA는 `4036bc14…`이며 동일 diagnostic version 재실행은 금지된다. 다음 단계는 결과를 본 뒤 별도 versioned fix/source-campaign 계약을 먼저 사전등록하는 것이다.
+이는 현재 고정 runtime에서 Hugging Face Hub가 deprecated hf-xet API를 호출한다는 proximate compatibility 문제를 확정한다. 하지만 원래 v1에서 유실된 warning과 exact identity·low-level cause가 같았다는 직접 증거까지 만들지는 않으므로 그 경계는 계속 `false`다. Warning 직후 중단했기 때문에 downloaded shard SHA/size, local row count·schema·value, source index, preflight와 performance는 여전히 미확인이다. Local report SHA는 `271e70a5…`, tracked raw-free evidence SHA는 `4036bc14…`이며 동일 diagnostic version 재실행은 금지된다.
+
+이 결과를 본 뒤 별도 `project_independent_official_test_source_http_preflight_v2` 계약을 먼저 사전등록했다. Root `pyproject.toml`·`uv.lock`, `huggingface-hub==0.36.2`, `hf-xet==1.6.0`은 그대로 두고 유일한 runtime transport 변경을 **Hugging Face Hub import 전에 `HF_HUB_DISABLE_XET=1`을 설정하는 것**으로 고정했다. Warning을 무시하거나 필터링하지 않으며 모든 warning은 계속 첫 발생에서 terminal stop한다.
+
+후속 one-shot HTTP preflight는 별도 cache와 marker/report/evidence namespace에서 pinned metadata lookup 1회와 pinned shard download 1회만 허용한다. 성공 조건은 Xet이 비활성화되어 regular HTTP가 선택되고, 내려받은 regular file의 size와 SHA-256이 이미 관찰한 remote LFS metadata와 정확히 같은 것이다. 이 단계에서는 계약만 작성·검증했으며 Hugging Face Hub import, network/download, Parquet parser, official-test row read, source index, downstream preflight와 performance 계산을 모두 0회로 유지했다. 다음 단계는 이 계약을 소비하는 fixed-path runner를 synthetic-only로 구현·감사하는 것이다.
 
 ## 연구 질문
 
@@ -84,7 +88,8 @@ Clean runner commit에서 별도 online diagnostic을 정확히 한 번 실행�
 │   ├── evaluate_probe_official_test.py # frozen checkpoint의 terminal 평가·replay runner
 │   ├── record_official_test_source_failure.py # 보존 marker의 raw-free 실패 evidence
 │   ├── prepare_official_test_source_diagnostic.py # source warning diagnostic 계약 authoring·검증
-│   └── run_official_test_source_diagnostic.py # 별도 one-shot source warning 진단·검증
+│   ├── run_official_test_source_diagnostic.py # 별도 one-shot source warning 진단·검증
+│   └── prepare_official_test_source_http_preflight.py # regular-HTTP preflight 계약 authoring·검증
 ├── src/
 │   └── agent_tool_reliability/
 │       ├── agent/               # routing, tool execution, workflow
@@ -200,6 +205,7 @@ PYTHONHASHSEED=17 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VEC
 uv run --locked --offline python scripts/prepare_probe_official_test.py verify --offline
 uv run --locked --offline python scripts/record_official_test_source_failure.py verify --offline
 uv run --locked --offline python scripts/run_official_test_source_diagnostic.py verify-input --offline
+uv run --locked --offline python scripts/prepare_official_test_source_http_preflight.py verify-contract --offline
 ```
 
 2026-08-07~08에 관찰한 결과:

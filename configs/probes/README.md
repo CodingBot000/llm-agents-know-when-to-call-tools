@@ -98,3 +98,21 @@ Hub metadata/download와 official-test row 접근을 수행하지 않는다.
 현재 runtime의 `huggingface-hub==0.36.2`가 `hf-xet==1.6.0` Xet 경로를 호출한 지점은 확인했지만,
 원 v1 warning과 exact identity·low-level cause가 같다고 확정하지 않으며 같은 diagnostic version을
 재실행하지 않는다. Row parser·source index·preflight·performance에는 도달하지 않았다.
+
+`qwen3_1_7b_single_hop_official_test_source_http_preflight.v2.json`은 위 terminal
+diagnostic 결과를 확인한 뒤, 새 source campaign이나 row 접근보다 먼저 regular-HTTP transport
+가설만 검사하도록 사전등록한 별도 계약이다.
+
+- Root dependency와 lock, `huggingface-hub==0.36.2`, `hf-xet==1.6.0` 유지
+- 유일한 변경은 Hub import 전 `HF_HUB_DISABLE_XET=1`
+- `HF_HUB_ENABLE_HF_TRANSFER`, `HF_HUB_OFFLINE`, `HF_XET_HIGH_PERFORMANCE` 부재 고정
+- 별도 cache·candidate·final·tracked evidence namespace와 one-shot durable marker
+- Fixed `dataset_info` 1회, fixed `hf_hub_download` 1회만 허용
+- Xet unavailable, regular HTTP 선택, warning 0, regular-file·size·SHA 일치가 모두 필요
+- 모든 warning은 여전히 first-warning terminal이며 suppression·retry 금지
+- Parquet import, row schema/value read, source index, downstream stage 금지
+
+Contract author·verify는 standard library와 고정 local predecessor evidence만 사용한다. 이
+단계에서는 Hub import, network/download, row read, preflight result 관찰, performance 계산을
+실행하지 않는다. 실제 HTTP preflight는 이 계약을 별도 commit으로 먼저 고정한 뒤 구현할
+fixed-path runner와 또 다른 one-shot 단계에서만 허용한다.

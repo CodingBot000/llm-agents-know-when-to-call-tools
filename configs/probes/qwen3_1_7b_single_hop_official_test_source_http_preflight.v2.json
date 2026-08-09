@@ -1,0 +1,327 @@
+{
+  "artifact_namespace": "project_independent_official_test_source_http_preflight_v2",
+  "authoring_boundary": {
+    "dependency_install_or_lock_change_performed": false,
+    "huggingface_hub_imported": false,
+    "network_or_download_performed": false,
+    "official_test_row_read": false,
+    "preflight_result_observed": false,
+    "subprocess_executed": false
+  },
+  "contract_version": 2,
+  "http_preflight_execution": {
+    "cache_dir": "data/cache/phase1h/official_test_source_http_preflight_v2/huggingface/hub",
+    "download": {
+      "api": "huggingface_hub.hf_hub_download",
+      "fixed_filename": "single_hop/test-00000-of-00001.parquet",
+      "fixed_repo_id": "cesun/When2Tool",
+      "fixed_repo_type": "dataset",
+      "fixed_revision": "4a6d05f2ac8fc366c9fe5760c395ebe0f0320537",
+      "local_files_only": false,
+      "maximum_call_count": 1
+    },
+    "fixed_operation_order": [
+      "runtime_transport_validation",
+      "metadata_lookup",
+      "metadata_validation",
+      "shard_download",
+      "downloaded_file_validation"
+    ],
+    "metadata_lookup": {
+      "api": "huggingface_hub.HfApi.dataset_info",
+      "files_metadata": true,
+      "maximum_call_count": 1
+    },
+    "success_checks": {
+      "download_returned_regular_file": true,
+      "hf_hub_disable_xet_observed_true": true,
+      "hf_xet_available_observed_false": true,
+      "http_transport_selected": true,
+      "local_sha256_matches_remote_lfs_sha256": true,
+      "local_size_matches_remote_size": true,
+      "warning_count": 0
+    },
+    "warning_capture": {
+      "all_warning_subclasses_terminal": true,
+      "capture_only_first_warning": true,
+      "continue_after_warning": false,
+      "display_origin_from_showwarning_hook_required": true,
+      "record_locals": false,
+      "warnings_filter": "always"
+    }
+  },
+  "implementation": {
+    "files": {
+      "scripts/prepare_official_test_source_http_preflight.py": {
+        "file_sha256": "7833f5ed4bf233f620699d6d39a7f85046f3604465a3cf354b5411c56fa12601",
+        "relative_path": "scripts/prepare_official_test_source_http_preflight.py",
+        "size_bytes": 3542
+      },
+      "src/agent_tool_reliability/evaluation/probe_official_test_source_http_preflight_contract.py": {
+        "file_sha256": "cdb7facefc96616547fcc6785c956d4be079af0c4d05a0a452381932cb3c4c48",
+        "relative_path": "src/agent_tool_reliability/evaluation/probe_official_test_source_http_preflight_contract.py",
+        "size_bytes": 51854
+      }
+    },
+    "files_sha256": "c10de32f8b90a1bc16458ab3d58a5eeeefb4f623d96b884076f396937f72fa46"
+  },
+  "input_anchors": {
+    "dependency_graph": {
+      "hf_xet_version": "1.6.0",
+      "huggingface_hub_version": "0.36.2",
+      "package_versions_changed": false,
+      "pyproject": {
+        "file_sha256": "c206f871e27d5969efce362badc5d00cee496bca1da8b15ab2e64abae8558b88",
+        "relative_path": "pyproject.toml",
+        "size_bytes": 674
+      },
+      "uv_lock": {
+        "file_sha256": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18",
+        "relative_path": "uv.lock",
+        "size_bytes": 59475
+      }
+    },
+    "diagnostic_result": {
+      "contract": {
+        "file_sha256": "379963d8caa8048fa9d724f65960e4835bfd59e42025798a49c047b6465db814",
+        "relative_path": "configs/probes/qwen3_1_7b_single_hop_official_test_source_download_diagnostic.v1.json",
+        "size_bytes": 16491
+      },
+      "evidence": {
+        "file_sha256": "4036bc14e3fd90a9638228fbeac9fd816a3aab6631d930ca45167fad57f588fd",
+        "relative_path": "experiments/manifests/phase1h_qwen3_1_7b_official_test_source_download_diagnostic.v1.json",
+        "semantic_sha256": "02c38d98814b877bc100a2ad9ae9a398e8dc004d3e2fd07277e119c0d927d096",
+        "size_bytes": 6691
+      },
+      "execution_commit": "41aedc97a4036d74f5f8971ab5c5071ff6c33d0a",
+      "execution_tree": "cf80b706187915f1c75a9ff27a141a7b11136459",
+      "outcome_kind": "warning-captured",
+      "persistence_state": {
+        "candidate_directory": "absent",
+        "evidence_orphans": 0,
+        "final_directory_inventory": [
+          "diagnostic.v1.json"
+        ]
+      },
+      "remote_metadata": {
+        "file": "single_hop/test-00000-of-00001.parquet",
+        "git_blob_sha1": "61353d7b233b5aa353233ab0dd09ca69511646e6",
+        "lfs_sha256": "d8e4997be7bf697a1d8ffa9b273c7f81c30f47a70d92d2fad40b2ad7c20cfc55",
+        "repo_id": "cesun/When2Tool",
+        "repo_type": "dataset",
+        "repository_tree_file_count": 6,
+        "revision": "4a6d05f2ac8fc366c9fe5760c395ebe0f0320537",
+        "size_bytes": 513056
+      },
+      "report": {
+        "file_sha256": "271e70a5f58bf30cafd0ded24ad083de1db9f6055989a56e1f0a80332dd117e1",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_source_download_diagnostic_v1/diagnostic.v1.json",
+        "semantic_sha256": "7679e1fa49685f81979c77163222b0696a666cd128d91163bfb99f5548fe582d",
+        "size_bytes": 6338
+      },
+      "same_version_retry_allowed": false,
+      "warning": {
+        "category": "builtins.DeprecationWarning",
+        "message_exact": "hf_xet.download_files() is deprecated. Use XetSession().new_file_download_group().start_download_file() instead.",
+        "message_sha256": "8d09b9c03adaf3ab3a460efbc034535b8c55e3c58eb48df240f86858043b0ebe",
+        "operation": "shard_download",
+        "source_line": 1727,
+        "source_path_normalized": ".venv/lib/python3.11/site-packages/huggingface_hub/file_download.py"
+      }
+    },
+    "official_test_contract": {
+      "file_sha256": "074a5d6b3c2182fd734d7c4d04b4a770165d0d41d4540b72a2c9b65d0414354b",
+      "relative_path": "configs/probes/qwen3_1_7b_single_hop_official_test_evaluation.v1.json",
+      "size_bytes": 17424
+    },
+    "result_commit": "0f794ddd8fe98baaad332f75eb690bf24ebb1cd7",
+    "result_tree": "c802eb23d1f3569f5c01cbb444d224aa5caabadc",
+    "runtime_source_files": {
+      "huggingface_hub.constants": {
+        "file_sha256": "9c82ec780a78aea2eefca413643a4f18e85ea5500f6a70fb6b36e8980be8be3d",
+        "relative_path": ".venv/lib/python3.11/site-packages/huggingface_hub/constants.py",
+        "size_bytes": 10313
+      },
+      "huggingface_hub.file_download": {
+        "file_sha256": "0bbe85320d5183be34d4af54a703809c5775506da4a346cbf40112da633b36d8",
+        "relative_path": ".venv/lib/python3.11/site-packages/huggingface_hub/file_download.py",
+        "size_bytes": 79254
+      },
+      "huggingface_hub.utils._runtime": {
+        "file_sha256": "2fb48e61ecddc4a7307780e8bc0634506637aaddbbb685cef908dc7880f01319",
+        "relative_path": ".venv/lib/python3.11/site-packages/huggingface_hub/utils/_runtime.py",
+        "size_bytes": 11634
+      }
+    },
+    "source_v1_failure_evidence": {
+      "file_sha256": "3aaf9068f648daa11478a742e76e13bb8ce93b72699a0623bb000e6219438f0b",
+      "relative_path": "experiments/manifests/phase1h_qwen3_1_7b_official_test_source_attempt1_failure.v1.json",
+      "size_bytes": 4150
+    },
+    "source_v1_marker": {
+      "file_sha256": "4b9062de209210535de28ad5b3161028c01bc1bd316d9f613203795862f5ccfb",
+      "relative_path": "data/processed/.when2tool_single_hop_official_test_source.v1.candidate/attempt.v1.json",
+      "size_bytes": 1565
+    }
+  },
+  "persistence": {
+    "fixed_paths": {
+      "cache": "data/cache/phase1h/official_test_source_http_preflight_v2/huggingface/hub",
+      "candidate_directory": "experiments/local/phase1h/qwen3_1_7b/.official_test_source_http_preflight_v2.candidate",
+      "candidate_report": "experiments/local/phase1h/qwen3_1_7b/.official_test_source_http_preflight_v2.candidate/preflight.v2.json",
+      "final_directory": "experiments/local/phase1h/qwen3_1_7b/official_test_source_http_preflight_v2",
+      "final_report": "experiments/local/phase1h/qwen3_1_7b/official_test_source_http_preflight_v2/preflight.v2.json",
+      "marker": "experiments/local/phase1h/qwen3_1_7b/.official_test_source_http_preflight_v2.candidate/attempt.v2.json",
+      "tracked_evidence": "experiments/manifests/phase1h_qwen3_1_7b_official_test_source_http_preflight.v2.json"
+    },
+    "git_boundary": {
+      "contract_commit_must_precede_preflight": true,
+      "execution_commit_must_be_clean_distinct_descendant": true,
+      "planned_runner_paths_absent_in_contract_commit": [
+        "scripts/run_official_test_source_http_preflight.py",
+        "src/agent_tool_reliability/evaluation/probe_official_test_source_http_preflight.py"
+      ],
+      "runner_sources_hashed_before_marker_and_after_operations": true
+    },
+    "marker": {
+      "attempt_number": 1,
+      "automatic_retry_after_marker": false,
+      "durable_before_hub_import_or_network": true,
+      "file_and_parent_fsync_required": true,
+      "status": "http_transport_preflight_boundary_armed"
+    },
+    "state_machine": {
+      "absent": "arm-marker-then-run-once",
+      "candidate_or_partial": "terminal-no-retry-preserve",
+      "final_and_evidence": "verify-only-no-network",
+      "final_without_evidence": "evidence-only-no-network",
+      "outcomes": [
+        "http-preflight-passed",
+        "warning-captured",
+        "operation-failed-without-warning"
+      ],
+      "tracked_evidence_written_last": true
+    },
+    "storage": {
+      "candidate_to_final_directory_rename_no_replace": true,
+      "final_directory_inventory": [
+        "preflight.v2.json"
+      ],
+      "marker_unlinked_only_after_report_fsync_and_strict_verify": true,
+      "no_clobber_or_symlink_follow": true,
+      "raw_free_tracked_evidence": true
+    }
+  },
+  "preregistration_boundary": {
+    "failure_informed": true,
+    "http_preflight_result_already_observed": false,
+    "official_test_performance_blind": true,
+    "official_test_row_blind": true,
+    "transport_choice_fixed_before_preflight": true
+  },
+  "prior_observations": {
+    "design_informed_by_terminal_diagnostic": true,
+    "diagnostic_result": {
+      "evidence_file_sha256": "4036bc14e3fd90a9638228fbeac9fd816a3aab6631d930ca45167fad57f588fd",
+      "exact_warning_message_observed": true,
+      "official_test_performance_observed": false,
+      "operation": "shard_download",
+      "outcome_kind": "warning-captured",
+      "row_values_observed": false,
+      "warning": {
+        "category": "builtins.DeprecationWarning",
+        "message_exact": "hf_xet.download_files() is deprecated. Use XetSession().new_file_download_group().start_download_file() instead.",
+        "message_sha256": "8d09b9c03adaf3ab3a460efbc034535b8c55e3c58eb48df240f86858043b0ebe",
+        "operation": "shard_download",
+        "source_line": 1727,
+        "source_path_normalized": ".venv/lib/python3.11/site-packages/huggingface_hub/file_download.py"
+      }
+    },
+    "official_sources": {
+      "environment_variables": {
+        "claim": "HF_HUB_DISABLE_XET disables hf-xet even when it is installed, and Hub environment variables are read at import time.",
+        "retrieved_on": "2026-08-09",
+        "url": "https://huggingface.co/docs/huggingface_hub/main/en/package_reference/environment_variables"
+      },
+      "source_constants": {
+        "claim": "HF_HUB_DISABLE_XET is parsed as a boolean environment value.",
+        "retrieved_on": "2026-08-09",
+        "url": "https://github.com/huggingface/huggingface_hub/blob/main/src/huggingface_hub/constants.py"
+      },
+      "source_file_download": {
+        "claim": "The pinned local 0.36.2 source selects xet_get only when Xet is available; otherwise it falls through to regular HTTP http_get.",
+        "retrieved_on": "2026-08-09",
+        "url": "https://github.com/huggingface/huggingface_hub/blob/v0.36.2/src/huggingface_hub/file_download.py"
+      }
+    },
+    "root_cause_scope": {
+      "deprecated_xet_api_call_observed": true,
+      "http_preflight_result_observed": false,
+      "original_v1_exact_warning_identity_established": false,
+      "warning_suppression_proven_safe": false
+    }
+  },
+  "prohibitions": {
+    "dependency_graph_change_allowed": false,
+    "diagnostic_or_source_v1_retry_allowed": false,
+    "original_artifact_mutation_allowed": false,
+    "parquet_or_row_parser_allowed": false,
+    "preflight_retry_after_marker_allowed": false,
+    "source_index_or_downstream_stage_allowed": false,
+    "warning_filter_relaxation_or_suppression_allowed": false,
+    "xet_transport_allowed": false
+  },
+  "result_contract": {
+    "allowed_outcomes": [
+      "http-preflight-passed",
+      "warning-captured",
+      "operation-failed-without-warning"
+    ],
+    "common_boundaries": {
+      "automatic_retry_after_marker": false,
+      "dependency_graph_changed": false,
+      "downstream_source_campaign_started": false,
+      "fit_prediction_or_metric_performed": false,
+      "official_test_performance_observed": false,
+      "official_test_row_parser_imported_or_called": false,
+      "official_test_row_values_read": false,
+      "original_v1_or_diagnostic_artifact_modified": false,
+      "same_preflight_version_retry_allowed": false,
+      "source_index_or_success_manifest_built": false,
+      "warnings_filtered_ignored_or_suppressed": false,
+      "xet_transport_used": false
+    },
+    "local_report_scope": "phase1h-official-test-source-http-preflight-result-v2",
+    "no_warning_checks": {
+      "download_returned_regular_file": true,
+      "hf_hub_disable_xet_observed_true": true,
+      "hf_xet_available_observed_false": true,
+      "http_transport_selected": true,
+      "local_sha256_matches_remote_lfs_sha256": true,
+      "local_size_matches_remote_size": true,
+      "warning_count": 0
+    },
+    "tracked_evidence_scope": "phase1h-official-test-source-http-preflight-evidence-v2",
+    "warning_message_exact_only_for_warning_outcome": true
+  },
+  "runtime_transport_delta": {
+    "fixed_package_versions": {
+      "hf-xet": "1.6.0",
+      "huggingface-hub": "0.36.2"
+    },
+    "required_absent_environment_before_import": [
+      "HF_HUB_ENABLE_HF_TRANSFER",
+      "HF_HUB_OFFLINE",
+      "HF_XET_HIGH_PERFORMANCE"
+    ],
+    "required_environment_before_import": {
+      "HF_HUB_DISABLE_XET": "1"
+    },
+    "root_pyproject_and_lock_unchanged": true,
+    "single_change": "HF_HUB_DISABLE_XET unset-to-1",
+    "transport_after_change": "regular-http",
+    "warning_policy_changed": false,
+    "xet_package_uninstalled": false
+  },
+  "scope": "phase1h-official-test-source-http-preflight-preregistration-v2"
+}
