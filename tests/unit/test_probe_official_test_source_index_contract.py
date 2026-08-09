@@ -222,15 +222,62 @@ class OfficialTestSourceIndexContractTests(unittest.TestCase):
         forged["semantic_sha256"] = contract.semantic_sha256(forged)
         self.assert_rejected(forged)
 
-    def test_future_runner_landed_but_outputs_remain_absent(self) -> None:
+    def test_future_runner_landed_and_terminal_evidence_is_exact(self) -> None:
         for relative_path in contract.PLANNED_RUNNER_RELATIVE_PATHS:
             path = contract.PROJECT_ROOT / relative_path
             self.assertTrue(path.is_file())
             self.assertFalse(path.is_symlink())
-        for relative_path in contract.SOURCE_V2_OUTPUT_RELATIVE_PATHS:
-            path = contract.PROJECT_ROOT / relative_path
-            self.assertFalse(path.exists())
-            self.assertFalse(path.is_symlink())
+
+        candidate = (
+            contract.PROJECT_ROOT
+            / contract.SOURCE_V2_CANDIDATE_DIRECTORY_RELATIVE_PATH
+        )
+        self.assertFalse(candidate.exists())
+        self.assertFalse(candidate.is_symlink())
+
+        evidence_path = (
+            contract.PROJECT_ROOT / contract.SOURCE_V2_EVIDENCE_RELATIVE_PATH
+        )
+        self.assertTrue(evidence_path.is_file())
+        self.assertFalse(evidence_path.is_symlink())
+        self.assertEqual(
+            contract.sha256_file(evidence_path),
+            "56f778e7471b6b3a436aab17e3d616c94d6b784f5c1096b730ef9453da5de039",
+        )
+        evidence = contract._strict_json(
+            evidence_path,
+            "tracked source-index v2 terminal evidence",
+        )
+        self.assertEqual(evidence["outcome"]["kind"], "source-index-passed")
+        self.assertEqual(evidence["outcome"]["warning_count"], 0)
+        self.assertEqual(evidence["outcome"]["counts"]["row_count"], 2_250)
+        self.assertEqual(evidence["outcome"]["counts"]["null_count"], 0)
+        self.assertEqual(evidence["outcome"]["counts"]["environment_count"], 15)
+        self.assertEqual(evidence["outcome"]["counts"]["group_count"], 45)
+        self.assertEqual(
+            evidence["index_reference"]["file_sha256"],
+            "47ffb173642275245e8743c4fa68e0b54566864ef668c756a4741e9e5e4e49d6",
+        )
+        self.assertEqual(evidence["index_reference"]["size_bytes"], 11_848_928)
+        for key in (
+            "fit_prediction_or_metric_performed",
+            "network_performed",
+            "official_test_performance_observed",
+            "qwen_model_or_tokenizer_used",
+        ):
+            self.assertIs(evidence["boundaries"][key], False)
+
+        final_directory = (
+            contract.PROJECT_ROOT
+            / contract.SOURCE_V2_FINAL_DIRECTORY_RELATIVE_PATH
+        )
+        if final_directory.exists():
+            self.assertTrue(final_directory.is_dir())
+            self.assertFalse(final_directory.is_symlink())
+            self.assertEqual(
+                {path.name for path in final_directory.iterdir()},
+                {"index.v2.json", "report.v2.json"},
+            )
 
     def test_author_sources_have_no_forbidden_import_or_execution_call(self) -> None:
         forbidden_imports = set(contract._FORBIDDEN_AUTHOR_IMPORTS)
@@ -276,7 +323,7 @@ class OfficialTestSourceIndexContractTests(unittest.TestCase):
         )
         self.assertEqual(completed.stdout.strip(), "False")
 
-    def test_authoring_cli_is_sealed_after_runner_lands(self) -> None:
+    def test_authoring_cli_is_sealed_after_terminal_result(self) -> None:
         script = contract.PROJECT_ROOT / contract.IMPLEMENTATION_RELATIVE_PATHS[0]
         missing = subprocess.run(
             [sys.executable, str(script), "verify"],
@@ -293,7 +340,7 @@ class OfficialTestSourceIndexContractTests(unittest.TestCase):
             text=True,
         )
         self.assertEqual(completed.returncode, 2)
-        self.assertIn("future runner", completed.stderr)
+        self.assertIn("source-index v2 output", completed.stderr)
 
     def test_public_verifier_rejects_arbitrary_path(self) -> None:
         with TemporaryDirectory() as temporary:

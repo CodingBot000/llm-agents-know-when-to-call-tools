@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-H-F-F-B 종료 — official-test source-index v2 fixed-path runner**
+**Phase 1-H-F-F-C 종료 — official-test source-index v2 one-shot 성공**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -56,11 +56,15 @@ Runner 단계의 operation과 persistence 검증은 저장소와 분리된 임�
 
 이 runner의 실제 operation·persistence 검증은 저장소와 분리된 6행 synthetic Parquet에서만 수행했다. 다섯 operation 각각의 first-warning terminal stop, marker-before-reader, crash/no-retry, success/failure inventory, evidence-only recovery, symlink·production namespace escape, final/evidence race와 raw evidence 변조를 확인했다. Production Parquet open, official-test row value 접근, source index build, Qwen, prediction, metric은 이번 구현 단계에서도 모두 0회다. 따라서 2,250행·45-group은 아직 local 측정 사실이 아니며, 다음 단계는 clean runner commit을 검증한 뒤 one-shot source index를 정확히 한 번 실행하는 것이다.
 
+Clean runner commit에서 사전등록된 `index --offline --confirm-source-access`를 정확히 한 번 실행했고 `source-index-passed`로 종료됐다. 실제 10-column Arrow schema와 null 0, strict decode된 2,250행, 15 environments, easy/medium/hard 각 750행, 45 groups 각 50행, unique exact-integer ID와 `multi_step=false`가 모두 고정 기대값과 일치했다. Warning은 0개였다. Local ignored index는 `11,848,928` bytes / SHA-256 `47ffb173…`, local report는 `7,224` bytes / SHA-256 `10ca8544…`, tracked raw-free evidence는 `7,409` bytes / SHA-256 `56f778e7…`다. One-shot process는 real `1.88`초, maximum RSS `356,876,288` bytes였다.
+
+이 단계에서 official-test row source를 읽고 local index를 만든 것은 사실이지만, Qwen model/tokenizer, label·feature materialization, probe prediction·metric과 official-test performance에는 접근하지 않았다. Candidate/orphan은 없고 동일 source-index v2를 다시 실행하지 않는다. 다음 경계는 이 terminal evidence를 commit한 뒤, Qwen을 쓰기 전에 별도의 official-test preflight/materialization 계약을 먼저 고정하는 것이다.
+
 ## 연구 질문
 
 > LLM이 답변을 생성하기 직전의 hidden state에는 외부 도구의 필요성을 구분할 수 있는 신호가 존재하는가?
 
-이번 최초 baseline은 사전등록한 model-selection validation에서 AUROC `0.931069658992`를 보여, 이 고정 조건의 hidden representation에 local binary label을 선형적으로 구분하는 신호가 있다는 근거를 제공한다. 다만 이번 local label은 객관적인 tool 필요성 ground truth가 아니라, **고정한 모델·prompt·backend·dtype·generation·parser 조건에서 tool 없이 직접 정답을 냈는가**라는 행동 관찰값이다. Validation은 candidate 선택에 이미 사용됐고 official test는 열지 않았으므로, 논문 성능 재현이나 편향 없는 일반화 성능으로 해석하지 않는다. Null을 임의로 0/1로 바꾸지 않았고 12개 smoke도 학습·선택·metric에서 제외했다.
+이번 최초 baseline은 사전등록한 model-selection validation에서 AUROC `0.931069658992`를 보여, 이 고정 조건의 hidden representation에 local binary label을 선형적으로 구분하는 신호가 있다는 근거를 제공한다. 다만 이번 local label은 객관적인 tool 필요성 ground truth가 아니라, **고정한 모델·prompt·backend·dtype·generation·parser 조건에서 tool 없이 직접 정답을 냈는가**라는 행동 관찰값이다. Validation은 candidate 선택에 이미 사용됐고 official-test label·feature·prediction·metric은 아직 계산하지 않았으므로, 논문 성능 재현이나 편향 없는 일반화 성능으로 해석하지 않는다. Null을 임의로 0/1로 바꾸지 않았고 12개 smoke도 학습·선택·metric에서 제외했다.
 
 ## 저장소 구조
 
@@ -223,6 +227,7 @@ uv run --locked --offline python scripts/record_official_test_source_failure.py 
 uv run --locked --offline python scripts/run_official_test_source_diagnostic.py verify-input --offline
 HF_HUB_DISABLE_XET=1 uv run --locked --offline python scripts/run_official_test_source_http_preflight.py verify --offline
 uv run --locked --offline python scripts/prepare_official_test_source_index_v2.py verify --offline
+uv run --locked --offline python scripts/index_probe_official_test_source_v2.py verify --offline
 ```
 
 2026-08-07~08에 관찰한 결과:

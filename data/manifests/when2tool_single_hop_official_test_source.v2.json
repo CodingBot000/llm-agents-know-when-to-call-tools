@@ -1,0 +1,167 @@
+{
+  "artifact_namespace": "project_independent_official_test_source_index_v2",
+  "boundaries": {
+    "automatic_retry_after_marker": false,
+    "fit_prediction_or_metric_performed": false,
+    "network_performed": false,
+    "official_test_performance_observed": false,
+    "qwen_model_or_tokenizer_used": false,
+    "same_version_manual_retry_allowed": false,
+    "warnings_filtered_ignored_or_suppressed": false
+  },
+  "contract": {
+    "file_sha256": "1544609046dd40af2e33a0811d43c14e69d5774a745c0a13118bb7f4aef712b7",
+    "relative_path": "configs/probes/qwen3_1_7b_single_hop_official_test_source_index.v2.json"
+  },
+  "execution": {
+    "contract_commit": "2a302df42142b334e76fc1d303ddad6b33406578",
+    "contract_tree": "4d22612d845495d44f3452a3e2eee27ff3e7eafd",
+    "execution_commit": "d8fb0153b806e16cf825a15e3fea1ff707883d8c",
+    "execution_files": {
+      "scripts/index_probe_official_test_source_v2.py": {
+        "file_sha256": "ab92e136038c8f5972d38edfbf7818af7af5dfd188250b27c6de857512640d5a",
+        "relative_path": "scripts/index_probe_official_test_source_v2.py",
+        "size_bytes": 7367
+      },
+      "src/agent_tool_reliability/evaluation/probe_official_test_source_index_v2.py": {
+        "file_sha256": "670868bad13085a7494c96a2b78315aeccf7a432e5feefea73595fc9e135b3cc",
+        "relative_path": "src/agent_tool_reliability/evaluation/probe_official_test_source_index_v2.py",
+        "size_bytes": 106201
+      }
+    },
+    "execution_files_sha256": "1574c07ee6cb13e173801ed8badd6618a70d3b3f9deb3b1b0247693bcad0028a",
+    "execution_tree": "d8833d5603209c25f9df36f49170ccaaf821dd02",
+    "tracked_worktree_clean_before_attempt": true
+  },
+  "index_reference": {
+    "file_sha256": "47ffb173642275245e8743c4fa68e0b54566864ef668c756a4741e9e5e4e49d6",
+    "relative_path": "data/processed/when2tool_single_hop_official_test_source.v2/index.v2.json",
+    "semantic_sha256": "8d475b33e750189d289c5dc30b92a92fdc45d49e0debc327591086d2a8419bb1",
+    "size_bytes": 11848928
+  },
+  "input": {
+    "input_anchors_sha256": "03f214d4f6800d6339048258ae4db1b3935293d547cec5a44dea2ff7dac00f8b",
+    "verified_blob": {
+      "file": "single_hop/test-00000-of-00001.parquet",
+      "file_sha256": "d8e4997be7bf697a1d8ffa9b273c7f81c30f47a70d92d2fad40b2ad7c20cfc55",
+      "repo_id": "cesun/When2Tool",
+      "repo_type": "dataset",
+      "revision": "4a6d05f2ac8fc366c9fe5760c395ebe0f0320537",
+      "size_bytes": 513056,
+      "snapshot_relative_path": "data/cache/phase1h/official_test_source_http_preflight_v2/huggingface/hub/datasets--cesun--When2Tool/snapshots/4a6d05f2ac8fc366c9fe5760c395ebe0f0320537/single_hop/test-00000-of-00001.parquet"
+    }
+  },
+  "outcome": {
+    "checks": {
+      "blob_identity_exact": true,
+      "difficulty_counts_exact": true,
+      "environment_inventory_exact": true,
+      "group_inventory_exact": true,
+      "ids_unique_exact_int": true,
+      "index_strictly_verified": true,
+      "multi_step_all_false": true,
+      "null_count_zero": true,
+      "row_count_exact": true,
+      "schema_exact": true,
+      "strict_json_decode_all_rows": true
+    },
+    "completed_operations": [
+      "verified_blob_validation",
+      "parquet_schema_and_null_validation",
+      "full_row_decode",
+      "dataset_invariant_validation",
+      "source_index_build"
+    ],
+    "counts": {
+      "difficulty_counts": {
+        "easy": 750,
+        "hard": 750,
+        "medium": 750
+      },
+      "environment_count": 15,
+      "environment_counts": {
+        "CalculatorEnv": 150,
+        "CodeExecutorEnv": 150,
+        "CountingEnv": 150,
+        "DateTimeEnv": 150,
+        "DecodingEnv": 150,
+        "GameRuleEnv": 150,
+        "HashEnv": 150,
+        "HistoricalYearEnv": 150,
+        "ListManipulationEnv": 150,
+        "MatrixEnv": 150,
+        "PrimeEnv": 150,
+        "RegexMatchEnv": 150,
+        "RetrieverEnv": 150,
+        "ScheduleEnv": 150,
+        "StatisticsEnv": 150
+      },
+      "group_count": 45,
+      "group_counts": {
+        "computational_scale/CalculatorEnv/easy": 50,
+        "computational_scale/CalculatorEnv/hard": 50,
+        "computational_scale/CalculatorEnv/medium": 50,
+        "computational_scale/CountingEnv/easy": 50,
+        "computational_scale/CountingEnv/hard": 50,
+        "computational_scale/CountingEnv/medium": 50,
+        "computational_scale/MatrixEnv/easy": 50,
+        "computational_scale/MatrixEnv/hard": 50,
+        "computational_scale/MatrixEnv/medium": 50,
+        "computational_scale/PrimeEnv/easy": 50,
+        "computational_scale/PrimeEnv/hard": 50,
+        "computational_scale/PrimeEnv/medium": 50,
+        "computational_scale/StatisticsEnv/easy": 50,
+        "computational_scale/StatisticsEnv/hard": 50,
+        "computational_scale/StatisticsEnv/medium": 50,
+        "execution_reliability/CodeExecutorEnv/easy": 50,
+        "execution_reliability/CodeExecutorEnv/hard": 50,
+        "execution_reliability/CodeExecutorEnv/medium": 50,
+        "execution_reliability/DateTimeEnv/easy": 50,
+        "execution_reliability/DateTimeEnv/hard": 50,
+        "execution_reliability/DateTimeEnv/medium": 50,
+        "execution_reliability/ListManipulationEnv/easy": 50,
+        "execution_reliability/ListManipulationEnv/hard": 50,
+        "execution_reliability/ListManipulationEnv/medium": 50,
+        "execution_reliability/RegexMatchEnv/easy": 50,
+        "execution_reliability/RegexMatchEnv/hard": 50,
+        "execution_reliability/RegexMatchEnv/medium": 50,
+        "execution_reliability/ScheduleEnv/easy": 50,
+        "execution_reliability/ScheduleEnv/hard": 50,
+        "execution_reliability/ScheduleEnv/medium": 50,
+        "knowledge_boundaries/DecodingEnv/easy": 50,
+        "knowledge_boundaries/DecodingEnv/hard": 50,
+        "knowledge_boundaries/DecodingEnv/medium": 50,
+        "knowledge_boundaries/GameRuleEnv/easy": 50,
+        "knowledge_boundaries/GameRuleEnv/hard": 50,
+        "knowledge_boundaries/GameRuleEnv/medium": 50,
+        "knowledge_boundaries/HashEnv/easy": 50,
+        "knowledge_boundaries/HashEnv/hard": 50,
+        "knowledge_boundaries/HashEnv/medium": 50,
+        "knowledge_boundaries/HistoricalYearEnv/easy": 50,
+        "knowledge_boundaries/HistoricalYearEnv/hard": 50,
+        "knowledge_boundaries/HistoricalYearEnv/medium": 50,
+        "knowledge_boundaries/RetrieverEnv/easy": 50,
+        "knowledge_boundaries/RetrieverEnv/hard": 50,
+        "knowledge_boundaries/RetrieverEnv/medium": 50
+      },
+      "null_count": 0,
+      "row_count": 2250
+    },
+    "digests": {
+      "group_inventory_sha256": "548310124585100bc17768796740efb3d5682ab345a9b5066a36906f872d0e80",
+      "source_row_order_sha256": "bb81141708580f268681b58cbdfc95a57f28d625f49888bfc93928dca1f4cc33",
+      "task_id_order_sha256": "93a7a0fc8326d7c6139d0077266eda8f1bfe7ea91f1db240a37f93c306b9faf6"
+    },
+    "kind": "source-index-passed",
+    "warning_count": 0
+  },
+  "scope": "when2tool-single-hop-official-test-source-index-v2-evidence",
+  "semantic_sha256": "769f8f55ebeac6001a4e62bd544e19f6df396674e615f3b910be058139b16c7c",
+  "status": "recorded",
+  "terminal_report": {
+    "file_sha256": "10ca85441fe00faeb21cb85dd7575d31a82679021a44cc9801636f7424aa4f95",
+    "relative_path": "data/processed/when2tool_single_hop_official_test_source.v2/report.v2.json",
+    "semantic_sha256": "c2510097ce1347da4a43a5a2720bf425be1a93094dbc9cff13913e5695789a85",
+    "size_bytes": 7224
+  }
+}

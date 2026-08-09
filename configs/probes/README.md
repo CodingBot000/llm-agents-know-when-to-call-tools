@@ -155,3 +155,11 @@ Durable marker 전에는 PyArrow·row parser를 import하지 않으며, marker �
 정확한 순서로 실행한다. Success index의 raw row는 ignored local JSON에만 두고 terminal report와
 tracked evidence에는 count·digest·파일 reference만 저장한다. Synthetic Parquet 회귀만 실행했으므로
 production 2,250행·schema·group inventory는 다음 one-shot stage 전까지 미관찰 상태다.
+
+Clean runner commit에서 production `index`를 정확히 한 번 실행한 결과 `source-index-passed`로
+종료됐다. 실제 Arrow schema는 사전등록한 10개 column과 같았고 null은 0이었다. Strict decode된
+2,250행은 15 environments 각 150행, easy/medium/hard 각 750행, 45 category/environment/difficulty
+groups 각 50행으로 구성됐으며 ID는 unique exact integer이고 `multi_step=false`였다. Warning은 0개다.
+Raw local index는 Git에서 제외하고, tracked evidence에는 count·digest와 local file reference만 남겼다.
+Qwen, label/feature materialization, prediction, metric, official-test performance는 아직 실행하지 않았다.
+동일 source-index v2는 재실행하지 않으며 후속 Qwen 단계에는 새 versioned 계약이 필요하다.
