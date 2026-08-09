@@ -90,8 +90,11 @@ class OfficialTestMaterializationContractV3Tests(unittest.TestCase):
                     expected_implementation=self.implementation,
                 )
 
-    def test_future_runner_and_v3_outputs_are_absent(self) -> None:
-        for relative in contract.PLANNED_RUNNER_RELATIVE_PATHS + contract.OUTPUT_RELATIVE_PATHS:
+    def test_preregistered_runner_paths_now_exist_but_v3_outputs_are_absent(self) -> None:
+        for relative in contract.PLANNED_RUNNER_RELATIVE_PATHS:
+            path = contract.PROJECT_ROOT / relative
+            self.assertTrue(path.is_file() and not path.is_symlink(), relative)
+        for relative in contract.OUTPUT_RELATIVE_PATHS:
             path = contract.PROJECT_ROOT / relative
             self.assertFalse(path.exists() or path.is_symlink(), relative)
 

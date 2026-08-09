@@ -198,3 +198,10 @@ original/transient mapping digest를 raw-free로 고정했다. 실행기는 각 
 복원한 후에만 저장해야 한다. Prompt, tool schema, model/runtime, generation/label, feature, null,
 preflight/shard membership, readiness·selection·threshold·no-refit 정책은 v2와 같다. 이 계약 작성 단계에서
 adapter·model/tokenizer·label/feature·prediction/metric은 실행하지 않았다.
+
+후속 fixed-path runner는 계약이 예약한 두 source path에 구현됐다. V2의 transaction·artifact
+validator를 v3 namespace로 복제하고 production Qwen operation에만 adapter를 삽입했다. Synthetic
+검증은 mapping이 task의 ID 외 필드를 바꾸지 않는 것, transient task가 train validator를 통과하는
+것, preflight Qwen ID 정렬 후에도 report/tensor가 original order로 복원되는 것, transient ID가 success·failure
+artifact에 남지 않는 것을 확인했다. Production preflight와 Qwen/model/label/feature/metric은 이 구현
+단계에서 실행하지 않았다.

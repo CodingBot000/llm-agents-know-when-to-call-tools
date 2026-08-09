@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-H-F-G-D 종료 — official-test ID-domain adapter v3 사전등록**
+**Phase 1-H-F-G-E 종료 — official-test materialization v3 fixed-path runner 구현**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -74,6 +74,10 @@ Candidate의 `attempt.v2.json` SHA는 `86d71dd3…`, `failure.v2.json` SHA는 `5
 
 Model revision, MPS FP16, prompt/tool schema, greedy 2-round label, feature shape/dtype, preflight/shard membership, null·readiness·selection·threshold·no-refit 정책은 v2와 완전히 같고 `sole_delta=official-test-id-domain-adapter`다. Contract authoring은 source index를 ID-domain 도출용으로만 읽었으며 adapter, tokenizer/model, label/feature, prediction/metric을 실행하지 않았다. 다음 경계는 이 contract commit을 조상으로 하는 fixed-path v3 runner를 synthetic-only로 구현·검증하는 것이다.
 
+그 contract commit을 조상으로 하는 v3 runner를 별도 고정 path에 구현했다. CLI와 stage order·marker·resume·no-clobber·raw-free evidence·readiness 검증은 v2와 같고 v3 namespace로 분리됐다. Production label/feature operation만 model 호출 직전에 preregistered mapping digest를 다시 검증한 뒤 transient task를 만든다. 반환 후 input summary, task runtime, label/feature observation, feature tensor를 original official order·ID·source hash로 원상복구한 뒤 기존 report validator와 persistence를 통과시킨다.
+
+Runner 검증은 tiny synthetic campaign과 새 adapter 반례에서만 수행했다. Preflight의 environment order와 Qwen이 ID로 정렬한 순서가 달라도 local result가 original order로 복원되고, full shard 2/3도 transient ordinal을 1부터 다시 시작하며, 오류 message의 transient ID도 official ID로 복원한 뒤에만 보존됨을 검증했다. Production source의 Qwen/tokenizer, 15-row preflight, label/feature, prediction/metric은 runner 구현 단계에서 여전히 0회다. 다음 경계는 clean runner commit에서 read-only `verify-input`을 통과한 뒤, 별도 v3 one-shot preflight를 정확히 한 번 실행하는 것이다.
+
 ## 연구 질문
 
 > LLM이 답변을 생성하기 직전의 hidden state에는 외부 도구의 필요성을 구분할 수 있는 신호가 존재하는가?
@@ -127,7 +131,8 @@ Model revision, MPS FP16, prompt/tool schema, greedy 2-round label, feature shap
 │   ├── prepare_probe_official_test_materialization_v2.py # source-index v2 기반 Qwen materialization 계약 authoring·검증
 │   ├── materialize_probe_official_test_v2.py # fixed v2 preflight·labels·features·readiness runner
 │   ├── record_probe_official_test_materialization_failure_v2.py # terminal v2 preflight failure evidence
-│   └── prepare_probe_official_test_materialization_v3.py # ID-domain adapter v3 계약 authoring·검증
+│   ├── prepare_probe_official_test_materialization_v3.py # ID-domain adapter v3 계약 authoring·검증
+│   └── materialize_probe_official_test_v3.py # fixed v3 adapter·preflight·materialization runner
 ├── src/
 │   └── agent_tool_reliability/
 │       ├── agent/               # routing, tool execution, workflow
@@ -250,6 +255,7 @@ uv run --locked --offline python scripts/prepare_probe_official_test_materializa
 uv run --locked --offline python scripts/materialize_probe_official_test_v2.py verify-input --offline
 uv run --locked --offline python scripts/record_probe_official_test_materialization_failure_v2.py verify --offline
 uv run --locked --offline python scripts/prepare_probe_official_test_materialization_v3.py verify --offline
+uv run --locked --offline python scripts/materialize_probe_official_test_v3.py verify-input --offline
 ```
 
 2026-08-07~08에 관찰한 결과:
