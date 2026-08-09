@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-H-F-G-E 종료 — official-test materialization v3 fixed-path runner 구현**
+**Phase 1-H-F-G-F 종료 — official-test materialization v3 one-shot preflight 통과**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -76,7 +76,11 @@ Model revision, MPS FP16, prompt/tool schema, greedy 2-round label, feature shap
 
 그 contract commit을 조상으로 하는 v3 runner를 별도 고정 path에 구현했다. CLI와 stage order·marker·resume·no-clobber·raw-free evidence·readiness 검증은 v2와 같고 v3 namespace로 분리됐다. Production label/feature operation만 model 호출 직전에 preregistered mapping digest를 다시 검증한 뒤 transient task를 만든다. 반환 후 input summary, task runtime, label/feature observation, feature tensor를 original official order·ID·source hash로 원상복구한 뒤 기존 report validator와 persistence를 통과시킨다.
 
-Runner 검증은 tiny synthetic campaign과 새 adapter 반례에서만 수행했다. Preflight의 environment order와 Qwen이 ID로 정렬한 순서가 달라도 local result가 original order로 복원되고, full shard 2/3도 transient ordinal을 1부터 다시 시작하며, 오류 message의 transient ID도 official ID로 복원한 뒤에만 보존됨을 검증했다. Production source의 Qwen/tokenizer, 15-row preflight, label/feature, prediction/metric은 runner 구현 단계에서 여전히 0회다. 다음 경계는 clean runner commit에서 read-only `verify-input`을 통과한 뒤, 별도 v3 one-shot preflight를 정확히 한 번 실행하는 것이다.
+Runner 검증은 tiny synthetic campaign과 새 adapter 반례에서만 수행했다. Preflight의 environment order와 Qwen이 ID로 정렬한 순서가 달라도 local result가 original order로 복원되고, full shard 2/3도 transient ordinal을 1부터 다시 시작하며, 오류 message의 transient ID도 official ID로 복원한 뒤에만 보존됨을 검증했다.
+
+Clean runner commit `82ec254…`에서 read-only `verify-input`을 통과한 뒤 별도 v3 one-shot preflight를 정확히 한 번 실행했고 `infrastructure-passed`로 종료됐다. 15행의 behavioral label은 `0=8`, `1=6`, `null=1`이었고, feature tensor는 FP32 `[15,29,2048]`이며 모든 값이 finite이고 각 행이 nonzero였다. Label report·feature report·tensor의 task ID는 original preflight plan과 같은 순서의 official ordinal `501`로 복원됐고 transient ordinal `1`은 남지 않았다. Runtime은 MPS/FP16/eager, warning 0, network 0이었다. One-shot process는 real `70.05`초, maximum RSS `8,610,807,808` bytes였다.
+
+Local ignored report/tensor SHA-256은 label `13b6026c…`, feature report `80b4742d…`, tensor `5629e142…`이고 tracked raw-free evidence SHA-256은 `ab16df71…`이다. Evidence에는 row ID 배열·label·hidden value가 없으며 official-test prediction·metric·probe refit은 아직 0회다. 다음 경계는 이 preflight evidence를 별도 commit으로 고정하고 clean descendant에서 full 2,250-row labels를 materialize하는 것이다.
 
 ## 연구 질문
 

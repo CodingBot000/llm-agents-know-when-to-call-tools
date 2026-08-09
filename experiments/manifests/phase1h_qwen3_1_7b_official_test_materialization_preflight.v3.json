@@ -1,0 +1,95 @@
+{
+  "artifact_namespace": "project_independent_official_test_materialization_v3",
+  "boundaries": {
+    "feature_materialization_performed": true,
+    "label_materialization_performed": true,
+    "manual_row_exclusion": false,
+    "network_accessed": false,
+    "official_test_metric_or_performance_observed": false,
+    "official_test_rows_accessed": true,
+    "prediction_or_metric_computed": false,
+    "probe_refit_performed": false,
+    "raw_per_row_values_tracked": false
+  },
+  "contract": {
+    "file_sha256": "9fd6c781b8fc9a006d3fff587c2aca54ff2eb12182dc5674ab7b166926aa1a50",
+    "relative_path": "configs/probes/qwen3_1_7b_single_hop_official_test_materialization.v3.json"
+  },
+  "execution": {
+    "contract_commit": "65809026a45c636cdb7fa0174a08a3904772564f",
+    "current_commit": "82ec254585e0c5b4ede5d7b688a30878d3140b30",
+    "files": {
+      "configs/probes/qwen3_1_7b_single_hop_official_test_materialization.v2.json": {
+        "file_sha256": "76472717f0908608af683bd011fae0618fb805bdb9b5a807fbc09141d4217a72",
+        "size_bytes": 122346
+      },
+      "configs/probes/qwen3_1_7b_single_hop_official_test_materialization.v3.json": {
+        "file_sha256": "9fd6c781b8fc9a006d3fff587c2aca54ff2eb12182dc5674ab7b166926aa1a50",
+        "size_bytes": 65868
+      },
+      "data/processed/when2tool_single_hop_official_test_source.v2/index.v2.json": {
+        "file_sha256": "47ffb173642275245e8743c4fa68e0b54566864ef668c756a4741e9e5e4e49d6",
+        "size_bytes": 11848928
+      },
+      "experiments/local/phase1h/qwen3_1_7b/.official_test_materialization_v2.preflight.candidate/attempt.v2.json": {
+        "file_sha256": "86d71dd3110cb950c89a61e3154f8812c0ce33919782062dadb8b252bcbd2e62",
+        "size_bytes": 4633
+      },
+      "experiments/local/phase1h/qwen3_1_7b/.official_test_materialization_v2.preflight.candidate/failure.v2.json": {
+        "file_sha256": "592ef4c9ffad21c9ed1178441e58b0e3bda900b1118862abe4719f6fec7c80e8",
+        "size_bytes": 647
+      },
+      "experiments/manifests/phase1h_qwen3_1_7b_official_test_materialization_preflight_attempt1_failure.v2.json": {
+        "file_sha256": "5474826881f27a021640ed448c8c9450a9bcb07de6171b795c419de0c49cb7ba",
+        "size_bytes": 1834
+      },
+      "scripts/materialize_probe_official_test_v3.py": {
+        "file_sha256": "65b98b6fcb6dc77798d77c3015f41e9f47a04587720a5c5c311819b668433c74",
+        "size_bytes": 7768
+      },
+      "src/agent_tool_reliability/evaluation/probe_official_test_materialization_v3.py": {
+        "file_sha256": "1bcb4b75b7b07f96a4f8b5969706faecd5c7c4b315a6769555b927298a8a0d5c",
+        "size_bytes": 121927
+      }
+    },
+    "files_sha256": "cfd34706c67288cc3b43d783f62e739522e1f97edb65ceaeae055ad72fefce50",
+    "runner_commit": "82ec254585e0c5b4ede5d7b688a30878d3140b30",
+    "runner_tree": "b203243b9314e943ff82b09a12983c86a7d0d20c"
+  },
+  "inventory": [
+    {
+      "feature_report": {
+        "file_sha256": "80b4742d2df8a62799700c7920a7d56860e90238a2fa02e0a9c1cca370d0d2c7",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/preflight/features.v3.json",
+        "semantic_sha256": "ef2c9eee9f34662dc68d277abc9da4640c42fd470bc2445af84f71cb443de832",
+        "size_bytes": 19891
+      },
+      "feature_tensor": {
+        "file_sha256": "5629e14222f19f53b06afe793a681dc0860f0a8ce6a319f4d45076ae525c63e5",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/preflight/features.v3.safetensors",
+        "semantic_sha256": "d1870f2d191ba33eb78763ef88804b319963cea51626bb8c920ae5f6441af2f6",
+        "size_bytes": 3564296
+      },
+      "label_report": {
+        "file_sha256": "13b6026cc9359dffd55cde730d3ef71c5f06b485fce52eccef88ed5e167fdabb",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/preflight/labels.v3.json",
+        "semantic_sha256": "50aaf1c0bd6e5490c7541b8399bc1f12b914a0ee5c65ae1e5cdce0f0906a6094",
+        "size_bytes": 32704
+      }
+    }
+  ],
+  "outcome": {
+    "outcome": "infrastructure-passed",
+    "preflight_row_count": 15,
+    "warning_count": 0
+  },
+  "scope": "phase1h-official-test-materialization-preflight-evidence-v3",
+  "semantic_sha256": "707d421d91088bb095e69de853e6bcb6733ac21a313d985c37df7a68b987edc6",
+  "source": {
+    "plan_sha256": "70715072c34bf92c4f4b8fd710f209e325cf3c9afbb80244dc548cbbc19adc30",
+    "row_count": 2250,
+    "shard_count": 135,
+    "source_index_sha256": "47ffb173642275245e8743c4fa68e0b54566864ef668c756a4741e9e5e4e49d6"
+  },
+  "status": "complete"
+}
