@@ -362,6 +362,21 @@ class OfficialTestSourceHttpPreflightTests(unittest.TestCase):
             )
 
     def test_forged_production_context_is_rejected_before_output(self) -> None:
+        def snapshot(path: Path) -> tuple[int, int, int, int] | None:
+            if not path.exists() and not path.is_symlink():
+                return None
+            details = path.lstat()
+            return (
+                details.st_mode,
+                details.st_ino,
+                details.st_size,
+                details.st_mtime_ns,
+            )
+
+        before = {
+            relative_path: snapshot(PROJECT_ROOT / relative_path)
+            for relative_path in contract.PREFLIGHT_OUTPUT_RELATIVE_PATHS
+        }
         forged = runner.HttpPreflightContext(
             contract_value={},
             contract_file_sha256=runner.EXPECTED_CONTRACT_SHA256,
@@ -375,8 +390,11 @@ class OfficialTestSourceHttpPreflightTests(unittest.TestCase):
             runner.SourceHttpPreflightError, "context is unauthorized"
         ):
             runner.run_production_http_preflight_transaction(forged)
-        for relative_path in contract.PREFLIGHT_OUTPUT_RELATIVE_PATHS:
-            self.assertFalse((PROJECT_ROOT / relative_path).exists())
+        after = {
+            relative_path: snapshot(PROJECT_ROOT / relative_path)
+            for relative_path in contract.PREFLIGHT_OUTPUT_RELATIVE_PATHS
+        }
+        self.assertEqual(after, before)
 
     def test_import_is_stdlib_only_and_does_not_load_hub_or_parquet(self) -> None:
         source = (

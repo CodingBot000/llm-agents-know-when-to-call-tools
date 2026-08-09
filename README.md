@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-H-F-E-B 종료 — HTTP transport preflight v2 runner 동결**
+**Phase 1-H-F-E-C 종료 — regular-HTTP one-shot preflight 성공**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -45,6 +45,8 @@ Clean runner commit에서 별도 online diagnostic을 정확히 한 번 실행�
 그 계약을 소비하는 fixed-path runner도 별도 단계로 구현했다. CLI는 offline `verify-input`, 명시적 확인이 필요한 단 한 번의 online `run --confirm-preflight`, offline `verify` 세 command만 제공한다. Runner는 계약 commit의 clean descendant와 exact source bytes를 검증하고, Hub import·metadata network보다 먼저 durable marker를 fsync한다. 모든 warning은 첫 display origin에서 즉시 terminal outcome이 되며 crash·candidate·cache orphan은 삭제하거나 자동 재시도하지 않는다. Final report는 exclusive directory rename, tracked raw-free evidence는 hard-link no-clobber로 게시한다.
 
 Runner 단계의 operation과 persistence 검증은 저장소와 분리된 임시 디렉터리의 fake API로만 수행했다. Marker-before-factory, five-operation order, warning terminality, failure schema, final/evidence recovery, final·evidence race, symlink/cache escape를 확인했으며 실제 Hub import, metadata lookup, shard download, official-test row read와 performance 계산은 계속 0회다. Clean runner commit에서 production `verify-input --offline`도 통과해 `resume_action=start`와 network/preflight 0회를 확인했다. 다음 단계는 별도 one-shot HTTP preflight를 정확히 한 번 실행하고 terminal report/evidence를 검증하는 것이다.
+
+그 one-shot을 `HF_HUB_DISABLE_XET=1`로 정확히 한 번 실행했고 `http-preflight-passed`로 종료됐다. Runtime은 Xet unavailable과 `regular-http` 선택을 확인했으며 warning count는 0이었다. Downloaded blob은 `513,056` bytes이고 SHA-256 `d8e4997b…`로 remote LFS metadata와 정확히 일치한다. Local report SHA는 `126e40a6…`, tracked raw-free evidence SHA는 `4bad47d7…`다. 이 단계는 Parquet 내용을 열지 않았으므로 official-test row count·schema·value와 performance는 여전히 미관찰이다. 원 source campaign v1은 재실행할 수 없으므로, 다음 단계는 이 verified blob을 입력으로 사용할 **새 versioned source-access/materialization 계약**을 row 접근 전에 먼저 고정하는 것이다.
 
 ## 연구 질문
 
@@ -210,7 +212,7 @@ PYTHONHASHSEED=17 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VEC
 uv run --locked --offline python scripts/prepare_probe_official_test.py verify --offline
 uv run --locked --offline python scripts/record_official_test_source_failure.py verify --offline
 uv run --locked --offline python scripts/run_official_test_source_diagnostic.py verify-input --offline
-HF_HUB_DISABLE_XET=1 uv run --locked --offline python scripts/run_official_test_source_http_preflight.py verify-input --offline
+HF_HUB_DISABLE_XET=1 uv run --locked --offline python scripts/run_official_test_source_http_preflight.py verify --offline
 ```
 
 2026-08-07~08에 관찰한 결과:

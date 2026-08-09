@@ -124,3 +124,10 @@ source/revision/cache/output path override를 제공하지 않는다. Hub import
 evidence-only 복구, exclusive final rename과 evidence no-clobber를 강제한다. Runner 구현·테스트
 단계에서는 production Hub import, metadata/download, Parquet/row read와 downstream performance를
 실행하지 않는다.
+
+Clean runner commit에서 one-shot `run --confirm-preflight`를 정확히 한 번 실행한 결과
+`http-preflight-passed`로 종료됐다. `HF_HUB_DISABLE_XET=true`, Xet unavailable,
+`selected_transport=regular-http`, warning count 0을 확인했고, downloaded blob은 remote metadata와
+같은 `513,056` bytes 및 SHA-256 `d8e4997b…`였다. 이 성공은 transport와 file identity만 확정하며
+Parquet row count·schema·value나 official-test performance를 확정하지 않는다. 원 v1 campaign은
+재실행하지 않으며 verified blob의 후속 사용은 새 versioned contract를 먼저 요구한다.

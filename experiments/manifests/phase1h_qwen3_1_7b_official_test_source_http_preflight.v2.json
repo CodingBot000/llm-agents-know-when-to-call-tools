@@ -1,0 +1,101 @@
+{
+  "artifact_namespace": "project_independent_official_test_source_http_preflight_v2",
+  "attempt_number": 1,
+  "boundaries": {
+    "automatic_retry_after_marker": false,
+    "dependency_graph_changed": false,
+    "downstream_source_campaign_started": false,
+    "fit_prediction_or_metric_performed": false,
+    "official_test_performance_observed": false,
+    "official_test_row_parser_imported_or_called": false,
+    "official_test_row_values_read": false,
+    "original_v1_or_diagnostic_artifact_modified": false,
+    "same_preflight_version_retry_allowed": false,
+    "source_index_or_success_manifest_built": false,
+    "warnings_filtered_ignored_or_suppressed": false,
+    "xet_transport_used": false
+  },
+  "contract": {
+    "file_sha256": "9c276d6ad3ad1e2652b82b91c49875b9cc80e241771c72fd8e8ed8ea9e6730ea",
+    "relative_path": "configs/probes/qwen3_1_7b_single_hop_official_test_source_http_preflight.v2.json"
+  },
+  "environment": {
+    "required_absent_before_import": [
+      "HF_HUB_ENABLE_HF_TRANSFER",
+      "HF_HUB_OFFLINE",
+      "HF_XET_HIGH_PERFORMANCE"
+    ],
+    "required_before_import": {
+      "HF_HUB_DISABLE_XET": "1"
+    }
+  },
+  "evidence_version": 2,
+  "execution": {
+    "contract_commit": "4376bbe5573c38de73c01775f512b69081a78ecd",
+    "contract_tree": "cb47c32a324e87bd30d7ad2bf4d4c301ac1e0e97",
+    "execution_commit": "7fe174a5fe87abcaf4b7fe2b1d10951654d97069",
+    "execution_files": {
+      "scripts/run_official_test_source_http_preflight.py": {
+        "file_sha256": "c0ea78acf965bef1b93d6065a48ec98301382f61cd1fe6fee4d5d1977daca013",
+        "relative_path": "scripts/run_official_test_source_http_preflight.py",
+        "size_bytes": 6597
+      },
+      "src/agent_tool_reliability/evaluation/probe_official_test_source_http_preflight.py": {
+        "file_sha256": "16becd42f37eb2d58174d00f03fd8fc5deead21c1f64aa752ac1f4964cd513fa",
+        "relative_path": "src/agent_tool_reliability/evaluation/probe_official_test_source_http_preflight.py",
+        "size_bytes": 68292
+      }
+    },
+    "execution_files_sha256": "1dc3df6134f22a31a46a158a89143ced52088aceeb6ebd0014b90860bab421b0",
+    "execution_tree": "2bafb939596bc3775a887db375df16caf374452c",
+    "tracked_worktree_clean_before_attempt": true
+  },
+  "marker": {
+    "file_sha256": "7997c72d94d8af810180580589d58996216e0d0f9101a0ad203eb8022b06e41c",
+    "relative_path": "experiments/local/phase1h/qwen3_1_7b/.official_test_source_http_preflight_v2.candidate/attempt.v2.json",
+    "semantic_sha256": "b3199d251fb30f58a08ee391d5ee9bcca2358961a5c699c65252871fe6b6d431",
+    "status": "http_transport_preflight_boundary_armed"
+  },
+  "outcome": {
+    "checks": {
+      "download_returned_regular_file": true,
+      "hf_hub_disable_xet_observed_true": true,
+      "hf_xet_available_observed_false": true,
+      "http_transport_selected": true,
+      "local_sha256_matches_remote_lfs_sha256": true,
+      "local_size_matches_remote_size": true,
+      "warning_count": 0
+    },
+    "kind": "http-preflight-passed",
+    "local_file": {
+      "cache_role": "ignored-http-preflight-cache",
+      "file_sha256": "d8e4997be7bf697a1d8ffa9b273c7f81c30f47a70d92d2fad40b2ad7c20cfc55",
+      "size_bytes": 513056,
+      "upstream_relative_path": "single_hop/test-00000-of-00001.parquet"
+    },
+    "remote_metadata": {
+      "file": "single_hop/test-00000-of-00001.parquet",
+      "git_blob_sha1": "61353d7b233b5aa353233ab0dd09ca69511646e6",
+      "lfs_sha256": "d8e4997be7bf697a1d8ffa9b273c7f81c30f47a70d92d2fad40b2ad7c20cfc55",
+      "repo_id": "cesun/When2Tool",
+      "repo_type": "dataset",
+      "repository_tree_file_count": 6,
+      "revision": "4a6d05f2ac8fc366c9fe5760c395ebe0f0320537",
+      "size_bytes": 513056
+    },
+    "transport": {
+      "hf_hub_disable_xet": true,
+      "hf_xet_available": false,
+      "selected_transport": "regular-http"
+    }
+  },
+  "scope": "phase1h-official-test-source-http-preflight-evidence-v2",
+  "semantic_sha256": "fba449847d75131b3a9947a9909a620db9db453c4a734f3c2740f43595b29dfb",
+  "status": "recorded",
+  "terminal_report": {
+    "file_sha256": "126e40a6bd00d1b8de362b5cd09a9c648764137b831742355a4c64ac39673cb7",
+    "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_source_http_preflight_v2/preflight.v2.json",
+    "semantic_sha256": "c2e3b3c3a6e696d1a67de1bf888440b59c20e009f3423fb924687612ab3c6bd9",
+    "size_bytes": 4038
+  }
+}

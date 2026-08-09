@@ -236,7 +236,7 @@ class OfficialTestSourceHttpPreflightContractTests(unittest.TestCase):
             ["preflight.v2.json"],
         )
 
-    def test_predecessors_exact_and_outputs_remain_absent(self) -> None:
+    def test_predecessors_exact_and_tracked_terminal_evidence(self) -> None:
         self.assertEqual(
             self.inputs["diagnostic_result"]["outcome_kind"], "warning-captured"
         )
@@ -248,9 +248,16 @@ class OfficialTestSourceHttpPreflightContractTests(unittest.TestCase):
                 "final_directory_inventory": ["diagnostic.v1.json"],
             },
         )
-        for relative_path in contract.PREFLIGHT_OUTPUT_RELATIVE_PATHS:
-            self.assertFalse((PROJECT_ROOT / relative_path).exists())
-            self.assertFalse((PROJECT_ROOT / relative_path).is_symlink())
+        self.assertFalse(
+            (
+                PROJECT_ROOT
+                / contract.PREFLIGHT_CANDIDATE_DIRECTORY_RELATIVE_PATH
+            ).exists()
+        )
+        evidence_path = PROJECT_ROOT / contract.PREFLIGHT_EVIDENCE_RELATIVE_PATH
+        evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+        contract.validate_http_preflight_tracked_evidence(evidence)
+        self.assertEqual(evidence["outcome"]["kind"], "http-preflight-passed")
         for relative_path in contract.PLANNED_RUNNER_RELATIVE_PATHS:
             self.assertTrue((PROJECT_ROOT / relative_path).is_file())
         self.assertEqual(
