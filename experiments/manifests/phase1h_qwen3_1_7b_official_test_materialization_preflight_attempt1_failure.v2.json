@@ -1,0 +1,40 @@
+{
+  "artifact_namespace": "project_independent_official_test_materialization_v2",
+  "attempt_marker": {
+    "file_sha256": "86d71dd3110cb950c89a61e3154f8812c0ce33919782062dadb8b252bcbd2e62",
+    "relative_path": "experiments/local/phase1h/qwen3_1_7b/.official_test_materialization_v2.preflight.candidate/attempt.v2.json",
+    "semantic_sha256": "e65d11aac9fbdca6a9bf52908aa4e2c3eeb9137a01690ce0e0783698bc7d1c6d",
+    "size_bytes": 4633
+  },
+  "boundaries": {
+    "feature_materialization_performed": false,
+    "label_generation_performed": false,
+    "label_operation_entered": true,
+    "model_weights_loaded": false,
+    "network_accessed": false,
+    "official_test_metric_or_performance_observed": false,
+    "official_test_rows_selected": 15,
+    "prediction_or_metric_computed": false,
+    "probe_refit_performed": false,
+    "tokenizer_loaded": true
+  },
+  "contract": {
+    "file_sha256": "76472717f0908608af683bd011fae0618fb805bdb9b5a807fbc09141d4217a72",
+    "relative_path": "configs/probes/qwen3_1_7b_single_hop_official_test_materialization.v2.json"
+  },
+  "failure_record": {
+    "file_sha256": "592ef4c9ffad21c9ed1178441e58b0e3bda900b1118862abe4719f6fec7c80e8",
+    "relative_path": "experiments/local/phase1h/qwen3_1_7b/.official_test_materialization_v2.preflight.candidate/failure.v2.json",
+    "semantic_sha256": "d29ac2b1901ded6b1ff071f9ea900077a08f5a73b0b2f8ff09fd2b67f1cf565e",
+    "size_bytes": 647
+  },
+  "outcome": {
+    "kind": "preflight-operation-failed-without-warning",
+    "operation": "label-operation",
+    "reason": "train-id-grammar-rejected-official-test-id-11501",
+    "same_version_retry_allowed": false
+  },
+  "scope": "phase1h-official-test-materialization-preflight-failure-v2",
+  "semantic_sha256": "ee72f0dff2783a7c57f87ac14607c2d63845023384a715963e976d2c8948ab99",
+  "status": "recorded"
+}

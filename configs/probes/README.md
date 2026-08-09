@@ -184,3 +184,9 @@ shard별 count와 digest만 둔다. Contract author/verify는 Qwen·tokenizer·n
 두 source path에 fixed-path runner를 구현했다. Runner 검증은 2행 synthetic fixture만 사용했고 production
 15-row preflight, 2,250행 label/feature, prediction·metric은 실행하지 않았다. 다음 단계는 runner commit 뒤
 `verify-input --offline`을 통과하고 one-shot preflight를 정확히 한 번 실행하는 것이다.
+
+실제 one-shot preflight는 durable marker 후 official-test ID `11501`을 train 전용 ordinal `1..20`으로
+검증하는 source-domain mismatch때문에 `label-operation`에서 terminal failure로 종료됐다. 동일 v2는
+재시도하지 않으며 Qwen model weight·generation·label·feature·prediction·metric은 실행되지 않았다.
+후속 변경은 과학적 정책이 아니라 official-test `501..550` ordinal과 기존 shard-local validator의
+ID domain을 연결하는 결정적 adapter 한 개로 한정한 별도 versioned 계약으로 사전등록한다.
