@@ -131,3 +131,20 @@ Clean runner commit에서 one-shot `run --confirm-preflight`를 정확히 한 �
 같은 `513,056` bytes 및 SHA-256 `d8e4997b…`였다. 이 성공은 transport와 file identity만 확정하며
 Parquet row count·schema·value나 official-test performance를 확정하지 않는다. 원 v1 campaign은
 재실행하지 않으며 verified blob의 후속 사용은 새 versioned contract를 먼저 요구한다.
+
+`qwen3_1_7b_single_hop_official_test_source_index.v2.json`은 그 verified blob을 처음 열기 전에
+offline source-index campaign을 별도 version으로 사전등록한다.
+
+- 입력은 fixed revision·snapshot·blob path, `513,056` bytes, SHA-256 `d8e4997b…` 하나만 허용
+- PyArrow `21.0.0`, exact 10-column Arrow schema, null 0, strict JSON decode를 고정
+- Source order를 보존한 2,250행·15 environments·easy/medium/hard 각 750·45 groups 기대값
+- Blob 검증 → schema/null 검사 → full row decode → invariant 검사 → local index build 순서
+- PyArrow import·row read 전에 durable marker를 fsync하고 first-warning terminal 적용
+- 새 v2 candidate/final/evidence path, attempt 1회, crash/orphan no-retry, no-clobber publish
+- Raw row와 per-row ID는 ignored local index만 허용하고 tracked evidence는 count·digest만 허용
+- Qwen preflight, label/feature materialization, prediction, metric, official performance 금지
+
+이 config의 2,250행과 group inventory는 아직 local 측정 결과가 아니라 실행 전에 고정한 기대값이다.
+Contract author·verify는 blob 바이트의 SHA-256만 확인하며 PyArrow를 import하거나 Parquet을 열지
+않는다. 실제 첫 row access는 이 계약 commit의 clean descendant에서 별도 fixed-path runner를 먼저
+구현·검증한 뒤에만 허용한다.

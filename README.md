@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-H-F-E-C 종료 — regular-HTTP one-shot preflight 성공**
+**Phase 1-H-F-F-A 종료 — official-test source-index v2 계약 사전등록**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -47,6 +47,10 @@ Clean runner commit에서 별도 online diagnostic을 정확히 한 번 실행�
 Runner 단계의 operation과 persistence 검증은 저장소와 분리된 임시 디렉터리의 fake API로만 수행했다. Marker-before-factory, five-operation order, warning terminality, failure schema, final/evidence recovery, final·evidence race, symlink/cache escape를 확인했으며 실제 Hub import, metadata lookup, shard download, official-test row read와 performance 계산은 계속 0회다. Clean runner commit에서 production `verify-input --offline`도 통과해 `resume_action=start`와 network/preflight 0회를 확인했다. 다음 단계는 별도 one-shot HTTP preflight를 정확히 한 번 실행하고 terminal report/evidence를 검증하는 것이다.
 
 그 one-shot을 `HF_HUB_DISABLE_XET=1`로 정확히 한 번 실행했고 `http-preflight-passed`로 종료됐다. Runtime은 Xet unavailable과 `regular-http` 선택을 확인했으며 warning count는 0이었다. Downloaded blob은 `513,056` bytes이고 SHA-256 `d8e4997b…`로 remote LFS metadata와 정확히 일치한다. Local report SHA는 `126e40a6…`, tracked raw-free evidence SHA는 `4bad47d7…`다. 이 단계는 Parquet 내용을 열지 않았으므로 official-test row count·schema·value와 performance는 여전히 미관찰이다. 원 source campaign v1은 재실행할 수 없으므로, 다음 단계는 이 verified blob을 입력으로 사용할 **새 versioned source-access/materialization 계약**을 row 접근 전에 먼저 고정하는 것이다.
+
+그 다음 경계로 `project_independent_official_test_source_index_v2` 계약을 별도 사전등록했다. 입력은 regular-HTTP preflight가 검증한 exact `513,056`-byte blob 하나로 고정하고, 후속 runner가 수행할 순서를 blob 재검증 → exact Arrow schema/null 검사 → 전체 2,250행 strict decode → dataset invariant 검사 → local raw index 작성으로 고정했다. 예상 2,250행·15 environments·3 difficulties·45 groups는 아직 dataset card 기반 기대값이며, local 확인값으로 승격하지 않았다.
+
+후속 source-index campaign은 새 v2 candidate/final/evidence namespace에서 최대 한 번만 허용한다. PyArrow import와 첫 row read보다 durable marker가 먼저 fsync되어야 하고, 모든 warning은 첫 발생에서 terminal stop하며 crash·orphan 뒤 자동 재시도하지 않는다. Raw instruction·answer·tools·parameters·steps·tags와 row별 ID는 local ignored index에만 둘 수 있고 tracked evidence에는 count와 digest만 남긴다. 이번 계약 commit에서는 verified blob의 바이트 SHA만 다시 계산했으며 PyArrow import, Parquet open, official-test row value 접근, source index, Qwen, prediction, metric은 모두 0회다. 다음 단계는 이 계약을 소비하는 fixed-path runner를 synthetic fixture로 구현·검증하는 것이다.
 
 ## 연구 질문
 
@@ -96,7 +100,8 @@ Runner 단계의 operation과 persistence 검증은 저장소와 분리된 임�
 │   ├── prepare_official_test_source_diagnostic.py # source warning diagnostic 계약 authoring·검증
 │   ├── run_official_test_source_diagnostic.py # 별도 one-shot source warning 진단·검증
 │   ├── prepare_official_test_source_http_preflight.py # regular-HTTP preflight 계약 authoring·검증
-│   └── run_official_test_source_http_preflight.py # 별도 one-shot regular-HTTP preflight runner
+│   ├── run_official_test_source_http_preflight.py # 별도 one-shot regular-HTTP preflight runner
+│   └── prepare_official_test_source_index_v2.py # verified blob의 offline row-access 계약 authoring·검증
 ├── src/
 │   └── agent_tool_reliability/
 │       ├── agent/               # routing, tool execution, workflow
@@ -213,6 +218,7 @@ uv run --locked --offline python scripts/prepare_probe_official_test.py verify -
 uv run --locked --offline python scripts/record_official_test_source_failure.py verify --offline
 uv run --locked --offline python scripts/run_official_test_source_diagnostic.py verify-input --offline
 HF_HUB_DISABLE_XET=1 uv run --locked --offline python scripts/run_official_test_source_http_preflight.py verify --offline
+uv run --locked --offline python scripts/prepare_official_test_source_index_v2.py verify --offline
 ```
 
 2026-08-07~08에 관찰한 결과:

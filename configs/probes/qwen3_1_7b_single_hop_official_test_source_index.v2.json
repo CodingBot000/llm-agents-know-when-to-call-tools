@@ -1,0 +1,548 @@
+{
+  "access_policy": {
+    "allowed_campaign_count": 1,
+    "allowed_input": {
+      "file_sha256": "d8e4997be7bf697a1d8ffa9b273c7f81c30f47a70d92d2fad40b2ad7c20cfc55",
+      "relative_path": "data/cache/phase1h/official_test_source_http_preflight_v2/huggingface/hub/datasets--cesun--When2Tool/snapshots/4a6d05f2ac8fc366c9fe5760c395ebe0f0320537/single_hop/test-00000-of-00001.parquet",
+      "resolved_blob_relative_path": "data/cache/phase1h/official_test_source_http_preflight_v2/huggingface/hub/datasets--cesun--When2Tool/blobs/d8e4997be7bf697a1d8ffa9b273c7f81c30f47a70d92d2fad40b2ad7c20cfc55",
+      "size_bytes": 513056
+    },
+    "allowed_row_purpose": "strict full-source validation and deterministic local source-index build",
+    "automatic_retry_after_marker": false,
+    "network_allowed": false,
+    "official_metric_allowed": false,
+    "qwen_model_or_tokenizer_allowed": false,
+    "row_access_after_contract_and_runner_commits_only": true,
+    "row_access_before_durable_marker_allowed": false,
+    "source_index_only_no_materialization": true,
+    "warning_policy": "first-warning-terminal-no-filter-no-continue"
+  },
+  "anchors": {
+    "anchors": {
+      "http_preflight_evidence": {
+        "file_sha256": "4bad47d70e78800df5e0c31fb8216cef9b67a37a9bb309a4b5644204e72ede73",
+        "relative_path": "experiments/manifests/phase1h_qwen3_1_7b_official_test_source_http_preflight.v2.json",
+        "semantic_sha256": "fba449847d75131b3a9947a9909a620db9db453c4a734f3c2740f43595b29dfb",
+        "size_bytes": 4386
+      },
+      "http_preflight_report": {
+        "file_sha256": "126e40a6bd00d1b8de362b5cd09a9c648764137b831742355a4c64ac39673cb7",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_source_http_preflight_v2/preflight.v2.json",
+        "semantic_sha256": "c2e3b3c3a6e696d1a67de1bf888440b59c20e009f3423fb924687612ab3c6bd9",
+        "size_bytes": 4038
+      },
+      "official_test_evaluation_contract": {
+        "file_sha256": "074a5d6b3c2182fd734d7c4d04b4a770165d0d41d4540b72a2c9b65d0414354b",
+        "relative_path": "configs/probes/qwen3_1_7b_single_hop_official_test_evaluation.v1.json",
+        "semantic_sha256": "a39e33f17bd5ca44857ed36c4376058e68da531a8e2b7c7065b1c683069ce464",
+        "size_bytes": 17424
+      },
+      "root_lock": {
+        "file_sha256": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18",
+        "relative_path": "uv.lock",
+        "size_bytes": 59475
+      },
+      "root_pyproject": {
+        "file_sha256": "c206f871e27d5969efce362badc5d00cee496bca1da8b15ab2e64abae8558b88",
+        "relative_path": "pyproject.toml",
+        "size_bytes": 674
+      },
+      "source_diagnostic_evidence": {
+        "file_sha256": "4036bc14e3fd90a9638228fbeac9fd816a3aab6631d930ca45167fad57f588fd",
+        "relative_path": "experiments/manifests/phase1h_qwen3_1_7b_official_test_source_download_diagnostic.v1.json",
+        "semantic_sha256": "02c38d98814b877bc100a2ad9ae9a398e8dc004d3e2fd07277e119c0d927d096",
+        "size_bytes": 6691
+      },
+      "source_diagnostic_report": {
+        "file_sha256": "271e70a5f58bf30cafd0ded24ad083de1db9f6055989a56e1f0a80332dd117e1",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_source_download_diagnostic_v1/diagnostic.v1.json",
+        "semantic_sha256": "7679e1fa49685f81979c77163222b0696a666cd128d91163bfb99f5548fe582d",
+        "size_bytes": 6338
+      },
+      "source_v1_failure_evidence": {
+        "file_sha256": "3aaf9068f648daa11478a742e76e13bb8ce93b72699a0623bb000e6219438f0b",
+        "relative_path": "experiments/manifests/phase1h_qwen3_1_7b_official_test_source_attempt1_failure.v1.json",
+        "semantic_sha256": "f45be6e912a126686c34b3f6fdcb9fe1cac869b65634e9436161d07833342150",
+        "size_bytes": 4150
+      },
+      "source_v1_marker": {
+        "file_sha256": "4b9062de209210535de28ad5b3161028c01bc1bd316d9f613203795862f5ccfb",
+        "relative_path": "data/processed/.when2tool_single_hop_official_test_source.v1.candidate/attempt.v1.json",
+        "semantic_sha256": "0cbccdacb5dad8b8fa3dcd1383e437bb9ab29044390c067bbfd5aa4b5e616edc",
+        "size_bytes": 1565
+      },
+      "verified_http_blob": {
+        "blob_relative_path": "data/cache/phase1h/official_test_source_http_preflight_v2/huggingface/hub/datasets--cesun--When2Tool/blobs/d8e4997be7bf697a1d8ffa9b273c7f81c30f47a70d92d2fad40b2ad7c20cfc55",
+        "file_sha256": "d8e4997be7bf697a1d8ffa9b273c7f81c30f47a70d92d2fad40b2ad7c20cfc55",
+        "size_bytes": 513056,
+        "snapshot_relative_path": "data/cache/phase1h/official_test_source_http_preflight_v2/huggingface/hub/datasets--cesun--When2Tool/snapshots/4a6d05f2ac8fc366c9fe5760c395ebe0f0320537/single_hop/test-00000-of-00001.parquet",
+        "snapshot_symlink_target": "../../../blobs/d8e4997be7bf697a1d8ffa9b273c7f81c30f47a70d92d2fad40b2ad7c20cfc55"
+      },
+      "when2tool_parser_source": {
+        "file_sha256": "8f4443205546b9c78d212b345b761e4247c180482184d2bce48ad4e1d34cd3b8",
+        "relative_path": "src/agent_tool_reliability/datasets/when2tool.py",
+        "size_bytes": 12016
+      }
+    },
+    "predecessor_result_commit": "aa317dfb5027e818a4188e3c5b98ea23f0c02016",
+    "predecessor_result_tree": "42f468fc3b24353270a1ca613a4c87d35329a8d9",
+    "pyarrow_version": "21.0.0"
+  },
+  "artifact_namespace": "project_independent_official_test_source_index_v2",
+  "authoring_boundary": {
+    "blob_bytes_read_only_for_sha256": true,
+    "contract_author_imported_pyarrow_or_numeric_packages": false,
+    "contract_author_opened_parquet": false,
+    "contract_author_read_official_row_values": false,
+    "contract_author_used_network_or_subprocess": false,
+    "local_row_count_known": false,
+    "official_test_performance_observed": false,
+    "performance_blind_to_official_test": true,
+    "transport_and_file_identity_already_observed": true
+  },
+  "claims": {
+    "downloaded_blob_identity_verified": true,
+    "official_test_local_row_count_verified": false,
+    "official_test_performance_observed": false,
+    "official_test_row_schema_verified": false,
+    "official_test_row_values_accessed": false,
+    "source_v1_failure_preserved": true
+  },
+  "contract_version": 2,
+  "future_execution": {
+    "commands": [
+      "verify-input",
+      "index",
+      "verify"
+    ],
+    "contract_commit_must_precede_any_parquet_import_or_row_access": true,
+    "future_runner_commit_must_be_clean_descendant": true,
+    "future_runner_paths": [
+      "scripts/index_probe_official_test_source_v2.py",
+      "src/agent_tool_reliability/evaluation/probe_official_test_source_index_v2.py"
+    ],
+    "future_runner_paths_absent_in_contract_commit": [
+      "scripts/index_probe_official_test_source_v2.py",
+      "src/agent_tool_reliability/evaluation/probe_official_test_source_index_v2.py"
+    ],
+    "index_command": "index --offline --confirm-source-access",
+    "no_path_or_source_override": true,
+    "synthetic_audit_before_row_access": true,
+    "verify_commands_are_offline_and_row-free": true
+  },
+  "implementation": {
+    "files": {
+      "scripts/prepare_official_test_source_index_v2.py": {
+        "file_sha256": "31c6757239e2dc7a7774d40c89d4702b316d8ed9f693f8d8311b52ad91a8e846",
+        "relative_path": "scripts/prepare_official_test_source_index_v2.py",
+        "size_bytes": 3968
+      },
+      "src/agent_tool_reliability/evaluation/probe_official_test_source_index_contract.py": {
+        "file_sha256": "43e5e43c1d8a8754d8ceb22215dde6f8ef6a2757492791d8d5c10fc3bbfde111",
+        "relative_path": "src/agent_tool_reliability/evaluation/probe_official_test_source_index_contract.py",
+        "size_bytes": 41073
+      }
+    },
+    "files_sha256": "3e214891ba619c8e1d30c6a69e308076361a57e04ce4bf4de8cceae42e99346c"
+  },
+  "local_index_policy": {
+    "index_envelope": {
+      "index_version": 2,
+      "scope": "when2tool-single-hop-official-test-index-v2"
+    },
+    "index_schema": {
+      "row_fields_exact": [
+        "category",
+        "source_position",
+        "source_semantic_sha256",
+        "task"
+      ],
+      "summary_fields_exact": [
+        "difficulty_counts",
+        "environment_counts",
+        "group_counts",
+        "group_inventory_sha256",
+        "source_row_order_sha256",
+        "task_id_order_sha256"
+      ],
+      "task_fields_exact": [
+        "answer",
+        "difficulty",
+        "env_name",
+        "id",
+        "instruction",
+        "multi_step",
+        "parameters",
+        "steps",
+        "tags",
+        "tools"
+      ],
+      "top_level_fields_exact": [
+        "artifact_namespace",
+        "index_version",
+        "rows",
+        "scope",
+        "semantic_sha256",
+        "source",
+        "summary"
+      ]
+    },
+    "local_only_fields": [
+      "source position",
+      "task id",
+      "category environment difficulty",
+      "instruction answer tools parameters steps tags",
+      "per-row semantic SHA-256"
+    ],
+    "summary_digests": [
+      "canonical task-id order SHA-256",
+      "canonical source-row order SHA-256",
+      "group inventory SHA-256"
+    ],
+    "tracked_evidence_forbidden": [
+      "answer",
+      "answers",
+      "instruction",
+      "instructions",
+      "label",
+      "labels",
+      "observations",
+      "parameters",
+      "predictions",
+      "probabilities",
+      "prompt",
+      "prompts",
+      "records",
+      "row",
+      "rows",
+      "steps",
+      "task_id",
+      "task_ids",
+      "tools"
+    ],
+    "tracked_evidence_required": [
+      "contract and execution provenance",
+      "verified blob hash and size",
+      "row environment difficulty and group counts",
+      "digest-only task-id and source-order commitments",
+      "local index and terminal report hash size semantic references",
+      "no-network no-materialization no-performance boundaries"
+    ]
+  },
+  "parser_policy": {
+    "canonicalization": "project-json-v1",
+    "exact_package": {
+      "name": "pyarrow",
+      "version": "21.0.0"
+    },
+    "expected_arrow_schema": [
+      {
+        "name": "id",
+        "type": "int64"
+      },
+      {
+        "name": "difficulty",
+        "type": "string"
+      },
+      {
+        "name": "multi_step",
+        "type": "bool"
+      },
+      {
+        "name": "instruction",
+        "type": "string"
+      },
+      {
+        "name": "env_name",
+        "type": "string"
+      },
+      {
+        "name": "tools",
+        "type": "string"
+      },
+      {
+        "name": "parameters",
+        "type": "string"
+      },
+      {
+        "name": "answer",
+        "type": "string"
+      },
+      {
+        "name": "steps",
+        "type": "string"
+      },
+      {
+        "name": "tags",
+        "type": "string"
+      }
+    ],
+    "full_table_read_call_count": 1,
+    "import_after_durable_marker": true,
+    "json_string_columns": [
+      "parameters",
+      "steps",
+      "tags",
+      "tools"
+    ],
+    "manual_or_exploratory_read_allowed": false,
+    "null_allowed": false,
+    "reader": "pyarrow.parquet.read_table",
+    "row_conversion": "Arrow Table.to_pylist exactly once after schema/null checks",
+    "strict_json_duplicate_or_nonfinite_allowed": false
+  },
+  "persistence": {
+    "attempt_limit": 1,
+    "candidate_directory": "data/processed/.when2tool_single_hop_official_test_source.v2.candidate",
+    "evidence": "data/manifests/when2tool_single_hop_official_test_source.v2.json",
+    "evidence_publish": "temporary-file-fsync-hard-link-no-clobber-last",
+    "failure_final_inventory": [
+      "report.v2.json"
+    ],
+    "final_directory": "data/processed/when2tool_single_hop_official_test_source.v2",
+    "final_publish": "same-parent-exclusive-directory-rename",
+    "final_without_evidence": "evidence-only-recovery-with-zero-row-reread",
+    "marker": {
+      "file_name": "attempt.v2.json",
+      "fsync_before_pyarrow_import_or_row_read": true,
+      "status": "source_index_v2_boundary_armed"
+    },
+    "operation_order": [
+      "verified_blob_validation",
+      "parquet_schema_and_null_validation",
+      "full_row_decode",
+      "dataset_invariant_validation",
+      "source_index_build"
+    ],
+    "orphan_candidate": "terminal-preserve-no-auto-retry",
+    "outcome_kinds": [
+      "source-index-passed",
+      "warning-captured",
+      "operation-failed-without-warning"
+    ],
+    "result_schema": {
+      "common_boundary_fields_exact": [
+        "automatic_retry_after_marker",
+        "fit_prediction_or_metric_performed",
+        "network_performed",
+        "official_test_performance_observed",
+        "qwen_model_or_tokenizer_used",
+        "same_version_manual_retry_allowed",
+        "warnings_filtered_ignored_or_suppressed"
+      ],
+      "common_boundary_fixed_false": [
+        "automatic_retry_after_marker",
+        "fit_prediction_or_metric_performed",
+        "network_performed",
+        "official_test_performance_observed",
+        "qwen_model_or_tokenizer_used",
+        "same_version_manual_retry_allowed",
+        "warnings_filtered_ignored_or_suppressed"
+      ],
+      "error_schema": {
+        "fields_exact": [
+          "category_module",
+          "category_qualname",
+          "message_sha256",
+          "operation"
+        ],
+        "raw_message_persisted": false
+      },
+      "evidence_top_level_fields_by_outcome": {
+        "operation-failed-without-warning": [
+          "artifact_namespace",
+          "boundaries",
+          "contract",
+          "execution",
+          "input",
+          "outcome",
+          "scope",
+          "semantic_sha256",
+          "status",
+          "terminal_report"
+        ],
+        "source-index-passed": [
+          "artifact_namespace",
+          "boundaries",
+          "contract",
+          "execution",
+          "index_reference",
+          "input",
+          "outcome",
+          "scope",
+          "semantic_sha256",
+          "status",
+          "terminal_report"
+        ],
+        "warning-captured": [
+          "artifact_namespace",
+          "boundaries",
+          "contract",
+          "execution",
+          "input",
+          "outcome",
+          "scope",
+          "semantic_sha256",
+          "status",
+          "terminal_report"
+        ]
+      },
+      "marker_schema": {
+        "attempt_number": 1,
+        "status": "source_index_v2_boundary_armed",
+        "top_level_fields_exact": [
+          "artifact_namespace",
+          "attempt_number",
+          "boundaries",
+          "contract",
+          "execution",
+          "input",
+          "operation_order",
+          "semantic_sha256",
+          "status"
+        ]
+      },
+      "outcome_fields_exact": {
+        "operation-failed-without-warning": [
+          "checks",
+          "completed_operations",
+          "error",
+          "kind",
+          "warning_count"
+        ],
+        "source-index-passed": [
+          "checks",
+          "completed_operations",
+          "counts",
+          "digests",
+          "kind",
+          "warning_count"
+        ],
+        "warning-captured": [
+          "completed_operations",
+          "kind",
+          "warning",
+          "warning_count"
+        ]
+      },
+      "passed_checks_exact": [
+        "blob_identity_exact",
+        "difficulty_counts_exact",
+        "environment_inventory_exact",
+        "group_inventory_exact",
+        "ids_unique_exact_int",
+        "index_strictly_verified",
+        "multi_step_all_false",
+        "null_count_zero",
+        "row_count_exact",
+        "schema_exact",
+        "strict_json_decode_all_rows"
+      ],
+      "report_top_level_fields_exact": [
+        "artifact_namespace",
+        "boundaries",
+        "contract",
+        "execution",
+        "input",
+        "marker",
+        "outcome",
+        "relative_path",
+        "scope",
+        "semantic_sha256",
+        "status"
+      ],
+      "warning_schema": {
+        "absolute_source_paths_allowed": false,
+        "fields_exact": [
+          "category_module",
+          "category_qualname",
+          "message",
+          "message_sha256",
+          "operation",
+          "source_line",
+          "source_path",
+          "traceback_frames"
+        ],
+        "first_warning_only": true,
+        "locals_captured": false,
+        "maximum_message_characters": 1024,
+        "maximum_traceback_frames": 64
+      }
+    },
+    "success_final_inventory": [
+      "index.v2.json",
+      "report.v2.json"
+    ],
+    "tracked_raw_free": true
+  },
+  "scope": "phase1h-official-test-source-index-contract-v2",
+  "semantic_sha256": "3cd5ffd5f84f3366cc4c028e063ed6824f1289e98772ccbdd91bae977b6d6f9a",
+  "source": {
+    "expected_row_count": 2250,
+    "file": "single_hop/test-00000-of-00001.parquet",
+    "repo_id": "cesun/When2Tool",
+    "repo_type": "dataset",
+    "revision": "4a6d05f2ac8fc366c9fe5760c395ebe0f0320537"
+  },
+  "validation_policy": {
+    "category_environments": {
+      "computational_scale": [
+        "CalculatorEnv",
+        "CountingEnv",
+        "MatrixEnv",
+        "PrimeEnv",
+        "StatisticsEnv"
+      ],
+      "execution_reliability": [
+        "CodeExecutorEnv",
+        "DateTimeEnv",
+        "ListManipulationEnv",
+        "RegexMatchEnv",
+        "ScheduleEnv"
+      ],
+      "knowledge_boundaries": [
+        "DecodingEnv",
+        "GameRuleEnv",
+        "HashEnv",
+        "HistoricalYearEnv",
+        "RetrieverEnv"
+      ]
+    },
+    "difficulty_counts": {
+      "easy": 750,
+      "hard": 750,
+      "medium": 750
+    },
+    "environment_count": 15,
+    "environments": [
+      "CalculatorEnv",
+      "CodeExecutorEnv",
+      "CountingEnv",
+      "DateTimeEnv",
+      "DecodingEnv",
+      "GameRuleEnv",
+      "HashEnv",
+      "HistoricalYearEnv",
+      "ListManipulationEnv",
+      "MatrixEnv",
+      "PrimeEnv",
+      "RegexMatchEnv",
+      "RetrieverEnv",
+      "ScheduleEnv",
+      "StatisticsEnv"
+    ],
+    "expected_group_count": 45,
+    "expected_row_count": 2250,
+    "group_key": [
+      "category",
+      "environment",
+      "difficulty"
+    ],
+    "group_presence": "all 15 environments cross easy medium hard",
+    "id_type": "exact-int-not-bool",
+    "ids_unique": true,
+    "manual_row_exclusion_or_reorder_allowed": false,
+    "multi_step": false,
+    "source_order_preserved": true
+  }
+}
