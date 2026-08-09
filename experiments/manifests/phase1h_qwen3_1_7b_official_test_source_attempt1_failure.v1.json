@@ -1,0 +1,95 @@
+{
+  "artifact_namespace": "project_independent_official_test_v1",
+  "boundaries": {
+    "automatic_retry_after_marker": false,
+    "downstream_preflight_or_materialization_started": false,
+    "fit_prediction_or_metric_performed": false,
+    "official_test_performance_observed": false,
+    "official_test_row_values_read": false,
+    "same_version_manual_retry_allowed": false,
+    "source_index_built": false
+  },
+  "cache_observation": {
+    "capture_kind": "post-failure-ignored-cache-stat-observation",
+    "incomplete_download_bytes": 0,
+    "relative_path": "data/cache/huggingface/hub/datasets--cesun--When2Tool/blobs/d8e4997be7bf697a1d8ffa9b273c7f81c30f47a70d92d2fad40b2ad7c20cfc55.incomplete"
+  },
+  "code_path_conclusions": {
+    "failure_block": "hf_hub_download",
+    "load_tasks_from_parquet_reached": false,
+    "metadata_lookup_completed_before_failure": true,
+    "root_cause_established": false,
+    "warning_message_or_origin_recoverable": false
+  },
+  "execution": {
+    "execution_commit": "f0082f957e7bd00f3ef08e2cfb928aecef200f90",
+    "execution_tree": "ffd0bd9df71829aa122bd4968b5b806c8b52011a",
+    "preregistration_commit": "fb8ffa61a9938a0a117b7ec6f55bcccefdf2446d",
+    "preregistration_tree": "11bc11c5173bd803cdb4a2362061f8523b28a36d",
+    "runner_files": {
+      "scripts/evaluate_probe_official_test.py": {
+        "file_sha256": "d85259d01ff154eb242d020c4b211e39a6dcd6c7bfd4f5c299ff1109f5f71615",
+        "relative_path": "scripts/evaluate_probe_official_test.py",
+        "size_bytes": 5848
+      },
+      "scripts/materialize_probe_official_test.py": {
+        "file_sha256": "c7caf1386ed469d81de931364a6ea3c1325ac99eabb229f0170b4552b0c3ede6",
+        "relative_path": "scripts/materialize_probe_official_test.py",
+        "size_bytes": 10394
+      },
+      "src/agent_tool_reliability/evaluation/probe_official_test.py": {
+        "file_sha256": "057741499b3864c25b07e53819c3729fd04355e2982756d3224a2059365afea2",
+        "relative_path": "src/agent_tool_reliability/evaluation/probe_official_test.py",
+        "size_bytes": 126992
+      }
+    },
+    "runner_files_sha256": "ac99fe87970401af67f2de77c0566b17fff46afbe6ee59330687c209ecc1da27",
+    "tracked_worktree_clean_before_attempt": true
+  },
+  "marker": {
+    "file_sha256": "4b9062de209210535de28ad5b3161028c01bc1bd316d9f613203795862f5ccfb",
+    "relative_path": "data/processed/.when2tool_single_hop_official_test_source.v1.candidate/attempt.v1.json",
+    "semantic_sha256": "0cbccdacb5dad8b8fa3dcd1383e437bb9ab29044390c067bbfd5aa4b5e616edc",
+    "size_bytes": 1565,
+    "status": "attempt-armed"
+  },
+  "process_observation": {
+    "attempt_number": 1,
+    "capture_kind": "operator-captured-process-observation-not-marker-derived",
+    "command": "index-source",
+    "exit_code": 2,
+    "maximum_resident_set_size_bytes": 60506112,
+    "normalized_error": "pinned official-test shard acquisition failed: DeprecationWarning",
+    "original_warning_message_preserved": false,
+    "original_warning_origin_preserved": false,
+    "timing_seconds": {
+      "real_elapsed": 4.5,
+      "system_cpu": 0.26,
+      "user_cpu": 0.31
+    },
+    "warning_category": "builtins.DeprecationWarning"
+  },
+  "recorder_files": {
+    "scripts/record_official_test_source_failure.py": {
+      "file_sha256": "16210564a92ddbf836e55c333dcb540513ed0b95bdfcb5dd5715e18ec3ff0342",
+      "relative_path": "scripts/record_official_test_source_failure.py",
+      "size_bytes": 2452
+    },
+    "src/agent_tool_reliability/evaluation/probe_official_test_source_failure.py": {
+      "file_sha256": "58d35d1920903a2407bd83353ce4761cb9b869ab6645c9e69fff032886c69ca6",
+      "relative_path": "src/agent_tool_reliability/evaluation/probe_official_test_source_failure.py",
+      "size_bytes": 24286
+    }
+  },
+  "scope": "phase1h-official-test-source-attempt1-failure-v1",
+  "semantic_sha256": "f45be6e912a126686c34b3f6fdcb9fe1cac869b65634e9436161d07833342150",
+  "state": {
+    "candidate_inventory": [
+      "attempt.v1.json"
+    ],
+    "downstream_outputs_present": false,
+    "source_index_present": false,
+    "source_manifest_present": false
+  },
+  "status": "source-attempt-failed"
+}

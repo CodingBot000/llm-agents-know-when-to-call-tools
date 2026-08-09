@@ -63,5 +63,7 @@ validation 결과를 이미 본 **validation-informed, official-test-performance
 Dataset card가 보고한 test 2,250행은 아직 local row bytes로 확인하지 않았다. Contract author와
 verify는 standard library만 사용하며 test download/read, fit, prediction, metric, network를
 실행하지 않는다. 이 contract의 후속 clean descendant에서 fixed-path runner를 구현하고 tiny
-synthetic fixture로 state machine·schema·no-clobber·strict replay를 검증했다. 실제 row access는
-여전히 0회이며, 다음 단계는 `index-source` 한 단계만 허용한다.
+synthetic fixture로 state machine·schema·no-clobber·strict replay를 검증했다. 첫 `index-source`
+attempt는 online metadata 뒤 shard acquisition 구간의 fatal `DeprecationWarning`으로 fail-closed됐다.
+Row parser·source index·metric에는 도달하지 않았고 동일 v1 재실행은 금지된다. 별도 versioned
+diagnostic/fix를 사전등록하기 전에는 preflight도 허용되지 않는다.

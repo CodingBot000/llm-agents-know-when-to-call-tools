@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-H-F-B 완료 — official-test fixed-path runner 구현·synthetic 검증**
+**Phase 1-H-F-C 종료 — 첫 official-test source campaign fail-closed**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -26,7 +26,9 @@ Local metadata-free Safetensors에는 scaler와 여섯 candidate의 exact 8 tens
 
 사전등록 commit을 조상으로 하는 fixed-path runner도 구현했다. 두 CLI의 command 집합은 `index-source`, `preflight`, `materialize-labels`, `materialize-features`, `readiness`, `evaluate`, `verify`, `strict-replay`로 고정된다. Durable marker-before-access/numeric, candidate·orphan 보존, no-clobber publish, exact schema·hash·Git provenance, raw-free tracked evidence, saved-parameter strict replay를 tiny synthetic fixture로 검증했다. 실제 공식 test source 접근, 15-row preflight, label/feature materialization, prediction, metric, selection은 이번 단계에서 모두 0회다.
 
-공식 test의 `2,250`은 여전히 dataset card가 보고한 값일 뿐 local row bytes로 확인한 수가 아니다. 다음 단계는 깨끗한 runner commit에서 `index-source`만 정확히 한 번 실행해 고정 upstream shard와 실제 row count를 확인하고 terminal source evidence를 별도 commit하는 것이다. 그 evidence commit 전에는 preflight와 그 이후 단계가 허용되지 않는다.
+깨끗한 runner commit에서 `index-source`를 정확히 한 번 실행했다. Durable marker와 online repository metadata 확인까지 진행됐지만, pinned shard를 받는 `hf_hub_download` 구간에서 fatal `DeprecationWarning`이 발생해 exit 2로 중단됐다. Download incomplete leaf는 0 bytes였고 row parser, source index, tracked success manifest에는 도달하지 않았다. 원 warning의 정확한 message·origin은 기존 wrapper가 보존하지 않아 근본 원인은 아직 확정할 수 없다.
+
+Marker SHA `4b9062de…`와 raw-free failure evidence SHA `3aaf9068…`를 보존했다. 같은 v1 source campaign의 자동·수동 재실행은 금지되며 preflight와 이후 단계도 계속 금지된다. 따라서 공식 test의 `2,250`은 여전히 dataset card가 보고한 값이고 local row count·row values·performance는 미확인이다. 다음 단계는 현 marker를 수정하지 않는 별도 versioned source-download diagnostic/fix 계약을 먼저 사전등록하는 것이다.
 
 ## 연구 질문
 
@@ -71,7 +73,8 @@ Local metadata-free Safetensors에는 scaler와 여섯 candidate의 exact 8 tens
 │   ├── run_probe_warning_diagnostic.py # 별도 one-shot first-warning 진단·검증
 │   ├── prepare_probe_official_test.py # official-test 접근·평가 계약 authoring·검증
 │   ├── materialize_probe_official_test.py # source·preflight·label·feature·readiness runner
-│   └── evaluate_probe_official_test.py # frozen checkpoint의 terminal 평가·replay runner
+│   ├── evaluate_probe_official_test.py # frozen checkpoint의 terminal 평가·replay runner
+│   └── record_official_test_source_failure.py # 보존 marker의 raw-free 실패 evidence
 ├── src/
 │   └── agent_tool_reliability/
 │       ├── agent/               # routing, tool execution, workflow
@@ -185,7 +188,7 @@ PYTHONHASHSEED=17 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VEC
   uv run --project environments/probe_v2 --locked --offline --no-build --python 3.11.15 \
   python scripts/train_probe_v2.py strict-replay --offline
 uv run --locked --offline python scripts/prepare_probe_official_test.py verify --offline
-uv run --locked --offline python scripts/materialize_probe_official_test.py verify --offline
+uv run --locked --offline python scripts/record_official_test_source_failure.py verify --offline
 ```
 
 2026-08-07~08에 관찰한 결과:
@@ -269,7 +272,9 @@ uv run --locked --offline python scripts/materialize_probe_official_test.py veri
 | Probe v2 training evidence | Checkpoint 4,276,968 bytes SHA `9b596fbd…`; report 164,151 bytes SHA `a15109cb…`; tracked evidence 9,682 bytes SHA `0a39dab6…`; structural verify와 no-fit strict replay 통과 |
 | Probe v2 production runtime | 전체 process real 63.01초, maximum RSS `1,512,325,120` bytes; strict replay real 6.18초, fit 0회 |
 | Official-test preregistration | Frozen train-only candidate 4 / `C=0.0001`, no refit, threshold `0.5`, overall logit AUROC primary, null 보존, 3개 subgroup, one source campaign·one terminal metric attempt; contract SHA `074a5d6b…` |
-| Official-test boundary | Card-reported 2,250행, local count·row bytes·performance 미확인; contract author/verify 중 test access·fit·prediction·metric·network 0회 |
+| Official-test source attempt | `index-source` 정확히 1회; online metadata 뒤 `hf_hub_download` 구간 fatal `DeprecationWarning`, exit 2; 0-byte incomplete, row parser·index·success manifest 미도달 |
+| Official-test source failure evidence | Marker `4b9062de…`, raw-free tracked evidence `3aaf9068…`; 동일 v1 재실행·preflight 금지, 정확한 warning message/origin과 root cause 미확정 |
+| Official-test boundary | Card-reported 2,250행, local count·row values·performance 미확인; fit·prediction·metric 0회 |
 | Tests | Root unit 212개 + integration 57개(격리 probe 환경에서만 실행되는 1개는 root 환경에서 의도적으로 skip), 기존 isolated-probe regression 46개와 v2 synthetic regression 52개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
@@ -290,4 +295,4 @@ Dataset card는 `license: mit`를 선언하지만 고정 tree에는 standalone `
 
 ## 결과에 관한 주의
 
-900개 local behavioral label과 hidden-state feature, computed readiness, 사전등록한 학습 계약과 최초 `linear_probe_v2` baseline은 이 독립 protocol의 model-selection validation에서 hidden representation의 선형 분리 신호를 확인한 결과다. 그러나 논문의 official accuracy, tool-call 감소율, latency 또는 비용을 재현한 결과는 아니다. 특히 `label 1`은 이 protocol에서 direct answer가 틀렸다는 뜻이지, tool을 실행하면 반드시 맞는다는 뜻이 아니다. Selected validation AUROC `0.931069658992`도 같은 validation으로 C를 골랐기 때문에 편향 없는 최종 성능이 아니다. `knowledge_boundaries` validation subgroup은 한 class뿐이라 AUROC가 정의되지 않고, hard subgroup AUROC는 `0.5`였다. Aggregate가 좋은 값을 보였다는 이유로 subgroup 차이를 숨기거나 threshold·C를 사후 조정하지 않는다. 별도 diagnostic 1회로 warning의 proximate operation·message·source는 확인했지만 저수준 root cause는 확정하지 않았고, 동일 v1 또는 diagnostic을 재실행하지 않는다. Official-test scientific choices와 runner는 이제 별도 contract·commit 경계로 고정됐지만, test row는 아직 열지 않았고 metric도 계산하지 않았다. 다음 허용 경계는 source campaign 하나뿐이다.
+900개 local behavioral label과 hidden-state feature, computed readiness, 사전등록한 학습 계약과 최초 `linear_probe_v2` baseline은 이 독립 protocol의 model-selection validation에서 hidden representation의 선형 분리 신호를 확인한 결과다. 그러나 논문의 official accuracy, tool-call 감소율, latency 또는 비용을 재현한 결과는 아니다. 특히 `label 1`은 이 protocol에서 direct answer가 틀렸다는 뜻이지, tool을 실행하면 반드시 맞는다는 뜻이 아니다. Selected validation AUROC `0.931069658992`도 같은 validation으로 C를 골랐기 때문에 편향 없는 최종 성능이 아니다. `knowledge_boundaries` validation subgroup은 한 class뿐이라 AUROC가 정의되지 않고, hard subgroup AUROC는 `0.5`였다. Aggregate가 좋은 값을 보였다는 이유로 subgroup 차이를 숨기거나 threshold·C를 사후 조정하지 않는다. 별도 diagnostic 1회로 warning의 proximate operation·message·source는 확인했지만 저수준 root cause는 확정하지 않았고, 동일 v1 또는 diagnostic을 재실행하지 않는다. Official-test source v1도 첫 download attempt에서 fail-closed됐으며 row values와 metric은 보지 못했다. 별도 versioned diagnostic/fix가 사전등록되기 전에는 같은 source attempt를 재실행하지 않는다.
