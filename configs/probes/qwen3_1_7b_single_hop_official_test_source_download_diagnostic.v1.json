@@ -1,0 +1,427 @@
+{
+  "artifact_namespace": "project_independent_official_test_source_download_diagnostic_v1",
+  "authoring_boundary": {
+    "huggingface_hub_imported": false,
+    "network_accessed": false,
+    "official_test_row_values_read": false,
+    "parquet_or_dataset_loader_imported": false,
+    "prediction_fit_or_metric_called": false,
+    "subprocess_executed": false
+  },
+  "contract_version": 1,
+  "diagnostic_execution": {
+    "cache": {
+      "original_v1_cache_is_read_only_predecessor": true,
+      "separate_fixed_cache": "data/cache/phase1h/official_test_source_download_diagnostic_v1/huggingface/hub"
+    },
+    "fixed_operation_order": [
+      "metadata_lookup",
+      "metadata_validation",
+      "shard_download",
+      "downloaded_file_validation"
+    ],
+    "metadata_lookup": {
+      "api": "huggingface_hub.HfApi.dataset_info",
+      "files_metadata": true,
+      "fixed_file": "single_hop/test-00000-of-00001.parquet",
+      "fixed_repo_id": "cesun/When2Tool",
+      "fixed_repo_type": "dataset",
+      "fixed_revision": "4a6d05f2ac8fc366c9fe5760c395ebe0f0320537",
+      "maximum_call_count": 1
+    },
+    "shard_download": {
+      "api": "huggingface_hub.hf_hub_download",
+      "cache_dir": "data/cache/phase1h/official_test_source_download_diagnostic_v1/huggingface/hub",
+      "fixed_filename": "single_hop/test-00000-of-00001.parquet",
+      "fixed_repo_id": "cesun/When2Tool",
+      "fixed_repo_type": "dataset",
+      "fixed_revision": "4a6d05f2ac8fc366c9fe5760c395ebe0f0320537",
+      "local_files_only": false,
+      "maximum_call_count": 1
+    },
+    "validation": {
+      "downloaded_file_bytes_may_only_be_streamed_for_sha256": true,
+      "expected_repository_tree_file_count": 6,
+      "local_sha256_must_equal_remote_lfs_sha256": true,
+      "local_size_must_equal_remote_size": true,
+      "parquet_library_import_allowed": false,
+      "row_parser_import_or_call_allowed": false,
+      "row_values_or_schema_read_allowed": false
+    },
+    "warning_capture": {
+      "all_warning_subclasses_terminal": true,
+      "capture_only_first_warning": true,
+      "continue_current_or_later_operation_after_warning": false,
+      "display_origin_from_showwarning_hook_required": true,
+      "hook_and_filter_restored_after_operation": true,
+      "post_warning_cache_or_download_file_inspection_allowed": false,
+      "raise_private_sentinel_immediately_from_showwarning": true,
+      "record_locals": false,
+      "recorded_fields": [
+        "category",
+        "message_exact",
+        "message_sha256",
+        "operation",
+        "sanitized_trace",
+        "source_line",
+        "source_path_normalized"
+      ],
+      "stacklevel_display_origin_regression_required": true,
+      "warnings_filter": "always"
+    }
+  },
+  "implementation": {
+    "files": {
+      "scripts/prepare_official_test_source_diagnostic.py": {
+        "file_sha256": "1ec1a07e0adccc811943638d5d9c0878ceb43a281b9998082348562fb54271ad",
+        "relative_path": "scripts/prepare_official_test_source_diagnostic.py",
+        "size_bytes": 3442
+      },
+      "src/agent_tool_reliability/evaluation/probe_official_test_source_diagnostic_contract.py": {
+        "file_sha256": "1fa5ba1b5499057948e7132bdfc3eed4b000151909f42cb4af0e6044df99bd98",
+        "relative_path": "src/agent_tool_reliability/evaluation/probe_official_test_source_diagnostic_contract.py",
+        "size_bytes": 59663
+      }
+    },
+    "files_sha256": "af03e78d48113b10f23fc0ced550be570c29e2049a5ba84e9b8529ed597ad5db"
+  },
+  "input_anchors": {
+    "failed_v1_source_campaign": {
+      "failure_evidence": {
+        "file_sha256": "3aaf9068f648daa11478a742e76e13bb8ce93b72699a0623bb000e6219438f0b",
+        "relative_path": "experiments/manifests/phase1h_qwen3_1_7b_official_test_source_attempt1_failure.v1.json",
+        "semantic_sha256": "f45be6e912a126686c34b3f6fdcb9fe1cac869b65634e9436161d07833342150",
+        "size_bytes": 4150
+      },
+      "failure_record_git": {
+        "commit": "2d601160090125d4ecac6e94a1f181f6ef249d05",
+        "tree": "bd0546940e28c777179d11c1f1d318892eda242f"
+      },
+      "incomplete_cache_observation": {
+        "relative_path": "data/cache/huggingface/hub/datasets--cesun--When2Tool/blobs/d8e4997be7bf697a1d8ffa9b273c7f81c30f47a70d92d2fad40b2ad7c20cfc55.incomplete",
+        "size_bytes": 0
+      },
+      "marker": {
+        "candidate_directory_inventory": [
+          "attempt.v1.json"
+        ],
+        "file_sha256": "4b9062de209210535de28ad5b3161028c01bc1bd316d9f613203795862f5ccfb",
+        "relative_path": "data/processed/.when2tool_single_hop_official_test_source.v1.candidate/attempt.v1.json",
+        "semantic_sha256": "0cbccdacb5dad8b8fa3dcd1383e437bb9ab29044390c067bbfd5aa4b5e616edc",
+        "size_bytes": 1565,
+        "status": "attempt-armed"
+      },
+      "source_runner_git": {
+        "commit": "f0082f957e7bd00f3ef08e2cfb928aecef200f90",
+        "tree": "ffd0bd9df71829aa122bd4968b5b806c8b52011a"
+      }
+    },
+    "fixed_files": {
+      "evaluation_runner_cli": {
+        "file_sha256": "d85259d01ff154eb242d020c4b211e39a6dcd6c7bfd4f5c299ff1109f5f71615",
+        "relative_path": "scripts/evaluate_probe_official_test.py",
+        "size_bytes": 5848
+      },
+      "failure_evidence": {
+        "file_sha256": "3aaf9068f648daa11478a742e76e13bb8ce93b72699a0623bb000e6219438f0b",
+        "relative_path": "experiments/manifests/phase1h_qwen3_1_7b_official_test_source_attempt1_failure.v1.json",
+        "semantic_sha256": "f45be6e912a126686c34b3f6fdcb9fe1cac869b65634e9436161d07833342150",
+        "size_bytes": 4150
+      },
+      "failure_recorder_cli": {
+        "file_sha256": "16210564a92ddbf836e55c333dcb540513ed0b95bdfcb5dd5715e18ec3ff0342",
+        "relative_path": "scripts/record_official_test_source_failure.py",
+        "size_bytes": 2452
+      },
+      "failure_recorder_core": {
+        "file_sha256": "58d35d1920903a2407bd83353ce4761cb9b869ab6645c9e69fff032886c69ca6",
+        "relative_path": "src/agent_tool_reliability/evaluation/probe_official_test_source_failure.py",
+        "size_bytes": 24286
+      },
+      "official_test_contract": {
+        "file_sha256": "074a5d6b3c2182fd734d7c4d04b4a770165d0d41d4540b72a2c9b65d0414354b",
+        "relative_path": "configs/probes/qwen3_1_7b_single_hop_official_test_evaluation.v1.json",
+        "size_bytes": 17424
+      },
+      "official_test_runner_core": {
+        "file_sha256": "057741499b3864c25b07e53819c3729fd04355e2982756d3224a2059365afea2",
+        "relative_path": "src/agent_tool_reliability/evaluation/probe_official_test.py",
+        "size_bytes": 126992
+      },
+      "root_lock": {
+        "file_sha256": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18",
+        "relative_path": "uv.lock",
+        "size_bytes": 59475
+      },
+      "root_project": {
+        "file_sha256": "c206f871e27d5969efce362badc5d00cee496bca1da8b15ab2e64abae8558b88",
+        "relative_path": "pyproject.toml",
+        "size_bytes": 674
+      },
+      "root_python_version": {
+        "file_sha256": "db82937e1f1830581a9553c7814f5c5fcacb6dfdef8310b43e9a812c887acaf5",
+        "relative_path": ".python-version",
+        "size_bytes": 8
+      },
+      "source_runner_cli": {
+        "file_sha256": "c7caf1386ed469d81de931364a6ea3c1325ac99eabb229f0170b4552b0c3ede6",
+        "relative_path": "scripts/materialize_probe_official_test.py",
+        "size_bytes": 10394
+      }
+    },
+    "source_identity": {
+      "expected_repository_tree_file_count": 6,
+      "file": "single_hop/test-00000-of-00001.parquet",
+      "repo_id": "cesun/When2Tool",
+      "repo_type": "dataset",
+      "revision": "4a6d05f2ac8fc366c9fe5760c395ebe0f0320537"
+    },
+    "successful_and_downstream_outputs": {
+      "data/manifests/when2tool_single_hop_official_test_source.v1.json": "absent",
+      "data/processed/when2tool_single_hop_official_test_index.v1.json": "absent",
+      "experiments/local/phase1h/qwen3_1_7b/official_test_v1": "absent",
+      "experiments/manifests/phase1h_qwen3_1_7b_official_test_evaluation.v1.json": "absent",
+      "experiments/manifests/phase1h_qwen3_1_7b_official_test_features.v1.json": "absent",
+      "experiments/manifests/phase1h_qwen3_1_7b_official_test_labels.v1.json": "absent",
+      "experiments/manifests/phase1h_qwen3_1_7b_official_test_preflight.v1.json": "absent",
+      "experiments/manifests/phase1h_qwen3_1_7b_official_test_readiness.v1.json": "absent"
+    }
+  },
+  "persistence": {
+    "fixed_paths": {
+      "candidate_directory": "experiments/local/phase1h/qwen3_1_7b/.official_test_source_download_diagnostic_v1.candidate",
+      "candidate_report": "experiments/local/phase1h/qwen3_1_7b/.official_test_source_download_diagnostic_v1.candidate/diagnostic.v1.json",
+      "final_directory": "experiments/local/phase1h/qwen3_1_7b/official_test_source_download_diagnostic_v1",
+      "final_report": "experiments/local/phase1h/qwen3_1_7b/official_test_source_download_diagnostic_v1/diagnostic.v1.json",
+      "marker": "experiments/local/phase1h/qwen3_1_7b/.official_test_source_download_diagnostic_v1.candidate/attempt.v1.json",
+      "tracked_evidence": "experiments/manifests/phase1h_qwen3_1_7b_official_test_source_download_diagnostic.v1.json"
+    },
+    "git_boundary": {
+      "contract_and_authoring_files_committed_before_network": true,
+      "contract_commit_must_be_clean_ancestor_of_runner_commit": true,
+      "execution_commit_must_be_distinct_clean_descendant": true,
+      "planned_runner_paths_absent_in_contract_commit": [
+        "scripts/run_official_test_source_diagnostic.py",
+        "src/agent_tool_reliability/evaluation/probe_official_test_source_diagnostic.py"
+      ],
+      "runner_files_hashed_before_marker_and_after_operation": true,
+      "stored_contract_commit_tree_and_execution_commit_tree_required": true
+    },
+    "marker": {
+      "attempt_number": 1,
+      "automatic_retry_after_marker": false,
+      "durable_before_metadata_lookup_or_any_network": true,
+      "exact_fields": [
+        "artifact_namespace",
+        "attempt_number",
+        "automatic_retry_after_marker",
+        "contract",
+        "execution",
+        "marker_version",
+        "scope",
+        "semantic_sha256",
+        "source_identity",
+        "status"
+      ],
+      "file_and_parent_fsync_required": true,
+      "marker_version": 1,
+      "source_identity": {
+        "file": "single_hop/test-00000-of-00001.parquet",
+        "repo_id": "cesun/When2Tool",
+        "repo_type": "dataset",
+        "revision": "4a6d05f2ac8fc366c9fe5760c395ebe0f0320537"
+      },
+      "status": "download_diagnostic_boundary_armed"
+    },
+    "state_machine": {
+      "absent": "write-marker-before-network-then-run-once",
+      "candidate_or_partial": "terminal-no-retry-preserve-for-inspection",
+      "final_report_and_evidence": "verify-only-no-network",
+      "final_report_without_evidence": "evidence-only-no-network",
+      "outcomes": [
+        "warning-captured",
+        "no-warning-download-complete",
+        "operation-failed-without-warning"
+      ],
+      "tracked_evidence_written_last": true
+    },
+    "storage": {
+      "candidate_to_final_directory_rename_no_replace": true,
+      "downloaded_shard_git_tracked": false,
+      "final_directory_inventory": [
+        "diagnostic.v1.json"
+      ],
+      "marker_unlinked_only_after_report_fsync_and_strict_verify": true,
+      "no_clobber_or_symlink_follow": true,
+      "raw_free_tracked_evidence": true
+    }
+  },
+  "preregistration_boundary": {
+    "diagnostic_result_already_observed": false,
+    "failure_informed": true,
+    "fix_or_warning_suppression_selected": false,
+    "official_test_performance_blind": true,
+    "policy_change_after_result_requires_new_version": true,
+    "root_cause_established": false
+  },
+  "prior_observations": {
+    "diagnostic_design_informed_by_prior_failure": true,
+    "first_source_campaign": {
+      "cache_incomplete_bytes": 0,
+      "exact_warning_message_preserved": false,
+      "exact_warning_origin_preserved": false,
+      "failure_block": "hf_hub_download",
+      "load_tasks_from_parquet_reached": false,
+      "metadata_lookup_completed_before_failure": true,
+      "normalized_error": "pinned official-test shard acquisition failed: DeprecationWarning",
+      "official_test_row_values_read": false,
+      "root_cause_established": false,
+      "warning_category": "builtins.DeprecationWarning"
+    },
+    "performance_blind": true,
+    "source_metadata_informed": true,
+    "source_row_values_or_performance_already_observed": false
+  },
+  "prohibitions": {
+    "dependency_change_allowed": false,
+    "download_retry_after_marker_allowed": false,
+    "original_v1_marker_or_cache_mutation_allowed": false,
+    "row_parser_or_source_index_allowed": false,
+    "same_v1_source_campaign_retry_allowed": false,
+    "warning_filter_relaxation_or_suppression_allowed": false
+  },
+  "result_contract": {
+    "allowed_outcomes": [
+      "warning-captured",
+      "no-warning-download-complete",
+      "operation-failed-without-warning"
+    ],
+    "common_boundaries": {
+      "automatic_retry_after_marker": false,
+      "dependency_or_warning_policy_changed": false,
+      "downstream_preflight_or_materialization_started": false,
+      "fit_prediction_or_metric_performed": false,
+      "official_test_performance_observed": false,
+      "official_test_row_parser_imported_or_called": false,
+      "official_test_row_values_read": false,
+      "original_v1_marker_or_cache_modified": false,
+      "original_v1_warning_identity_or_cause_established": false,
+      "same_diagnostic_version_retry_allowed": false,
+      "source_index_or_success_manifest_built": false
+    },
+    "failure_without_warning": {
+      "exact_fields": [
+        "category",
+        "message_sha256",
+        "operation",
+        "sanitized_trace",
+        "source_line",
+        "source_path_normalized"
+      ],
+      "message_exact_persisted": false
+    },
+    "local_report": {
+      "exact_top_level_fields": [
+        "artifact_namespace",
+        "attempt_number",
+        "boundaries",
+        "contract",
+        "diagnostic_version",
+        "execution",
+        "marker",
+        "outcome",
+        "scope",
+        "semantic_sha256",
+        "status"
+      ],
+      "fixed_scope": "phase1h-official-test-source-download-diagnostic-result-v1",
+      "fixed_status": "complete"
+    },
+    "metadata_exact_fields": [
+      "file",
+      "git_blob_sha1",
+      "lfs_sha256",
+      "repo_id",
+      "repo_type",
+      "repository_tree_file_count",
+      "revision",
+      "size_bytes"
+    ],
+    "no_warning_download": {
+      "checks": {
+        "download_returned_regular_file": true,
+        "local_sha256_matches_remote_lfs_sha256": true,
+        "local_size_matches_remote_size": true,
+        "warning_count": 0
+      },
+      "local_file_exact_fields": [
+        "cache_role",
+        "file_sha256",
+        "size_bytes",
+        "upstream_relative_path"
+      ]
+    },
+    "outcome_exact_schemas": {
+      "no-warning-download-complete": [
+        "checks",
+        "kind",
+        "local_file",
+        "remote_metadata"
+      ],
+      "operation-failed-without-warning": [
+        "failure",
+        "kind",
+        "remote_metadata"
+      ],
+      "warning-captured": [
+        "kind",
+        "remote_metadata",
+        "warning"
+      ]
+    },
+    "sanitized_trace": {
+      "absolute_paths_allowed": false,
+      "exact_frame_fields": [
+        "function",
+        "line",
+        "path_normalized"
+      ],
+      "locals_allowed": false,
+      "maximum_frames": 24
+    },
+    "tracked_evidence": {
+      "exact_top_level_fields": [
+        "artifact_namespace",
+        "attempt_number",
+        "boundaries",
+        "contract",
+        "evidence_version",
+        "execution",
+        "marker",
+        "outcome",
+        "scope",
+        "semantic_sha256",
+        "status",
+        "terminal_report"
+      ],
+      "fixed_scope": "phase1h-official-test-source-download-diagnostic-evidence-v1",
+      "fixed_status": "recorded",
+      "terminal_report_reference_required": true
+    },
+    "warning": {
+      "category_module_qualified": true,
+      "exact_fields": [
+        "category",
+        "message_exact",
+        "message_sha256",
+        "operation",
+        "sanitized_trace",
+        "source_line",
+        "source_path_normalized"
+      ],
+      "message_control_characters_allowed": false,
+      "message_maximum_utf8_bytes": 2048
+    }
+  },
+  "scope": "phase1h-qwen3-official-test-source-download-diagnostic-contract-v1"
+}

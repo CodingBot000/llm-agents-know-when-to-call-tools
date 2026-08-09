@@ -65,5 +65,24 @@ verify는 standard library만 사용하며 test download/read, fit, prediction, 
 실행하지 않는다. 이 contract의 후속 clean descendant에서 fixed-path runner를 구현하고 tiny
 synthetic fixture로 state machine·schema·no-clobber·strict replay를 검증했다. 첫 `index-source`
 attempt는 online metadata 뒤 shard acquisition 구간의 fatal `DeprecationWarning`으로 fail-closed됐다.
-Row parser·source index·metric에는 도달하지 않았고 동일 v1 재실행은 금지된다. 별도 versioned
-diagnostic/fix를 사전등록하기 전에는 preflight도 허용되지 않는다.
+Row parser·source index·metric에는 도달하지 않았고 동일 v1 재실행은 금지된다. 현재 동결한
+diagnostic의 별도 runner commit과 one-shot 결과 전에는 preflight도 허용되지 않는다.
+
+`qwen3_1_7b_single_hop_official_test_source_download_diagnostic.v1.json`은 첫 source
+campaign을 재실행하지 않고 `hf_hub_download` 구간의 잃어버린 warning message와 display
+origin을 별도 namespace에서 최대 한 번 관찰하기 위한 failure-informed 계약이다.
+
+- 기존 v1 marker·failure evidence·0-byte incomplete cache를 immutable predecessor로 고정
+- 별도 ignored Hub cache와 별도 candidate/final/evidence path 사용
+- Contract commit 뒤 clean descendant runner commit에서만 network diagnostic 허용
+- Durable marker를 `dataset_info`보다 먼저 fsync하고 crash/orphan 뒤 재시도 금지
+- 고정 metadata lookup 1회와 고정 shard download 1회 외 network call 금지
+- 첫 warning에서 exact category/message/display origin/sanitized stack을 기록하고 즉시 종료
+- Warning이 없으면 remote LFS SHA/size와 downloaded file SHA/size만 비교
+- Parquet loader import, row parser, row schema/value read, source index, preflight 금지
+- Dependency 변경·warning suppression·동일 v1 source retry 금지
+- 별도 diagnostic warning과 원 v1 warning의 동일 identity·cause 확정 금지
+
+Contract author·verify는 standard library만 사용하며 Hugging Face Hub import, network,
+subprocess, row read, fit·prediction·metric을 실행하지 않는다. Diagnostic 결과에 따른 fix는 이
+계약에 포함하지 않으며, 결과를 본 뒤 별도 versioned 계약으로만 고정할 수 있다.

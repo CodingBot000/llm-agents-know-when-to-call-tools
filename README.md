@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-H-F-C 종료 — 첫 official-test source campaign fail-closed**
+**Phase 1-H-F-D-A 종료 — source-download warning diagnostic 사전등록**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -28,7 +28,9 @@ Local metadata-free Safetensors에는 scaler와 여섯 candidate의 exact 8 tens
 
 깨끗한 runner commit에서 `index-source`를 정확히 한 번 실행했다. Durable marker와 online repository metadata 확인까지 진행됐지만, pinned shard를 받는 `hf_hub_download` 구간에서 fatal `DeprecationWarning`이 발생해 exit 2로 중단됐다. Download incomplete leaf는 0 bytes였고 row parser, source index, tracked success manifest에는 도달하지 않았다. 원 warning의 정확한 message·origin은 기존 wrapper가 보존하지 않아 근본 원인은 아직 확정할 수 없다.
 
-Marker SHA `4b9062de…`와 raw-free failure evidence SHA `3aaf9068…`를 보존했다. 같은 v1 source campaign의 자동·수동 재실행은 금지되며 preflight와 이후 단계도 계속 금지된다. 따라서 공식 test의 `2,250`은 여전히 dataset card가 보고한 값이고 local row count·row values·performance는 미확인이다. 다음 단계는 현 marker를 수정하지 않는 별도 versioned source-download diagnostic/fix 계약을 먼저 사전등록하는 것이다.
+Marker SHA `4b9062de…`와 raw-free failure evidence SHA `3aaf9068…`를 보존했다. 같은 v1 source campaign의 자동·수동 재실행은 금지되며 preflight와 이후 단계도 계속 금지된다. 따라서 공식 test의 `2,250`은 여전히 dataset card가 보고한 값이고 local row count·row values·performance는 미확인이다.
+
+별도 `official_test_source_download_diagnostic_v1` 계약을 network나 row access 전에 고정했다. 새 diagnostic은 기존 v1 cache와 marker를 건드리지 않고 별도 ignored cache를 사용하며, durable marker를 metadata lookup보다 먼저 기록한 뒤 고정 `dataset_info`와 고정 shard `hf_hub_download`를 각각 최대 한 번만 호출한다. 모든 warning은 첫 `showwarning` display origin에서 terminal stop하고 exact category·message·normalized source·sanitized stack만 raw-free report/evidence에 남긴다. Warning이 없더라도 file size와 SHA가 remote LFS metadata와 같은지만 확인하고 Parquet parser·row schema·row value에는 접근하지 않는다. 별도 실행에서 같은 warning이 잡히더라도 원 v1 warning과 동일한 원인이라는 사실까지 확정하지 않는다. 이번 단계에서는 이 network diagnostic 자체를 실행하지 않았고, dependency 변경이나 warning suppression도 선택하지 않았다. 다음 단계는 이 계약 commit을 조상으로 하는 fixed-path diagnostic runner를 synthetic-only로 구현·검증하는 것이다.
 
 ## 연구 질문
 
@@ -74,7 +76,8 @@ Marker SHA `4b9062de…`와 raw-free failure evidence SHA `3aaf9068…`를 보�
 │   ├── prepare_probe_official_test.py # official-test 접근·평가 계약 authoring·검증
 │   ├── materialize_probe_official_test.py # source·preflight·label·feature·readiness runner
 │   ├── evaluate_probe_official_test.py # frozen checkpoint의 terminal 평가·replay runner
-│   └── record_official_test_source_failure.py # 보존 marker의 raw-free 실패 evidence
+│   ├── record_official_test_source_failure.py # 보존 marker의 raw-free 실패 evidence
+│   └── prepare_official_test_source_diagnostic.py # source warning diagnostic 계약 authoring·검증
 ├── src/
 │   └── agent_tool_reliability/
 │       ├── agent/               # routing, tool execution, workflow
@@ -274,8 +277,9 @@ uv run --locked --offline python scripts/record_official_test_source_failure.py 
 | Official-test preregistration | Frozen train-only candidate 4 / `C=0.0001`, no refit, threshold `0.5`, overall logit AUROC primary, null 보존, 3개 subgroup, one source campaign·one terminal metric attempt; contract SHA `074a5d6b…` |
 | Official-test source attempt | `index-source` 정확히 1회; online metadata 뒤 `hf_hub_download` 구간 fatal `DeprecationWarning`, exit 2; 0-byte incomplete, row parser·index·success manifest 미도달 |
 | Official-test source failure evidence | Marker `4b9062de…`, raw-free tracked evidence `3aaf9068…`; 동일 v1 재실행·preflight 금지, 정확한 warning message/origin과 root cause 미확정 |
+| Source-download diagnostic preregistration | 별도 cache·marker·result namespace, first-warning terminal capture, no-warning이면 LFS SHA/size만 검증; 계약 단계 network·download·row read·preflight·metric 0회 |
 | Official-test boundary | Card-reported 2,250행, local count·row values·performance 미확인; fit·prediction·metric 0회 |
-| Tests | Root unit 212개 + integration 57개(격리 probe 환경에서만 실행되는 1개는 root 환경에서 의도적으로 skip), 기존 isolated-probe regression 46개와 v2 synthetic regression 52개 통과 |
+| Tests | Root unit 245개 + integration 64개(격리 probe 환경에서만 실행되는 1개는 root 환경에서 의도적으로 skip), 기존 isolated-probe regression 46개와 v2 synthetic regression 52개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 
