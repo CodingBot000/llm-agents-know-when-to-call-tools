@@ -163,3 +163,22 @@ groups 각 50행으로 구성됐으며 ID는 unique exact integer이고 `multi_s
 Raw local index는 Git에서 제외하고, tracked evidence에는 count·digest와 local file reference만 남겼다.
 Qwen, label/feature materialization, prediction, metric, official-test performance는 아직 실행하지 않았다.
 동일 source-index v2는 재실행하지 않으며 후속 Qwen 단계에는 새 versioned 계약이 필요하다.
+
+`qwen3_1_7b_single_hop_official_test_materialization.v2.json`은 성공한 source-index v2를 Qwen
+label/feature materialization에 연결하기 전에 별도 namespace로 사전등록한다. 029의 official-test
+materialization 정책을 바꾸지 않고 다음 실행 계획을 exact JSON으로 고정한다.
+
+- Source index/report/evidence SHA와 2,250행 source/task-ID/group order digest를 exact anchor로 사용
+- UTF-8 오름차순 environment 15개 각각의 canonical first row를 preflight로 선택
+- `(category, environment, difficulty)` 오름차순 45 groups, group 안 source order, 20/20/10행으로 총 135 shards
+- Qwen revision `70d244cc…`, MPS FP16, eager attention, greedy label protocol, `[29,2048]` FP32 feature를 train과 동일하게 적용
+- Label `0/1/null`을 그대로 보존하고 manual exclusion·backfill·재할당·truncation 금지
+- Preflight/labels/features/readiness 각각 durable marker, attempt 1회, first-warning terminal, candidate/orphan no-retry
+- 각 stage evidence를 별도 clean descendant commit으로 고정한 뒤에만 다음 marker 허용
+- Readiness evidence commit 전후 prediction, metric, threshold change, refit, official performance 관찰 금지
+
+Contract author는 이미 local ignored artifact인 source index를 읽어 raw-free plan을 도출했다. Tracked
+config에는 raw instruction·answer·tools와 2,250개 ID 배열을 넣지 않고 15개 preflight reference,
+shard별 count와 digest만 둔다. Contract author/verify는 Qwen·tokenizer·numeric package를 import하지
+않고 label/feature/prediction/metric을 실행하지 않는다. 다음 단계는 이 계약 commit의 clean descendant에서
+새 fixed-path runner를 synthetic-only로 구현하는 것이다.
