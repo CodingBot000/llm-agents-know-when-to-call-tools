@@ -180,5 +180,7 @@ materialization 정책을 바꾸지 않고 다음 실행 계획을 exact JSON으
 Contract author는 이미 local ignored artifact인 source index를 읽어 raw-free plan을 도출했다. Tracked
 config에는 raw instruction·answer·tools와 2,250개 ID 배열을 넣지 않고 15개 preflight reference,
 shard별 count와 digest만 둔다. Contract author/verify는 Qwen·tokenizer·numeric package를 import하지
-않고 label/feature/prediction/metric을 실행하지 않는다. 다음 단계는 이 계약 commit의 clean descendant에서
-새 fixed-path runner를 synthetic-only로 구현하는 것이다.
+않고 label/feature/prediction/metric을 실행하지 않는다. 후속 clean descendant에서는 이 계약이 고정한
+두 source path에 fixed-path runner를 구현했다. Runner 검증은 2행 synthetic fixture만 사용했고 production
+15-row preflight, 2,250행 label/feature, prediction·metric은 실행하지 않았다. 다음 단계는 runner commit 뒤
+`verify-input --offline`을 통과하고 one-shot preflight를 정확히 한 번 실행하는 것이다.

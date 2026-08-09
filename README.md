@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-H-F-G-A 종료 — official-test materialization v2 계약 사전등록**
+**Phase 1-H-F-G-B 종료 — official-test materialization v2 fixed-path runner 구현**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -64,6 +64,8 @@ Clean runner commit에서 사전등록된 `index --offline --confirm-source-acce
 
 Raw instruction·answer·tools는 새 tracked 계약에 저장하지 않았다. 대신 15개 preflight reference와 135개 shard의 count·task-ID/order digest만 고정했다. Qwen3-1.7B revision, MPS FP16, eager attention, greedy 2-round behavioral label, `[29,2048]` FP32 feature, null 보존, warning-fatal, no-clobber/no-retry 규칙은 train materialization과 같다. 실행 순서는 새 runner commit 뒤 `preflight → evidence commit → labels → evidence commit → features → evidence commit → readiness → evidence commit`이며 readiness 전후에도 prediction·metric은 금지된다. 이 계약 단계에서는 source index를 계획 도출용으로 읽었지만 model/tokenizer load, label·feature 생성, prediction·metric과 official-test performance 관찰은 모두 0회다.
 
+그 계약을 소비하는 새 fixed-path runner도 별도 단계로 구현했다. CLI는 `verify-input`, `preflight`, `materialize-labels`, `materialize-features`, `readiness`, `verify` 여섯 command만 제공하고 모든 command를 offline으로 제한한다. 네 변경 command는 명시적 `--confirm-materialization`을 요구한다. 각 shard는 고정 candidate marker를 model/tokenizer/numeric operation보다 먼저 fsync하고, 성공한 local artifact만 no-clobber publish한다. Crash·warning·partial·symlink·competing bytes는 보존한 채 동일 버전 자동 재시도를 막으며, 완료 shard만 strict verify 후 resume에서 건너뛴다. Stage evidence에는 파일 hash와 집계만 남기고 row ID 배열·label·hidden value는 저장하지 않는다. 이번 runner 단계의 전체 campaign은 분리된 2행 synthetic fixture에서만 실행했으며 production 15-row preflight, 2,250행 label/feature, prediction·metric은 아직 0회다. 다음 경계는 clean runner commit에서 `verify-input --offline`을 통과한 뒤 preflight를 정확히 한 번 실행하는 것이다.
+
 ## 연구 질문
 
 > LLM이 답변을 생성하기 직전의 hidden state에는 외부 도구의 필요성을 구분할 수 있는 신호가 존재하는가?
@@ -114,7 +116,8 @@ Raw instruction·answer·tools는 새 tracked 계약에 저장하지 않았다. 
 │   ├── prepare_official_test_source_http_preflight.py # regular-HTTP preflight 계약 authoring·검증
 │   ├── run_official_test_source_http_preflight.py # 별도 one-shot regular-HTTP preflight runner
 │   ├── prepare_official_test_source_index_v2.py # verified blob의 offline row-access 계약 authoring·검증
-│   └── prepare_probe_official_test_materialization_v2.py # source-index v2 기반 Qwen materialization 계약 authoring·검증
+│   ├── prepare_probe_official_test_materialization_v2.py # source-index v2 기반 Qwen materialization 계약 authoring·검증
+│   └── materialize_probe_official_test_v2.py # fixed v2 preflight·labels·features·readiness runner
 ├── src/
 │   └── agent_tool_reliability/
 │       ├── agent/               # routing, tool execution, workflow
@@ -234,6 +237,7 @@ HF_HUB_DISABLE_XET=1 uv run --locked --offline python scripts/run_official_test_
 uv run --locked --offline python scripts/prepare_official_test_source_index_v2.py verify --offline
 uv run --locked --offline python scripts/index_probe_official_test_source_v2.py verify --offline
 uv run --locked --offline python scripts/prepare_probe_official_test_materialization_v2.py verify --offline
+uv run --locked --offline python scripts/materialize_probe_official_test_v2.py verify-input --offline
 ```
 
 2026-08-07~08에 관찰한 결과:

@@ -360,10 +360,13 @@ class OfficialTestMaterializationContractV2Tests(unittest.TestCase):
             self.assertFalse(imports & forbidden_imports, path)
             self.assertFalse(calls & forbidden_calls, path)
 
-    def test_future_runner_and_all_materialization_outputs_are_absent(self) -> None:
-        for relative in contract.PLANNED_RUNNER_RELATIVE_PATHS + contract.OUTPUT_RELATIVE_PATHS:
+    def test_preregistered_runner_paths_are_now_regular_files(self) -> None:
+        # Absence was an authoring-time fact preserved in history 041.  The
+        # next committed stage is required to occupy exactly these two paths;
+        # output lifecycle is enforced by the runner's state-machine tests.
+        for relative in contract.PLANNED_RUNNER_RELATIVE_PATHS:
             path = PROJECT_ROOT / relative
-            self.assertFalse(path.exists(), relative)
+            self.assertTrue(path.is_file(), relative)
             self.assertFalse(path.is_symlink(), relative)
 
 
