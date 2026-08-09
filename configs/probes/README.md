@@ -92,3 +92,9 @@ subprocess, row read, fit·prediction·metric을 실행하지 않는다. Diagnos
 `verify`로 고정되며, synthetic fixture로 marker 선행·첫 warning terminal·crash/orphan
 no-retry·exclusive publish·evidence-only recovery를 검증한다. Runner 구현 단계에서는 실제
 Hub metadata/download와 official-test row 접근을 수행하지 않는다.
+
+이후 별도 diagnostic을 정확히 한 번 실행한 결과, metadata validation 뒤 `shard_download`에서
+`hf_xet.download_files() is deprecated`라는 `builtins.DeprecationWarning`이 terminal stop했다.
+현재 runtime의 `huggingface-hub==0.36.2`가 `hf-xet==1.6.0` Xet 경로를 호출한 지점은 확인했지만,
+원 v1 warning과 exact identity·low-level cause가 같다고 확정하지 않으며 같은 diagnostic version을
+재실행하지 않는다. Row parser·source index·preflight·performance에는 도달하지 않았다.

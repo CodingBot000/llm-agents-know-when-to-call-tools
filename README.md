@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-H-F-D-B 종료 — source-download warning diagnostic runner 동결**
+**Phase 1-H-F-D-C 종료 — source-download warning diagnostic 결과 동결**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -32,7 +32,11 @@ Marker SHA `4b9062de…`와 raw-free failure evidence SHA `3aaf9068…`를 보�
 
 별도 `official_test_source_download_diagnostic_v1` 계약을 network나 row access 전에 고정했다. 새 diagnostic은 기존 v1 cache와 marker를 건드리지 않고 별도 ignored cache를 사용하며, durable marker를 metadata lookup보다 먼저 기록한 뒤 고정 `dataset_info`와 고정 shard `hf_hub_download`를 각각 최대 한 번만 호출한다. 모든 warning은 첫 `showwarning` display origin에서 terminal stop하고 exact category·message·normalized source·sanitized stack만 raw-free report/evidence에 남긴다. Warning이 없더라도 file size와 SHA가 remote LFS metadata와 같은지만 확인하고 Parquet parser·row schema·row value에는 접근하지 않는다. 별도 실행에서 같은 warning이 잡히더라도 원 v1 warning과 동일한 원인이라는 사실까지 확정하지 않는다.
 
-그 사전등록 commit을 조상으로 하는 fixed-path runner도 구현했다. CLI는 `verify-input --offline`, 단 한 번의 online `run --confirm-diagnostic`, `verify --offline` 세 command만 제공한다. Marker-before-Hub-import/network, first-warning terminal stop, candidate/orphan 보존, final directory exclusive rename, evidence-last no-clobber, final-without-evidence의 network 없는 복구를 tiny synthetic fixture로 검증했다. Production Hugging Face metadata/download, Parquet import·row read, source index, preflight, fit·prediction·metric은 이번 단계에서 모두 0회다. 다음 단계는 clean runner commit의 `verify-input` 결과를 확인한 뒤 이 별도 network diagnostic을 정확히 한 번 실행하는 것이다.
+그 사전등록 commit을 조상으로 하는 fixed-path runner도 구현했다. CLI는 `verify-input --offline`, 단 한 번의 online `run --confirm-diagnostic`, `verify --offline` 세 command만 제공한다. Marker-before-Hub-import/network, first-warning terminal stop, candidate/orphan 보존, final directory exclusive rename, evidence-last no-clobber, final-without-evidence의 network 없는 복구를 tiny synthetic fixture로 검증했다. Production Hugging Face metadata/download, Parquet import·row read, source index, preflight, fit·prediction·metric은 runner 구현 단계에서 모두 0회였다.
+
+Clean runner commit에서 별도 online diagnostic을 정확히 한 번 실행했다. Metadata lookup과 validation은 완료되어 고정 shard의 remote size `513,056` bytes와 LFS SHA-256 `d8e4997b…`를 확인했다. `shard_download`의 Xet 경로에서 첫 `builtins.DeprecationWarning`이 terminal stop했다. Exact message는 `hf_xet.download_files() is deprecated. Use XetSession().new_file_download_group().start_download_file() instead.`이고, display origin은 `huggingface_hub/file_download.py:1727`이다. 설치 조합은 `huggingface-hub==0.36.2`, `hf-xet==1.6.0`이다.
+
+이는 현재 고정 runtime에서 Hugging Face Hub가 deprecated hf-xet API를 호출한다는 proximate compatibility 문제를 확정한다. 하지만 원래 v1에서 유실된 warning과 exact identity·low-level cause가 같았다는 직접 증거까지 만들지는 않으므로 그 경계는 계속 `false`다. Warning 직후 중단했기 때문에 downloaded shard SHA/size, local row count·schema·value, source index, preflight와 performance는 여전히 미확인이다. Local report SHA는 `271e70a5…`, tracked raw-free evidence SHA는 `4036bc14…`이며 동일 diagnostic version 재실행은 금지된다. 다음 단계는 결과를 본 뒤 별도 versioned fix/source-campaign 계약을 먼저 사전등록하는 것이다.
 
 ## 연구 질문
 

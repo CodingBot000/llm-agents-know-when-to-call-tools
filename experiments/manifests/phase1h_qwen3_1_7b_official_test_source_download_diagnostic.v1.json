@@ -1,0 +1,155 @@
+{
+  "artifact_namespace": "project_independent_official_test_source_download_diagnostic_v1",
+  "attempt_number": 1,
+  "boundaries": {
+    "automatic_retry_after_marker": false,
+    "dependency_or_warning_policy_changed": false,
+    "downstream_preflight_or_materialization_started": false,
+    "fit_prediction_or_metric_performed": false,
+    "official_test_performance_observed": false,
+    "official_test_row_parser_imported_or_called": false,
+    "official_test_row_values_read": false,
+    "original_v1_marker_or_cache_modified": false,
+    "original_v1_warning_identity_or_cause_established": false,
+    "same_diagnostic_version_retry_allowed": false,
+    "source_index_or_success_manifest_built": false
+  },
+  "contract": {
+    "file_sha256": "379963d8caa8048fa9d724f65960e4835bfd59e42025798a49c047b6465db814",
+    "relative_path": "configs/probes/qwen3_1_7b_single_hop_official_test_source_download_diagnostic.v1.json"
+  },
+  "evidence_version": 1,
+  "execution": {
+    "contract_commit": "d1a0609378704c9c67ab58e48630133ca60229b2",
+    "contract_tree": "5ba63097b7245b614d9059566e4636f1dc1b6034",
+    "execution_commit": "41aedc97a4036d74f5f8971ab5c5071ff6c33d0a",
+    "execution_files": {
+      "scripts/run_official_test_source_diagnostic.py": {
+        "file_sha256": "1f8baf871ba383fda54abc5bcf4cf8eeba6577c8f4dfab0f724b55f08b101b25",
+        "relative_path": "scripts/run_official_test_source_diagnostic.py",
+        "size_bytes": 6777
+      },
+      "src/agent_tool_reliability/evaluation/probe_official_test_source_diagnostic.py": {
+        "file_sha256": "8f54cddce1af6d6e81ef13bd18d8b5f83362cff4ccda1489f98825a5e0dd7d18",
+        "relative_path": "src/agent_tool_reliability/evaluation/probe_official_test_source_diagnostic.py",
+        "size_bytes": 59789
+      }
+    },
+    "execution_files_sha256": "b07cee8a5543b7d422019192514c92297a1bd7900b6b32146b39f3d00751706f",
+    "execution_tree": "cf80b706187915f1c75a9ff27a141a7b11136459",
+    "tracked_worktree_clean_before_attempt": true
+  },
+  "marker": {
+    "file_sha256": "ff6c19fde2592077a267005d48ca97a761204f61a821f2802b7f04d782775dce",
+    "relative_path": "experiments/local/phase1h/qwen3_1_7b/.official_test_source_download_diagnostic_v1.candidate/attempt.v1.json",
+    "semantic_sha256": "014afb2b4286f1167c625c30a4656a1641ab46fd29cab1a61d474f1a012aaaf5",
+    "status": "download_diagnostic_boundary_armed"
+  },
+  "outcome": {
+    "kind": "warning-captured",
+    "remote_metadata": {
+      "file": "single_hop/test-00000-of-00001.parquet",
+      "git_blob_sha1": "61353d7b233b5aa353233ab0dd09ca69511646e6",
+      "lfs_sha256": "d8e4997be7bf697a1d8ffa9b273c7f81c30f47a70d92d2fad40b2ad7c20cfc55",
+      "repo_id": "cesun/When2Tool",
+      "repo_type": "dataset",
+      "repository_tree_file_count": 6,
+      "revision": "4a6d05f2ac8fc366c9fe5760c395ebe0f0320537",
+      "size_bytes": 513056
+    },
+    "warning": {
+      "category": "builtins.DeprecationWarning",
+      "message_exact": "hf_xet.download_files() is deprecated. Use XetSession().new_file_download_group().start_download_file() instead.",
+      "message_sha256": "8d09b9c03adaf3ab3a460efbc034535b8c55e3c58eb48df240f86858043b0ebe",
+      "operation": "shard_download",
+      "sanitized_trace": [
+        {
+          "function": "<module>",
+          "line": 195,
+          "path_normalized": "scripts/run_official_test_source_diagnostic.py"
+        },
+        {
+          "function": "main",
+          "line": 182,
+          "path_normalized": "scripts/run_official_test_source_diagnostic.py"
+        },
+        {
+          "function": "_dispatch",
+          "line": 132,
+          "path_normalized": "scripts/run_official_test_source_diagnostic.py"
+        },
+        {
+          "function": "run_production_source_diagnostic_transaction",
+          "line": 1615,
+          "path_normalized": "src/agent_tool_reliability/evaluation/probe_official_test_source_diagnostic.py"
+        },
+        {
+          "function": "_run_transaction",
+          "line": 1478,
+          "path_normalized": "src/agent_tool_reliability/evaluation/probe_official_test_source_diagnostic.py"
+        },
+        {
+          "function": "run_source_diagnostic_operations",
+          "line": 861,
+          "path_normalized": "src/agent_tool_reliability/evaluation/probe_official_test_source_diagnostic.py"
+        },
+        {
+          "function": "_execute_operation",
+          "line": 772,
+          "path_normalized": "src/agent_tool_reliability/evaluation/probe_official_test_source_diagnostic.py"
+        },
+        {
+          "function": "shard_download",
+          "line": 1583,
+          "path_normalized": "src/agent_tool_reliability/evaluation/probe_official_test_source_diagnostic.py"
+        },
+        {
+          "function": "_inner_fn",
+          "line": 114,
+          "path_normalized": ".venv/lib/python3.11/site-packages/huggingface_hub/utils/_validators.py"
+        },
+        {
+          "function": "hf_hub_download",
+          "line": 1014,
+          "path_normalized": ".venv/lib/python3.11/site-packages/huggingface_hub/file_download.py"
+        },
+        {
+          "function": "_hf_hub_download_to_cache_dir",
+          "line": 1175,
+          "path_normalized": ".venv/lib/python3.11/site-packages/huggingface_hub/file_download.py"
+        },
+        {
+          "function": "_download_to_tmp_and_move",
+          "line": 1727,
+          "path_normalized": ".venv/lib/python3.11/site-packages/huggingface_hub/file_download.py"
+        },
+        {
+          "function": "xet_get",
+          "line": 633,
+          "path_normalized": ".venv/lib/python3.11/site-packages/huggingface_hub/file_download.py"
+        },
+        {
+          "function": "_showwarnmsg",
+          "line": 110,
+          "path_normalized": "python-stdlib/warnings.py"
+        },
+        {
+          "function": "terminal_showwarning",
+          "line": 757,
+          "path_normalized": "src/agent_tool_reliability/evaluation/probe_official_test_source_diagnostic.py"
+        }
+      ],
+      "source_line": 1727,
+      "source_path_normalized": ".venv/lib/python3.11/site-packages/huggingface_hub/file_download.py"
+    }
+  },
+  "scope": "phase1h-official-test-source-download-diagnostic-evidence-v1",
+  "semantic_sha256": "02c38d98814b877bc100a2ad9ae9a398e8dc004d3e2fd07277e119c0d927d096",
+  "status": "recorded",
+  "terminal_report": {
+    "file_sha256": "271e70a5f58bf30cafd0ded24ad083de1db9f6055989a56e1f0a80332dd117e1",
+    "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_source_download_diagnostic_v1/diagnostic.v1.json",
+    "semantic_sha256": "7679e1fa49685f81979c77163222b0696a666cd128d91163bfb99f5548fe582d",
+    "size_bytes": 6338
+  }
+}
