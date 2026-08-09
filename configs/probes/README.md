@@ -116,3 +116,11 @@ Contract author·verify는 standard library와 고정 local predecessor evidence
 단계에서는 Hub import, network/download, row read, preflight result 관찰, performance 계산을
 실행하지 않는다. 실제 HTTP preflight는 이 계약을 별도 commit으로 먼저 고정한 뒤 구현할
 fixed-path runner와 또 다른 one-shot 단계에서만 허용한다.
+
+후속 clean descendant에는 이 계약을 그대로 소비하는 fixed-path runner를 구현했다. Command는
+`verify-input --offline`, online `run --confirm-preflight`, `verify --offline` 세 개로 고정하고
+source/revision/cache/output path override를 제공하지 않는다. Hub import와 network보다 marker를
+먼저 durable write하며, first-warning terminal, candidate/cache orphan no-retry, report-only final의
+evidence-only 복구, exclusive final rename과 evidence no-clobber를 강제한다. Runner 구현·테스트
+단계에서는 production Hub import, metadata/download, Parquet/row read와 downstream performance를
+실행하지 않는다.

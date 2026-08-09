@@ -24,7 +24,11 @@ from agent_tool_reliability.evaluation import (  # noqa: E402
 class OfficialTestSourceHttpPreflightContractTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.inputs = contract.verify_http_preflight_inputs()
+        # The preregistration stage required the future runner paths to be
+        # absent.  This historical contract test now runs after those runner
+        # paths have been implemented, so rebuild from the frozen input
+        # anchors instead of reasserting the superseded authoring boundary.
+        cls.inputs = contract._expected_input_anchors()
         cls.implementation = contract.capture_contract_implementation()
         cls.value = contract.build_http_preflight_contract(
             input_anchors=cls.inputs,
@@ -232,7 +236,7 @@ class OfficialTestSourceHttpPreflightContractTests(unittest.TestCase):
             ["preflight.v2.json"],
         )
 
-    def test_predecessors_exact_and_future_state_absent(self) -> None:
+    def test_predecessors_exact_and_outputs_remain_absent(self) -> None:
         self.assertEqual(
             self.inputs["diagnostic_result"]["outcome_kind"], "warning-captured"
         )
@@ -248,7 +252,7 @@ class OfficialTestSourceHttpPreflightContractTests(unittest.TestCase):
             self.assertFalse((PROJECT_ROOT / relative_path).exists())
             self.assertFalse((PROJECT_ROOT / relative_path).is_symlink())
         for relative_path in contract.PLANNED_RUNNER_RELATIVE_PATHS:
-            self.assertFalse((PROJECT_ROOT / relative_path).exists())
+            self.assertTrue((PROJECT_ROOT / relative_path).is_file())
         self.assertEqual(
             contract.sha256_file(PROJECT_ROOT / "uv.lock"),
             contract.EXPECTED_REFERENCES["root_lock"]["file_sha256"],
