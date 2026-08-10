@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 9 완료 — ToolFailBench 부정적 결과·결정적 보고서·raw-free 실패 분석 발행**
+**Phase 10 완료 — 9개 committed 결과를 읽는 raw-free unified evaluation catalog 발행**
 
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
@@ -140,6 +140,12 @@ secondary branch에서 발생했고, probe-correct를 잃은 121행은 secondary
 48행은 FP repair 33 + FN repair 15로 exact 분해된다. 24개 대표 case에는 category/domain/mode/route만 남기고 task ID,
 원문, row hash, probability/logit는 넣지 않았다. 이는 사후 기술 분석이며 새 수정안을 채택하거나 unbiased confirmation을
 주장하지 않는다.
+
+Phase 10의 `scripts/evaluate.py`는 지금까지의 대표 결과 9개를 같은 read-only interface로 검증하고
+`experiments/evaluation/catalog.v1.json`과 `.md`로 렌더링한다. 각 metric에는 원래 population과 denominator,
+`model-selection validation`, `official test`, `descriptive pilot`, `post-hoc holdout` 같은 과학적 역할을 붙인다.
+서로 다른 population을 하나의 순위로 합치거나 metric을 다시 계산하지 않으며 model prediction·fit·tool operation,
+threshold·prompt·winner 선택도 수행하지 않는다. Catalog JSON/Markdown SHA-256은 각각 `7c971d97…` / `37e6c360…`이다.
 
 Phase 5의 11-point threshold trade-off는 모든 점을 보고했지만 winner를 고르지 않았다. Phase 6은 그 결과를
 보고 threshold를 바꾸지 않고, 이미 선행 pilot에서 고정했던 `0.5` decision을 그대로 LangGraph 분기에 연결한다.
@@ -892,7 +898,8 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | ToolFailBench risk-aware holdout result | Accuracy default/prompt/probe/risk-aware `0.6184 / 0.6382 / 0.8884 / 0.8123`; 4:1 cost `1.0553 / 1.3785 / 0.2993 / 0.6820`; risk-aware가 frozen probe보다 나쁜 부정적 결과, strict replay PASS |
 | ToolFailBench risk-aware report | Committed evidence-only Markdown SHA `d1a2f338…`; overall/domain/failure-mode/same-row/band와 미채택 결론, 새 metric·prediction·selection 0회 |
 | ToolFailBench failure analysis | 180 error 중 uncertainty branch 171; probe-only/risk-only correct `121/48`; raw-free 24 categorical cases, tracked analysis SHA `94dc8ce8…` |
-| Tests | Root unit 722개 + integration 176개(의도된 skip 1개), failure-analysis targeted 6개 통과 |
+| Unified evaluation catalog | 9개 committed result의 provenance·population·scientific role·metric을 표준화; JSON `7c971d97…`, Markdown `37e6c360…`; cross-population ranking/metric recomputation 없음 |
+| Tests | Root unit 727개 + integration 177개(의도된 skip 1개), unified-eval targeted 6개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 
