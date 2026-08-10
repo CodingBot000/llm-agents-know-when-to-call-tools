@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 2-G 진행 — prompt-based router validation baseline 사전등록 완료**
+**Phase 2-H 진행 — prompt-based router fixed-path runner 구현 완료**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -202,6 +202,18 @@ prompt 후보를 비교한 횟수는 0이며 결과를 보고 prompt·parser·po
 같은 validation 180행과 binary-valid 167행, label/router null 제외·coverage 보존, balanced accuracy와
 accuracy primary를 사용한다. Contract SHA는 `72b53c78…`, semantic SHA는 `8b97920f…`이다. 이
 사전등록 단계의 prompt-router generation·metric·tool execution·official-test row 접근은 모두 0회다.
+
+그 계약을 소비하는 fixed-path runner도 별도 commit 단계로 구현했다. CLI는 offline
+`verify-input`, 명시적 확인이 필요한 one-shot `run --confirm-generation`, structural `verify`만
+제공하고 path override를 허용하지 않는다. Runner는 사전등록 commit의 clean descendant·exact
+source/runtime/input/tokenization을 확인하고 first model generate 전에 durable marker를 fsync한다.
+Warning·crash·candidate 이후에는 같은 version을 자동 재시도하지 않는다.
+
+Exact prompt build·ASCII-trim/case-sensitive parser·null coverage·confusion metric·marker-before-generation·
+crash/no-retry·exclusive publish·evidence-only recovery·raw-free evidence를 production과 분리된 tiny
+fixture로 검증했다. Root unit `442/442`, integration `105/105`(intentional skip 1)이 통과했다.
+이 runner 구현 단계에서 production validation 180행 generation·metric·tool execution·official-test
+접근은 아직 0회다.
 
 ## 연구 질문
 
@@ -482,7 +494,7 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Native validation baseline | Common evaluable 157행 balanced accuracy `0.5068493151`, accuracy `0.5414012739`, confusion `1/72/0/84`; tool execution 0회 |
 | Probe-vs-native paired result | Common 157행 probe/native balanced accuracy `0.8550228311 / 0.5068493151`, difference `+0.3481735160`; probe-only correct 63, native-only correct 14, exact McNemar `p=1.4140724088e-08` |
 | Paired comparison evidence | Local report SHA `b7c670e0…`, tracked raw-free evidence SHA `8df5d765…`; fit/refit/native regeneration/tool execution/official-test access 0회 |
-| Tests | Root unit 426개 + integration 102개(의도된 skip 1개), NumPy 2.3.1 probe/official/comparison synthetic 묶음 70개 통과 |
+| Tests | Root unit 442개 + integration 105개(의도된 skip 1개), NumPy 2.3.1 probe/official/comparison synthetic 묶음 70개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 

@@ -23,3 +23,8 @@ prompt-router 예시에서 단일 system/user template를 고정하고 task inst
 text로 보여 준 뒤, 정확히 `TOOL` 또는 `DIRECT`만 허용한다. Native/paired 결과를 이미 본 사실은 숨기지
 않되 prompt candidate comparison은 0회이며, 실제 prompt-router generation·metric 전에 별도 namespace,
 null·coverage·metric·one-shot persistence 규칙을 고정한다.
+
+후속 runner는 `verify-input`, one-shot `run`, structural `verify`만 제공하고 first generation 전
+durable marker, warning/crash 후 no-retry, exclusive local publish와 raw-free aggregate evidence를 강제한다.
+Raw prompt·output·tool schema는 artifact에 저장하지 않고 per-row 0/1/null과 finish metadata만 local
+ignored result에 남긴다.
