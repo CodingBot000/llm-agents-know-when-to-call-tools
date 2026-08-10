@@ -16,6 +16,14 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 probe보다 나빴던 사실을 prior observation으로 숨기지 않았고, BFCL 결과를 보고 threshold·prompt·winner를 다시
 고르는 것은 금지했다. 이 계약 단계에서는 BFCL generation·feature forward·prediction·metric이 모두 0회다.
 
+이 계약을 소비하는 fixed-path runner도 합성 입력으로 구현·검증했다. CLI는 `verify-input`, 확인이 필요한
+`materialize`, `verify-materialization`, 확인이 필요한 `evaluate`, structural `verify`, saved-parameter
+`strict-replay`의 여섯 command만 제공한다. Materialization은 9개 resumable shard에서 exact prompt-router
+generation과 `[29,2048]` hidden feature만 만들고, raw-free manifest가 별도 commit되기 전에는 평가를 막는다.
+평가는 frozen linear-probe v2 candidate 4를 fit/refit 없이 적용하고 사전등록한 null·4:1 cost만 계산한다.
+Runner 단계의 검증은 저장소 밖 synthetic artifact만 사용했으며 BFCL production generation·feature·prediction·
+metric은 아직 실행하지 않았다.
+
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
 사전 조사 중 Hugging Face 검색 preview에 노출된 `RI-FIN-001` 한 행은 숨기지 않고 기록하며, 이후 primary metric과

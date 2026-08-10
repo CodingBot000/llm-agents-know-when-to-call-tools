@@ -66,6 +66,11 @@
   representation·frozen probe/prompt/risk policy·4:1 metric·9-shard materialization·one-shot evaluation 경계를 BFCL
   model output 전에 offline author·verify한다. Source 구조와 tokenizer-only 길이 prior는 이미 관찰했다고 명시하지만
   model forward·generation·probe prediction·metric·fit/refit·tool execution은 수행하지 않는다.
+- `run_bfcl_failure_aware_confirmation.py`: committed BFCL confirmation 계약과 clean descendant runner를 고정해
+  479행 prompt-router generation·probe feature를 9개 resumable shard로 먼저 materialize한다. Raw-free manifest가
+  별도 commit된 뒤에만 frozen linear-probe v2 candidate 4를 fit/refit 없이 적용해 probe/prompt/risk-aware route와
+  사전등록 4:1 cost를 한 번 계산한다. 여섯 offline command, 단계별 exclusive confirmation, marker-before-numeric,
+  warning/crash no-retry, local per-row artifact·tracked aggregate evidence와 structural/strict-replay 분리를 강제한다.
 - `materialize_toolfailbench_source.py`: committed source contract와 clean descendant runner bytes를 확인하고 fixed official GitHub blob 15개를 최대 한 번 내려받아 local raw/index/report와 raw-free tracked manifest로 고정한다. `verify-input`·`verify`는 offline이고 `index-source --confirm-source-access`만 network를 허용한다. Remote body read 전 durable marker, warning/crash no-retry, raw index 재구성 검증, exclusive final directory와 manifest no-clobber를 강제하며 model·tool·failure classification·performance metric은 실행하지 않는다.
 - `prepare_toolfailbench_routing_pilot.py`: committed ToolFailBench source와 frozen probe-v2를 연결하는 40행 routing-only external pilot의 deterministic selection, 세 router prompt/representation, null 포함 metric, materialization→commit→no-fit evaluation 순서와 one-shot persistence를 model output 전에 author·verify한다. Tokenizer-only input-length 진단은 prior observation으로 기록하고 model generation·forward·route prediction·metric·tool execution은 수행하지 않는다.
 - `run_toolfailbench_routing_pilot.py`: committed routing-pilot contract와 clean descendant runner bytes를 고정해 40행 default/prompt generation·probe feature materialization을 먼저 one-shot 실행하고, 그 evidence가 별도 commit된 뒤에만 frozen probe-v2 candidate 4의 no-fit routing metric을 계산한다. 모든 command는 offline이며 materialization/evaluation에 별도 확인 flag를 요구한다. Marker-before-model-or-metric, warning/crash no-retry, exclusive local publish, raw-free evidence-last, structural verify와 saved-parameter strict replay 분리를 강제하고 실제 tool은 실행하지 않는다.
