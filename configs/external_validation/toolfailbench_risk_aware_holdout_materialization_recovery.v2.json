@@ -1,0 +1,113 @@
+{
+  "boundaries": {
+    "first_shard_generation_feature_or_prediction_reexecution_allowed": false,
+    "official_test_reaccess_allowed": false,
+    "probe_fit_partial_fit_or_refit_allowed": false,
+    "remaining_nineteen_shards_model_operations_allowed_after_recovery": true,
+    "router_threshold_or_metric_policy_change_allowed": false,
+    "source_candidate_deletion_or_mutation_allowed": false,
+    "tool_execution_allowed": false
+  },
+  "contract_version": 2,
+  "correction": {
+    "actual_loading_info_key": "error_msgs",
+    "actual_parameter_device": "mps",
+    "allowed_change_count": 2,
+    "incorrect_v1_loading_info_key": "error_messages",
+    "incorrect_v1_parameter_device": "mps:0",
+    "model_data_or_scientific_policy_change": false,
+    "scope": "runtime_report_validator_representation_only"
+  },
+  "implementation": {
+    "authoring_files": {
+      "scripts/prepare_toolfailbench_risk_aware_holdout_recovery.py": {
+        "file_sha256": "1c4006b1913f53a708f3be39b87c4b6b39b624e4cecea3e314ae948422cc2a11",
+        "relative_path": "scripts/prepare_toolfailbench_risk_aware_holdout_recovery.py",
+        "size_bytes": 2070
+      },
+      "src/agent_tool_reliability/evaluation/toolfailbench_risk_aware_holdout_recovery_contract.py": {
+        "file_sha256": "5c51aa184afec3e067b6f54ef02fe357a933512cc6b93d8810916b7b9ba6e292",
+        "relative_path": "src/agent_tool_reliability/evaluation/toolfailbench_risk_aware_holdout_recovery_contract.py",
+        "size_bytes": 21077
+      }
+    },
+    "planned_runner_files": [
+      "scripts/run_toolfailbench_risk_aware_holdout_v2.py",
+      "src/agent_tool_reliability/agent/toolfailbench_risk_aware_holdout_v2.py"
+    ],
+    "runner_files_present_during_authoring": false
+  },
+  "lifecycle": {
+    "aggregate_manifest_path": "experiments/manifests/phase9_qwen3_1_7b_toolfailbench_risk_aware_holdout_materialization.v1.json",
+    "evaluation_evidence_path": "experiments/manifests/phase9_qwen3_1_7b_toolfailbench_risk_aware_holdout.v1.json",
+    "evidence_commit_required_before_evaluation": true,
+    "first_shard_recovery": [
+      "durable_recovery_marker_before_source_candidate_read",
+      "exact_source_candidate_copy_without_numeric_operation",
+      "corrected_full_candidate_strict_verification",
+      "exclusive_final_directory_publish",
+      "local_shard_evidence_publish"
+    ],
+    "materialization_root": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1",
+    "mixed_execution_commits_in_aggregate_allowed": true,
+    "recovered_final": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/cybersecurity__control",
+    "recovery_candidate": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/.cybersecurity__control.recovery_v2.candidate",
+    "remaining_shards": 19,
+    "resume_unit": "complete_domain_by_failure_mode_shard",
+    "same_v1_candidate_retry_allowed": false,
+    "source_candidate_remains_immutable_after_recovery": true
+  },
+  "predecessor": {
+    "failure_evidence": {
+      "file_sha256": "faa39b7839b3ebb72fd9a7ebeb6f2de9ca86b57f193ede2083cb327dcc54ce3a",
+      "relative_path": "experiments/manifests/phase9_qwen3_1_7b_toolfailbench_risk_aware_holdout_materialization_attempt1_failure.v1.json",
+      "size_bytes": 3400
+    },
+    "source_candidate": {
+      "files": {
+        "attempt.v1.json": {
+          "file_sha256": "9291ba097d62e7c5567a927df57f4ea7af237c4001e101465aecf16022975ca9",
+          "size_bytes": 2894
+        },
+        "features.v1.safetensors": {
+          "file_sha256": "e68fd6be231e90af866e82f9ea6608fcfa74cda414b8c8e80af8f0680294c91d",
+          "size_bytes": 11404576
+        },
+        "materialization.v1.json": {
+          "file_sha256": "8a4b5875052cb66168fb0c4aa89e6ea1f3e7c3c21e63f295bf397c1499a8500a",
+          "size_bytes": 83996
+        }
+      },
+      "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/.cybersecurity__control.candidate"
+    },
+    "v1_contract": {
+      "file_sha256": "686e5846467f4c250e2697a2192f1c1e666dbdca71a49cbd5a145a6a3e839992",
+      "relative_path": "configs/external_validation/toolfailbench_risk_aware_holdout.v1.json",
+      "size_bytes": 14227
+    }
+  },
+  "predecessor_commit": "f9c52131e8143f6a439ebe6680ab795e3bbd6936",
+  "predecessor_tree": "a2a26d272e6106e2c60e501e952460669bb8a86c",
+  "prior_observation": {
+    "corrected_read_only_full_candidate_verification": "pass",
+    "first_shard_rows": 48,
+    "model_or_data_failure_established": false,
+    "post_numeric_validator_failure_observed": true,
+    "remaining_shard_outputs_or_metrics_observed": false
+  },
+  "scientific_policy": {
+    "class_weight_resampling_or_refit_change": false,
+    "holdout_rows": 959,
+    "metric_or_cost_change": false,
+    "probe_c": 0.0001,
+    "probe_candidate_index": 4,
+    "probe_threshold": 0.5,
+    "risk_high_threshold_inclusive": 0.8,
+    "risk_low_threshold_inclusive": 0.2,
+    "source_v1_contract_semantic_sha256": "fbd83282a997d3729c1d9387ee733fb4f5681021af6236a817cbff1b1795d675",
+    "v1_holdout_partition_and_policy_inherited_exactly": true
+  },
+  "scope": "phase9-toolfailbench-risk-aware-holdout-validator-recovery-v2",
+  "semantic_sha256": "02873e7632f3d5ce16a2ce1d2585811b2818391352966d6d5368ad332cd70ce5",
+  "status": "preregistered-before-recovery-or-continuation"
+}
