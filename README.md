@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 8 진행 — ToolFailBench recovered evaluation v2 사전등록**
+**Phase 8 진행 — ToolFailBench recovered evaluation v2 runner 검증**
 
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
@@ -69,6 +69,13 @@ Recovery evidence commit `4718e86c…`를 predecessor로 하는 evaluation v2 ad
 `metrics`, `routers`, `runtime_policy`, `selection`, `study_boundary` subtree와 각각의 canonical digest를 그대로 복사해
 candidate 4, `C=0.0001`, threshold 0.5, null 포함 assigned denominator, 세 router 전체 보고/no-winner를 바꾸지 못하게
 했다. 이 계약 단계에서는 checkpoint/tensor prediction replay, metric, fit/refit, generation, tool execution이 모두 0회다.
+
+그 사전등록을 소비하는 fixed-path evaluation v2 runner도 별도 namespace로 구현했다. CLI는 offline `verify-input`,
+명시적 확인이 필요한 one-shot `evaluate`, structural `verify`, saved-parameter `strict-replay` 네 command만 제공한다.
+첫 checkpoint·feature-tensor read와 prediction·metric보다 먼저 durable marker를 fsync하고, 보존 candidate와 recovery
+evidence의 exact hash를 다시 확인한 뒤 frozen probe candidate 4를 no-fit 적용한다. Warning·crash·orphan은 같은 v2
+재시도를 금지하며, report-only crash window만 prediction·metric 재실행 없이 evidence로 복구한다. 구현 단계의 테스트는
+기존 metric 함수와 fake CLI만 사용했으며 production 40행 prediction replay와 metric은 아직 실행하지 않았다.
 
 Phase 5의 11-point threshold trade-off는 모든 점을 보고했지만 winner를 고르지 않았다. Phase 6은 그 결과를
 보고 threshold를 바꾸지 않고, 이미 선행 pilot에서 고정했던 `0.5` decision을 그대로 LangGraph 분기에 연결한다.
