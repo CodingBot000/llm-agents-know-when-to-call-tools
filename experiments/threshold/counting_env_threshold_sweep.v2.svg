@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650" role="img" aria-labelledby="title desc">
+<title id="title">CountingEnv threshold trade-off</title>
+<desc id="desc">All eleven preregistered thresholds, with assigned success and tool-call count shown in separate panels. No winner is selected.</desc>
+<rect width="1000" height="650" fill="#ffffff"/>
+<text x="50" y="42" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#172033">CountingEnv saved-probe threshold trade-off</text>
+<text x="50" y="68" font-family="system-ui, sans-serif" font-size="13" fill="#526078">Validation slice: 55 rows · all 11 preregistered points · no winner selected</text>
+<line x1="100" y1="105" x2="900" y2="105" stroke="#d9dfeb" stroke-width="1"/>
+<text x="88" y="109" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" fill="#667085">55</text>
+<line x1="100" y1="285" x2="900" y2="285" stroke="#d9dfeb" stroke-width="1"/>
+<text x="88" y="289" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" fill="#667085">40</text>
+<line x1="100" y1="385" x2="900" y2="385" stroke="#d9dfeb" stroke-width="1"/>
+<text x="88" y="389" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" fill="#667085">55</text>
+<line x1="100" y1="565" x2="900" y2="565" stroke="#d9dfeb" stroke-width="1"/>
+<text x="88" y="569" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" fill="#667085">0</text>
+<text x="50" y="87" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#172033">Assigned success (count / 55)</text>
+<text x="50" y="367" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#172033">Tool calls (count / 55)</text>
+<polyline fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="100.00,105.00 180.00,105.00 260.00,105.00 340.00,105.00 420.00,117.00 500.00,189.00 580.00,213.00 660.00,285.00 740.00,285.00 820.00,285.00 900.00,285.00"/>
+<polyline fill="none" stroke="#d97706" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="100.00,385.00 180.00,404.64 260.00,460.27 340.00,483.18 420.00,493.00 500.00,522.45 580.00,532.27 660.00,565.00 740.00,565.00 820.00,565.00 900.00,565.00"/>
+<circle cx="100.00" cy="105.00" r="5" fill="#1d4ed8"/>
+<text x="100.00" y="95.00" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#1d4ed8">55</text>
+<circle cx="100.00" cy="385.00" r="5" fill="#d97706"/>
+<text x="100.00" y="375.00" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#9a5b05">55</text>
+<text x="100.00" y="590" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#344054">0.0</text>
+<circle cx="180.00" cy="105.00" r="5" fill="#1d4ed8"/>
+<text x="180.00" y="95.00" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#1d4ed8">55</text>
+<circle cx="180.00" cy="404.64" r="5" fill="#d97706"/>
+<text x="180.00" y="394.64" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#9a5b05">49</text>
+<text x="180.00" y="590" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#344054">0.1</text>
+<circle cx="260.00" cy="105.00" r="5" fill="#1d4ed8"/>
+<text x="260.00" y="95.00" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#1d4ed8">55</text>
+<circle cx="260.00" cy="460.27" r="5" fill="#d97706"/>
+<text x="260.00" y="450.27" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#9a5b05">32</text>
+<text x="260.00" y="590" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#344054">0.2</text>
+<circle cx="340.00" cy="105.00" r="5" fill="#1d4ed8"/>
+<text x="340.00" y="95.00" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#1d4ed8">55</text>
+<circle cx="340.00" cy="483.18" r="5" fill="#d97706"/>
+<text x="340.00" y="473.18" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#9a5b05">25</text>
+<text x="340.00" y="590" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#344054">0.3</text>
+<circle cx="420.00" cy="117.00" r="5" fill="#1d4ed8"/>
+<text x="420.00" y="107.00" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#1d4ed8">54</text>
+<circle cx="420.00" cy="493.00" r="5" fill="#d97706"/>
+<text x="420.00" y="483.00" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#9a5b05">22</text>
+<text x="420.00" y="590" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#344054">0.4</text>
+<circle cx="500.00" cy="189.00" r="5" fill="#1d4ed8"/>
+<text x="500.00" y="179.00" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#1d4ed8">48</text>
+<circle cx="500.00" cy="522.45" r="5" fill="#d97706"/>
+<text x="500.00" y="512.45" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#9a5b05">13</text>
+<text x="500.00" y="590" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#344054">0.5</text>
+<circle cx="580.00" cy="213.00" r="5" fill="#1d4ed8"/>
+<text x="580.00" y="203.00" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#1d4ed8">46</text>
+<circle cx="580.00" cy="532.27" r="5" fill="#d97706"/>
+<text x="580.00" y="522.27" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#9a5b05">10</text>
+<text x="580.00" y="590" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#344054">0.6</text>
+<circle cx="660.00" cy="285.00" r="5" fill="#1d4ed8"/>
+<text x="660.00" y="275.00" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#1d4ed8">40</text>
+<circle cx="660.00" cy="565.00" r="5" fill="#d97706"/>
+<text x="660.00" y="555.00" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#9a5b05">0</text>
+<text x="660.00" y="590" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#344054">0.7</text>
+<circle cx="740.00" cy="285.00" r="5" fill="#1d4ed8"/>
+<text x="740.00" y="275.00" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#1d4ed8">40</text>
+<circle cx="740.00" cy="565.00" r="5" fill="#d97706"/>
+<text x="740.00" y="555.00" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#9a5b05">0</text>
+<text x="740.00" y="590" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#344054">0.8</text>
+<circle cx="820.00" cy="285.00" r="5" fill="#1d4ed8"/>
+<text x="820.00" y="275.00" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#1d4ed8">40</text>
+<circle cx="820.00" cy="565.00" r="5" fill="#d97706"/>
+<text x="820.00" y="555.00" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#9a5b05">0</text>
+<text x="820.00" y="590" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#344054">0.9</text>
+<circle cx="900.00" cy="285.00" r="5" fill="#1d4ed8"/>
+<text x="900.00" y="275.00" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#1d4ed8">40</text>
+<circle cx="900.00" cy="565.00" r="5" fill="#d97706"/>
+<text x="900.00" y="555.00" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#9a5b05">0</text>
+<text x="900.00" y="590" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#344054">1.0</text>
+<text x="500" y="618" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#526078">Threshold (TOOL iff p₁ ≥ threshold)</text>
+<text x="950" y="640" text-anchor="end" font-family="system-ui, sans-serif" font-size="11" fill="#667085">Token/time values are proxies; see Markdown report for scope limits.</text>
+</svg>

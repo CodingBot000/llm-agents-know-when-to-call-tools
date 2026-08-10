@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 5-F 진행 — CountingEnv probe threshold sweep v2 one-shot 결과 검증 완료**
+**Phase 5-G 진행 — CountingEnv threshold trade-off 표·SVG 발행 완료**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -366,6 +366,13 @@ SHA는 `34088ac9…`, tracked raw-free result SHA는 `c362de86…`; semantic SHA
 development validation의 단일 CountingEnv 및 모든 shared tool action이 성공한 bounded pilot에만 해당하며,
 실제 배포 wall-clock·dollar cost나 일반적인 threshold 우월성을 증명하지 않는다.
 
+커밋된 raw-free threshold result만 입력으로 삼아 11개 점의 Markdown 표와 두-panel SVG를 결정론적으로 만들었다.
+표는 success, tool/direct count, confusion, selected-action token/time proxy를 모두 싣고, SVG는 assigned success와
+tool-call count를 서로 다른 panel로 표시한다. 두 artifact 모두 “winner를 선택하거나 추천하지 않는다”는 경계를
+포함한다. Source result SHA `c362de86…`를 exact anchor하고 출력이 한 byte라도 달라지면 verify가 실패한다.
+Markdown SHA는 `527e5a09…`, SVG SHA는 `5ceb8045…`이며 build/verify에서 새 metric·prediction·model operation·
+threshold selection은 0회다.
+
 ## 연구 질문
 
 > LLM이 답변을 생성하기 직전의 hidden state에는 외부 도구의 필요성을 구분할 수 있는 신호가 존재하는가?
@@ -662,7 +669,8 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Counting threshold v2 contract | V1 policy digest exact `352bd702…`, sole behavior fix `context.execution_anchors`, disjoint outputs, preserved v1 failure; contract `9c976b7f…` / semantic `9dc0a847…` |
 | Counting threshold v2 runner | Fixed 4-command CLI, corrected structural anchor handoff, marker-before-numeric, warning-fatal/no-retry, raw-free aggregate and no-fit replay; production metric 0회 |
 | Counting threshold v2 result | Success/tool calls: t=0.0 `55/55`, t=0.3 `55/25`, t=0.4 `54/22`, t=0.5 `48/13`, t=0.7 `40/0`; all 11 points/no winner; result `c362de86…` |
-| Tests | Root unit 530개 + integration 118개(의도된 skip 1개), NumPy 2.3.1 probe/official/comparison synthetic 묶음 70개 통과 |
+| Counting threshold report | Deterministic all-point Markdown `527e5a09…` + two-panel SVG `5ceb8045…`; source exact `c362de86…`, no selection/recompute |
+| Tests | Root unit 536개 + integration 121개(의도된 skip 1개), NumPy 2.3.1 probe/official/comparison synthetic 묶음 70개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 
