@@ -1,0 +1,205 @@
+{
+  "boundaries": {
+    "descriptive_validation_only": true,
+    "fit_or_refit_performed": false,
+    "native_or_prompt_regeneration_performed": false,
+    "official_test_rows_accessed": false,
+    "task_success_latency_or_cost_measured": false,
+    "tool_execution_performed": false,
+    "unbiased_final_evaluation": false
+  },
+  "dataset": {
+    "assigned_validation_count": 180,
+    "binary_label_count": 167,
+    "role": "development-model-selection-validation"
+  },
+  "evidence": {
+    "native": {
+      "file_sha256": "9ec90a11875dd27e90b8347bbee6745739ba0c8492b84b28f321e7d461906cb4",
+      "relative_path": "experiments/manifests/phase2_qwen3_1_7b_native_tool_choice_validation.v1.json",
+      "semantic_sha256": "b7a234b18d2d36f2d76359d65b7c63912f7e5c85cfc773e1bafb3a6e063c0b8f",
+      "size_bytes": 15182
+    },
+    "prompt": {
+      "file_sha256": "ed2bc888e62db7c6f0f683a46ef59bb235d4073fd7c78ae89caf5b2a8aab3550",
+      "relative_path": "experiments/manifests/phase2_qwen3_1_7b_prompt_router_validation.v1.json",
+      "semantic_sha256": "0c9874dd203d83072954fd3f22626864fe09df3f35a0ae46fc5b8894ec5c0035",
+      "size_bytes": 15468
+    },
+    "three_way": {
+      "file_sha256": "6b3faa4c0baa949ee7b2678b29140990c5a206378187acb446514391bd29a82a",
+      "relative_path": "experiments/manifests/phase2_qwen3_1_7b_three_router_validation_comparison.v1.json",
+      "semantic_sha256": "a2462e4ee2945bd1ca812d9633789b173fdcbf314601d547d11e5079a63bce8f",
+      "size_bytes": 49207
+    }
+  },
+  "independent_baselines": {
+    "native": {
+      "accuracy": 0.5414012738853503,
+      "balanced_accuracy": 0.5068493150684932,
+      "confusion_tn_fp_fn_tp": [
+        1,
+        72,
+        0,
+        84
+      ],
+      "evaluable_count": 157,
+      "router_decision_count": 167
+    },
+    "prompt": {
+      "accuracy": 0.6486486486486487,
+      "balanced_accuracy": 0.6331449468085106,
+      "confusion_tn_fp_fn_tp": [
+        25,
+        22,
+        17,
+        47
+      ],
+      "evaluable_count": 111,
+      "router_decision_count": 120
+    },
+    "warning": "independent baseline rows differ; do not subtract these metrics"
+  },
+  "same_row_comparison": {
+    "availability_slices": {
+      "native-binary-prompt-binary": {
+        "count": 103,
+        "label_one_count": 56,
+        "label_zero_count": 47,
+        "probe_correct_count": 88,
+        "probe_wrong_count": 15
+      },
+      "native-binary-prompt-null": {
+        "count": 54,
+        "label_one_count": 28,
+        "label_zero_count": 26,
+        "probe_correct_count": 46,
+        "probe_wrong_count": 8
+      },
+      "native-null-prompt-binary": {
+        "count": 8,
+        "label_one_count": 8,
+        "label_zero_count": 0,
+        "probe_correct_count": 7,
+        "probe_wrong_count": 1
+      },
+      "native-null-prompt-null": {
+        "count": 2,
+        "label_one_count": 2,
+        "label_zero_count": 0,
+        "probe_correct_count": 2,
+        "probe_wrong_count": 0
+      }
+    },
+    "common_count": 103,
+    "pairwise": {
+      "probe-vs-native": {
+        "accuracy_difference_first_minus_second": 0.30097087378640774,
+        "balanced_accuracy_difference_first_minus_second": 0.35030395136778114,
+        "correctness_cells": {
+          "both_correct": 45,
+          "both_wrong": 3,
+          "probe_correct_native_wrong": 43,
+          "probe_wrong_native_correct": 12
+        },
+        "decision_cells": {
+          "probe0_native0": 1,
+          "probe0_native1": 55,
+          "probe1_native0": 0,
+          "probe1_native1": 47
+        },
+        "first": "probe",
+        "mcnemar_exact_two_sided_p": 3.3053764732060564e-05,
+        "second": "native"
+      },
+      "probe-vs-prompt": {
+        "accuracy_difference_first_minus_second": 0.16504854368932032,
+        "balanced_accuracy_difference_first_minus_second": 0.1842705167173252,
+        "correctness_cells": {
+          "both_correct": 63,
+          "both_wrong": 7,
+          "probe_correct_prompt_wrong": 25,
+          "probe_wrong_prompt_correct": 8
+        },
+        "decision_cells": {
+          "probe0_prompt0": 29,
+          "probe0_prompt1": 27,
+          "probe1_prompt0": 6,
+          "probe1_prompt1": 41
+        },
+        "first": "probe",
+        "mcnemar_exact_two_sided_p": 0.004551384132355452,
+        "second": "prompt"
+      },
+      "prompt-vs-native": {
+        "accuracy_difference_first_minus_second": 0.13592233009708743,
+        "balanced_accuracy_difference_first_minus_second": 0.16603343465045595,
+        "correctness_cells": {
+          "both_correct": 47,
+          "both_wrong": 22,
+          "prompt_correct_native_wrong": 24,
+          "prompt_wrong_native_correct": 10
+        },
+        "decision_cells": {
+          "prompt0_native0": 1,
+          "prompt0_native1": 34,
+          "prompt1_native0": 0,
+          "prompt1_native1": 68
+        },
+        "first": "prompt",
+        "mcnemar_exact_two_sided_p": 0.024306510109454393,
+        "second": "native"
+      }
+    },
+    "routers": {
+      "native": {
+        "accuracy": 0.5533980582524272,
+        "balanced_accuracy": 0.5106382978723404,
+        "confusion_tn_fp_fn_tp": [
+          1,
+          46,
+          0,
+          56
+        ],
+        "count": 103,
+        "f1": 0.7088607594936709,
+        "precision": 0.5490196078431373,
+        "recall": 1.0,
+        "specificity": 0.02127659574468085
+      },
+      "probe": {
+        "accuracy": 0.8543689320388349,
+        "balanced_accuracy": 0.8609422492401215,
+        "confusion_tn_fp_fn_tp": [
+          44,
+          3,
+          12,
+          44
+        ],
+        "count": 103,
+        "f1": 0.8543689320388349,
+        "precision": 0.9361702127659575,
+        "recall": 0.7857142857142857,
+        "specificity": 0.9361702127659575
+      },
+      "prompt": {
+        "accuracy": 0.6893203883495146,
+        "balanced_accuracy": 0.6766717325227963,
+        "confusion_tn_fp_fn_tp": [
+          25,
+          22,
+          10,
+          46
+        ],
+        "count": 103,
+        "f1": 0.7419354838709677,
+        "precision": 0.6764705882352942,
+        "recall": 0.8214285714285714,
+        "specificity": 0.5319148936170213
+      }
+    }
+  },
+  "scope": "phase2-qwen3-decision-baseline-summary-v1",
+  "semantic_sha256": "fdab606bb8cc73d12c9eda44358f8496ea78c067ab05048d8de9e8ce7b114024",
+  "status": "complete"
+}
