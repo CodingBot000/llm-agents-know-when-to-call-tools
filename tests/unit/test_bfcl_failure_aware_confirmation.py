@@ -117,9 +117,22 @@ class BFCLFailureAwareConfirmationTests(unittest.TestCase):
             bfcl._q12(float("nan"))
 
     def test_tracked_scanner_rejects_raw_and_row_scale_values(self) -> None:
-        bfcl._scan_tracked({"aggregate": {"correct": 3}})
+        safe_counts = bfcl._prompt_parse_kind_counts(
+            {"direct": 2, "null": 1, "tool": 3}
+        )
+        self.assertEqual(
+            safe_counts,
+            [
+                {"count": 2, "parse_kind": "direct"},
+                {"count": 1, "parse_kind": "null"},
+                {"count": 3, "parse_kind": "tool"},
+            ],
+        )
+        bfcl._scan_tracked({"aggregate": {"correct": 3}, "parse_counts": safe_counts})
         with self.assertRaisesRegex(bfcl.BFCLFailureAwareConfirmationError, "raw key"):
             bfcl._scan_tracked({"nested": {"predictions": [1]}})
+        with self.assertRaisesRegex(bfcl.BFCLFailureAwareConfirmationError, "raw key"):
+            bfcl._scan_tracked({"prompt_parse_kinds": {"tool": 3}})
         with self.assertRaisesRegex(bfcl.BFCLFailureAwareConfirmationError, "row-scale"):
             bfcl._scan_tracked({"aggregate": list(range(479))})
 

@@ -917,6 +917,21 @@ def _tokenization_summary(items: Sequence[Any]) -> dict[str, Any]:
     }
 
 
+def _prompt_parse_kind_counts(counter: Mapping[str, int]) -> list[dict[str, Any]]:
+    allowed = {"direct", "null", "tool"}
+    if (
+        type(counter) not in {dict, Counter}
+        or not set(counter).issubset(allowed)
+        or any(type(count) is not int or count < 0 for count in counter.values())
+    ):
+        raise BFCLFailureAwareConfirmationError("prompt parse-kind counts differ")
+    return [
+        {"count": counter[kind], "parse_kind": kind}
+        for kind in sorted(counter)
+        if counter[kind] > 0
+    ]
+
+
 def _shard_marker_value(
     context: MaterializationContext,
     *,
@@ -1456,7 +1471,7 @@ def _build_materialization_manifest(
             "completion": {
                 "completed_shards": len(entries),
                 "feature_rows": row_count,
-                "prompt_parse_kinds": dict(sorted(prompt_completion.items())),
+                "prompt_parse_kinds": _prompt_parse_kind_counts(prompt_completion),
             },
             "evidence_version": 1,
             "execution_commit_shard_counts": dict(sorted(execution_commits.items())),
@@ -1758,7 +1773,7 @@ def _validate_materialization_handoff(
     if (
         set(materialized) != set(range(EXPECTED_ROWS))
         or manifest["completion"].get("prompt_parse_kinds")
-        != dict(sorted(prompt_completion.items()))
+        != _prompt_parse_kind_counts(prompt_completion)
     ):
         raise BFCLFailureAwareConfirmationError("materialization handoff aggregate differs")
     return materialized
