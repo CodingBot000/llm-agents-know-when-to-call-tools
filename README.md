@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-H-F-G-G 종료 — official-test materialization v3 full labels 통과**
+**Phase 1-H-F-G-H 종료 — official-test materialization v3 full features 통과**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -87,6 +87,10 @@ Preflight evidence commit `c07e718…`의 clean descendant에서 full label mate
 135개 report는 각 preregistered shard의 official ID 순서·source hash와 정확히 일치하며 source position으로 복원한 전체 2,250행도 원 source plan 순서와 같았다. Official ordinal은 `501..550`만 남고 transient ordinal `1`은 남지 않았다. Runtime은 전 shard MPS/FP16/eager였고 fallback·loading error·실행 tool call은 0이었다. 한 건의 tool-call 형식 시도는 실행 전에 거부됐고 해당 행은 preregistered parser 규칙대로 `null/retry_exhausted`로 보존됐다.
 
 Local ignored label report 135개의 합계는 `4,695,712` bytes이고 inventory digest는 `898ca2a9…`다. Tracked raw-free label evidence는 `83,595` bytes, file SHA-256 `390ebcb9…`, semantic SHA-256 `dd0b688c…`이며 row ID 배열·per-row label·instruction·answer·prompt를 포함하지 않는다. 전체 process는 real `23,483.81`초(약 6시간 31분), maximum RSS `11,837,210,624` bytes였다. Probe prediction·metric·refit은 계속 0회다. 다음 경계는 이 label evidence를 별도 commit으로 고정한 뒤 full 2,250-row feature materialization을 실행하는 것이다.
+
+Label evidence commit `45944c5…`의 clean descendant에서 full hidden-feature materialization도 135/135 shard, 2,250행을 완료했다. 모든 tensor는 metadata 없는 Safetensors이고 exact keys는 `hidden_states`, `input_token_counts`, `layer_indices`, `task_ids`다. Hidden state는 FP32 `[row_count,29,2048]`, auxiliary tensor는 I64이며 layer index는 exact `0..28`이다. 2,250/2,250행이 finite·nonzero이고 label·feature의 official ID/source join 및 전체 source 순서가 정확하며 transient ordinal `1`은 남지 않았다.
+
+135개 tensor payload 합계는 `534,595,320` bytes, tensor file 합계는 `534,636,360` bytes, report 합계는 `2,955,177` bytes다. Tracked raw-free feature evidence는 `139,290` bytes, file SHA-256 `540cc3d2…`, semantic SHA-256 `41dbab44…`다. Process는 real `1,672.19`초(27분 52초), maximum RSS `12,845,547,520` bytes였다. Runtime은 전 shard MPS/FP16/eager이고 fallback·loading error는 0이다. Prediction·metric·refit은 여전히 0회이며 다음 경계는 feature evidence commit 뒤 label/feature readiness를 계산하는 것이다.
 
 ## 연구 질문
 
