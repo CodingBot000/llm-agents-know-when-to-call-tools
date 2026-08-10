@@ -7,3 +7,8 @@ Probe를 사용하지 않는 비교 기준을 실제 model generation이나 metr
 내면 1, non-empty direct response를 내면 0으로 분류한다. Malformed·ambiguous·length-limit 결과는
 null로 유지하고 coverage를 보고한다. Validation 180행 중 behavioral binary label 167행만
 classification metric에 사용하며, 실제 tool execution·task-success 평가·prompt search는 하지 않는다.
+
+후속 fixed-path runner는 사전등록 commit의 clean descendant에서만 동작하고 첫 generation 전에 durable
+marker를 기록한다. `verify-input`, one-shot `run`, structural `verify` 외의 command나 path override는
+없다. Decoded text·tool arguments는 저장하지 않고 local ignored result에는 bounded 0/1/null observation,
+tracked evidence에는 aggregate coverage·metric·hash만 남긴다.
