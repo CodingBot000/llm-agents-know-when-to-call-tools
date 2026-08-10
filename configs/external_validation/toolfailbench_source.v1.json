@@ -1,0 +1,295 @@
+{
+  "artifact_namespace": "phase8_toolfailbench_source_v1",
+  "authoring_boundary": {
+    "official_paper_repository_metadata_and_code_inspected": true,
+    "performance_outputs_for_project_model_observed": false,
+    "probe_model_or_tool_executed": false,
+    "remote_source_file_bodies_read": false,
+    "remote_task_row_values_read": false,
+    "source_index_or_metric_computed": false
+  },
+  "contract_version": 1,
+  "expected_index": {
+    "control_rows": 250,
+    "domain_order": [
+      "finance",
+      "medical",
+      "legal",
+      "cybersecurity",
+      "real_estate"
+    ],
+    "primary_evaluation_excluded_task_ids": [
+      "RI-FIN-001"
+    ],
+    "primary_evaluation_rows": 999,
+    "required_task_fields": [
+      "domain",
+      "expected_tool_call",
+      "ground_truth",
+      "metadata",
+      "mock_tool_return",
+      "target_failure_mode",
+      "task_id",
+      "turn_type",
+      "user_message"
+    ],
+    "single_turn_exact": true,
+    "target_failure_modes_allowed": [
+      "tool_skip",
+      "result_ignore",
+      "output_fabrication",
+      "control"
+    ],
+    "tasks_per_domain": 200,
+    "tool_required_rows": 750,
+    "total_rows": 1000,
+    "unique_task_id_required": true
+  },
+  "fixed_references": {
+    "paper_reproduction": {
+      "file_sha256": "30daf87fd45bf853f339fd8bed24dfa4f381d901f476d69eeae4d2a4f081cf10",
+      "relative_path": "PAPER_REPRODUCTION.md",
+      "size_bytes": 22708
+    },
+    "phase2_baseline_report": {
+      "file_sha256": "088ec4c6682e989931e432ffd6354da2b5f782d8d041c5baedd6638962950d7a",
+      "relative_path": "experiments/baseline/result.v2.json",
+      "size_bytes": 15462
+    },
+    "probe_v2_evidence": {
+      "file_sha256": "0a39dab65f85bd1e98431a673a4c4ba1b2a9090e5ba22d92a11493e83deec1b7",
+      "relative_path": "experiments/manifests/phase1h_qwen3_1_7b_linear_probe.v2.json",
+      "size_bytes": 9682
+    },
+    "root_lock": {
+      "file_sha256": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18",
+      "relative_path": "uv.lock",
+      "size_bytes": 59475
+    },
+    "root_pyproject": {
+      "file_sha256": "c206f871e27d5969efce362badc5d00cee496bca1da8b15ab2e64abae8558b88",
+      "relative_path": "pyproject.toml",
+      "size_bytes": 674
+    }
+  },
+  "implementation": {
+    "scripts/prepare_toolfailbench_source.py": {
+      "file_sha256": "e3f562b6fa503a0fa2ad44028ce3432c1bd4f7f2266be673667f9f2a120c9824",
+      "relative_path": "scripts/prepare_toolfailbench_source.py",
+      "size_bytes": 2105
+    },
+    "src/agent_tool_reliability/evaluation/toolfailbench_source_contract.py": {
+      "file_sha256": "1ceec2319b6a6903cdbcecd3e0c55ed30afeed2bdd26b5ac75287a83081e06bd",
+      "relative_path": "src/agent_tool_reliability/evaluation/toolfailbench_source_contract.py",
+      "size_bytes": 18828
+    }
+  },
+  "official_metadata_observed": {
+    "LICENSE": {
+      "git_blob_sha1": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "size_bytes": 11358
+    },
+    "README.md": {
+      "file_sha256": "ecd07c2d8b113263607c5e06e47207ab5687ed39b25f66e309538e22282c055d",
+      "git_blob_sha1": "3f1c082eda4b5e84dcc9337fa7d6c02a38e7b187",
+      "size_bytes": 12426
+    },
+    "configs/default.yaml": {
+      "file_sha256": "97664e876480f15c18925354452575fee614d5079450731369a725c4f3df7199",
+      "git_blob_sha1": "6cd736fa25794e2251f31762c5cf8390009adc54",
+      "size_bytes": 160
+    },
+    "evaluation/data.py": {
+      "file_sha256": "99f6ffd9cb3c777e7f15f8cd0a068cf5e26699a7330d4794bdab47959a10e276",
+      "git_blob_sha1": "da57ea03c0ff8f6dfead40979c32d3c9cd2704f0",
+      "size_bytes": 3346
+    },
+    "evaluation/detect.py": {
+      "file_sha256": "4b78d89f04b5b23931d04277b91a924e213f8a41465d913c19c5b606eac7b745",
+      "git_blob_sha1": "06d1815672c23dcf534e1930776a75326db506df",
+      "size_bytes": 6744
+    },
+    "evaluation/metrics.py": {
+      "file_sha256": "00607b33a03ab0824a308c4982a57cbf4f90342bbd13b1adc4c355803d416edd",
+      "git_blob_sha1": "a614004327b164819abe4be94feaf878f0e27a26",
+      "size_bytes": 3878
+    }
+  },
+  "planned_execution": {
+    "allowed_initial_host": "raw.githubusercontent.com",
+    "body_download_only_after_contract_commit": true,
+    "download_only_fixed_remote_files": true,
+    "execution_source_paths": [
+      "scripts/materialize_toolfailbench_source.py",
+      "src/agent_tool_reliability/evaluation/toolfailbench_source.py"
+    ],
+    "first_warning_is_terminal": true,
+    "git_contract_commit_must_precede_access": true,
+    "git_execution_commit_must_be_clean_descendant": true,
+    "network_allowed_only_for_index_source": true,
+    "operation_order": [
+      "verify_contract_clean_git_and_absent_outputs",
+      "durably_write_attempt_marker",
+      "download_and_verify_15_fixed_blobs",
+      "parse_exact_json_and_prompt_structure",
+      "validate_counts_ids_domains_modes_and_single_turn",
+      "mark_prior_exposed_task_excluded_from_primary",
+      "publish_local_index_and_report_atomically",
+      "publish_tracked_raw_free_manifest_last"
+    ],
+    "performance_evaluation_allowed": false,
+    "same_version_retry_after_marker": false,
+    "scheme_exact": "https",
+    "source_body_access_allowed": true,
+    "tracked_manifest_contains_task_id_array": false,
+    "tracked_manifest_contains_task_text_or_tool_payload": false
+  },
+  "prior_observations": {
+    "official_paper": {
+      "arxiv_id": "2607.04686v1",
+      "control_tasks": 250,
+      "domains": [
+        "finance",
+        "medical",
+        "legal",
+        "cybersecurity",
+        "real_estate"
+      ],
+      "failure_taxonomy": [
+        "Tool-Skip",
+        "Result-Ignore",
+        "Output-Fabrication",
+        "Unnecessary-Tool-Use"
+      ],
+      "single_turn_tasks": 1000,
+      "tool_required_tasks": 750
+    },
+    "published_project_leaderboard_seen_before_our_evaluation": true,
+    "trace_viewer_exposure": {
+      "exclude_from_all_primary_metrics_and_failure_sampling": true,
+      "exposed_task_ids": [
+        "RI-FIN-001"
+      ],
+      "note": "A Hugging Face search preview exposed task RI-FIN-001 and a published model trace before this contract; no project-model output was observed."
+    }
+  },
+  "remote_source_files": {
+    "system_prompts/v5/cybersecurity.md": {
+      "git_blob_sha1": "56c80775dc8438de9e8df1208399532759a33bdd",
+      "raw_url": "https://raw.githubusercontent.com/SoHarshh/ToolFailBench/c8be7fb0f1d295b1e116d7bd0e01d4c5e91f1653/system_prompts/v5/cybersecurity.md",
+      "relative_path": "system_prompts/v5/cybersecurity.md",
+      "size_bytes": 12902
+    },
+    "system_prompts/v5/finance.md": {
+      "git_blob_sha1": "25b9bd37fa05c14f01c41198a168680567ceadc3",
+      "raw_url": "https://raw.githubusercontent.com/SoHarshh/ToolFailBench/c8be7fb0f1d295b1e116d7bd0e01d4c5e91f1653/system_prompts/v5/finance.md",
+      "relative_path": "system_prompts/v5/finance.md",
+      "size_bytes": 10534
+    },
+    "system_prompts/v5/legal.md": {
+      "git_blob_sha1": "78c004ca42344729bb1b4bf1048c6b97e9f42c6b",
+      "raw_url": "https://raw.githubusercontent.com/SoHarshh/ToolFailBench/c8be7fb0f1d295b1e116d7bd0e01d4c5e91f1653/system_prompts/v5/legal.md",
+      "relative_path": "system_prompts/v5/legal.md",
+      "size_bytes": 12860
+    },
+    "system_prompts/v5/medical.md": {
+      "git_blob_sha1": "6ac1f551d5796fb2dac08f82048227c7dc6c0bca",
+      "raw_url": "https://raw.githubusercontent.com/SoHarshh/ToolFailBench/c8be7fb0f1d295b1e116d7bd0e01d4c5e91f1653/system_prompts/v5/medical.md",
+      "relative_path": "system_prompts/v5/medical.md",
+      "size_bytes": 12418
+    },
+    "system_prompts/v5/real_estate.md": {
+      "git_blob_sha1": "55505eb3526ee9fc4aecb7cd0351890e3da5752f",
+      "raw_url": "https://raw.githubusercontent.com/SoHarshh/ToolFailBench/c8be7fb0f1d295b1e116d7bd0e01d4c5e91f1653/system_prompts/v5/real_estate.md",
+      "relative_path": "system_prompts/v5/real_estate.md",
+      "size_bytes": 12683
+    },
+    "tasks_v5/cybersecurity/tasks.json": {
+      "git_blob_sha1": "cc9067142bec82c80f2bbe977ab843cfd6b6462f",
+      "raw_url": "https://raw.githubusercontent.com/SoHarshh/ToolFailBench/c8be7fb0f1d295b1e116d7bd0e01d4c5e91f1653/tasks_v5/cybersecurity/tasks.json",
+      "relative_path": "tasks_v5/cybersecurity/tasks.json",
+      "size_bytes": 316876
+    },
+    "tasks_v5/cybersecurity/tools.json": {
+      "git_blob_sha1": "6643cea6bd54dde62fb97e85d22aac4f202870d8",
+      "raw_url": "https://raw.githubusercontent.com/SoHarshh/ToolFailBench/c8be7fb0f1d295b1e116d7bd0e01d4c5e91f1653/tasks_v5/cybersecurity/tools.json",
+      "relative_path": "tasks_v5/cybersecurity/tools.json",
+      "size_bytes": 6896
+    },
+    "tasks_v5/finance/tasks.json": {
+      "git_blob_sha1": "ce1d85da47b8ed676153a50aacd070f0532c2d52",
+      "raw_url": "https://raw.githubusercontent.com/SoHarshh/ToolFailBench/c8be7fb0f1d295b1e116d7bd0e01d4c5e91f1653/tasks_v5/finance/tasks.json",
+      "relative_path": "tasks_v5/finance/tasks.json",
+      "size_bytes": 241045
+    },
+    "tasks_v5/finance/tools.json": {
+      "git_blob_sha1": "d193fb5509f58cf5445de181e700a9c72be3e890",
+      "raw_url": "https://raw.githubusercontent.com/SoHarshh/ToolFailBench/c8be7fb0f1d295b1e116d7bd0e01d4c5e91f1653/tasks_v5/finance/tools.json",
+      "relative_path": "tasks_v5/finance/tools.json",
+      "size_bytes": 6582
+    },
+    "tasks_v5/legal/tasks.json": {
+      "git_blob_sha1": "aed42a679e8c337522b1204453473a7f372bc15e",
+      "raw_url": "https://raw.githubusercontent.com/SoHarshh/ToolFailBench/c8be7fb0f1d295b1e116d7bd0e01d4c5e91f1653/tasks_v5/legal/tasks.json",
+      "relative_path": "tasks_v5/legal/tasks.json",
+      "size_bytes": 323866
+    },
+    "tasks_v5/legal/tools.json": {
+      "git_blob_sha1": "e11689a50fa0f8b5a0243e7c424388ed13c7065a",
+      "raw_url": "https://raw.githubusercontent.com/SoHarshh/ToolFailBench/c8be7fb0f1d295b1e116d7bd0e01d4c5e91f1653/tasks_v5/legal/tools.json",
+      "relative_path": "tasks_v5/legal/tools.json",
+      "size_bytes": 6885
+    },
+    "tasks_v5/medical/tasks.json": {
+      "git_blob_sha1": "ccca53285cd378f0ec84ab11760fcfd8d57b25bb",
+      "raw_url": "https://raw.githubusercontent.com/SoHarshh/ToolFailBench/c8be7fb0f1d295b1e116d7bd0e01d4c5e91f1653/tasks_v5/medical/tasks.json",
+      "relative_path": "tasks_v5/medical/tasks.json",
+      "size_bytes": 271514
+    },
+    "tasks_v5/medical/tools.json": {
+      "git_blob_sha1": "3fcbe76cdb7948c7e70ce81bd2595fd347bdeab0",
+      "raw_url": "https://raw.githubusercontent.com/SoHarshh/ToolFailBench/c8be7fb0f1d295b1e116d7bd0e01d4c5e91f1653/tasks_v5/medical/tools.json",
+      "relative_path": "tasks_v5/medical/tools.json",
+      "size_bytes": 6921
+    },
+    "tasks_v5/real_estate/tasks.json": {
+      "git_blob_sha1": "f212d83fc98c4d70ab93a680d440bc279b5dad94",
+      "raw_url": "https://raw.githubusercontent.com/SoHarshh/ToolFailBench/c8be7fb0f1d295b1e116d7bd0e01d4c5e91f1653/tasks_v5/real_estate/tasks.json",
+      "relative_path": "tasks_v5/real_estate/tasks.json",
+      "size_bytes": 271422
+    },
+    "tasks_v5/real_estate/tools.json": {
+      "git_blob_sha1": "8fc3f3009b0eab2bf91a7338611a3914f3fcc9a8",
+      "raw_url": "https://raw.githubusercontent.com/SoHarshh/ToolFailBench/c8be7fb0f1d295b1e116d7bd0e01d4c5e91f1653/tasks_v5/real_estate/tools.json",
+      "relative_path": "tasks_v5/real_estate/tools.json",
+      "size_bytes": 5527
+    }
+  },
+  "semantic_sha256": "03f9f5a7f1381c5535f5998c7ed578e5aa85fa9ad54d24dc4a9afe5d98814323",
+  "source": {
+    "commit": "c8be7fb0f1d295b1e116d7bd0e01d4c5e91f1653",
+    "license": "Apache-2.0",
+    "owner": "SoHarshh",
+    "parent_commit": "4202697fb20a2dc7b6a30a43fb3732a7eba11887",
+    "repository": "ToolFailBench",
+    "tree": "41c01587e20313f0282883d9e7fa53ce74088bed",
+    "version": "v5"
+  },
+  "storage_policy": {
+    "candidate_directory": "data/processed/.toolfailbench_source.v1.candidate",
+    "final_index": "data/processed/toolfailbench_source.v1/index.v1.json",
+    "final_report": "data/processed/toolfailbench_source.v1/report.v1.json",
+    "marker": "data/processed/.toolfailbench_source.v1.candidate/attempt.v1.json",
+    "raw_directory": "data/raw/toolfailbench/c8be7fb0f1d295b1e116d7bd0e01d4c5e91f1653",
+    "tracked_manifest": "data/manifests/toolfailbench_source.v1.json"
+  },
+  "study_boundary": {
+    "default_prompt_probe_router_comparison_performed": false,
+    "failure_classification_performed": false,
+    "fit_refit_reselection_or_threshold_search_performed": false,
+    "official_llm_judges_called": false,
+    "performance_metric_observed": false,
+    "source_access_only": true,
+    "tool_or_model_execution_performed": false
+  }
+}

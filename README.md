@@ -6,6 +6,11 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 **Phase 7 완료 — frozen single-hop probe의 3-step transfer 결과와 결정적 보고서 발행**
 
+다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
+`c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
+사전 조사 중 Hugging Face 검색 preview에 노출된 `RI-FIN-001` 한 행은 숨기지 않고 기록하며, 이후 primary metric과
+failure sampling에서 제외한다. Source access 단계에서는 Qwen/probe/tool/metric을 실행하지 않는다.
+
 Phase 5의 11-point threshold trade-off는 모든 점을 보고했지만 winner를 고르지 않았다. Phase 6은 그 결과를
 보고 threshold를 바꾸지 않고, 이미 선행 pilot에서 고정했던 `0.5` decision을 그대로 LangGraph 분기에 연결한다.
 새 `environments/workflow/`는 Python `3.11.15`, uv `0.11.19`, LangGraph `1.2.9`를 별도 lock으로 고정해
