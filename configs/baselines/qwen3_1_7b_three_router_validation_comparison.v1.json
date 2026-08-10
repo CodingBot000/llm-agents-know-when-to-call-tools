@@ -1,0 +1,169 @@
+{
+  "artifact_namespace": "phase2-three-router-validation-comparison-v1",
+  "authoring_boundary": {
+    "comparison_rules_fixed_before_prompt_involving_join": true,
+    "probe_vs_native_paired_metrics_already_observed": true,
+    "probe_vs_prompt_paired_correctness_observed": false,
+    "prompt_aggregate_metrics_already_observed": true,
+    "prompt_involving_row_join_observed": false,
+    "prompt_per_row_records_read_only_for_own_result_verification": true,
+    "prompt_vs_native_paired_correctness_observed": false,
+    "three_way_common_count_observed": false
+  },
+  "comparison_policy": {
+    "also_report": [
+      "balanced-accuracy-difference-probe-minus-native-on-three-way-common",
+      "accuracy-and-confusion-for-each-router-on-three-way-common",
+      "all-three-correctness-pattern-counts",
+      "pairwise-correctness-cells-and-exact-two-sided-mcnemar",
+      "pairwise-decision-cells",
+      "coverage-and-null-slice-label-counts"
+    ],
+    "assigned_validation_count": 180,
+    "binary_label_count": 167,
+    "common_primary_count": "derive-once-at-comparison",
+    "common_primary_population": "binary-label-and-probe-binary-and-native-binary-and-prompt-binary",
+    "mcnemar_exact_two_sided": "min(1,2*sum(comb(b+c,k) for k=0..min(b,c))/2**(b+c))",
+    "model_or_prompt_selection_from_comparison": false,
+    "native_source": "frozen-probe-native-report-v1-record-native-prediction",
+    "null_handling": {
+      "never_impute_router_null": true,
+      "primary_excludes_any_native_or_prompt_null": true,
+      "report_four_native_prompt_availability_slices": true,
+      "slice_names": [
+        "native-binary-prompt-binary",
+        "native-binary-prompt-null",
+        "native-null-prompt-binary",
+        "native-null-prompt-null"
+      ]
+    },
+    "one_class_balanced_accuracy": null,
+    "pair_order": [
+      "probe-vs-prompt",
+      "prompt-vs-native",
+      "probe-vs-native"
+    ],
+    "positive_class": 1,
+    "primary_estimands": [
+      "balanced-accuracy-difference-probe-minus-prompt-on-three-way-common",
+      "balanced-accuracy-difference-prompt-minus-native-on-three-way-common"
+    ],
+    "probe_source": "frozen-probe-native-report-v1-record-probe-prediction",
+    "prompt_source": "frozen-prompt-router-result-v1-record-prediction",
+    "routers": [
+      "probe",
+      "native",
+      "prompt"
+    ],
+    "subgroups": [
+      "category",
+      "environment",
+      "difficulty"
+    ],
+    "subgroups_descriptive_only": true,
+    "zero_denominator_metric": null
+  },
+  "contract_version": 1,
+  "fixed_inputs": {
+    "compact_labels": {
+      "file_sha256": "9de9471ff5915e3f34418bfec1c11d75cf5f0a87b8817cf0aa8dc404a80e91a1",
+      "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/labels.v1.json",
+      "size_bytes": 304444
+    },
+    "probe_native_contract": {
+      "file_sha256": "6f667166e3104a886568d94dd7dff0f239e11338bd5ec86a6d6b65c3a2c37e29",
+      "relative_path": "configs/baselines/qwen3_1_7b_probe_vs_native_validation.v1.json",
+      "size_bytes": 8307
+    },
+    "probe_native_evidence": {
+      "file_sha256": "8df5d76518c912bbae22ee5b58c3436c94289528222422b6750a0bafb6bc7029",
+      "relative_path": "experiments/manifests/phase2_qwen3_1_7b_probe_vs_native_validation.v1.json",
+      "size_bytes": 16917
+    },
+    "probe_native_report": {
+      "file_sha256": "b7c670e0113b2f56c8236f0f2a9ce945314e8b11d0d9f4088531af104bae3f06",
+      "relative_path": "experiments/local/phase2/qwen3_1_7b/probe_vs_native_validation_v1/comparison.v1.json",
+      "size_bytes": 53870
+    },
+    "prompt_contract": {
+      "file_sha256": "72b53c78d854ca2534ffe59026030750d6dc127a8d443e18cf67b4eca857ef1b",
+      "relative_path": "configs/baselines/qwen3_1_7b_prompt_router_validation.v1.json",
+      "size_bytes": 14098
+    },
+    "prompt_evidence": {
+      "file_sha256": "ed2bc888e62db7c6f0f683a46ef59bb235d4073fd7c78ae89caf5b2a8aab3550",
+      "relative_path": "experiments/manifests/phase2_qwen3_1_7b_prompt_router_validation.v1.json",
+      "size_bytes": 15468
+    },
+    "prompt_report": {
+      "file_sha256": "fdd72556c16d917e9e151f58357a9988d2e37eb2acacb75957a3876695fb8595",
+      "relative_path": "experiments/local/phase2/qwen3_1_7b/prompt_router_validation_v1/result.v1.json",
+      "size_bytes": 105681
+    },
+    "root_lock": {
+      "file_sha256": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18",
+      "relative_path": "uv.lock",
+      "size_bytes": 59475
+    },
+    "root_pyproject": {
+      "file_sha256": "c206f871e27d5969efce362badc5d00cee496bca1da8b15ab2e64abae8558b88",
+      "relative_path": "pyproject.toml",
+      "size_bytes": 674
+    },
+    "root_python": {
+      "file_sha256": "db82937e1f1830581a9553c7814f5c5fcacb6dfdef8310b43e9a812c887acaf5",
+      "relative_path": ".python-version",
+      "size_bytes": 8
+    }
+  },
+  "future_execution": {
+    "commands": [
+      "verify-input",
+      "compare",
+      "verify",
+      "strict-replay"
+    ],
+    "compare_requires_explicit_confirmation": true,
+    "future_runner_must_be_committed_clean_descendant": true,
+    "future_runner_paths": [
+      "scripts/compare_three_router_validation.py",
+      "src/agent_tool_reliability/evaluation/three_router_comparison.py"
+    ],
+    "path_overrides_allowed": false,
+    "row_join_and_metric_attempt_limit": 1,
+    "synthetic_tests_must_not_read_production_reports": true
+  },
+  "implementation": {
+    "files": {
+      "scripts/prepare_three_router_comparison.py": {
+        "file_sha256": "66f9c026f519c291c49b26fdbe911b2ca0dc88bbf0a76b5144ab31a0d59fcbb0",
+        "size_bytes": 2019
+      },
+      "src/agent_tool_reliability/evaluation/three_router_comparison_contract.py": {
+        "file_sha256": "b1019e8a6047fe34a3214b33585efd9216f2bbe42b3e33aa584b85a79299d6c0",
+        "size_bytes": 15402
+      }
+    },
+    "files_sha256": "ca272a821109cf4e95e2ed9a54f75240fc40c0d1d10a763f952ad07467e43105"
+  },
+  "output_policy": {
+    "candidate_relative_path": "experiments/local/phase2/qwen3_1_7b/.three_router_validation_comparison_v1.candidate",
+    "durable_marker_before_first_cross_router_row_join": true,
+    "evidence_relative_path": "experiments/manifests/phase2_qwen3_1_7b_three_router_validation_comparison.v1.json",
+    "final_publish_no_clobber": true,
+    "local_per_row_task_label_and_three_decisions_allowed": true,
+    "local_result_relative_path": "experiments/local/phase2/qwen3_1_7b/three_router_validation_comparison_v1",
+    "tracked_evidence_raw_free_and_aggregate_only": true,
+    "warning_crash_or_candidate_forbids_same_version_retry": true
+  },
+  "scope_boundaries": {
+    "fit_partial_fit_refit": false,
+    "native_or_prompt_regeneration": false,
+    "official_test_access": false,
+    "probe_prediction_recomputation": false,
+    "task_success_latency_or_cost_measured": false,
+    "threshold_prompt_or_parser_change": false,
+    "tool_execution": false
+  },
+  "semantic_sha256": "5a9901d9636419099e77c972acb18b945e9e3500a8df3868475e209c849d2167"
+}

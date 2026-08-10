@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 2-I 진행 — prompt-based router validation one-shot 결과 고정 완료**
+**Phase 2-J 진행 — probe/native/prompt same-row 비교 사전등록 완료**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -227,6 +227,18 @@ Local report SHA는 `fdd72556…`, tracked raw-free evidence SHA는 `ed2bc888…
 이 결과는 이미 probe 선택에 사용한 validation의 prompt-format baseline이며 unbiased test 성능이나
 실제 tool 실행 성공률을 뜻하지 않는다. Prompt 후보 탐색, tool 실행, task-success 채점, probe fit·예측,
 official-test 접근은 모두 하지 않았다.
+
+세 frozen router의 row-level 출력을 join하기 전에 별도 3-way comparison 계약도 고정했다. Probe-vs-native
+paired metric과 prompt-router aggregate는 이미 관찰했다는 사실을 숨기지 않되, prompt가 포함된 row join,
+세 router 공통 행 수, prompt-vs-native·probe-vs-prompt correctness와 McNemar 통계는 아직 관찰하지 않았다고
+명시한다. Primary population은 behavioral label이 binary이고 probe·native·prompt decision도 모두 binary인
+동일 행이다. Router null은 0/1로 바꾸지 않고 native/prompt availability 네 slice로 별도 보존한다.
+
+Primary estimand는 공통 행에서 `probe - prompt`와 `prompt - native` balanced-accuracy difference 두 개이며,
+`probe - native`, 세 confusion, pairwise correctness·decision cell, exact two-sided McNemar와 subgroup은
+descriptive로 고정했다. Contract SHA는 `66fb5f29…`, semantic SHA는 `5a9901d9…`이다. 이 단계에서는
+cross-router row join·metric, probe prediction, native/prompt regeneration, tool execution과 official-test
+접근을 모두 0회로 유지했다.
 
 ## 연구 질문
 
@@ -509,7 +521,8 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Paired comparison evidence | Local report SHA `b7c670e0…`, tracked raw-free evidence SHA `8df5d765…`; fit/refit/native regeneration/tool execution/official-test access 0회 |
 | Prompt-router validation baseline | Exact decision 120/180, common evaluable 111행 balanced accuracy `0.6331449468`, accuracy `0.6486486486`, confusion `25/22/17/47`; tool execution 0회 |
 | Prompt-router evidence | Local report SHA `fdd72556…`, tracked raw-free evidence SHA `ed2bc888…`; prompt 후보 탐색·task-success 채점·official-test access 0회 |
-| Tests | Root unit 442개 + integration 105개(의도된 skip 1개), NumPy 2.3.1 probe/official/comparison synthetic 묶음 70개 통과 |
+| Three-router comparison contract | Same-row binary common population, `probe-prompt`·`prompt-native` BA differences primary, null availability 4 slices; contract SHA `66fb5f29…`, paired join·metric 0회 |
+| Tests | Root unit 449개 + integration 105개(의도된 skip 1개), NumPy 2.3.1 probe/official/comparison synthetic 묶음 70개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 
