@@ -105,6 +105,15 @@ category/environment/difficulty subgroup, no-refit/no-reselection 규칙은 v1 �
 copy로 상속한다. 입력은 v3 readiness evidence와 consolidated label/report/tensor/readiness의 exact
 hash·size·semantic hash에 고정됐다. 이 사전등록 단계에서도 official-test prediction·metric은 0회다.
 
+그 사전등록 commit을 정확한 조상으로 요구하는 v2 evaluator도 별도 fixed path로 구현했다. CLI는
+`verify-input`, `evaluate`, `verify`, `strict-replay` 네 command만 허용하며 `evaluate`에는
+`--confirm-evaluation`이 필요하다. Evaluation candidate marker는 checkpoint prediction·metric보다
+먼저 fsync되고, warning/crash/orphan 뒤 같은 version을 재시도하지 않는다. Local result에는 aggregate
+report와 per-row prediction Safetensors만 두고, tracked evidence에는 aggregate/subgroup metric과
+hash·count만 남긴다. Tiny synthetic fixture에서 marker ordering, warning/crash no-retry,
+no-clobber, final-without-evidence의 prediction 없는 복구, structural verify와 saved-parameter strict
+replay를 확인했다. Runner 구현 단계의 production 2,250행 prediction·metric은 여전히 0회다.
+
 ## 연구 질문
 
 > LLM이 답변을 생성하기 직전의 hidden state에는 외부 도구의 필요성을 구분할 수 있는 신호가 존재하는가?
@@ -148,6 +157,7 @@ hash·size·semantic hash에 고정됐다. 이 사전등록 단계에서도 offi
 │   ├── run_probe_warning_diagnostic.py # 별도 one-shot first-warning 진단·검증
 │   ├── prepare_probe_official_test.py # official-test 접근·평가 계약 authoring·검증
 │   ├── prepare_probe_official_test_evaluation_v2.py # v3 readiness→평가 handoff 계약 authoring·검증
+│   ├── evaluate_probe_official_test_v2.py # v3 handoff frozen checkpoint 평가·검증·replay CLI
 │   ├── materialize_probe_official_test.py # source·preflight·label·feature·readiness runner
 │   ├── evaluate_probe_official_test.py # frozen checkpoint의 terminal 평가·replay runner
 │   ├── record_official_test_source_failure.py # 보존 marker의 raw-free 실패 evidence
