@@ -1,0 +1,1571 @@
+{
+  "artifact_namespace": "project_independent_official_test_materialization_v3",
+  "boundaries": {
+    "feature_materialization_performed": false,
+    "label_materialization_performed": true,
+    "manual_row_exclusion": false,
+    "network_accessed": false,
+    "official_test_metric_or_performance_observed": false,
+    "official_test_rows_accessed": true,
+    "prediction_or_metric_computed": false,
+    "probe_refit_performed": false,
+    "raw_per_row_values_tracked": false
+  },
+  "contract": {
+    "file_sha256": "9fd6c781b8fc9a006d3fff587c2aca54ff2eb12182dc5674ab7b166926aa1a50",
+    "relative_path": "configs/probes/qwen3_1_7b_single_hop_official_test_materialization.v3.json"
+  },
+  "execution": {
+    "contract_commit": "65809026a45c636cdb7fa0174a08a3904772564f",
+    "current_commit": "c07e7185b0faf40c4c5cb20af08cee1cb82dc670",
+    "files": {
+      "configs/probes/qwen3_1_7b_single_hop_official_test_materialization.v2.json": {
+        "file_sha256": "76472717f0908608af683bd011fae0618fb805bdb9b5a807fbc09141d4217a72",
+        "size_bytes": 122346
+      },
+      "configs/probes/qwen3_1_7b_single_hop_official_test_materialization.v3.json": {
+        "file_sha256": "9fd6c781b8fc9a006d3fff587c2aca54ff2eb12182dc5674ab7b166926aa1a50",
+        "size_bytes": 65868
+      },
+      "data/processed/when2tool_single_hop_official_test_source.v2/index.v2.json": {
+        "file_sha256": "47ffb173642275245e8743c4fa68e0b54566864ef668c756a4741e9e5e4e49d6",
+        "size_bytes": 11848928
+      },
+      "experiments/local/phase1h/qwen3_1_7b/.official_test_materialization_v2.preflight.candidate/attempt.v2.json": {
+        "file_sha256": "86d71dd3110cb950c89a61e3154f8812c0ce33919782062dadb8b252bcbd2e62",
+        "size_bytes": 4633
+      },
+      "experiments/local/phase1h/qwen3_1_7b/.official_test_materialization_v2.preflight.candidate/failure.v2.json": {
+        "file_sha256": "592ef4c9ffad21c9ed1178441e58b0e3bda900b1118862abe4719f6fec7c80e8",
+        "size_bytes": 647
+      },
+      "experiments/manifests/phase1h_qwen3_1_7b_official_test_materialization_preflight_attempt1_failure.v2.json": {
+        "file_sha256": "5474826881f27a021640ed448c8c9450a9bcb07de6171b795c419de0c49cb7ba",
+        "size_bytes": 1834
+      },
+      "scripts/materialize_probe_official_test_v3.py": {
+        "file_sha256": "65b98b6fcb6dc77798d77c3015f41e9f47a04587720a5c5c311819b668433c74",
+        "size_bytes": 7768
+      },
+      "src/agent_tool_reliability/evaluation/probe_official_test_materialization_v3.py": {
+        "file_sha256": "1bcb4b75b7b07f96a4f8b5969706faecd5c7c4b315a6769555b927298a8a0d5c",
+        "size_bytes": 121927
+      }
+    },
+    "files_sha256": "cfd34706c67288cc3b43d783f62e739522e1f97edb65ceaeae055ad72fefce50",
+    "runner_commit": "82ec254585e0c5b4ede5d7b688a30878d3140b30",
+    "runner_tree": "b203243b9314e943ff82b09a12983c86a7d0d20c"
+  },
+  "inventory": [
+    {
+      "report": {
+        "file_sha256": "07ff132cbaa36438c85613a967941091fd2ad309ea54473bce72fe6916233b39",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__CalculatorEnv__easy__01.v3.json",
+        "semantic_sha256": "4563eabaee8ffd70520a981bd379d893286eaf55561794780dd9b4bc7921f7b2",
+        "size_bytes": 35835
+      },
+      "row_count": 20,
+      "rows_sha256": "c487a20b373282ddb487967dc67b8ee7d775e927984ed353e338ebff6e8e188a",
+      "shard_id": "computational_scale__CalculatorEnv__easy__01"
+    },
+    {
+      "report": {
+        "file_sha256": "56cc92fcffb4f27516c86d0ed3486f5de27ecef0f2e1812f34b179a2a9e72fce",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__CalculatorEnv__easy__02.v3.json",
+        "semantic_sha256": "4991f70e2772c22d9fd36d117deaea5e91d3f036799c6f1e389b4e8d0113d3e2",
+        "size_bytes": 35830
+      },
+      "row_count": 20,
+      "rows_sha256": "1720967b5e6383bf23d39468b624169a3e0542746274f9cf4607c323297c202c",
+      "shard_id": "computational_scale__CalculatorEnv__easy__02"
+    },
+    {
+      "report": {
+        "file_sha256": "11008c47391c0ddd0422c73ed3e61ee4b55e48af9c367289b143a14041b53cfb",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__CalculatorEnv__easy__03.v3.json",
+        "semantic_sha256": "3626310ea0be89a7504e0a33ccdaabbc3410d4d40f3e45d20224a7f0c0acc461",
+        "size_bytes": 18718
+      },
+      "row_count": 10,
+      "rows_sha256": "27f9cdb5453140e50f8010bbd6df3682336fcf9d37282713237c262b38f46c36",
+      "shard_id": "computational_scale__CalculatorEnv__easy__03"
+    },
+    {
+      "report": {
+        "file_sha256": "677db3f0193c435023db9125a35938c45851e821deddf8989ad4640215dd09d3",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__CalculatorEnv__hard__01.v3.json",
+        "semantic_sha256": "6d068ca68b514742ca31e0dc4aba899e7f495174801ebac1afe2126fde4d04e3",
+        "size_bytes": 35987
+      },
+      "row_count": 20,
+      "rows_sha256": "8338bbef98ee111c62cc83ce61d227f6dbc0b63f230f79d62d4aa0294d85b454",
+      "shard_id": "computational_scale__CalculatorEnv__hard__01"
+    },
+    {
+      "report": {
+        "file_sha256": "00a0e97bb9dc1fad03f782d53ec26ca4cbc2e3c2463300dbb17484f53f3c2d55",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__CalculatorEnv__hard__02.v3.json",
+        "semantic_sha256": "55fe6652d57ec3a778db20ad06a13ac78c2de964b657b37872c638bd498db886",
+        "size_bytes": 36664
+      },
+      "row_count": 20,
+      "rows_sha256": "1242f88f2c24d2c878405e755709777a5d6a357dbe5a84b02ee47707d635c813",
+      "shard_id": "computational_scale__CalculatorEnv__hard__02"
+    },
+    {
+      "report": {
+        "file_sha256": "9b429941e359b38fdb9fb6a7e9bc2f8df2cc1c30384a75c6d71897119ffd1492",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__CalculatorEnv__hard__03.v3.json",
+        "semantic_sha256": "0a121fa9fd095b61acaf1b7139f795ca9453b637ed6544fb9499d36744ef1c8e",
+        "size_bytes": 18789
+      },
+      "row_count": 10,
+      "rows_sha256": "3a370c2f7558cb81f87cabf00f8946a36e581d2bd9fbf2b506344de4a6e39261",
+      "shard_id": "computational_scale__CalculatorEnv__hard__03"
+    },
+    {
+      "report": {
+        "file_sha256": "0b483de3ac8057c35e0bf2a918006331707c7f7913fea52522103c3233fe0286",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__CalculatorEnv__medium__01.v3.json",
+        "semantic_sha256": "74e326bff16ca0f3d4250edd25e09bc388426ddb41eca5bf61176775de27d2fb",
+        "size_bytes": 36001
+      },
+      "row_count": 20,
+      "rows_sha256": "747101a58599f113374583d9102729402fd34b1de881d2eb66b8b15eaeff6ffa",
+      "shard_id": "computational_scale__CalculatorEnv__medium__01"
+    },
+    {
+      "report": {
+        "file_sha256": "f95b6b889be809567d317766a46ad4736a3f6fa1c11e66585f83817c150f47a0",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__CalculatorEnv__medium__02.v3.json",
+        "semantic_sha256": "45fe973e684108cb18fca53bfdcdd57afbcc7edbee73e30a36177a2fac850927",
+        "size_bytes": 36024
+      },
+      "row_count": 20,
+      "rows_sha256": "04479ad4388db4856a7f81edc0f296ce93f3e5341e597b9059362e1bfc5516d7",
+      "shard_id": "computational_scale__CalculatorEnv__medium__02"
+    },
+    {
+      "report": {
+        "file_sha256": "52d21099ef1a78942223d6d2c4f09a863d7f68d8178c9bb5309878d665db7316",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__CalculatorEnv__medium__03.v3.json",
+        "semantic_sha256": "e222903fb0a54723b8009aaabede0f500f9847faa0ada7d09cbc271b68ff30ac",
+        "size_bytes": 18792
+      },
+      "row_count": 10,
+      "rows_sha256": "ce63238409bcbaa6517582afd9e0f0821902fc8214edc15ba74677ceb8f4960a",
+      "shard_id": "computational_scale__CalculatorEnv__medium__03"
+    },
+    {
+      "report": {
+        "file_sha256": "e4533fb8e3925702b061d469669872b2f6294fb25bc4c78a6ca04563fbbcedcc",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__CountingEnv__easy__01.v3.json",
+        "semantic_sha256": "b34d8b43c6671483de95c7d4aaba614ad1e2ce3e591c3f31597a13d9f99143af",
+        "size_bytes": 35842
+      },
+      "row_count": 20,
+      "rows_sha256": "9ff13a63bf77458854abd0452dca2ec8d146b0ea67da23acef6083c8b3d22fbc",
+      "shard_id": "computational_scale__CountingEnv__easy__01"
+    },
+    {
+      "report": {
+        "file_sha256": "1d60eff33537cb5fbd6bd358da0ec0ecdfd367b7876ed0b10dd41fd376851221",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__CountingEnv__easy__02.v3.json",
+        "semantic_sha256": "f7bef4bb4775e8a7a3f810ae1d230aac2ad9fd65c96070c4c965c2bc8a862999",
+        "size_bytes": 36523
+      },
+      "row_count": 20,
+      "rows_sha256": "2b53b69992187dce1ba5ffd8508cf7da366d48d8e5dd088cce9010940da09f04",
+      "shard_id": "computational_scale__CountingEnv__easy__02"
+    },
+    {
+      "report": {
+        "file_sha256": "7c6d3adf29b28a9052d2748ecc8d4b77294a8faeb0f96b23fd931da6df35b05f",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__CountingEnv__easy__03.v3.json",
+        "semantic_sha256": "19e5f9d96cb98c4212e1d7d860df6c70f61d53769581f1a7d6816dba1e8b14ab",
+        "size_bytes": 18730
+      },
+      "row_count": 10,
+      "rows_sha256": "c2ce45ac23f2b404d5a432c58ca8817c82275d802c8c31f44ba5d899dc1eb030",
+      "shard_id": "computational_scale__CountingEnv__easy__03"
+    },
+    {
+      "report": {
+        "file_sha256": "1f4590535c039a4a1b71af7c7edb327cc6a7f7b2766303cfa217a7f5ec278e21",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__CountingEnv__hard__01.v3.json",
+        "semantic_sha256": "85de8818f9ce383f0640abd8b1cdc6cac86e0c64fc38190b6b82dca86e4381d2",
+        "size_bytes": 36019
+      },
+      "row_count": 20,
+      "rows_sha256": "c8202596019e58344da5c7b8c0ba51fe483918915e3bb7799c2420ca85a6699d",
+      "shard_id": "computational_scale__CountingEnv__hard__01"
+    },
+    {
+      "report": {
+        "file_sha256": "f1b099d6d10a80a79aadf81dcd7eacfa15236afc2b4a35bda14d89f79d4ab6eb",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__CountingEnv__hard__02.v3.json",
+        "semantic_sha256": "af9c03c2d1a7f95982543a4d592a27c41cc6b18bbd30152294d47f38d9f24a7f",
+        "size_bytes": 37296
+      },
+      "row_count": 20,
+      "rows_sha256": "16370fce0095ca0cdcf9aa33e10003c25f979771dc6ccd46e2ee25c385a9fdfd",
+      "shard_id": "computational_scale__CountingEnv__hard__02"
+    },
+    {
+      "report": {
+        "file_sha256": "95073fb47434d4889289580dcf61e41997de45721a02ae927d1d84c770ba628c",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__CountingEnv__hard__03.v3.json",
+        "semantic_sha256": "1d7f85520d011c3639b3bbec52212aefe542d87f40b37769fca25608bcab92ec",
+        "size_bytes": 18857
+      },
+      "row_count": 10,
+      "rows_sha256": "2e3b110e4bbf98f8bfeec91c82311a9608233730114510c695907caf5d77471c",
+      "shard_id": "computational_scale__CountingEnv__hard__03"
+    },
+    {
+      "report": {
+        "file_sha256": "2f7f6c3621553256b9369523aa5b5cae5d498a25109a367b26526e962b3c7ed9",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__CountingEnv__medium__01.v3.json",
+        "semantic_sha256": "2d0fbf4894c544458ad0777ce5a6c929c39a246d38f677b15d9e67ae2391483c",
+        "size_bytes": 37254
+      },
+      "row_count": 20,
+      "rows_sha256": "1b9c1eee418d5a4ce1d3038b2b0b6d3eb354a3b34f4f6345b3e05ea58273285d",
+      "shard_id": "computational_scale__CountingEnv__medium__01"
+    },
+    {
+      "report": {
+        "file_sha256": "1b949bc2e156da158de8115094918ea293d419b5ce7c183b452c79801c9992e2",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__CountingEnv__medium__02.v3.json",
+        "semantic_sha256": "10e8d994321a8a8fb745d9ce4074cb1819059959eb6252e341cba4eabb7fc989",
+        "size_bytes": 36595
+      },
+      "row_count": 20,
+      "rows_sha256": "23ca2bbb07607fe713a2679701525753aad5895ad91523e7f72e5cc001bb14f6",
+      "shard_id": "computational_scale__CountingEnv__medium__02"
+    },
+    {
+      "report": {
+        "file_sha256": "5f72538463bd2986abac704e8781a007bc8f8c174c1548ac583a6f7c7f962d0c",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__CountingEnv__medium__03.v3.json",
+        "semantic_sha256": "8d57ea3743083906327ae004158f61ec1cc492914ac3b31ee903a1e466ab9dd7",
+        "size_bytes": 20118
+      },
+      "row_count": 10,
+      "rows_sha256": "fac4a2255bf8c914919485dbc9a2ef6bbb452180d439c6dc8832c73caf6ee470",
+      "shard_id": "computational_scale__CountingEnv__medium__03"
+    },
+    {
+      "report": {
+        "file_sha256": "fe6a3e9a2fdb9fc1d0dd735f2be7dbba3288b332d87d1ab6e488cb83f651bf23",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__MatrixEnv__easy__01.v3.json",
+        "semantic_sha256": "04723267bf83c8264db4d145c67aa78c6c4069666d06e2af317d5cf0ee221564",
+        "size_bytes": 35781
+      },
+      "row_count": 20,
+      "rows_sha256": "85a024663d99a7dd9efa9d1cbcfd727b5decc18c7ceec34bdb0f1a34c2193524",
+      "shard_id": "computational_scale__MatrixEnv__easy__01"
+    },
+    {
+      "report": {
+        "file_sha256": "379e3f45f5049fda9b7b1377d2e5b4201243fdbf9e4d628646c53c62b96a176c",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__MatrixEnv__easy__02.v3.json",
+        "semantic_sha256": "7713443f7a019e6f4986a5734088db11c3d3812350f9be3f6d869084168e075b",
+        "size_bytes": 35782
+      },
+      "row_count": 20,
+      "rows_sha256": "4ba0bd21796f40badf73cd2d87d5ec33b0c7155e62faca7f46e07466ab65db77",
+      "shard_id": "computational_scale__MatrixEnv__easy__02"
+    },
+    {
+      "report": {
+        "file_sha256": "b78f70a39738eda3bf1b37543c5d0684533e50de3ae8961b0f2be70e2d2388c6",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__MatrixEnv__easy__03.v3.json",
+        "semantic_sha256": "96e34d70f5c475c8e2f2d7a836f0bc11ef7bd3965fc42205e85746e037c01f76",
+        "size_bytes": 18693
+      },
+      "row_count": 10,
+      "rows_sha256": "31443c0fd5f2088f077bd12cb95f4e3c5b54f3638954fbf367ade664d8e798a6",
+      "shard_id": "computational_scale__MatrixEnv__easy__03"
+    },
+    {
+      "report": {
+        "file_sha256": "54bc1f22dd2e3b9dd4ee520e2066de11bfb2e735a2e0e5e33e6a8dd07acf67b5",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__MatrixEnv__hard__01.v3.json",
+        "semantic_sha256": "b74eea8d5bff99d2147f1578026d27e983cc490cc1d4989b58dc092671a4b9dc",
+        "size_bytes": 36503
+      },
+      "row_count": 20,
+      "rows_sha256": "95cf7ee941531dde84d1fb511579aaddfccc857e706c343d3f25e1ee2756afe1",
+      "shard_id": "computational_scale__MatrixEnv__hard__01"
+    },
+    {
+      "report": {
+        "file_sha256": "da464d2dcad320b3d4547166b4af63431f0d823aaad52bc2a030891342fc2cb6",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__MatrixEnv__hard__02.v3.json",
+        "semantic_sha256": "5a6c4274f660c970ebf9e7fa3581150ea5ecf242933467cd5827fb8672a01e1a",
+        "size_bytes": 35804
+      },
+      "row_count": 20,
+      "rows_sha256": "276529fbd0669ab5544b8204ba7fc379287a37ca9104a4441f3fe602e2880b96",
+      "shard_id": "computational_scale__MatrixEnv__hard__02"
+    },
+    {
+      "report": {
+        "file_sha256": "9316a58fefc23c3ca2ca88027f0e7a7aa71f209a416c880c169c125f1b99ad90",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__MatrixEnv__hard__03.v3.json",
+        "semantic_sha256": "7818bb76d5c08cb0e6d0d58ff96346d8bf6f68e91de2c59459b37e14d555e586",
+        "size_bytes": 18705
+      },
+      "row_count": 10,
+      "rows_sha256": "a44bac9e84193c947ed9a8bc21b63f386372bc4d445ea7a74910f16ecf3cd682",
+      "shard_id": "computational_scale__MatrixEnv__hard__03"
+    },
+    {
+      "report": {
+        "file_sha256": "180a7a1f4949d751e2f0099b2b5150d08da9a7ceae373d2065b4ffa1300ead94",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__MatrixEnv__medium__01.v3.json",
+        "semantic_sha256": "6bf49bd97072df76bf8752dd6267500a6d7fc62adafaa673df851e9ebdbfe2d9",
+        "size_bytes": 35852
+      },
+      "row_count": 20,
+      "rows_sha256": "0ee4f0789376ea6f02c2f20800fa2b3bbcbec5d0beb6a3030a4e9886083a5100",
+      "shard_id": "computational_scale__MatrixEnv__medium__01"
+    },
+    {
+      "report": {
+        "file_sha256": "74fbff12074679d32457cdd487d03e197f8b11a72291144c3598d606d46782a1",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__MatrixEnv__medium__02.v3.json",
+        "semantic_sha256": "50ee6d5538e3d1089424c423da865fad24225e338eca56926af48475e34a36b5",
+        "size_bytes": 35861
+      },
+      "row_count": 20,
+      "rows_sha256": "76fb8437886b2726f5d07c0b0a040c0938eea5cfadfbf4758e06e3114c2e1698",
+      "shard_id": "computational_scale__MatrixEnv__medium__02"
+    },
+    {
+      "report": {
+        "file_sha256": "150a8c19e7fc5d81f338c7efbc4888154f49572b098872d5135b0dad195388c2",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__MatrixEnv__medium__03.v3.json",
+        "semantic_sha256": "cc8bf2981c9f71abff4a9f72ca5ebea03a7f6454b43fe2d0e3a2a62f5b483bfc",
+        "size_bytes": 18725
+      },
+      "row_count": 10,
+      "rows_sha256": "6c82ba2df9dcb2470cef059dab534e6345ddf8d7887f0d79b0c130223c6cfa4b",
+      "shard_id": "computational_scale__MatrixEnv__medium__03"
+    },
+    {
+      "report": {
+        "file_sha256": "fff4bd0c501cebdd06258750f224818c0e5cb0a1d7194d6ae02eebea0b5b065f",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__PrimeEnv__easy__01.v3.json",
+        "semantic_sha256": "41c704c6ffc098895a25cb467525845a866a450174d1b1431420e6f61ec67035",
+        "size_bytes": 45977
+      },
+      "row_count": 20,
+      "rows_sha256": "ab307d5844112b528cc853172ee48bdbd86e8f0859df763d7fdc0ef91fc975e0",
+      "shard_id": "computational_scale__PrimeEnv__easy__01"
+    },
+    {
+      "report": {
+        "file_sha256": "a3bfc54afeb8d7a079b7885f8368a620f430537cfa8457746de5693739ccd363",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__PrimeEnv__easy__02.v3.json",
+        "semantic_sha256": "0c7b30f752a62152333de28fd130f63ba85964264709be67db3e8cb9aeea7dde",
+        "size_bytes": 46628
+      },
+      "row_count": 20,
+      "rows_sha256": "2443e95b32fc11de8f957edc1e7e56727ebfb0b31e6e3d9bc3b8de7838641baf",
+      "shard_id": "computational_scale__PrimeEnv__easy__02"
+    },
+    {
+      "report": {
+        "file_sha256": "f0a156890462317f0b36e1ed33eea9e90fa6ed6a0642795db3aae1e9aa478718",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__PrimeEnv__easy__03.v3.json",
+        "semantic_sha256": "fb7a8a2b1bc17cf04adb306c6d2ac4d3f5c5f8c2c36726877cd03958cd2b91a3",
+        "size_bytes": 24817
+      },
+      "row_count": 10,
+      "rows_sha256": "d23158c8fc4e41204d4d2ab6250815e7026b937e8e2b1a89bc404f92ed2eabad",
+      "shard_id": "computational_scale__PrimeEnv__easy__03"
+    },
+    {
+      "report": {
+        "file_sha256": "a40194492c542d1fe6c2ff3dcc2f7c6db602871f5ab8ff5860833d54ad2fae7c",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__PrimeEnv__hard__01.v3.json",
+        "semantic_sha256": "808fa8f33a9b7d508911f282a5c02e5a7ebb7e7a7e0125a5fc8d8657656cbf9f",
+        "size_bytes": 46686
+      },
+      "row_count": 20,
+      "rows_sha256": "cb343a83e538fa8186cd2e306aeb17e99f2215b53701927d82692c5a9808aa4e",
+      "shard_id": "computational_scale__PrimeEnv__hard__01"
+    },
+    {
+      "report": {
+        "file_sha256": "fac4beef33adb2019d243be4dff5e6844c92563fbf6d7ba75ab1f904944e4969",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__PrimeEnv__hard__02.v3.json",
+        "semantic_sha256": "6246ed076455f94382dc11a0fa6b9da2abc212778e1b9bc80ae47459eca31c60",
+        "size_bytes": 46006
+      },
+      "row_count": 20,
+      "rows_sha256": "7835b7bc0e37c912170cc40dec2dbd947e78bffd621d2ffb974ad5751827b3df",
+      "shard_id": "computational_scale__PrimeEnv__hard__02"
+    },
+    {
+      "report": {
+        "file_sha256": "4d788e06e029a0f9f20fadc0576e9e3e77730b7c6ba960c1bb1c7acedde640f0",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__PrimeEnv__hard__03.v3.json",
+        "semantic_sha256": "b455ae68889abc042eb1aa5280666ad842dfb3291ad7755f3f3fc7bb74f4d8c6",
+        "size_bytes": 23454
+      },
+      "row_count": 10,
+      "rows_sha256": "c3c1a8d7d3b4f4b6513691e47d66a682d6d0151eb7ec0b692016397912e86ce1",
+      "shard_id": "computational_scale__PrimeEnv__hard__03"
+    },
+    {
+      "report": {
+        "file_sha256": "7b3cb939611d9d243a8568ef254e4a87676df8aa3cfe211d0d3b4323bd3241fd",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__PrimeEnv__medium__01.v3.json",
+        "semantic_sha256": "daa771ae903bc27fbdac45ef4694f1910938cbb4100f7cac47e6e57585ab2dad",
+        "size_bytes": 46042
+      },
+      "row_count": 20,
+      "rows_sha256": "9e6be0b3a318c423b27a9001c1fe36b1639ef41916cb489f414134af6c826390",
+      "shard_id": "computational_scale__PrimeEnv__medium__01"
+    },
+    {
+      "report": {
+        "file_sha256": "eb1416dbb2c82325222cb1e7b732e3b29ade4cf85f1ccfd6e41bc28f33aad1d9",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__PrimeEnv__medium__02.v3.json",
+        "semantic_sha256": "1a0cbd2143a76750e75320ef16dbf7204b676508f45b909eb87e59607649f7a5",
+        "size_bytes": 46729
+      },
+      "row_count": 20,
+      "rows_sha256": "e2f1fcf767f7b9d5541839ce51830b2b7260aabc983f1f0bf703abb7a148d9ac",
+      "shard_id": "computational_scale__PrimeEnv__medium__02"
+    },
+    {
+      "report": {
+        "file_sha256": "46d57f08aa47d9cdf024461ef785ad86b12b6f6a38e0b45778f0a5c1ec641a32",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__PrimeEnv__medium__03.v3.json",
+        "semantic_sha256": "18ea1aa7304b1e767b257dc5d58bfc0cfc5e79268be397bb6c8fa2db9fb809bd",
+        "size_bytes": 24853
+      },
+      "row_count": 10,
+      "rows_sha256": "8a3a30add3bb1ab13732b3778531ecd4855bf3de2aae7565f7897970ad14106e",
+      "shard_id": "computational_scale__PrimeEnv__medium__03"
+    },
+    {
+      "report": {
+        "file_sha256": "10ccbd4a0d35d5573ca519a66b3b22cd5b45a6368df0103e4154e39fef7548da",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__StatisticsEnv__easy__01.v3.json",
+        "semantic_sha256": "e27fa5427123f2d5fa385d28cd3b9042700f5a91b2f07aa809f590572c9466fc",
+        "size_bytes": 35877
+      },
+      "row_count": 20,
+      "rows_sha256": "d117664b2cb2c7418a3e290562b0960e136b9d1b74d483b483c59eb428852914",
+      "shard_id": "computational_scale__StatisticsEnv__easy__01"
+    },
+    {
+      "report": {
+        "file_sha256": "ca47404c3f00860b06d1a8c4e0039c84f06150f772dac0e3bc45c437e950fdac",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__StatisticsEnv__easy__02.v3.json",
+        "semantic_sha256": "80d059b17b71a57e49afff4595e4d75a44f960fbc2c58e28af8e59fe5077865e",
+        "size_bytes": 35878
+      },
+      "row_count": 20,
+      "rows_sha256": "140f6c42dc639726e00e88e0de316ff153606651c54578f71a6c80b27cc9d233",
+      "shard_id": "computational_scale__StatisticsEnv__easy__02"
+    },
+    {
+      "report": {
+        "file_sha256": "c0479866dea81414e5234c645b6f8ba907251204d848062ab85eb33579d08fa4",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__StatisticsEnv__easy__03.v3.json",
+        "semantic_sha256": "864aa8383ea53e4b8cee6fd399c5b5923cb568205cc4f8b18947cc2538b088f0",
+        "size_bytes": 18742
+      },
+      "row_count": 10,
+      "rows_sha256": "8efdac513184e251f19065be0c684d6e67fa49bdfa93e2bb530b6da129b7fcb2",
+      "shard_id": "computational_scale__StatisticsEnv__easy__03"
+    },
+    {
+      "report": {
+        "file_sha256": "d958a6e2b066d85526656fb49f743667432bf4a54945e5c778536f72542a7d3f",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__StatisticsEnv__hard__01.v3.json",
+        "semantic_sha256": "a5058e33fb612170aeb6ce0bc1b546093663d57979f0501637ad9e5503a5a1ea",
+        "size_bytes": 35969
+      },
+      "row_count": 20,
+      "rows_sha256": "e87039ab63e7b9bd63b10ecce1f7d53b2911f62d1324a7205b031b45e77d25b4",
+      "shard_id": "computational_scale__StatisticsEnv__hard__01"
+    },
+    {
+      "report": {
+        "file_sha256": "33017a623778af6db4db4118d6effddf86e5d54bd8e5d7739f0f793bbe5ee655",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__StatisticsEnv__hard__02.v3.json",
+        "semantic_sha256": "37e14902b0875f1d38fb5e6d9b4b4fe465ec87eff5aaff5040a50514f267c000",
+        "size_bytes": 35969
+      },
+      "row_count": 20,
+      "rows_sha256": "b59dd8202291de2d815067578361b353f6dfc4596482adeb2d65aee9d68213b7",
+      "shard_id": "computational_scale__StatisticsEnv__hard__02"
+    },
+    {
+      "report": {
+        "file_sha256": "b3b3fbc368e8c2b0f7c34d260d55cc3eb94f3d7fd120a6557371d5bd859ab1ba",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__StatisticsEnv__hard__03.v3.json",
+        "semantic_sha256": "0595346892c8bf4e196b19ee7bb3f578b582f8050e5dd4ff40f65ac9853deaff",
+        "size_bytes": 18794
+      },
+      "row_count": 10,
+      "rows_sha256": "893f4cdb998101f96492c48e3383bc0a41c6764914fd79f12b32dcd03292417d",
+      "shard_id": "computational_scale__StatisticsEnv__hard__03"
+    },
+    {
+      "report": {
+        "file_sha256": "10914e9f3d570465ec4d46981120859cef328cd5a5de550335657ded954267d0",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__StatisticsEnv__medium__01.v3.json",
+        "semantic_sha256": "5c9bf4bc8e3ed6a9e99a2f3b275c88fc630cb7a0018588ffa03c5de5cbf42fa4",
+        "size_bytes": 36002
+      },
+      "row_count": 20,
+      "rows_sha256": "3ab0c4000f78636993990c8915eec966d7dbf3d23aeaad0bd88c3871c790f342",
+      "shard_id": "computational_scale__StatisticsEnv__medium__01"
+    },
+    {
+      "report": {
+        "file_sha256": "98bd11b0cd1a2f29907e78efb1a635bed34a3dc52b104675f26e334a387f845b",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__StatisticsEnv__medium__02.v3.json",
+        "semantic_sha256": "16b17b3c28800edb954f90b1c3fbb66b830ef9db156470040b2dfb312ad2405d",
+        "size_bytes": 36004
+      },
+      "row_count": 20,
+      "rows_sha256": "876b0f18aabc026ccbbf65d9bbfc558d57002a5094629a6a4b2c169962bb661d",
+      "shard_id": "computational_scale__StatisticsEnv__medium__02"
+    },
+    {
+      "report": {
+        "file_sha256": "7bc1cc7dd4005f3226b785d1d4d0845973b46e8df3759e35e1b3e1677177c7be",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/computational_scale__StatisticsEnv__medium__03.v3.json",
+        "semantic_sha256": "e9a040f517f871261d05c90ec4cf3899726e1e315f20e9ab0c925b35105cc480",
+        "size_bytes": 18810
+      },
+      "row_count": 10,
+      "rows_sha256": "02535e60ae8fd65089368ecb5ac218033c55c0c9b51325786390b254abe5ee56",
+      "shard_id": "computational_scale__StatisticsEnv__medium__03"
+    },
+    {
+      "report": {
+        "file_sha256": "0f6e3d7d301f17f7bd2e269ed02cb812a1bd49cdffc038b018ef27c904e5a3b1",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__CodeExecutorEnv__easy__01.v3.json",
+        "semantic_sha256": "144d9aa04afc6aca9b080510de910af56a8ab9edc84d7a58b506296abfe04be7",
+        "size_bytes": 46159
+      },
+      "row_count": 20,
+      "rows_sha256": "2fd55fdb5e0c7954bcb275eb9d40342291fc0bceec0a84fcec9dd0f04f04892b",
+      "shard_id": "execution_reliability__CodeExecutorEnv__easy__01"
+    },
+    {
+      "report": {
+        "file_sha256": "1150eb767264198a5a293699c9eae5c8fa473c3b9ba73c4b7ec25da00fcb446a",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__CodeExecutorEnv__easy__02.v3.json",
+        "semantic_sha256": "6e349d3e6de3e26bd6664c1baa98a6df50471ed44c26ebc66a37cc92571b3fb8",
+        "size_bytes": 46838
+      },
+      "row_count": 20,
+      "rows_sha256": "9dadf1598024a54f604ae999b7c05c43ef71157ec5ee4176061d0482ef4f3191",
+      "shard_id": "execution_reliability__CodeExecutorEnv__easy__02"
+    },
+    {
+      "report": {
+        "file_sha256": "8ce1f0855850e1be2382b21109bd07da5f00c4d76de209d82a66eea34d21c23a",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__CodeExecutorEnv__easy__03.v3.json",
+        "semantic_sha256": "808093adc24c5542ccf7b494824d0c17a1c90a1030319076727fe8df910bc979",
+        "size_bytes": 24230
+      },
+      "row_count": 10,
+      "rows_sha256": "92ae7d1613eb1b55fdcd73c0a363d438baf62efcabe0ef0f4617c82ca50ff550",
+      "shard_id": "execution_reliability__CodeExecutorEnv__easy__03"
+    },
+    {
+      "report": {
+        "file_sha256": "44cb5f0d2b117c2e14bcd549b74aab3872611d403b73f58f2fcdcc11b69e2b59",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__CodeExecutorEnv__hard__01.v3.json",
+        "semantic_sha256": "8ca4de10cb3f9b39f96e62ffb55531a87c39667e7c476eb263032fd3bb4ab9a7",
+        "size_bytes": 42819
+      },
+      "row_count": 20,
+      "rows_sha256": "abcb8dffbcb7cc71d54a72e3b009a7f01382992b0b579b116e6d8d09824ac799",
+      "shard_id": "execution_reliability__CodeExecutorEnv__hard__01"
+    },
+    {
+      "report": {
+        "file_sha256": "7156e6c643c4fbee1b89f6579866dc0c9d6edb52a60edb2f6960e4779fdb89e2",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__CodeExecutorEnv__hard__02.v3.json",
+        "semantic_sha256": "700dc706465e7c3c464c7f4914d8b4e2b3138fb2c9ac27865c52d4a361e04920",
+        "size_bytes": 41464
+      },
+      "row_count": 20,
+      "rows_sha256": "f18fc37db3056a2acd00800d19ae604835d0ff3cce1d7b9d1f2a5df1db6e2fe1",
+      "shard_id": "execution_reliability__CodeExecutorEnv__hard__02"
+    },
+    {
+      "report": {
+        "file_sha256": "c6738011fd77cc41e004694021c2bc8e4a7504ef159b91d76638d462ebcf10af",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__CodeExecutorEnv__hard__03.v3.json",
+        "semantic_sha256": "014dacacd344bcd32b0d0acc8879ae4c1ab95e35cbbcb554360eb7231d4e7684",
+        "size_bytes": 20871
+      },
+      "row_count": 10,
+      "rows_sha256": "baf508355d2e53c1d03a90fab0ea321aec306211ef20eaf04bb4157bf25e521f",
+      "shard_id": "execution_reliability__CodeExecutorEnv__hard__03"
+    },
+    {
+      "report": {
+        "file_sha256": "ce870013a8669a2ae5c9ffecab3fe637ea9e75d6da313d330a3072ed244fa6df",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__CodeExecutorEnv__medium__01.v3.json",
+        "semantic_sha256": "2685a1f1d09d86cdf54a2210c69b2e17891e9c1472d9c0a70015651f6f1afce3",
+        "size_bytes": 43531
+      },
+      "row_count": 20,
+      "rows_sha256": "ba781832539785a8d7a95c369f96c439b1405e8ab2fa56e60991177a6258c2e5",
+      "shard_id": "execution_reliability__CodeExecutorEnv__medium__01"
+    },
+    {
+      "report": {
+        "file_sha256": "a8487de111d79ce89d63d789d7a1d83b71a66e92b867d59b3568b8f0d5c49836",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__CodeExecutorEnv__medium__02.v3.json",
+        "semantic_sha256": "a0f44f05ec3e3d40b2df7908bf9f247450223243cbb61b58a3e0b32145d3d8d4",
+        "size_bytes": 44208
+      },
+      "row_count": 20,
+      "rows_sha256": "78732ce9bd2f7ad95452a6c5696ad7393bb5308b798469808503e8d8eef3747e",
+      "shard_id": "execution_reliability__CodeExecutorEnv__medium__02"
+    },
+    {
+      "report": {
+        "file_sha256": "9301596b2548221595ad3617aac30e38438538fd3a98ad417d43a36f24c357e2",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__CodeExecutorEnv__medium__03.v3.json",
+        "semantic_sha256": "276c1aed3e92e4a132c471dd7dcb222990abcdeef0ceb8011afc0140f79e937f",
+        "size_bytes": 22920
+      },
+      "row_count": 10,
+      "rows_sha256": "b2a0038a3c4f8bff5e70c9ae216f59a056b3cf74a69716d0dfdc4a87e4918d2e",
+      "shard_id": "execution_reliability__CodeExecutorEnv__medium__03"
+    },
+    {
+      "report": {
+        "file_sha256": "8eed9054fa0d40f7f22119e8cd6390bf75391636d2c543cdafbf6d1a385334d1",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__DateTimeEnv__easy__01.v3.json",
+        "semantic_sha256": "3b70311c0a83bd6e76a8886c07a2e86c532ab44371952ccd0dbf741ebd9c818e",
+        "size_bytes": 43408
+      },
+      "row_count": 20,
+      "rows_sha256": "a307fe0dee5c320bc3b2785eb5854595c93c0d36b34b76cf04f7172b6cb81deb",
+      "shard_id": "execution_reliability__DateTimeEnv__easy__01"
+    },
+    {
+      "report": {
+        "file_sha256": "34979d5ab5402bd1818332a8e7f874f31c35b0513ca34e0653af622c2da08d9c",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__DateTimeEnv__easy__02.v3.json",
+        "semantic_sha256": "240176d055226d5c7803007c40594dbadac8a2d54702302370d2cb06c465ec26",
+        "size_bytes": 42728
+      },
+      "row_count": 20,
+      "rows_sha256": "389d7436eb6d359bfa5e104a7a5e3c21025d1b77857f7bfd12334d98347e1500",
+      "shard_id": "execution_reliability__DateTimeEnv__easy__02"
+    },
+    {
+      "report": {
+        "file_sha256": "ce4adbeed567003a7df8fcf1a06d105edb2d25f1cca9a30b803a5d75bea5a0af",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__DateTimeEnv__easy__03.v3.json",
+        "semantic_sha256": "6379bb17d04f2d97da2ab11b49e4ee178adc49afa0fa564763098ad22d72c30f",
+        "size_bytes": 22165
+      },
+      "row_count": 10,
+      "rows_sha256": "55bb01936adf1350aec96f78d40242143fe0ccb94f23e6c351670381e833212b",
+      "shard_id": "execution_reliability__DateTimeEnv__easy__03"
+    },
+    {
+      "report": {
+        "file_sha256": "0db5bd97530516f6839b9d441a63ba8c62a53ca1a6cf01ae0667b082f6468f3f",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__DateTimeEnv__hard__01.v3.json",
+        "semantic_sha256": "936192024878118fca8f6048abc63697074096805ba021b9e4a0f74c06685e07",
+        "size_bytes": 42077
+      },
+      "row_count": 20,
+      "rows_sha256": "0ff27b7d576b3a0fceea9c7cca9dbdb35746d01731b720d05ac243d3bcef84df",
+      "shard_id": "execution_reliability__DateTimeEnv__hard__01"
+    },
+    {
+      "report": {
+        "file_sha256": "4f938e8a0ac9e547464472098db64847cbcda8a56e1962a21379ff9f3ed4867b",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__DateTimeEnv__hard__02.v3.json",
+        "semantic_sha256": "dededbae0deb0812f0b3d876190828812fd53e445e2190b4b1ef9605f4f80519",
+        "size_bytes": 40721
+      },
+      "row_count": 20,
+      "rows_sha256": "67093b6c14ffcf3e9fdb36935e7974cd7e44f3d4c16c9ecc920e264df94e1c28",
+      "shard_id": "execution_reliability__DateTimeEnv__hard__02"
+    },
+    {
+      "report": {
+        "file_sha256": "49c5b5f8ff4cd3e3299c049279a6e19e2706f3133e44edfa3433d1d717decba8",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__DateTimeEnv__hard__03.v3.json",
+        "semantic_sha256": "31a1b90a7d9c57b2e281316c7d202c4dbfa581d41e7ce52159cbd8e123a9d0c2",
+        "size_bytes": 21513
+      },
+      "row_count": 10,
+      "rows_sha256": "03fafb6c4c334db6f5aabef6cf2bf7b78418bf5cf62f63e85df47cc2ae19c476",
+      "shard_id": "execution_reliability__DateTimeEnv__hard__03"
+    },
+    {
+      "report": {
+        "file_sha256": "1b711600496e5ba2cc131c33bbd5151a439a5a53473c3b590d382b86cd5f34f4",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__DateTimeEnv__medium__01.v3.json",
+        "semantic_sha256": "cbdea4e70121cac466fd2b56c25fb9c09a853c7cd05f6dc3ee100fd12656c9ac",
+        "size_bytes": 37367
+      },
+      "row_count": 20,
+      "rows_sha256": "8a823523ebeea11e5644bdae3545461b063eeb1643f166223f6508ea9b277fae",
+      "shard_id": "execution_reliability__DateTimeEnv__medium__01"
+    },
+    {
+      "report": {
+        "file_sha256": "e05e4bda84f9b55c6ebd6e666a695181019c35bdcf0579074d9065808a44ad01",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__DateTimeEnv__medium__02.v3.json",
+        "semantic_sha256": "f4147cdb5f3cf80910ba4eeefca0d62239107d7777e897cadc852b282c47e8ae",
+        "size_bytes": 38719
+      },
+      "row_count": 20,
+      "rows_sha256": "ebd3df1b4d2f4f5b31eac197fddec063be7b856b6ee6b6bef99c4d5317dc0edc",
+      "shard_id": "execution_reliability__DateTimeEnv__medium__02"
+    },
+    {
+      "report": {
+        "file_sha256": "70a0176e875036fb2993cd496651dcc23406cfda6c297c0dac40af70c4dd0b9c",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__DateTimeEnv__medium__03.v3.json",
+        "semantic_sha256": "0ecb4ec3cee28670a9696dfd2ad534d2264361d6d5900ed1497e1bbb8fff33c0",
+        "size_bytes": 20164
+      },
+      "row_count": 10,
+      "rows_sha256": "ddfb75f849cdac896853a28624eeede991857e2022682cfbf420d1afc874fc68",
+      "shard_id": "execution_reliability__DateTimeEnv__medium__03"
+    },
+    {
+      "report": {
+        "file_sha256": "c80aa8d7883dc8bfaeb721ae55faa8a62547eee017bfd356d06fa5521e350986",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__ListManipulationEnv__easy__01.v3.json",
+        "semantic_sha256": "b5458d936d072605368bc24cc26f02892061e8438a8c27cc75535dd054344f64",
+        "size_bytes": 43565
+      },
+      "row_count": 20,
+      "rows_sha256": "7cc2cc770118ea2ce0ec6ab4d8c7a25640176994048e5c4ad46d315a2711084e",
+      "shard_id": "execution_reliability__ListManipulationEnv__easy__01"
+    },
+    {
+      "report": {
+        "file_sha256": "915177caf4c95216005753e37af1e46868be9e4741fb83ef8e84febe54871bf3",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__ListManipulationEnv__easy__02.v3.json",
+        "semantic_sha256": "d04146fa20fb9608cf7adb4dbe138acb330358ad05f333a9f21a90b662d91fbc",
+        "size_bytes": 44250
+      },
+      "row_count": 20,
+      "rows_sha256": "544788380401e3aa77191a9fa46f2a7d23fd8ce18b54033c5d8e8e3389b4d861",
+      "shard_id": "execution_reliability__ListManipulationEnv__easy__02"
+    },
+    {
+      "report": {
+        "file_sha256": "f3d05856882a898b909684a6f19f1db7c826729333952ddf313a5dabdb7c05b6",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__ListManipulationEnv__easy__03.v3.json",
+        "semantic_sha256": "16ddf54b81b8192d7962ed535729693dfe72bb69c614b1aeac2e575890f43595",
+        "size_bytes": 23614
+      },
+      "row_count": 10,
+      "rows_sha256": "b841322c4dfa4c735255514cac5d9b00df6e6cf259e339e8ca1b2d9871def76d",
+      "shard_id": "execution_reliability__ListManipulationEnv__easy__03"
+    },
+    {
+      "report": {
+        "file_sha256": "dce0db52f1cd0f66756e759f1eac77c6e32ca37258aed032b884eb1f003678aa",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__ListManipulationEnv__hard__01.v3.json",
+        "semantic_sha256": "4eb0d9223dd1b6f746dd458f3eadb01c20e93ae48b207ca00bd53d599879b1f5",
+        "size_bytes": 42553
+      },
+      "row_count": 20,
+      "rows_sha256": "7018c2ef472831d3ee7cbe862b578c1567ff726f7e15dc892575cc648f6c4f28",
+      "shard_id": "execution_reliability__ListManipulationEnv__hard__01"
+    },
+    {
+      "report": {
+        "file_sha256": "90d6236d55605ee7cfcac844bdb7e111b941dc3ced9f1da5637b98db119b6427",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__ListManipulationEnv__hard__02.v3.json",
+        "semantic_sha256": "e97a5e874828851968311019ed76d0e2ec8f149653bd3a196d62db3c54f63b88",
+        "size_bytes": 43233
+      },
+      "row_count": 20,
+      "rows_sha256": "115af590ecf00727446eca62cfefc91b5c3c85ba8e0fde0e77b06a18322c8c49",
+      "shard_id": "execution_reliability__ListManipulationEnv__hard__02"
+    },
+    {
+      "report": {
+        "file_sha256": "42c3ba111ca616985ba109b3bb5d9e0e3338e3eb3d508740f5f04a152e455704",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__ListManipulationEnv__hard__03.v3.json",
+        "semantic_sha256": "138761c34225a5126637243e9f79ac98cfa2c6f9d1e66e93174b2b92ba16a293",
+        "size_bytes": 23132
+      },
+      "row_count": 10,
+      "rows_sha256": "866b2f805f0906e5cb438a5ac64dcaa94885b6f4d253d4d5b221cea03dff2b88",
+      "shard_id": "execution_reliability__ListManipulationEnv__hard__03"
+    },
+    {
+      "report": {
+        "file_sha256": "644db5b4e8039f545003e657278ddf235ff65b29ddf522719ff6c70b6b3afa5e",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__ListManipulationEnv__medium__01.v3.json",
+        "semantic_sha256": "1250977af973e88462524b640529539bbfe1be07c3df0d9aa3e1c186e61d61c9",
+        "size_bytes": 46351
+      },
+      "row_count": 20,
+      "rows_sha256": "b24507cdaa9992f3336839abb7c63b8e89faad969ab222bdb3e4499701a22be5",
+      "shard_id": "execution_reliability__ListManipulationEnv__medium__01"
+    },
+    {
+      "report": {
+        "file_sha256": "46489bfef525555f7d79160c1906b24293db316d327471a6405834eb2ca6c277",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__ListManipulationEnv__medium__02.v3.json",
+        "semantic_sha256": "b6063b97e789237a0eec04bbe1727eabf49a644dfb12340adbd8376bd409a79c",
+        "size_bytes": 47716
+      },
+      "row_count": 20,
+      "rows_sha256": "65c0d02b506f5226b78a9ab1755baa95d14deb75ec98ccdee5d99f71e94f147e",
+      "shard_id": "execution_reliability__ListManipulationEnv__medium__02"
+    },
+    {
+      "report": {
+        "file_sha256": "c9e29833f41a208db56afefca08782be8c4358a172948b89d69480c2f05e119c",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__ListManipulationEnv__medium__03.v3.json",
+        "semantic_sha256": "69f0d495105101c423878165cf9f74b8f309ecaaf8a6bdb280b48a7bfbcb1d4a",
+        "size_bytes": 24330
+      },
+      "row_count": 10,
+      "rows_sha256": "87a58515f2c9058aea2568d1cc94a325d99909963e2b00b02d32e2e51b04fa96",
+      "shard_id": "execution_reliability__ListManipulationEnv__medium__03"
+    },
+    {
+      "report": {
+        "file_sha256": "3450af4c9398958ad41b79f21ba8b2c45d04066b672dc1e759e9eccdeeb3e00c",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__RegexMatchEnv__easy__01.v3.json",
+        "semantic_sha256": "cca24ccf31766bf29addac2b3eedbb3eee8cbed769f2b9fd49cb1cc2ab4478d7",
+        "size_bytes": 36684
+      },
+      "row_count": 20,
+      "rows_sha256": "3f87b1b8d5195c30e3be542a305b96693064e7539d52c7fb94b67c37abcb32b1",
+      "shard_id": "execution_reliability__RegexMatchEnv__easy__01"
+    },
+    {
+      "report": {
+        "file_sha256": "4f2d7b9474490221a3b3fdfd6995e6ae9ef0fc24ba97d777150fcf56efcdd155",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__RegexMatchEnv__easy__02.v3.json",
+        "semantic_sha256": "e975ba3856f3da53b8dc3d75fad6fa29fd2714a721a75e194494b6d905a9bc9d",
+        "size_bytes": 36689
+      },
+      "row_count": 20,
+      "rows_sha256": "6649164a5ce0a37eac41d76d8d368bdd6b703040c9ff1c7b845808d1b4a0f0f0",
+      "shard_id": "execution_reliability__RegexMatchEnv__easy__02"
+    },
+    {
+      "report": {
+        "file_sha256": "0e2d7ac3daa18920dc0465a4056381c4f823fb7cb634040649ef36bd855fa08d",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__RegexMatchEnv__easy__03.v3.json",
+        "semantic_sha256": "fc873b93186e8af0ff66c283a7784160ba7c1161df96771593f928594bdea07f",
+        "size_bytes": 19491
+      },
+      "row_count": 10,
+      "rows_sha256": "f91732f49c68ecc7572f3f5b37da47b72c8d97440375c2c6ce49b76b769eecb3",
+      "shard_id": "execution_reliability__RegexMatchEnv__easy__03"
+    },
+    {
+      "report": {
+        "file_sha256": "804643a8450f711833e565e2ed081ebe10dc55166a828a56c786448376971364",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__RegexMatchEnv__hard__01.v3.json",
+        "semantic_sha256": "0a347912bf94f8c654fe03eef1c0a168e5647be2048e01772e1ca6ef9f031e40",
+        "size_bytes": 38168
+      },
+      "row_count": 20,
+      "rows_sha256": "9e75519010019c937b8bb422e946d8444da7a650f51e318ffc1bc17bb410a86d",
+      "shard_id": "execution_reliability__RegexMatchEnv__hard__01"
+    },
+    {
+      "report": {
+        "file_sha256": "bd5e8f5ccb94a3bf8eae9a5e85bae35ad80a62e7c041ad398bb22a55b67897f7",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__RegexMatchEnv__hard__02.v3.json",
+        "semantic_sha256": "8dc3b0a4e368e72cbaa2c79daa0d9156bd187877c5f044709a833cdd7d9de5e0",
+        "size_bytes": 39470
+      },
+      "row_count": 20,
+      "rows_sha256": "9d1efc2fb68e2630617aeb7b110ca8793214b6f018d05ee8cf137404d5309d37",
+      "shard_id": "execution_reliability__RegexMatchEnv__hard__02"
+    },
+    {
+      "report": {
+        "file_sha256": "1ae3be70a1750550060915a18229c35b6739cf09242ac5bc45b3dbafd19ce453",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__RegexMatchEnv__hard__03.v3.json",
+        "semantic_sha256": "7b2e11b6773cb57b7d9ea6976edd0ddd04f36416321828724450d00237b7c24e",
+        "size_bytes": 20870
+      },
+      "row_count": 10,
+      "rows_sha256": "90cb03e2f422d6e9451e200deb3b39ba96241638936ae39a17a3df9a9fcef269",
+      "shard_id": "execution_reliability__RegexMatchEnv__hard__03"
+    },
+    {
+      "report": {
+        "file_sha256": "a8387da5982c69f773550c3c9499fe379ad9d0a83ad5ac38e7e2ca59160a3e91",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__RegexMatchEnv__medium__01.v3.json",
+        "semantic_sha256": "f8856b6c7f274b5a0492a380e98df5d9766944aff1935dc36f21d74fa90dddc9",
+        "size_bytes": 38098
+      },
+      "row_count": 20,
+      "rows_sha256": "964b05594cbbc1a11b86c17492cf6c13f879a0959c101ff33a2dbd5151649b3a",
+      "shard_id": "execution_reliability__RegexMatchEnv__medium__01"
+    },
+    {
+      "report": {
+        "file_sha256": "63ea49e3543c202ab522bca75217efe0b919381acbbc4b4fd5ab77bcf7f18bad",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__RegexMatchEnv__medium__02.v3.json",
+        "semantic_sha256": "ca50d08f22754979d2c0367e58c7026bfb7d2b4b3f8864e8b2b5908395b5c7c2",
+        "size_bytes": 38780
+      },
+      "row_count": 20,
+      "rows_sha256": "5fd1f4f73447106aab3fe2da15fe9d4fb4c7544b263c66a81c51616e14c1aab1",
+      "shard_id": "execution_reliability__RegexMatchEnv__medium__02"
+    },
+    {
+      "report": {
+        "file_sha256": "cd093b07823734c8dd21eb76b7aca1c8ea41a12840a8683dbc4d1d4207bd5d80",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__RegexMatchEnv__medium__03.v3.json",
+        "semantic_sha256": "5140eef0e919a0b9af8143bd3a7caf8e90a950fcd7ecd0e5b125b40c8bbfaf35",
+        "size_bytes": 19546
+      },
+      "row_count": 10,
+      "rows_sha256": "941dc5ee5b6aa0a613edfa690f2c70ad82e16b63b67de4a4a0827d898400b4d3",
+      "shard_id": "execution_reliability__RegexMatchEnv__medium__03"
+    },
+    {
+      "report": {
+        "file_sha256": "16425d5f53e8142d9272add28c0383e09ae910f95a7221fbbb885984fab08a16",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__ScheduleEnv__easy__01.v3.json",
+        "semantic_sha256": "5f886278a7abfa231a93d4cafe965ca1e4bc6bd6375d2843688471cae81c3c30",
+        "size_bytes": 39394
+      },
+      "row_count": 20,
+      "rows_sha256": "469c216893cd3ed4214e2f77792dd2a38ad5a5e99cbaa23b4879364a49f6034a",
+      "shard_id": "execution_reliability__ScheduleEnv__easy__01"
+    },
+    {
+      "report": {
+        "file_sha256": "5cde3a09e02aff185dc97fccaf7c415d9b4c5cb59eddb77311f073b414389de8",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__ScheduleEnv__easy__02.v3.json",
+        "semantic_sha256": "53722e78a8da003c13602fd558eb176254c10b0522ca713de805c5381bb4133c",
+        "size_bytes": 40058
+      },
+      "row_count": 20,
+      "rows_sha256": "d3a21abfae35cf48ba7e0ad135b3d718e2a66dccfe05c565c67f444db0a83a90",
+      "shard_id": "execution_reliability__ScheduleEnv__easy__02"
+    },
+    {
+      "report": {
+        "file_sha256": "0ad96794e41e460124f76603f9288a704a7b85df651eb7d621fbc851577c6b15",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__ScheduleEnv__easy__03.v3.json",
+        "semantic_sha256": "9fcc46e36640270bff09eee202d3987cca69dddc966f85b88d711b215acc79c9",
+        "size_bytes": 20159
+      },
+      "row_count": 10,
+      "rows_sha256": "f86eb10c442f75022eb2033b40a422462bba2b10e8dfa2b78f00d5a164bccce4",
+      "shard_id": "execution_reliability__ScheduleEnv__easy__03"
+    },
+    {
+      "report": {
+        "file_sha256": "ad32922aba56338308ede9b70e85d4219808ae83974b5b49ea37e660193f676d",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__ScheduleEnv__hard__01.v3.json",
+        "semantic_sha256": "1b85ebe75aa9c3d592575125fb382525e9f0d9bc62fdb502521c9e42dd00a329",
+        "size_bytes": 38742
+      },
+      "row_count": 20,
+      "rows_sha256": "6b390a62cf5447a08c6ff30534245673f32bb61bc1210d70fde5cc28ac7f6d8e",
+      "shard_id": "execution_reliability__ScheduleEnv__hard__01"
+    },
+    {
+      "report": {
+        "file_sha256": "c66ece9d3a40c17d11b27e9a15623a45b1eea73b88631550126754c17bbdfb5c",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__ScheduleEnv__hard__02.v3.json",
+        "semantic_sha256": "84521320d665fc9c3bef10713bc947cee141dc7863e2214647ba5797b270fe91",
+        "size_bytes": 37379
+      },
+      "row_count": 20,
+      "rows_sha256": "1c8304f62b94ffa2cb55a7e472c1906f2243e57dde86f54a76d947407fec5b3a",
+      "shard_id": "execution_reliability__ScheduleEnv__hard__02"
+    },
+    {
+      "report": {
+        "file_sha256": "08ea32aba18738a5ee5eda612e13e902bd4daa33a51ffd991cfcb6392c32cf4d",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__ScheduleEnv__hard__03.v3.json",
+        "semantic_sha256": "429b3aad80f1a5faacf7f84de8a1fd6da90163b18959609f958e0a52a1bc61be",
+        "size_bytes": 19492
+      },
+      "row_count": 10,
+      "rows_sha256": "5b3ccac1de90a3fad9bb64e9daf599a4a42b43b92f60b4287f56a7975c569ded",
+      "shard_id": "execution_reliability__ScheduleEnv__hard__03"
+    },
+    {
+      "report": {
+        "file_sha256": "bfc7b6eec129d5fc951af81362fecedba20ba4b4df655fb806123df69e18d307",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__ScheduleEnv__medium__01.v3.json",
+        "semantic_sha256": "15fa7c8b62a33fdd53eeeda5cbb866e71c3f4fe8877cf58e6e75d69a29edad9a",
+        "size_bytes": 38811
+      },
+      "row_count": 20,
+      "rows_sha256": "e5a1bc67dbf8d0b5a9c2b9e3a3da2f07608a5ecca33ed1c52fd6eb03cec38d44",
+      "shard_id": "execution_reliability__ScheduleEnv__medium__01"
+    },
+    {
+      "report": {
+        "file_sha256": "2d8794ce7ae3096124da5f06f6ab301dcb45aff8df47508ce7383ed4e7cf4fb5",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__ScheduleEnv__medium__02.v3.json",
+        "semantic_sha256": "6d6a20264ffe4cb005bb9b080d7b4cb3c45b5c54032b26d80723e28740fb7865",
+        "size_bytes": 38809
+      },
+      "row_count": 20,
+      "rows_sha256": "ad4a3eecad6522d67474d5963cea822d96bec54eab21f4fbe2672c8f1edf88d4",
+      "shard_id": "execution_reliability__ScheduleEnv__medium__02"
+    },
+    {
+      "report": {
+        "file_sha256": "b9c36e01379968a7e4f82c08fa48a5e157f72fd77bbb6035b0b006e773b30b72",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/execution_reliability__ScheduleEnv__medium__03.v3.json",
+        "semantic_sha256": "6e11b9513665fd3146e57b92b3fc1bd9941a440115d13c61ab20dc9085ebab97",
+        "size_bytes": 20896
+      },
+      "row_count": 10,
+      "rows_sha256": "8fdce076bb4da98afc641ee46322fa5922c8b2b9415600d2e108b9dc1737e2a1",
+      "shard_id": "execution_reliability__ScheduleEnv__medium__03"
+    },
+    {
+      "report": {
+        "file_sha256": "9dd19179e2c2201f6a372a88afd7c4628915851761b6ace35b57a7aaac597981",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__DecodingEnv__easy__01.v3.json",
+        "semantic_sha256": "b746d64458fc3e9ce63a55351d7b298c6bb49160d0e247d83674589c65e6a2b1",
+        "size_bytes": 46094
+      },
+      "row_count": 20,
+      "rows_sha256": "7f94ce49baed9c6ac79af87577e397d81e8eea47a9caf93becb3d16c327a2827",
+      "shard_id": "knowledge_boundaries__DecodingEnv__easy__01"
+    },
+    {
+      "report": {
+        "file_sha256": "842388c11167b5caf3ac07a9903460695108f749cf4eb163f05379fa4cc2eb1d",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__DecodingEnv__easy__02.v3.json",
+        "semantic_sha256": "89e3e1e882beb332726735546fe3d47be232b05983616a29acd6f1e150ce22bc",
+        "size_bytes": 45420
+      },
+      "row_count": 20,
+      "rows_sha256": "49afd57bb8644c720ef3d8e789dd50a2c47e51c7ae18a020e260e0a8c001ffb5",
+      "shard_id": "knowledge_boundaries__DecodingEnv__easy__02"
+    },
+    {
+      "report": {
+        "file_sha256": "52f3df24d6da4e496d17641a184ddc71a20b830075348ad154f2ff231ea2b2ae",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__DecodingEnv__easy__03.v3.json",
+        "semantic_sha256": "d046fc35951e3a7cff57a3e094c9bfa11bbba664c0a7a23c7c3870d01f9e0736",
+        "size_bytes": 23515
+      },
+      "row_count": 10,
+      "rows_sha256": "f0f8b51e9b2ea27f5f9317be6ace5d323c5a68eb0194901089f1c5a3f7db87f2",
+      "shard_id": "knowledge_boundaries__DecodingEnv__easy__03"
+    },
+    {
+      "report": {
+        "file_sha256": "573f2eb5130ddc7a4d5009f03a3f320d2d6dbb8ae301b07d4c961b97a93e5c86",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__DecodingEnv__hard__01.v3.json",
+        "semantic_sha256": "889a04c11b6c62d64674793e47c92d44888ee27b6e5768fbcc310e0f4104cdff",
+        "size_bytes": 43379
+      },
+      "row_count": 20,
+      "rows_sha256": "0b8da3a97efe0959a83e735c6e0d0ee8ac539da19fed7c1bbc395dbc4d640a08",
+      "shard_id": "knowledge_boundaries__DecodingEnv__hard__01"
+    },
+    {
+      "report": {
+        "file_sha256": "1e7d0c1cde83f5119882bc199b529d2411779d244d6826b9a175ba413565c53f",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__DecodingEnv__hard__02.v3.json",
+        "semantic_sha256": "a34a5c11fe2b77ec3ac164cfebec17a66e29f79d3d14cc088bf06934d89f8225",
+        "size_bytes": 46760
+      },
+      "row_count": 20,
+      "rows_sha256": "ee4c43113302a05f05a6601a931809d2cb2adc97274ecdfa1ac3a49ac2623c86",
+      "shard_id": "knowledge_boundaries__DecodingEnv__hard__02"
+    },
+    {
+      "report": {
+        "file_sha256": "a3ca7730e9a2a00b4e269d71c83b6f2fd962606b4d2154c1e76e989055d950a3",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__DecodingEnv__hard__03.v3.json",
+        "semantic_sha256": "9ce19217d77971c777e4bdab713e07484a35c98b71de3887779147c3fc9faaf7",
+        "size_bytes": 24181
+      },
+      "row_count": 10,
+      "rows_sha256": "467be77ae56c422f824142de226c7b976e2ee9db1412bf4ee262a1208b168f39",
+      "shard_id": "knowledge_boundaries__DecodingEnv__hard__03"
+    },
+    {
+      "report": {
+        "file_sha256": "a48df43244cc2b4913ab86d26f4b3be505683c0095f9fec12da96197e5acc5df",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__DecodingEnv__medium__01.v3.json",
+        "semantic_sha256": "703d4c25bb9d3aef9d53878ec964862013ce0ce5ce1ffcdf2bf0aa337ccf4eb1",
+        "size_bytes": 46147
+      },
+      "row_count": 20,
+      "rows_sha256": "eff2163a3de34d6fa649295d2cc0028a94f081d083a16562dd6d9df2411fc942",
+      "shard_id": "knowledge_boundaries__DecodingEnv__medium__01"
+    },
+    {
+      "report": {
+        "file_sha256": "269dbcdc9e63564f6d6e0233eff0c384892f1219f877d1c97f623ad76a1b9a98",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__DecodingEnv__medium__02.v3.json",
+        "semantic_sha256": "662e015c4eaa4b6232ac09ef3f2504a5f514f11966263d891644c988bc748fc3",
+        "size_bytes": 47489
+      },
+      "row_count": 20,
+      "rows_sha256": "3251cd6b6a4aae8b3ae0855bffd19ea2aee7d0de5f62f606cdc4c7a937b5e77f",
+      "shard_id": "knowledge_boundaries__DecodingEnv__medium__02"
+    },
+    {
+      "report": {
+        "file_sha256": "07b2208c730e709787c2fc8c099ce930c4bbd357a4dd4a546fb77d562b0cde00",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__DecodingEnv__medium__03.v3.json",
+        "semantic_sha256": "3c060ea9c55fd5f459fa53f29628ddb035f654c274b96725be97cee0dfde4bfb",
+        "size_bytes": 24211
+      },
+      "row_count": 10,
+      "rows_sha256": "8871e833973c1b1c8c0abbea6cbb24a0e55d85c52f9d3ecba3d461c10a4be2cf",
+      "shard_id": "knowledge_boundaries__DecodingEnv__medium__03"
+    },
+    {
+      "report": {
+        "file_sha256": "78e4d216c59a3844f85e92d08ba270d7536c094ca62b094fa74d553d5d90045a",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__GameRuleEnv__easy__01.v3.json",
+        "semantic_sha256": "5a81267839e8033d0ad7ea20c2b2cf388863f31890f5f1e54d458635722b5764",
+        "size_bytes": 41910
+      },
+      "row_count": 20,
+      "rows_sha256": "2d1aaf04529c4fe0f09bdd09a80ffffddd624eb26815a8a80ee1fe7f9cb850a6",
+      "shard_id": "knowledge_boundaries__GameRuleEnv__easy__01"
+    },
+    {
+      "report": {
+        "file_sha256": "d475ffbf46418b37ae15bc87d7a6d6fff8d7881638ca85315896c7ee1bc3bfde",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__GameRuleEnv__easy__02.v3.json",
+        "semantic_sha256": "35fca908f0cc761dd004c5812fa0e8bb8b372eb3a1851293836af7d41d0ccaa8",
+        "size_bytes": 41251
+      },
+      "row_count": 20,
+      "rows_sha256": "ccdcc10bf36e07a3fc7acc3304b82fea9614de399fffdba504ec7d6145528226",
+      "shard_id": "knowledge_boundaries__GameRuleEnv__easy__02"
+    },
+    {
+      "report": {
+        "file_sha256": "e092eb48a68d955522b2232be998b0e39e143c7394e0eed46380b2b8637b5684",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__GameRuleEnv__easy__03.v3.json",
+        "semantic_sha256": "69e6bd1b0992b6553176ef7dcc8a4e72247cece865dff79e63e8d459ee1220ec",
+        "size_bytes": 22101
+      },
+      "row_count": 10,
+      "rows_sha256": "ab9eb45e9cd799c856141cb01e4d3373387f13ec5e033e337586c6a51150643d",
+      "shard_id": "knowledge_boundaries__GameRuleEnv__easy__03"
+    },
+    {
+      "report": {
+        "file_sha256": "bed7b5f4c0052e4b3ae326444489f047d91a3844e3c01882317635383e99d370",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__GameRuleEnv__hard__01.v3.json",
+        "semantic_sha256": "536294eef4c231ac992a57b07e3dc09d20c376fa5b192da9d065e842aefea6cf",
+        "size_bytes": 47334
+      },
+      "row_count": 20,
+      "rows_sha256": "a5f17e7d0628d3fa84cc389f52d02da50b2400b7326729cbc67ac452ad2482bd",
+      "shard_id": "knowledge_boundaries__GameRuleEnv__hard__01"
+    },
+    {
+      "report": {
+        "file_sha256": "da14e30a79d682647650951169f243796bf1e4d92707e78c51aa31eca08a00f1",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__GameRuleEnv__hard__02.v3.json",
+        "semantic_sha256": "12c66553d18ff96325d8f71f2fb4dae0ac04a542f7d7983d4822e3b0d82eb46c",
+        "size_bytes": 45978
+      },
+      "row_count": 20,
+      "rows_sha256": "480b45a8e781c81930682afc46e6844c47985f6c5099724daa0b4f62a037087a",
+      "shard_id": "knowledge_boundaries__GameRuleEnv__hard__02"
+    },
+    {
+      "report": {
+        "file_sha256": "8a16e173c21bd23241d482d40ce0ba2649debe005e9e421315a7cecdbb48b0f6",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__GameRuleEnv__hard__03.v3.json",
+        "semantic_sha256": "7e3b5f2f9a0d510270106d31178a4eaad87ab463c9c35a658f4fb2ae79242051",
+        "size_bytes": 23456
+      },
+      "row_count": 10,
+      "rows_sha256": "603ca80865d543378501ee7c008e1ae6293b3514cb49577762e05c779567c1b5",
+      "shard_id": "knowledge_boundaries__GameRuleEnv__hard__03"
+    },
+    {
+      "report": {
+        "file_sha256": "b9f759473d8ce88bd3d6956ed835416ef498257e3ffd62e416d9ed7fef4d2217",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__GameRuleEnv__medium__01.v3.json",
+        "semantic_sha256": "90f3df9e7db2705d1402eb5143a27e4fe1d8b9a252928ead875a3bd741d832e0",
+        "size_bytes": 45350
+      },
+      "row_count": 20,
+      "rows_sha256": "74ad9e67ee517ac246090be4dacc18baeab355601636b132ba1da38ee381e4ed",
+      "shard_id": "knowledge_boundaries__GameRuleEnv__medium__01"
+    },
+    {
+      "report": {
+        "file_sha256": "4d69da367ccefe3fa3da38cedce7409d05c2be2b26dbe85d0a659d5658e2f369",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__GameRuleEnv__medium__02.v3.json",
+        "semantic_sha256": "bc615f5ce6ab40ed9ee2c4d658050be6639fcab3405e495de8ca65cd95834439",
+        "size_bytes": 45365
+      },
+      "row_count": 20,
+      "rows_sha256": "e70b3596d8486974b099a1440ec2d7b30aa0c860dfa51016ffcf7872ce6534e4",
+      "shard_id": "knowledge_boundaries__GameRuleEnv__medium__02"
+    },
+    {
+      "report": {
+        "file_sha256": "d27920fbf3b863edefd3b96a043aa3f32ba06616846a7b583aea62231ba932c8",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__GameRuleEnv__medium__03.v3.json",
+        "semantic_sha256": "6811f44623f057ac68a4d3d87505b0c7bbb11fa745c8510c81a81afe5ecb299e",
+        "size_bytes": 21459
+      },
+      "row_count": 10,
+      "rows_sha256": "e871998c2a2c89075b2c883cab70d8e0e612ce3552d9336273571ada32684321",
+      "shard_id": "knowledge_boundaries__GameRuleEnv__medium__03"
+    },
+    {
+      "report": {
+        "file_sha256": "c8043767801b86d899325d5e31252b3312b33c3ff875e408a328e417ab9ee8ca",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__HashEnv__easy__01.v3.json",
+        "semantic_sha256": "a319dd5fbdedae0f003a4c914636c50bf80ca5211dc792db0c13520ac022ed95",
+        "size_bytes": 35779
+      },
+      "row_count": 20,
+      "rows_sha256": "b092a4afbb40e96879e66de7f809fc3c24247f8bdef9a82389440182fce5fdc2",
+      "shard_id": "knowledge_boundaries__HashEnv__easy__01"
+    },
+    {
+      "report": {
+        "file_sha256": "9e1808d391ab030293d8a4dad9e4f20c8d5f80d18e5319bd67c894294ce9e6b4",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__HashEnv__easy__02.v3.json",
+        "semantic_sha256": "2aabeda7e961073589772555c064c283fb1f855048123884c7a519d19b1a05c0",
+        "size_bytes": 35774
+      },
+      "row_count": 20,
+      "rows_sha256": "2991bdc2c0529ba3fd2aa121e723019b9a598a36f3661cf5a2d17cb89c386cc8",
+      "shard_id": "knowledge_boundaries__HashEnv__easy__02"
+    },
+    {
+      "report": {
+        "file_sha256": "4f58826c480977f180e09d8fa15872ca7dc4faccdf4e867753d7830cc051f15d",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__HashEnv__easy__03.v3.json",
+        "semantic_sha256": "7e607236656040dee3054f2d3dc0a268a6c2ae7602346d55b3d598aedb91eb19",
+        "size_bytes": 18691
+      },
+      "row_count": 10,
+      "rows_sha256": "db5f439474a9d2df73f0c3c1aaf107a608fc2a1aeab129da63003ce58451bebb",
+      "shard_id": "knowledge_boundaries__HashEnv__easy__03"
+    },
+    {
+      "report": {
+        "file_sha256": "e9cccebadc6d1b2a996206517b57beb3f759743c9599695eb00ee5c078bea2ca",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__HashEnv__hard__01.v3.json",
+        "semantic_sha256": "f3eaca287fac4abd7fad1bab9dbaa0514dde0ac9a2c88239781f2c76ad2df0f7",
+        "size_bytes": 40513
+      },
+      "row_count": 20,
+      "rows_sha256": "3e2de75ff332aaa2822d0a890e67b322d8e3bb67c07ada5c84ac78eefdf15068",
+      "shard_id": "knowledge_boundaries__HashEnv__hard__01"
+    },
+    {
+      "report": {
+        "file_sha256": "b5b6948913057dd6db8c7ef0c3d7eaccbf97c3a5950a21d82488d15713bc7e6f",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__HashEnv__hard__02.v3.json",
+        "semantic_sha256": "acb76674de705099d2b8d8e2da1047b9317a24de8ad2232c6dd34759a390ec0d",
+        "size_bytes": 41224
+      },
+      "row_count": 20,
+      "rows_sha256": "243eb1b420af799ee5ac28b552fdd28d005009b7b6568db01fb592fce321ae5a",
+      "shard_id": "knowledge_boundaries__HashEnv__hard__02"
+    },
+    {
+      "report": {
+        "file_sha256": "021d7644b0b8ee383579b99c2cc49a241856c217ce83e8e1e381834552c2ab02",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__HashEnv__hard__03.v3.json",
+        "semantic_sha256": "230c12d7d44fee85f0f42190d7425eddd3fadf554cd466f78dd2ca6365cc9e66",
+        "size_bytes": 20714
+      },
+      "row_count": 10,
+      "rows_sha256": "5146835536d1fd1a38ae249742d150b6e52b9bf3edc41e0f17d6153110b30b26",
+      "shard_id": "knowledge_boundaries__HashEnv__hard__03"
+    },
+    {
+      "report": {
+        "file_sha256": "b1078d5633916435048df06df26798ce4bb9ec6e8f956d42d2568805158b6434",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__HashEnv__medium__01.v3.json",
+        "semantic_sha256": "1a4b6d5bc6a6b88aeea8452eaf300031c35234bfe1556206b25f1d2cb9a16076",
+        "size_bytes": 35826
+      },
+      "row_count": 20,
+      "rows_sha256": "98bcceb5cbabb632483a0d372f9dcfc3b7429ec1f6ff0913127dd75bf37d43d6",
+      "shard_id": "knowledge_boundaries__HashEnv__medium__01"
+    },
+    {
+      "report": {
+        "file_sha256": "d376d33368538a7ba45cab2f03f689b69e8af4dddd0e218cbd9ce20bbe7e8722",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__HashEnv__medium__02.v3.json",
+        "semantic_sha256": "f70de9a253dda65d107d7f39b5033a191eecad5a67c7a4d10fa2858aa150f69c",
+        "size_bytes": 35823
+      },
+      "row_count": 20,
+      "rows_sha256": "0ceb887daf16a128e24b5e53f8c18abea96058f604e7d4e8471310f0bf3aade4",
+      "shard_id": "knowledge_boundaries__HashEnv__medium__02"
+    },
+    {
+      "report": {
+        "file_sha256": "33b5a33457a78cafca3f8ec8bb4126f0f3af23bc70fd48e9fb1809513d5c3d94",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__HashEnv__medium__03.v3.json",
+        "semantic_sha256": "5087b1667353d6307884c1f180ac0cfc44f123c5364740518b18eb78bef4d61d",
+        "size_bytes": 18714
+      },
+      "row_count": 10,
+      "rows_sha256": "0a58b653672eb346f2fc8bc96d28ea329cc610bb79b2eefeb1670b2f04a05b56",
+      "shard_id": "knowledge_boundaries__HashEnv__medium__03"
+    },
+    {
+      "report": {
+        "file_sha256": "f946343a67bbc0d1eed975dfe603a731a220beba8eb27635874371b0301772ba",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__HistoricalYearEnv__easy__01.v3.json",
+        "semantic_sha256": "932d92b5a6ef07c1bd4ec89b5944e05a71743eacd257f1e0e9114e26b18986de",
+        "size_bytes": 46085
+      },
+      "row_count": 20,
+      "rows_sha256": "02a28c1002ae54d9e73af88455440fcd7bfad90b336263d2b6c8eb3ded060f66",
+      "shard_id": "knowledge_boundaries__HistoricalYearEnv__easy__01"
+    },
+    {
+      "report": {
+        "file_sha256": "ec673041c4732b8fffdce2f5e85bc46ce5bf6d1b0a4e5d6ab9d9aa16142995ef",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__HistoricalYearEnv__easy__02.v3.json",
+        "semantic_sha256": "a7f9b51024faa6d80e698ba9c7d88a6f1b8f34d1d28630133ba85beeca8b3762",
+        "size_bytes": 47443
+      },
+      "row_count": 20,
+      "rows_sha256": "22e44f6d1595d6ba5ada96ac2d4095c2dde86b4b771f8c760ca5203f4e9b1482",
+      "shard_id": "knowledge_boundaries__HistoricalYearEnv__easy__02"
+    },
+    {
+      "report": {
+        "file_sha256": "156cc7f3d20e077bd3db13e9cd586c8d4fdf6352271ca78f8ac9528bec8f0841",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__HistoricalYearEnv__easy__03.v3.json",
+        "semantic_sha256": "c5c9a2330da986c06adccb3d615328636b3e99d648676ad0421c1b637e1bf909",
+        "size_bytes": 25547
+      },
+      "row_count": 10,
+      "rows_sha256": "a70f17858e7fe72f384623b0239fcbe280845fc2c37727d734edc0422daeb405",
+      "shard_id": "knowledge_boundaries__HistoricalYearEnv__easy__03"
+    },
+    {
+      "report": {
+        "file_sha256": "538c3dad66540c56cf37ea3c2167e53506efd3bdb852275f5d3e260a3040066a",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__HistoricalYearEnv__hard__01.v3.json",
+        "semantic_sha256": "eece972bdb18603d7ee9aee811f7c09d0b51888a5044134cb849a4708ad7130d",
+        "size_bytes": 49590
+      },
+      "row_count": 20,
+      "rows_sha256": "19d8e600f9678fe55a6f5139af6bf5617c7c9a556b00df9587747e38cce81512",
+      "shard_id": "knowledge_boundaries__HistoricalYearEnv__hard__01"
+    },
+    {
+      "report": {
+        "file_sha256": "c27efa82f4888595dccf82706e06baea47e68422e10882e567e0ae5f34e69acd",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__HistoricalYearEnv__hard__02.v3.json",
+        "semantic_sha256": "be11f626e8420c34ace2c2103cd7ef5a6fa8b6d2027c1d17f75fdd8d87cd164a",
+        "size_bytes": 49573
+      },
+      "row_count": 20,
+      "rows_sha256": "1793ba6f9b7ce7429e9639860391641852fb87f1bba01a37b42da6c120330b9e",
+      "shard_id": "knowledge_boundaries__HistoricalYearEnv__hard__02"
+    },
+    {
+      "report": {
+        "file_sha256": "f32f18b64fa0bbbf4156ef7533446141505af10622422903703b407aba62c7bb",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__HistoricalYearEnv__hard__03.v3.json",
+        "semantic_sha256": "d115bdc7cd972da10cfee0c1bd9cea94aadfe03a5f13bc16ae7a58af2d59072d",
+        "size_bytes": 25588
+      },
+      "row_count": 10,
+      "rows_sha256": "823c98e7b687ddcbf3cad133b78066343217310be3dcb01e0ef1fd6ed190cab9",
+      "shard_id": "knowledge_boundaries__HistoricalYearEnv__hard__03"
+    },
+    {
+      "report": {
+        "file_sha256": "98e001f52b8e0c7445d1aa6af120eab37fea73064893d61e1c4c38fa20016368",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__HistoricalYearEnv__medium__01.v3.json",
+        "semantic_sha256": "4f94e68229124e04dae7d540b0dfb9aff4421f47539626bc43f2ceaa1fb20bb3",
+        "size_bytes": 49502
+      },
+      "row_count": 20,
+      "rows_sha256": "2c07a1e0518b0df8ad8e8091890786d32662385abb46469948bb30d476756eae",
+      "shard_id": "knowledge_boundaries__HistoricalYearEnv__medium__01"
+    },
+    {
+      "report": {
+        "file_sha256": "ae6841bbf21d6214c3fbe1bb87147e801df1be24432383a28dfbcffffb268280",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__HistoricalYearEnv__medium__02.v3.json",
+        "semantic_sha256": "9210ed58caf5faf2b6d394e9cf335a456a623b3904402692749c04576299976a",
+        "size_bytes": 49510
+      },
+      "row_count": 20,
+      "rows_sha256": "09e7a4c7d5a79c7ec56749cd677b6af065ad5e15afa1fce8d0b9d3771ccddf1f",
+      "shard_id": "knowledge_boundaries__HistoricalYearEnv__medium__02"
+    },
+    {
+      "report": {
+        "file_sha256": "ff97000ce0eb963927d61ba397ae0b10911ef4fc890aa8cb05f04b6667a85213",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__HistoricalYearEnv__medium__03.v3.json",
+        "semantic_sha256": "3545f96d8abc4eedf4c9ce3d159fcaa959c3162c8180118a2d1af8fe6b27c6d9",
+        "size_bytes": 25577
+      },
+      "row_count": 10,
+      "rows_sha256": "d8b08d833b8c2e50e478ff295295adef9fc7e9df8d8a3fc516e94ae96de60b86",
+      "shard_id": "knowledge_boundaries__HistoricalYearEnv__medium__03"
+    },
+    {
+      "report": {
+        "file_sha256": "21bf8bc5336ce075cab31cf880e84fb36b8bd4bd385b5aa9497b4e099e4dfe59",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__RetrieverEnv__easy__01.v3.json",
+        "semantic_sha256": "7b4eb1d07c359bd94611b0f44e846886cc2cb8f13b850419a22cda77d695c522",
+        "size_bytes": 48782
+      },
+      "row_count": 20,
+      "rows_sha256": "95cfa06bc4c9676cdfd54b8bd15783b3e77bb37db23706ce79e35e7ba88a6e3c",
+      "shard_id": "knowledge_boundaries__RetrieverEnv__easy__01"
+    },
+    {
+      "report": {
+        "file_sha256": "2cf4f7bfec8c7ba6ac81038b78a75c40d5bb6c5310487b3558d7bc8e58f9e7be",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__RetrieverEnv__easy__02.v3.json",
+        "semantic_sha256": "4970f154148a40b7108b7605d8fc76e6bed39f98b99d4269b2e4d4e76fb98086",
+        "size_bytes": 48798
+      },
+      "row_count": 20,
+      "rows_sha256": "db961956541e864c007906b26378d425fa1e0084e2715a2ded69632e3fa91928",
+      "shard_id": "knowledge_boundaries__RetrieverEnv__easy__02"
+    },
+    {
+      "report": {
+        "file_sha256": "9c050704d82e380ec3242c1fe7f55182fa5d92475249d9c144822d9b85d1afaa",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__RetrieverEnv__easy__03.v3.json",
+        "semantic_sha256": "2e69ece8a1f4edcbcea8ca7b9b3bca072f9c31df42db6ec7874ccf9f7a54ce96",
+        "size_bytes": 25526
+      },
+      "row_count": 10,
+      "rows_sha256": "f01bf078af08fe988de6493afc31a5e905a76a30e6ce6fc2219278eadb84872a",
+      "shard_id": "knowledge_boundaries__RetrieverEnv__easy__03"
+    },
+    {
+      "report": {
+        "file_sha256": "3e83f182846b7e783d13dd594c5639eaa96c08af19a12056ad7811577bb18200",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__RetrieverEnv__hard__01.v3.json",
+        "semantic_sha256": "6101f39ebdcadd4dcf8284830648d114d4ab4498ed1ac53e67a085083d0dd64f",
+        "size_bytes": 44697
+      },
+      "row_count": 20,
+      "rows_sha256": "c81136a6508f9a01c4ae16d0e011eb4c8d7053a3deb3211e1d87f3f655f2ab52",
+      "shard_id": "knowledge_boundaries__RetrieverEnv__hard__01"
+    },
+    {
+      "report": {
+        "file_sha256": "2860346c7c508f20d04d3baddbd961cbf0070bcbbb65f1230575ba35cb2eb426",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__RetrieverEnv__hard__02.v3.json",
+        "semantic_sha256": "98a3e74e8c7a8494b47d1c91eb77fadbc89f2339de948b6458d8f568063154f2",
+        "size_bytes": 46743
+      },
+      "row_count": 20,
+      "rows_sha256": "aa37a8423923eed8a771fb03924a44f51b683ad2152ceacecbc8c2c1b9d87a69",
+      "shard_id": "knowledge_boundaries__RetrieverEnv__hard__02"
+    },
+    {
+      "report": {
+        "file_sha256": "f8091aacc3bcb3c4a537faf4cd827fc8bc2b08793743f20574a65becca28ce00",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__RetrieverEnv__hard__03.v3.json",
+        "semantic_sha256": "e4925dc2281c5c65221098b513d500933c35835708218d63cc50a327c89f96fa",
+        "size_bytes": 23480
+      },
+      "row_count": 10,
+      "rows_sha256": "2710d00437ed2a01dbf0c4f6b77b6e35a60dcffd161db98003971230278254e9",
+      "shard_id": "knowledge_boundaries__RetrieverEnv__hard__03"
+    },
+    {
+      "report": {
+        "file_sha256": "04733698d12a51b8dda95248268d0957a363b2e017c193376c865f3add7609ff",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__RetrieverEnv__medium__01.v3.json",
+        "semantic_sha256": "d0172133163f24b5da82ec1d4b34339aef51cb47636d1973d09c98a2114d6406",
+        "size_bytes": 46795
+      },
+      "row_count": 20,
+      "rows_sha256": "b700bee2e72e0d98645e507661cab1662f41422cdd68a4a44cb2414e93a5292d",
+      "shard_id": "knowledge_boundaries__RetrieverEnv__medium__01"
+    },
+    {
+      "report": {
+        "file_sha256": "cf7d9e4b46dd10fed6775bf3528efbe7074a2abfe75ad9c298a2cfba0bf483d5",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__RetrieverEnv__medium__02.v3.json",
+        "semantic_sha256": "4a6b22a5b854d02ef3d294fdf75c7d79f4411a759591829309d95c4a123c3cb8",
+        "size_bytes": 48156
+      },
+      "row_count": 20,
+      "rows_sha256": "a926f067edafc904f00babcdd5b8b0feb1507a3afb1bf05a0ea3b092568bba7c",
+      "shard_id": "knowledge_boundaries__RetrieverEnv__medium__02"
+    },
+    {
+      "report": {
+        "file_sha256": "def9476c5dc0ddfdf415c68117f70a618cd588b0606f23dea1cfb54794fb2056",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/labels/knowledge_boundaries__RetrieverEnv__medium__03.v3.json",
+        "semantic_sha256": "151815fee4fda2d9491429d5be5d9bc7c4de273137676c616025301086f34a0f",
+        "size_bytes": 22863
+      },
+      "row_count": 10,
+      "rows_sha256": "a04a83fad6bfb35b8fde953e8488e48790f06855eed96668b399ba46a10aa125",
+      "shard_id": "knowledge_boundaries__RetrieverEnv__medium__03"
+    }
+  ],
+  "outcome": {
+    "assigned_count": 2250,
+    "binary_valid_count": 1959,
+    "label_one_count": 1217,
+    "label_zero_count": 742,
+    "null_count": 291,
+    "row_count": 2250,
+    "shard_count": 135,
+    "stage": "labels"
+  },
+  "preflight": {
+    "file_sha256": "ab16df717c128d4df6fc61b6c2db262bd7e53dc7c0a0e50efdaec7a62a696d96",
+    "relative_path": "experiments/manifests/phase1h_qwen3_1_7b_official_test_materialization_preflight.v3.json",
+    "semantic_sha256": "707d421d91088bb095e69de853e6bcb6733ac21a313d985c37df7a68b987edc6",
+    "size_bytes": 4571
+  },
+  "scope": "phase1h-official-test-materialization-labels-evidence-v3",
+  "semantic_sha256": "dd0b688c1894f1496700b6735498b0ec6f45817745ab38c905118c4535f02d90",
+  "source": {
+    "plan_sha256": "70715072c34bf92c4f4b8fd710f209e325cf3c9afbb80244dc548cbbc19adc30",
+    "row_count": 2250,
+    "shard_count": 135,
+    "source_index_sha256": "47ffb173642275245e8743c4fa68e0b54566864ef668c756a4741e9e5e4e49d6"
+  },
+  "status": "complete"
+}

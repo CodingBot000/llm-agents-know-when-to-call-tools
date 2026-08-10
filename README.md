@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-H-F-G-F 종료 — official-test materialization v3 one-shot preflight 통과**
+**Phase 1-H-F-G-G 종료 — official-test materialization v3 full labels 통과**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -81,6 +81,12 @@ Runner 검증은 tiny synthetic campaign과 새 adapter 반례에서만 수행�
 Clean runner commit `82ec254…`에서 read-only `verify-input`을 통과한 뒤 별도 v3 one-shot preflight를 정확히 한 번 실행했고 `infrastructure-passed`로 종료됐다. 15행의 behavioral label은 `0=8`, `1=6`, `null=1`이었고, feature tensor는 FP32 `[15,29,2048]`이며 모든 값이 finite이고 각 행이 nonzero였다. Label report·feature report·tensor의 task ID는 original preflight plan과 같은 순서의 official ordinal `501`로 복원됐고 transient ordinal `1`은 남지 않았다. Runtime은 MPS/FP16/eager, warning 0, network 0이었다. One-shot process는 real `70.05`초, maximum RSS `8,610,807,808` bytes였다.
 
 Local ignored report/tensor SHA-256은 label `13b6026c…`, feature report `80b4742d…`, tensor `5629e142…`이고 tracked raw-free evidence SHA-256은 `ab16df71…`이다. Evidence에는 row ID 배열·label·hidden value가 없으며 official-test prediction·metric·probe refit은 아직 0회다. 다음 경계는 이 preflight evidence를 별도 commit으로 고정하고 clean descendant에서 full 2,250-row labels를 materialize하는 것이다.
+
+Preflight evidence commit `c07e718…`의 clean descendant에서 full label materialization을 한 번 실행해 135/135 shard와 2,250행을 완료했다. Behavioral label은 `0=742`, `1=1,217`, `null=291`이었고 terminal reason은 `exact_normalized_match=742`, `normalized_mismatch=1,217`, `retry_exhausted=245`, `length_limit=46`이었다. 이는 official-test probe 성능이 아니라 고정한 Qwen·prompt·generation·parser에서 만든 평가용 behavioral label 분포다.
+
+135개 report는 각 preregistered shard의 official ID 순서·source hash와 정확히 일치하며 source position으로 복원한 전체 2,250행도 원 source plan 순서와 같았다. Official ordinal은 `501..550`만 남고 transient ordinal `1`은 남지 않았다. Runtime은 전 shard MPS/FP16/eager였고 fallback·loading error·실행 tool call은 0이었다. 한 건의 tool-call 형식 시도는 실행 전에 거부됐고 해당 행은 preregistered parser 규칙대로 `null/retry_exhausted`로 보존됐다.
+
+Local ignored label report 135개의 합계는 `4,695,712` bytes이고 inventory digest는 `898ca2a9…`다. Tracked raw-free label evidence는 `83,595` bytes, file SHA-256 `390ebcb9…`, semantic SHA-256 `dd0b688c…`이며 row ID 배열·per-row label·instruction·answer·prompt를 포함하지 않는다. 전체 process는 real `23,483.81`초(약 6시간 31분), maximum RSS `11,837,210,624` bytes였다. Probe prediction·metric·refit은 계속 0회다. 다음 경계는 이 label evidence를 별도 commit으로 고정한 뒤 full 2,250-row feature materialization을 실행하는 것이다.
 
 ## 연구 질문
 

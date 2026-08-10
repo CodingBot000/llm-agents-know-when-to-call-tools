@@ -90,7 +90,7 @@ class OfficialTestMaterializationContractV3Tests(unittest.TestCase):
                     expected_implementation=self.implementation,
                 )
 
-    def test_preregistered_runner_and_preflight_exist_but_later_outputs_are_absent(self) -> None:
+    def test_preregistered_runner_preflight_and_labels_exist_but_later_outputs_are_absent(self) -> None:
         for relative in contract.PLANNED_RUNNER_RELATIVE_PATHS:
             path = contract.PROJECT_ROOT / relative
             self.assertTrue(path.is_file() and not path.is_symlink(), relative)
@@ -99,12 +99,26 @@ class OfficialTestMaterializationContractV3Tests(unittest.TestCase):
         self.assertTrue(local_root.is_dir() and not local_root.is_symlink())
         self.assertEqual(
             {path.name for path in local_root.iterdir()},
-            {"preflight"},
+            {"labels", "preflight"},
         )
         preflight = local_root / "preflight"
         self.assertEqual(
             {path.name for path in preflight.iterdir()},
             {"features.v3.json", "features.v3.safetensors", "labels.v3.json"},
+        )
+
+        labels = local_root / "labels"
+        expected_labels = {
+            f"{binding['unit_id']}.v3.json"
+            for binding in self.inputs["adapter_plan"]["unit_bindings"][1:]
+        }
+        self.assertEqual(
+            {path.name for path in labels.iterdir()},
+            expected_labels,
+        )
+        self.assertEqual(len(expected_labels), 135)
+        self.assertTrue(
+            all(path.is_file() and not path.is_symlink() for path in labels.iterdir())
         )
 
         preflight_evidence = (
@@ -116,7 +130,13 @@ class OfficialTestMaterializationContractV3Tests(unittest.TestCase):
         for relative in contract.CANDIDATE_RELATIVE_PATHS.values():
             path = contract.PROJECT_ROOT / relative
             self.assertFalse(path.exists() or path.is_symlink(), relative)
-        for stage in ("labels", "features", "readiness"):
+        labels_evidence = (
+            contract.PROJECT_ROOT / contract.EVIDENCE_RELATIVE_PATHS["labels"]
+        )
+        self.assertTrue(
+            labels_evidence.is_file() and not labels_evidence.is_symlink()
+        )
+        for stage in ("features", "readiness"):
             relative = contract.EVIDENCE_RELATIVE_PATHS[stage]
             path = contract.PROJECT_ROOT / relative
             self.assertFalse(path.exists() or path.is_symlink(), relative)
