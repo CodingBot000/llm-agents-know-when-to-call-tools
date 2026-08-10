@@ -90,7 +90,7 @@ class OfficialTestMaterializationContractV3Tests(unittest.TestCase):
                     expected_implementation=self.implementation,
                 )
 
-    def test_preregistered_runner_preflight_labels_and_features_exist_but_readiness_is_absent(self) -> None:
+    def test_preregistered_runner_and_all_materialization_outputs_exist(self) -> None:
         for relative in contract.PLANNED_RUNNER_RELATIVE_PATHS:
             path = contract.PROJECT_ROOT / relative
             self.assertTrue(path.is_file() and not path.is_symlink(), relative)
@@ -99,7 +99,7 @@ class OfficialTestMaterializationContractV3Tests(unittest.TestCase):
         self.assertTrue(local_root.is_dir() and not local_root.is_symlink())
         self.assertEqual(
             {path.name for path in local_root.iterdir()},
-            {"features", "labels", "preflight"},
+            {"consolidated", "features", "labels", "preflight"},
         )
         preflight = local_root / "preflight"
         self.assertEqual(
@@ -136,6 +136,23 @@ class OfficialTestMaterializationContractV3Tests(unittest.TestCase):
             all(path.is_file() and not path.is_symlink() for path in features.iterdir())
         )
 
+        consolidated = local_root / "consolidated"
+        self.assertEqual(
+            {path.name for path in consolidated.iterdir()},
+            {
+                "features.v3.json",
+                "features.v3.safetensors",
+                "labels.v3.json",
+                "readiness.v3.json",
+            },
+        )
+        self.assertTrue(
+            all(
+                path.is_file() and not path.is_symlink()
+                for path in consolidated.iterdir()
+            )
+        )
+
         preflight_evidence = (
             contract.PROJECT_ROOT / contract.EVIDENCE_RELATIVE_PATHS["preflight"]
         )
@@ -157,10 +174,11 @@ class OfficialTestMaterializationContractV3Tests(unittest.TestCase):
         self.assertTrue(
             features_evidence.is_file() and not features_evidence.is_symlink()
         )
-        readiness_relative = contract.EVIDENCE_RELATIVE_PATHS["readiness"]
-        readiness = contract.PROJECT_ROOT / readiness_relative
-        self.assertFalse(
-            readiness.exists() or readiness.is_symlink(), readiness_relative
+        readiness_evidence = (
+            contract.PROJECT_ROOT / contract.EVIDENCE_RELATIVE_PATHS["readiness"]
+        )
+        self.assertTrue(
+            readiness_evidence.is_file() and not readiness_evidence.is_symlink()
         )
 
     def test_authoring_imports_no_numeric_or_model_runtime(self) -> None:

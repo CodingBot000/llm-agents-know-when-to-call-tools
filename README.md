@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-H-F-G-H 종료 — official-test materialization v3 full features 통과**
+**Phase 1-H-F-G-I 종료 — official-test materialization v3 readiness 통과**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -91,6 +91,10 @@ Local ignored label report 135개의 합계는 `4,695,712` bytes이고 inventory
 Label evidence commit `45944c5…`의 clean descendant에서 full hidden-feature materialization도 135/135 shard, 2,250행을 완료했다. 모든 tensor는 metadata 없는 Safetensors이고 exact keys는 `hidden_states`, `input_token_counts`, `layer_indices`, `task_ids`다. Hidden state는 FP32 `[row_count,29,2048]`, auxiliary tensor는 I64이며 layer index는 exact `0..28`이다. 2,250/2,250행이 finite·nonzero이고 label·feature의 official ID/source join 및 전체 source 순서가 정확하며 transient ordinal `1`은 남지 않았다.
 
 135개 tensor payload 합계는 `534,595,320` bytes, tensor file 합계는 `534,636,360` bytes, report 합계는 `2,955,177` bytes다. Tracked raw-free feature evidence는 `139,290` bytes, file SHA-256 `540cc3d2…`, semantic SHA-256 `41dbab44…`다. Process는 real `1,672.19`초(27분 52초), maximum RSS `12,845,547,520` bytes였다. Runtime은 전 shard MPS/FP16/eager이고 fallback·loading error는 0이다. Prediction·metric·refit은 여전히 0회이며 다음 경계는 feature evidence commit 뒤 label/feature readiness를 계산하는 것이다.
+
+Feature evidence commit `fc9b0f8…`의 clean descendant에서 readiness를 한 번 실행했고 `materialization_ready=true`로 종료됐다. Consolidated labels, feature report, FP32 `[2250,29,2048]` tensor의 2,250 official ID·source order가 정확히 같고, label은 `0=742`, `1=1,217`, `null=291`, binary-valid `1,959`행이다. 모든 readiness check가 true이며 official metric evaluation은 false다.
+
+Local consolidated files는 labels `695,763` bytes, feature report `1,097,655` bytes, tensor `534,564,552` bytes, readiness report `1,893` bytes다. Tracked raw-free readiness evidence는 `5,015` bytes, file SHA-256 `3e94faa4…`, semantic SHA-256 `075c6fbd…`다. Process는 real `5.79`초, maximum RSS `2,962,522,112` bytes였고 prediction·metric·refit은 0회다. 다음 경계는 readiness evidence를 commit한 뒤, 이미 성능 관찰 전에 고정한 selected train-only probe로 official-test evaluation을 정확히 한 번 실행하는 것이다.
 
 ## 연구 질문
 

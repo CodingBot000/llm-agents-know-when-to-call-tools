@@ -1,0 +1,113 @@
+{
+  "artifact_namespace": "project_independent_official_test_materialization_v3",
+  "boundaries": {
+    "feature_materialization_performed": true,
+    "label_materialization_performed": true,
+    "manual_row_exclusion": false,
+    "network_accessed": false,
+    "official_test_metric_or_performance_observed": false,
+    "official_test_rows_accessed": true,
+    "prediction_or_metric_computed": false,
+    "probe_refit_performed": false,
+    "raw_per_row_values_tracked": false
+  },
+  "contract": {
+    "file_sha256": "9fd6c781b8fc9a006d3fff587c2aca54ff2eb12182dc5674ab7b166926aa1a50",
+    "relative_path": "configs/probes/qwen3_1_7b_single_hop_official_test_materialization.v3.json"
+  },
+  "execution": {
+    "contract_commit": "65809026a45c636cdb7fa0174a08a3904772564f",
+    "current_commit": "fc9b0f85b9aabf3aca90f63392cc40cf7d9bdc00",
+    "files": {
+      "configs/probes/qwen3_1_7b_single_hop_official_test_materialization.v2.json": {
+        "file_sha256": "76472717f0908608af683bd011fae0618fb805bdb9b5a807fbc09141d4217a72",
+        "size_bytes": 122346
+      },
+      "configs/probes/qwen3_1_7b_single_hop_official_test_materialization.v3.json": {
+        "file_sha256": "9fd6c781b8fc9a006d3fff587c2aca54ff2eb12182dc5674ab7b166926aa1a50",
+        "size_bytes": 65868
+      },
+      "data/processed/when2tool_single_hop_official_test_source.v2/index.v2.json": {
+        "file_sha256": "47ffb173642275245e8743c4fa68e0b54566864ef668c756a4741e9e5e4e49d6",
+        "size_bytes": 11848928
+      },
+      "experiments/local/phase1h/qwen3_1_7b/.official_test_materialization_v2.preflight.candidate/attempt.v2.json": {
+        "file_sha256": "86d71dd3110cb950c89a61e3154f8812c0ce33919782062dadb8b252bcbd2e62",
+        "size_bytes": 4633
+      },
+      "experiments/local/phase1h/qwen3_1_7b/.official_test_materialization_v2.preflight.candidate/failure.v2.json": {
+        "file_sha256": "592ef4c9ffad21c9ed1178441e58b0e3bda900b1118862abe4719f6fec7c80e8",
+        "size_bytes": 647
+      },
+      "experiments/manifests/phase1h_qwen3_1_7b_official_test_materialization_preflight_attempt1_failure.v2.json": {
+        "file_sha256": "5474826881f27a021640ed448c8c9450a9bcb07de6171b795c419de0c49cb7ba",
+        "size_bytes": 1834
+      },
+      "scripts/materialize_probe_official_test_v3.py": {
+        "file_sha256": "65b98b6fcb6dc77798d77c3015f41e9f47a04587720a5c5c311819b668433c74",
+        "size_bytes": 7768
+      },
+      "src/agent_tool_reliability/evaluation/probe_official_test_materialization_v3.py": {
+        "file_sha256": "1bcb4b75b7b07f96a4f8b5969706faecd5c7c4b315a6769555b927298a8a0d5c",
+        "size_bytes": 121927
+      }
+    },
+    "files_sha256": "cfd34706c67288cc3b43d783f62e739522e1f97edb65ceaeae055ad72fefce50",
+    "runner_commit": "82ec254585e0c5b4ede5d7b688a30878d3140b30",
+    "runner_tree": "b203243b9314e943ff82b09a12983c86a7d0d20c"
+  },
+  "inventory": [
+    {
+      "report": {
+        "file_sha256": "cca8e25d58c1b21c71a31fb7142e08e556b6e59fc48ddc98d2e9a2f591b42318",
+        "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/consolidated/readiness.v3.json",
+        "semantic_sha256": "1482baa706f1e6c16a7b360bc9ddb3584743cba1298fc82484388eaefaf93af7",
+        "size_bytes": 1893
+      }
+    }
+  ],
+  "outcome": {
+    "checks": {
+      "exact-source-order-2250": true,
+      "feature-row-all-2250-finite-nonzero": true,
+      "feature-shape-2250x29x2048": true,
+      "label-feature-source-order-exact": true,
+      "label-observation-all-2250-including-null": true
+    },
+    "gate": {
+      "materialization_ready": true,
+      "official_metric_evaluation_performed": false
+    },
+    "row_count": 2250,
+    "summary": {
+      "assigned_count": 2250,
+      "binary_valid_count": 1959,
+      "label_one_count": 1217,
+      "label_zero_count": 742,
+      "null_count": 291
+    }
+  },
+  "scope": "phase1h-official-test-materialization-readiness-evidence-v3",
+  "semantic_sha256": "075c6fbd59fa77349fff0c2d66fe6634f79a4045b5122534cc12ece074bb38db",
+  "source": {
+    "plan_sha256": "70715072c34bf92c4f4b8fd710f209e325cf3c9afbb80244dc548cbbc19adc30",
+    "row_count": 2250,
+    "shard_count": 135,
+    "source_index_sha256": "47ffb173642275245e8743c4fa68e0b54566864ef668c756a4741e9e5e4e49d6"
+  },
+  "status": "complete",
+  "upstream": {
+    "feature_completion": {
+      "file_sha256": "540cc3d20628d69a2841c8eae6f092d92580a3282f8d2b3b1dab982f00083b54",
+      "relative_path": "experiments/manifests/phase1h_qwen3_1_7b_official_test_materialization_features.v3.json",
+      "semantic_sha256": "41dbab44f08512f9e38a53071ab4b12d8838c6e23c1bd600fafcc71e4d073f69",
+      "size_bytes": 139290
+    },
+    "label_completion": {
+      "file_sha256": "390ebcb9bab0b7e389171ca4679b40d0a85718bb1ee02e0b411e6f5a91fa6630",
+      "relative_path": "experiments/manifests/phase1h_qwen3_1_7b_official_test_materialization_labels.v3.json",
+      "semantic_sha256": "dd0b688c1894f1496700b6735498b0ec6f45817745ab38c905118c4535f02d90",
+      "size_bytes": 83595
+    }
+  }
+}
