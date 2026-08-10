@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 9 완료 — ToolFailBench risk-aware 959-row holdout 부정적 결과와 결정적 보고서 발행**
+**Phase 9 완료 — ToolFailBench 부정적 결과·결정적 보고서·raw-free 실패 분석 발행**
 
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
@@ -133,6 +133,13 @@ evidence SHA는 `09eabe15…`이며 Qwen 재실행·probe fit/refit·tool execut
 failure-mode·uncertainty-band aggregate와 “risk-aware extension 미채택” 결론을 byte-for-byte 재현하며 output SHA는
 `d1a2f338…`이다. Builder는 source evidence SHA·semantic, count/confusion/risk-cost/pairwise/subgroup algebra와 raw-free
 경계를 fail-closed 검증한다. 새 prediction·metric·fit·tool operation, threshold/rule/winner 선택은 모두 0회다.
+
+별도 `FAILURE_ANALYSIS.md`는 exact local terminal result를 post-hoc descriptive source로 읽어 180개 risk-aware error의
+branch·domain·failure-mode 집중도와 probe 대비 같은 행 손익을 분해했다. Error 180개 중 171개가 uncertainty prompt
+secondary branch에서 발생했고, probe-correct를 잃은 121행은 secondary FN 113 + secondary FP 8, probe error를 고친
+48행은 FP repair 33 + FN repair 15로 exact 분해된다. 24개 대표 case에는 category/domain/mode/route만 남기고 task ID,
+원문, row hash, probability/logit는 넣지 않았다. 이는 사후 기술 분석이며 새 수정안을 채택하거나 unbiased confirmation을
+주장하지 않는다.
 
 Phase 5의 11-point threshold trade-off는 모든 점을 보고했지만 winner를 고르지 않았다. Phase 6은 그 결과를
 보고 threshold를 바꾸지 않고, 이미 선행 pilot에서 고정했던 `0.5` decision을 그대로 LangGraph 분기에 연결한다.
@@ -884,7 +891,8 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | ToolFailBench risk-aware holdout materialization | 20/20 shard, 959/959행 generation·feature 완료; manifest `4c7a9c69…`, evaluation 전 fit/refit·metric 0회 |
 | ToolFailBench risk-aware holdout result | Accuracy default/prompt/probe/risk-aware `0.6184 / 0.6382 / 0.8884 / 0.8123`; 4:1 cost `1.0553 / 1.3785 / 0.2993 / 0.6820`; risk-aware가 frozen probe보다 나쁜 부정적 결과, strict replay PASS |
 | ToolFailBench risk-aware report | Committed evidence-only Markdown SHA `d1a2f338…`; overall/domain/failure-mode/same-row/band와 미채택 결론, 새 metric·prediction·selection 0회 |
-| Tests | Root unit 717개 + integration 175개(의도된 skip 1개), Phase 9 report targeted 6개 통과 |
+| ToolFailBench failure analysis | 180 error 중 uncertainty branch 171; probe-only/risk-only correct `121/48`; raw-free 24 categorical cases, tracked analysis SHA `94dc8ce8…` |
+| Tests | Root unit 722개 + integration 176개(의도된 skip 1개), failure-analysis targeted 6개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 
