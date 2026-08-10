@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 9 진행 — ToolFailBench risk-aware 959-row holdout materialization 완료, no-fit evaluation 대기**
+**Phase 9 진행 — ToolFailBench risk-aware 959-row holdout one-shot no-fit evaluation 완료**
 
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
@@ -119,6 +119,16 @@ agent route completion은 direct `437`, tool `409`, null `113`; fixed prompt rou
 evaluation metric, threshold/winner selection은 0회이며 evaluation candidate/final/evidence도 모두 absent다. 다음 경계는
 이 manifest를 commit한 clean descendant에서 NumPy 2.3.1 `probe_v2` 환경으로 frozen candidate 4를 no-fit 적용하는
 one-shot evaluation이다.
+
+Clean materialization commit `d39d8b9…`에서 그 one-shot evaluation을 실행했고 structural verify와 saved-parameter
+strict replay가 같은 959행 결과를 재현했다. Overall route accuracy는 default/prompt/probe/risk-aware 순서로
+`0.618352450469 / 0.638164754953 / 0.888425443170 / 0.812304483837`, 사전등록한 `4*FN+FP` cost per assigned는
+`1.055265901981 / 1.378519290928 / 0.299270072993 / 0.681960375391`였다. Risk-aware rule은 default와 prompt보다
+좋았지만 frozen probe 단독보다 정확도·balanced accuracy·tool-required recall·risk cost가 모두 나빴다. Probe 대비
+false positive를 `47→22`로 줄인 대신 false negative가 `60→158`로 늘어 4:1 비용에서 손해가 더 컸다. 이는 threshold나
+risk rule을 holdout에 맞춰 다시 고르지 않고 보존한 부정적 결과다. Local report SHA는 `3248208a…`, tracked raw-free
+evidence SHA는 `09eabe15…`이며 Qwen 재실행·probe fit/refit·tool execution·official-test reaccess는 0회였다. 다음 경계는
+이 committed evidence만 읽는 deterministic report를 생성하는 것이며, 새 routing rule이나 winner를 선택하지 않는다.
 
 Phase 5의 11-point threshold trade-off는 모든 점을 보고했지만 winner를 고르지 않았다. Phase 6은 그 결과를
 보고 threshold를 바꾸지 않고, 이미 선행 pilot에서 고정했던 `0.5` decision을 그대로 LangGraph 분기에 연결한다.
@@ -867,7 +877,9 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | ToolFailBench routing materialization v1 | 40행 generation·feature 완료 뒤 runtime validator key/device 오타로 게시 전 fail-closed; candidate 보존, metric/tool/fit 0회, same-v1 retry 금지 |
 | ToolFailBench materialization recovery v2 | Preserved report/tensor corrected full verify PASS; source bytes 불변, report `618ba75f…`, evidence `2c719b7f…`; numerical reexecution·metric 0회 |
 | ToolFailBench recovered routing pilot | 40행 overall route accuracy default/probe/prompt `0.650 / 0.875 / 0.725`; no-fit strict replay PASS, report `4cb1553a…`, evidence `bbf1610c…`; descriptive routing-only, no winner/tool/final-answer evaluation |
-| Tests | Root unit 536개 + integration 121개(의도된 skip 1개), NumPy 2.3.1 probe/official/comparison synthetic 묶음 70개 통과 |
+| ToolFailBench risk-aware holdout materialization | 20/20 shard, 959/959행 generation·feature 완료; manifest `4c7a9c69…`, evaluation 전 fit/refit·metric 0회 |
+| ToolFailBench risk-aware holdout result | Accuracy default/prompt/probe/risk-aware `0.6184 / 0.6382 / 0.8884 / 0.8123`; 4:1 cost `1.0553 / 1.3785 / 0.2993 / 0.6820`; risk-aware가 frozen probe보다 나쁜 부정적 결과, strict replay PASS |
+| Tests | Root unit 712개 + integration 174개(의도된 skip 1개), Phase 9 contract/runner/CLI targeted 43개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 
