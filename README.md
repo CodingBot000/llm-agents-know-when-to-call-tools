@@ -30,8 +30,9 @@ runner bytes를 수정하지 않고 stored execution provenance를 사용하는 
 verify와 graph strict replay가 모두 통과했고 report/evidence bytes·mtime은 불변이었다.
 
 Committed raw-free evidence에서 새 계산 없이 Mermaid state diagram, aggregate/outcome/difficulty 표와 해석 경계를
-결정적으로 렌더링한 Markdown 보고서도 발행했다. 다음 substantive stage는 Phase 7 multi-step agent evaluation이며,
-실행 전 maximum step·loop/termination·retry·tool-result carry-over·population/metric을 별도 계약으로 먼저 고정한다.
+결정적으로 렌더링한 Markdown 보고서도 발행했다. Phase 7은 기존 55개 `single_hop` 행을 멀티스텝으로 과장하지 않고,
+고정 revision의 별도 `multi_hop` source(train 180/test 450, 3-step chain) 접근 계약부터 시작한다. Source index 뒤에
+maximum step·loop/termination·retry·tool-result carry-over·population/metric을 별도 계약으로 고정한다.
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
