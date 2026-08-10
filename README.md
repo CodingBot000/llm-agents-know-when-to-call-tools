@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 2-C 완료 — native tool-choice validation baseline one-shot 결과 고정**
+**Phase 2-D 진행 — frozen probe-vs-native paired validation comparison 사전등록 완료**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -160,6 +160,15 @@ Report SHA는 `a7273ab0…`, tracked raw-free evidence SHA는 `9ec90a11…`이�
 `7,349,239,808` bytes였다. Tool execution, direct-answer correctness 재채점, task-success 측정,
 prompt/policy selection, probe decision, official-test 접근은 모두 0회다. 따라서 이 결과는 native
 tool-call propensity의 validation baseline이지 실제 tool 사용 성공률이나 비용 절감을 증명하지 않는다.
+
+이 결과를 본 뒤 비교 population이나 null 처리를 바꾸지 못하도록 다음 paired comparison 계약을 먼저
+고정한다. Frozen probe candidate 4의 threshold `0.5` decision과 frozen native 0/1/null decision을 같은
+validation 행에 join하며, primary population은 binary label과 native binary decision이 모두 있는
+157행이다. Primary comparison은 probe-minus-native balanced-accuracy difference다. Accuracy difference,
+correctness/decision discordance와 exact two-sided McNemar p-value는 사전 고정한 descriptive statistic이고,
+native null 10개 binary-label 행은 0/1로 대체하지 않고 별도 coverage slice로 보고한다. Probe fit/refit,
+threshold 변경, native regeneration, prompt selection, tool execution과 official-test 접근은 금지하며 실제
+paired prediction·metric은 아직 실행하지 않았다.
 
 ## 연구 질문
 

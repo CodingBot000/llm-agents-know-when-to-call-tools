@@ -12,3 +12,8 @@ classification metric에 사용하며, 실제 tool execution·task-success 평�
 marker를 기록한다. `verify-input`, one-shot `run`, structural `verify` 외의 command나 path override는
 없다. Decoded text·tool arguments는 저장하지 않고 local ignored result에는 bounded 0/1/null observation,
 tracked evidence에는 aggregate coverage·metric·hash만 남긴다.
+
+`qwen3_1_7b_probe_vs_native_validation.v1.json`은 위 native result와 이미 선택된 train-only linear probe를
+같은 validation 행에서 비교하기 전에 paired population·coverage·balanced-accuracy difference·correctness
+discordance·descriptive exact McNemar 규칙을 고정한다. Probe refit·threshold 변경, native regeneration,
+tool execution은 허용하지 않는다.

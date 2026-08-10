@@ -1,0 +1,207 @@
+{
+  "artifact_namespace": "phase2-probe-vs-native-validation-v1",
+  "authoring_boundary": {
+    "native_aggregate_metrics_already_observed": true,
+    "native_per_row_output_exists_local_but_was_not_read_by_author": true,
+    "paired_disagreement_or_correctness_counts_observed": false,
+    "performance_blind_to_paired_comparison": true,
+    "probe_aggregate_metrics_already_observed": true,
+    "probe_predictions_recomputed": false,
+    "tool_execution_performed": false
+  },
+  "comparison_policy": {
+    "assigned_validation_count": 180,
+    "binary_label_count": 167,
+    "common_primary_expected_count_from_native_coverage": 157,
+    "common_primary_population": "binary-label-and-native-binary-decision",
+    "coverage": {
+      "native_null_binary_label_slice_reported_separately": true,
+      "native_null_never_imputed_as_0_or_1": true,
+      "probe_correctness_on_native_null_slice_descriptive_only": true
+    },
+    "native": {
+      "decision_source": "frozen-native-result-v1-record-prediction",
+      "null_handling": "exclude-from-common-primary-and-report-separate-slice",
+      "regeneration_allowed": false
+    },
+    "paired_descriptive": {
+      "correctness_cells": [
+        "both_correct",
+        "probe_correct_native_wrong",
+        "probe_wrong_native_correct",
+        "both_wrong"
+      ],
+      "decision_cells": [
+        "probe0_native0",
+        "probe0_native1",
+        "probe1_native0",
+        "probe1_native1"
+      ],
+      "mcnemar_exact_two_sided": "min(1,2*sum(comb(b+c,k) for k=0..min(b,c))/2**(b+c)); b=probe-correct-native-wrong;c=probe-wrong-native-correct",
+      "mcnemar_is_descriptive_not_model_selection": true
+    },
+    "positive_class": 1,
+    "primary": {
+      "also_report": [
+        "paired-common-probe-balanced-accuracy",
+        "paired-common-native-balanced-accuracy",
+        "paired-common-accuracy-difference-probe-minus-native"
+      ],
+      "metric": "paired-common-balanced-accuracy-difference-probe-minus-native"
+    },
+    "probe": {
+      "c": 0.0001,
+      "candidate_index": 4,
+      "decision_rule": "class-one-probability-greater-than-or-equal-0.5",
+      "fit_or_refit_allowed": false,
+      "scaler": "saved-train602-only-scaler"
+    },
+    "subgroups": [
+      "category",
+      "environment",
+      "difficulty"
+    ],
+    "subgroups_affect_policy": false,
+    "zero_denominator_value": null
+  },
+  "contract_version": 1,
+  "fixed_inputs": {
+    "compact_feature_report": {
+      "file_sha256": "e15a7cc504fecf185113618cf89fffb30c6c5045f26fce792f3011e244d852c2",
+      "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/features.v1.json",
+      "size_bytes": 436521
+    },
+    "compact_features": {
+      "file_sha256": "e8ee4719d460d4b8f6c62dc71dbc3cb5eff76f04998892148ef24b33c2d19407",
+      "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/features.v1.safetensors",
+      "size_bytes": 213826144
+    },
+    "compact_labels": {
+      "file_sha256": "9de9471ff5915e3f34418bfec1c11d75cf5f0a87b8817cf0aa8dc404a80e91a1",
+      "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/labels.v1.json",
+      "size_bytes": 304444
+    },
+    "native_contract": {
+      "file_sha256": "ac5478be5b21cfd7eda58dde42b52f4c0a4a1e469f30c750110512a35acc0695",
+      "relative_path": "configs/baselines/qwen3_1_7b_native_tool_choice_validation.v1.json",
+      "size_bytes": 9975
+    },
+    "native_evidence": {
+      "file_sha256": "9ec90a11875dd27e90b8347bbee6745739ba0c8492b84b28f321e7d461906cb4",
+      "relative_path": "experiments/manifests/phase2_qwen3_1_7b_native_tool_choice_validation.v1.json",
+      "size_bytes": 15182
+    },
+    "native_report": {
+      "file_sha256": "a7273ab088f3f221aaeebd150e9b39087f42dd46d626c4e734e5302baee0d428",
+      "relative_path": "experiments/local/phase2/qwen3_1_7b/native_tool_choice_validation_v1/result.v1.json",
+      "size_bytes": 108212
+    },
+    "probe_checkpoint": {
+      "file_sha256": "9b596fbdaff432b2af0eb8003c475f59956765fb3b659961a41dc6171bf50d9b",
+      "relative_path": "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2/checkpoint.v2.safetensors",
+      "size_bytes": 4276968
+    },
+    "probe_contract": {
+      "file_sha256": "dd45f8488c71b9d323717ae6162f5a5c1e7e7b50af41538720b5d51c4025ed20",
+      "relative_path": "configs/probes/qwen3_1_7b_single_hop900_linear_probe.v2.json",
+      "size_bytes": 62538
+    },
+    "probe_evidence": {
+      "file_sha256": "0a39dab65f85bd1e98431a673a4c4ba1b2a9090e5ba22d92a11493e83deec1b7",
+      "relative_path": "experiments/manifests/phase1h_qwen3_1_7b_linear_probe.v2.json",
+      "size_bytes": 9682
+    },
+    "probe_report": {
+      "file_sha256": "a15109cb52abdaae5ea35fb1ec9951055284c5f30e46bf35d113dd5d60f764f2",
+      "relative_path": "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2/report.v2.json",
+      "size_bytes": 164151
+    },
+    "probe_v2_lock": {
+      "file_sha256": "03de3dced4afb3bc5fd618310e55fb603c769040540c0db5909d9fb8dea7beaa",
+      "relative_path": "environments/probe_v2/uv.lock",
+      "size_bytes": 7934
+    },
+    "probe_v2_pyproject": {
+      "file_sha256": "0245afb766398c6adf2d084e6f53daef2a51df28d587e29ff4a276d48e9ae15c",
+      "relative_path": "environments/probe_v2/pyproject.toml",
+      "size_bytes": 531
+    },
+    "probe_v2_python": {
+      "file_sha256": "db82937e1f1830581a9553c7814f5c5fcacb6dfdef8310b43e9a812c887acaf5",
+      "relative_path": "environments/probe_v2/.python-version",
+      "size_bytes": 8
+    },
+    "root_lock": {
+      "file_sha256": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18",
+      "relative_path": "uv.lock",
+      "size_bytes": 59475
+    },
+    "root_pyproject": {
+      "file_sha256": "c206f871e27d5969efce362badc5d00cee496bca1da8b15ab2e64abae8558b88",
+      "relative_path": "pyproject.toml",
+      "size_bytes": 674
+    },
+    "root_python": {
+      "file_sha256": "db82937e1f1830581a9553c7814f5c5fcacb6dfdef8310b43e9a812c887acaf5",
+      "relative_path": ".python-version",
+      "size_bytes": 8
+    }
+  },
+  "future_execution": {
+    "commands": [
+      "verify-input",
+      "compare",
+      "verify",
+      "strict-replay"
+    ],
+    "compare_requires_explicit_confirmation": true,
+    "future_runner_must_be_committed_clean_descendant": true,
+    "future_runner_paths": [
+      "scripts/compare_probe_vs_native_validation.py",
+      "src/agent_tool_reliability/evaluation/probe_vs_native_comparison.py"
+    ],
+    "numeric_attempt_limit": 1,
+    "path_overrides_allowed": false,
+    "synthetic_tests_must_not_read_production_rows_or_checkpoint": true
+  },
+  "implementation": {
+    "files": {
+      "scripts/prepare_probe_vs_native_comparison.py": {
+        "file_sha256": "007e40445ac19d6cb214066d314d5a423bfe4de84676592365b938e46b78dbd7",
+        "size_bytes": 1953
+      },
+      "src/agent_tool_reliability/evaluation/probe_vs_native_comparison_contract.py": {
+        "file_sha256": "f67c18d76249928b0ff1525eaa171b8fddde46d6c42479d20b222a144fe59a0a",
+        "size_bytes": 16266
+      }
+    },
+    "files_sha256": "10eab5009591f6da72ba7aca9fa8c115c4637b38ca8ff5d7c37ec6b3db08ffc6"
+  },
+  "output_policy": {
+    "candidate_relative_path": "experiments/local/phase2/qwen3_1_7b/.probe_vs_native_validation_v1.candidate",
+    "durable_marker_before_first_probe_numeric_prediction": true,
+    "evidence_relative_path": "experiments/manifests/phase2_qwen3_1_7b_probe_vs_native_validation.v1.json",
+    "final_publish_no_clobber": true,
+    "local_per_row_task_label_and_two_decisions_allowed": true,
+    "local_result_relative_path": "experiments/local/phase2/qwen3_1_7b/probe_vs_native_validation_v1",
+    "tracked_evidence_raw_free_and_aggregate_only": true,
+    "warning_crash_or_candidate_forbids_same_version_retry": true
+  },
+  "runtime_policy": {
+    "environment": "environments/probe_v2",
+    "numpy": "2.3.1",
+    "python": "3.11.15",
+    "safetensors": "0.5.3",
+    "scikit_learn": "1.9.0",
+    "threads": 1
+  },
+  "scope_boundaries": {
+    "fit_partial_fit_refit": false,
+    "native_regeneration": false,
+    "official_test_access": false,
+    "prompt_policy_or_threshold_selection": false,
+    "task_success_latency_or_cost_measured": false,
+    "tool_execution": false
+  },
+  "semantic_sha256": "3a1f22ddcb35150fca7095aa5c3a9458e0ca28600a0f048c7c3333dd0126dc2f"
+}

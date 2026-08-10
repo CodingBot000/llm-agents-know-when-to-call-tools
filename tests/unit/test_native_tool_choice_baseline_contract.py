@@ -43,15 +43,20 @@ class NativeToolChoiceBaselineContractTests(unittest.TestCase):
         self.assertIn("router_decision_coverage", metrics)
         self.assertFalse(value["metric_policy"]["score_or_auroc_available"])
 
-    def test_output_paths_are_distinct_and_absent(self) -> None:
+    def test_output_paths_are_distinct_and_lifecycle_consistent(self) -> None:
         values = {
             contract.CANDIDATE_RELATIVE_PATH,
             contract.LOCAL_RESULT_RELATIVE_PATH,
             contract.EVIDENCE_RELATIVE_PATH,
         }
         self.assertEqual(len(values), 3)
-        for relative in values:
-            self.assertFalse((contract.PROJECT_ROOT / relative).exists())
+        candidate = contract.PROJECT_ROOT / contract.CANDIDATE_RELATIVE_PATH
+        final = contract.PROJECT_ROOT / contract.LOCAL_RESULT_RELATIVE_PATH
+        evidence = contract.PROJECT_ROOT / contract.EVIDENCE_RELATIVE_PATH
+        self.assertFalse(candidate.exists())
+        self.assertEqual(final.exists(), evidence.is_file())
+        if final.exists():
+            self.assertTrue((final / "result.v1.json").is_file())
 
     def test_tampered_contract_is_rejected(self) -> None:
         value = contract.build_contract()
