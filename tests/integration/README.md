@@ -22,5 +22,6 @@
 - Counting threshold sweep CLI의 probe_v2 환경 gate와 `verify-input`/`sweep`/`verify`/`strict-replay` dispatch, exclusive confirmation과 path override 부재를 검증한다. Numeric core는 synthetic probability만 사용하며 production checkpoint·feature prediction replay와 threshold metric은 실행하지 않는다.
 - Counting LangGraph workflow CLI의 offline/confirmation gate, `verify-input`/`run`/`verify`/`strict-replay` 비중첩 dispatch, path override 부재와 action-aware graph/metric summary를 검증한다. 실제 graph·persistence는 별도 `environments/workflow`의 저장소 밖 synthetic fixture에서만 실행하고 production 55행은 runner test에서 invoke하지 않는다.
 - Counting workflow result verifier v2 CLI는 offline gate와 structural `verify`/graph `strict-replay` dispatch가 겹치지 않는지 확인한다. Adapter unit test는 fresh read-only provenance가 아니라 immutable report에 저장된 execution provenance를 context에 결속하는지 검증한다.
+- Counting workflow report CLI는 offline gate가 report module import보다 먼저 적용되는지 검증한다. Unit test는 committed evidence hash·fixed counts와 deterministic Mermaid/Markdown bytes를 확인한다.
 
 고정 Qwen tokenizer·실제 upstream 입력, 3.8 GiB가 넘는 weight download와 MPS 실행은 기본 test suite에서 제외하고 opt-in CLI smoke로 분리한다. Integration fixture는 upstream row 원문을 복사하지 않으며 network를 사용하지 않는다. Label generation에서는 hidden state를 반환하지 않는다고 검사하고, hidden-state extraction에서는 내부 base model만 호출해 logits·generation을 만들지 않는다고 검사한다.
