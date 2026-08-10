@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-H-F-G-J 진행 — official-test evaluation v2 handoff 사전등록**
+**Phase 1-H-F-G-J 종료 — 최초 누수 없는 official-test linear-probe baseline 완료**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -114,11 +114,27 @@ hash·count만 남긴다. Tiny synthetic fixture에서 marker ordering, warning/
 no-clobber, final-without-evidence의 prediction 없는 복구, structural verify와 saved-parameter strict
 replay를 확인했다. Runner 구현 단계의 production 2,250행 prediction·metric은 여전히 0회다.
 
+Clean runner commit `e3409b9…`에서 `verify-input`이 2,250행·binary-valid 1,959행과 output 완전
+부재를 확인한 뒤, terminal `evaluate`를 정확히 한 번 실행했다. Overall logit AUROC q12는
+`0.918069930256`, log loss q12는 `0.362271081189`였다. Threshold 0.5에서 accuracy
+`0.8422664625`, balanced accuracy `0.8309671832`, confusion `(TN,FP,FN,TP)=(582,160,149,1068)`이다.
+Binary coverage는 `1959/2250=0.8706666667`; null 291행은 대체 없이 coverage에는 남기고 metric에서는
+제외했다. Majority-class baseline `0.6212353241`보다 accuracy가 높다. Saved-parameter strict replay와
+별도 sklearn metric 재계산이 exact 일치했고 fit/refit/candidate selection/threshold search는 모두
+0회다. 이 결과는 local preregistered protocol 안의 편향 없는 test baseline이지 논문의 official
+reproduction이나 객관적 tool-necessity ground truth 성능은 아니다.
+
 ## 연구 질문
 
 > LLM이 답변을 생성하기 직전의 hidden state에는 외부 도구의 필요성을 구분할 수 있는 신호가 존재하는가?
 
-이번 최초 baseline은 사전등록한 model-selection validation에서 AUROC `0.931069658992`를 보여, 이 고정 조건의 hidden representation에 local binary label을 선형적으로 구분하는 신호가 있다는 근거를 제공한다. 다만 이번 local label은 객관적인 tool 필요성 ground truth가 아니라, **고정한 모델·prompt·backend·dtype·generation·parser 조건에서 tool 없이 직접 정답을 냈는가**라는 행동 관찰값이다. Validation은 candidate 선택에 이미 사용됐고 official-test label·feature·prediction·metric은 아직 계산하지 않았으므로, 논문 성능 재현이나 편향 없는 일반화 성능으로 해석하지 않는다. Null을 임의로 0/1로 바꾸지 않았고 12개 smoke도 학습·선택·metric에서 제외했다.
+이번 최초 baseline은 model-selection validation AUROC `0.931069658992`와, 그 뒤 규칙을 바꾸지
+않고 한 번 평가한 official-test AUROC `0.918069930256`에서 hidden representation에 local binary
+label을 선형적으로 구분하는 신호가 있음을 보여준다. 다만 local label은 객관적인 tool 필요성
+ground truth가 아니라, **고정한 모델·prompt·backend·dtype·generation·parser 조건에서 tool 없이
+직접 정답을 냈는가**라는 행동 관찰값이다. 따라서 논문의 official performance reproduction이나
+실제 tool routing 효과로 해석하지 않는다. Null은 임의로 0/1로 바꾸지 않았고 smoke 12행도
+학습·선택·metric에서 제외했다.
 
 ## 저장소 구조
 
@@ -380,8 +396,11 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Official-test source attempt | `index-source` 정확히 1회; online metadata 뒤 `hf_hub_download` 구간 fatal `DeprecationWarning`, exit 2; 0-byte incomplete, row parser·index·success manifest 미도달 |
 | Official-test source failure evidence | Marker `4b9062de…`, raw-free tracked evidence `3aaf9068…`; 동일 v1 재실행·preflight 금지, 정확한 warning message/origin과 root cause 미확정 |
 | Source-download diagnostic preregistration | 별도 cache·marker·result namespace, first-warning terminal capture, no-warning이면 LFS SHA/size만 검증; 계약 단계 network·download·row read·preflight·metric 0회 |
-| Official-test boundary | Card-reported 2,250행, local count·row values·performance 미확인; fit·prediction·metric 0회 |
-| Tests | Root unit 245개 + integration 64개(격리 probe 환경에서만 실행되는 1개는 root 환경에서 의도적으로 skip), 기존 isolated-probe regression 46개와 v2 synthetic regression 52개 통과 |
+| Official-test v3 materialization | 실제 2,250행, 0=742 / 1=1,217 / null=291, binary coverage 87.07%, feature `[2250,29,2048]` finite/nonzero |
+| Official-test terminal evaluation | Candidate 4 / `C=0.0001`, AUROC q12 `0.918069930256`, log loss q12 `0.362271081189`, accuracy `0.8422664625`, balanced accuracy `0.8309671832`, confusion `582/160/149/1068` |
+| Official-test evaluation evidence | Result SHA `3da18ac5…`, predictions SHA `81c47d5d…`, tracked evidence SHA `b8f7e5ef…`; saved-parameter strict replay와 독립 metric 재계산 일치 |
+| Official-test evaluation runtime | One-shot real 6.38초, maximum RSS `5,266,358,272` bytes; fit/refit/reselection/threshold search 0회 |
+| Tests | Root unit 385개 + integration 97개(의도된 skip 1개), NumPy 2.3.1 probe/official synthetic 묶음 64개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 
@@ -401,4 +420,14 @@ Dataset card는 `license: mit`를 선언하지만 고정 tree에는 standalone `
 
 ## 결과에 관한 주의
 
-900개 local behavioral label과 hidden-state feature, computed readiness, 사전등록한 학습 계약과 최초 `linear_probe_v2` baseline은 이 독립 protocol의 model-selection validation에서 hidden representation의 선형 분리 신호를 확인한 결과다. 그러나 논문의 official accuracy, tool-call 감소율, latency 또는 비용을 재현한 결과는 아니다. 특히 `label 1`은 이 protocol에서 direct answer가 틀렸다는 뜻이지, tool을 실행하면 반드시 맞는다는 뜻이 아니다. Selected validation AUROC `0.931069658992`도 같은 validation으로 C를 골랐기 때문에 편향 없는 최종 성능이 아니다. `knowledge_boundaries` validation subgroup은 한 class뿐이라 AUROC가 정의되지 않고, hard subgroup AUROC는 `0.5`였다. Aggregate가 좋은 값을 보였다는 이유로 subgroup 차이를 숨기거나 threshold·C를 사후 조정하지 않는다. 별도 diagnostic 1회로 warning의 proximate operation·message·source는 확인했지만 저수준 root cause는 확정하지 않았고, 동일 v1 또는 diagnostic을 재실행하지 않는다. Official-test source v1도 첫 download attempt에서 fail-closed됐으며 row values와 metric은 보지 못했다. 별도 versioned diagnostic/fix가 사전등록되기 전에는 같은 source attempt를 재실행하지 않는다.
+900개 local behavioral label과 hidden-state feature, computed readiness, 사전등록한 학습 계약과
+`linear_probe_v2`, 그리고 한 번의 v3-handoff official-test 평가는 이 독립 protocol에서 hidden
+representation의 선형 분리 신호를 확인한 결과다. 그러나 논문의 official accuracy, tool-call
+감소율, latency 또는 비용을 재현한 결과는 아니다. 특히 `label 1`은 이 protocol에서 direct answer가
+틀렸다는 뜻이지, tool을 실행하면 반드시 맞는다는 뜻이 아니다. Selected validation AUROC
+`0.931069658992`는 C 선택에 사용됐지만 official-test AUROC `0.918069930256`는 그 뒤 model·threshold를
+바꾸지 않고 한 번 계산했다. Category AUROC는 computational-scale `0.9448`, execution-reliability
+`0.8670`, knowledge-boundaries `0.9357`로 차이가 있으며 environment별로도 Decoding `0.3854`부터
+Matrix `0.9906`까지 넓다. Aggregate가 좋은 값을 보였다는 이유로 이 차이를 숨기거나 threshold·C를
+사후 조정하지 않는다. 별도 diagnostic 1회로 warning의 proximate operation·message·source는
+확인했지만 저수준 root cause는 확정하지 않았고, 실패한 v1 또는 diagnostic을 재실행하지 않는다.
