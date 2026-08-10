@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 5-E 진행 — CountingEnv probe threshold sweep v2 runner 구현 완료**
+**Phase 5-F 진행 — CountingEnv probe threshold sweep v2 one-shot 결과 검증 완료**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -350,6 +350,22 @@ final-only zero-prediction recovery, 별도 saved-parameter strict replay를 유
 integration 118개(의도된 skip 1개)가 통과했고 production v2 output 세 경로는 모두 absent다. 이 runner commit
 단계에서도 checkpoint probability replay·threshold metric·generation·tool·official-test·v1 retry는 0회다.
 
+Clean runner commit에서 `verify-input`을 통과한 뒤 v2 `sweep`을 정확히 한 번 실행했다. 사전등록한 모든 11개
+threshold를 winner 선택 없이 보고했다. Threshold `0.0/0.1/0.2/0.3`은 각각 tool call `55/49/32/25`회로
+assigned success `55/55`를 유지했다. `0.4`는 tool 22회·success 54/55, frozen `0.5`는 tool 13회·success
+48/55, `0.6`은 tool 10회·success 46/55, `0.7..1.0`은 tool 0회·success 40/55였다. 따라서 이 bounded
+CountingEnv action set에서는 낮은 threshold의 추가 tool call 다수가 success를 더 높이지 않았고, 특히 0.3은
+0.0과 같은 success에 observed selected-action input/output token 합을 `23624/1385`에서 `10715/612`로 줄였다.
+이는 사후 threshold 채택이 아니라 전체 grid의 기술적 trade-off 관찰이다.
+
+Threshold 0.5 confusion은 `(TN,FP,FN,TP)=(35,5,7,8)`로 frozen probe decision을 exact 재현했다. Local report
+SHA는 `34088ac9…`, tracked raw-free result SHA는 `c362de86…`; semantic SHA는 각각 `ceac98ed…`,
+`45faab2e…`다. Structural verify와 별도 stdlib row join·11×overall/difficulty confusion·success·token/time
+재계산이 통과했다. One-shot process는 real 6.09초, maximum RSS `642,842,624` bytes였다. Fit/refit/reselection,
+새 generation/tool execution, official-test 접근, v1 retry는 0회다. 이 결과는 이미 model selection에 사용된
+development validation의 단일 CountingEnv 및 모든 shared tool action이 성공한 bounded pilot에만 해당하며,
+실제 배포 wall-clock·dollar cost나 일반적인 threshold 우월성을 증명하지 않는다.
+
 ## 연구 질문
 
 > LLM이 답변을 생성하기 직전의 hidden state에는 외부 도구의 필요성을 구분할 수 있는 신호가 존재하는가?
@@ -645,6 +661,7 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Counting threshold v1 attempt | Marker 뒤 structural-verifier argument TypeError로 terminal fail-closed; prediction replay·threshold metric 0회, same-v1 retry 금지; failure evidence semantic `d88150f7…` |
 | Counting threshold v2 contract | V1 policy digest exact `352bd702…`, sole behavior fix `context.execution_anchors`, disjoint outputs, preserved v1 failure; contract `9c976b7f…` / semantic `9dc0a847…` |
 | Counting threshold v2 runner | Fixed 4-command CLI, corrected structural anchor handoff, marker-before-numeric, warning-fatal/no-retry, raw-free aggregate and no-fit replay; production metric 0회 |
+| Counting threshold v2 result | Success/tool calls: t=0.0 `55/55`, t=0.3 `55/25`, t=0.4 `54/22`, t=0.5 `48/13`, t=0.7 `40/0`; all 11 points/no winner; result `c362de86…` |
 | Tests | Root unit 530개 + integration 118개(의도된 skip 1개), NumPy 2.3.1 probe/official/comparison synthetic 묶음 70개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.

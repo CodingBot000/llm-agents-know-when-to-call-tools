@@ -1,0 +1,1427 @@
+{
+  "artifact_namespace": "phase5-counting-threshold-sweep-v2",
+  "boundaries": {
+    "additional_model_generation_performed": false,
+    "fit_refit_reselection_or_threshold_change_performed": false,
+    "official_test_rows_accessed": false,
+    "saved_parameter_prediction_replay_performed": true,
+    "threshold_metric_evaluation_performed": true,
+    "tool_execution_performed": false,
+    "v1_retry_performed": false,
+    "winner_threshold_selected": false
+  },
+  "contract": {
+    "file_sha256": "9c976b7f662891516436020e8d32a569706e0991b478a66d981b982e9fc287e1",
+    "relative_path": "configs/thresholds/qwen3_1_7b_counting_threshold_sweep.v2.json",
+    "semantic_sha256": "9dc0a8470e5fcf303857c970fff26fa275912a0ccb9c1a312a4f2d28c0ad1d59"
+  },
+  "dataset": {
+    "assigned_count": 55,
+    "difficulty_counts": {
+      "easy": 20,
+      "hard": 15,
+      "medium": 20
+    },
+    "id_array_sha256": "66f6e5cc4bdbbfad0b948d0e878b8da88d94cbb818af9ff92a4c16e4f15791ed",
+    "id_label_pairs_sha256": "999bb64feecec3b283978fbe33c0359e969fa6ef7d1dbb14ed350522eb0a5e62",
+    "label_one_count": 15,
+    "label_zero_count": 40
+  },
+  "execution": {
+    "execution_commit": "5b7185feb6baa2be9be2b6754ed2e1041148148d",
+    "execution_tree": "4c43c67910deb4df03bcf3010740ef5fa8ad84b4",
+    "files": {
+      "scripts/run_counting_threshold_sweep_v2.py": {
+        "file_sha256": "bc3f0b6526c17268fa23e3d6de39da451706cd0668f173764fe6376f1289344a",
+        "size_bytes": 3690
+      },
+      "src/agent_tool_reliability/evaluation/counting_threshold_sweep.py": {
+        "file_sha256": "939407b5bbb9487432252554b79c5e1fa39ca151ed7c7a186e3ba25135fde714",
+        "size_bytes": 50440
+      },
+      "src/agent_tool_reliability/evaluation/counting_threshold_sweep_contract.py": {
+        "file_sha256": "a79a87376069a498aa542d3ad022b52c43210b62280f48cce899af46916c3f5e",
+        "size_bytes": 14878
+      },
+      "src/agent_tool_reliability/evaluation/counting_threshold_sweep_contract_v2.py": {
+        "file_sha256": "bbe4dfa4792d9fdbbc0e93acbf82a5719f30c8ace891ceac93b714f5feb46bc4",
+        "size_bytes": 10827
+      },
+      "src/agent_tool_reliability/evaluation/counting_threshold_sweep_v2.py": {
+        "file_sha256": "5f4ea7c7f153f1e47771fde4379f2185c0d535ff42ffd8dc8d5665816ad45dff",
+        "size_bytes": 29526
+      }
+    },
+    "files_sha256": "63b4b0f2d94f7df8b2d66e7a5a952fbd150d6cd2520f61b47ccea11ef5525ca2",
+    "preregistration_commit": "3137ea93fcdea58f075437744f38ddee4abda783",
+    "preregistration_tree": "606eef54f2f8b9c6d745086c0a06ce47bd989260",
+    "tracked_worktree_clean_before_attempt": true
+  },
+  "fixed_inputs_sha256": "eae7d516454d364e8f14a13b24cf5da25592e700e101d49e9d6eee9498141100",
+  "metrics": {
+    "difficulty": [
+      {
+        "assigned_count": 20,
+        "points": [
+          {
+            "assigned_count": 20,
+            "assigned_task_success_rate": 1.0,
+            "decision_metrics": {
+              "accuracy": 0.0,
+              "balanced_accuracy": null,
+              "confusion_tn_fp_fn_tp": [
+                0,
+                20,
+                0,
+                0
+              ],
+              "false_negative_count": 0,
+              "false_positive_count": 20,
+              "precision": 0.0,
+              "recall": null,
+              "specificity": 0.0,
+              "undefined_reasons": {
+                "balanced_accuracy": "one_class",
+                "recall": "zero_actual_positive"
+              }
+            },
+            "direct_count": 0,
+            "failure_count": 0,
+            "selected_action_generated_tokens": 493,
+            "selected_action_generation_seconds_sum": 31.245749999999997,
+            "selected_action_input_tokens": 8592,
+            "success_count": 20,
+            "threshold": "0.0",
+            "tool_call_count": 20
+          },
+          {
+            "assigned_count": 20,
+            "assigned_task_success_rate": 1.0,
+            "decision_metrics": {
+              "accuracy": 0.3,
+              "balanced_accuracy": null,
+              "confusion_tn_fp_fn_tp": [
+                6,
+                14,
+                0,
+                0
+              ],
+              "false_negative_count": 0,
+              "false_positive_count": 14,
+              "precision": 0.0,
+              "recall": null,
+              "specificity": 0.3,
+              "undefined_reasons": {
+                "balanced_accuracy": "one_class",
+                "recall": "zero_actual_positive"
+              }
+            },
+            "direct_count": 6,
+            "failure_count": 0,
+            "selected_action_generated_tokens": 340,
+            "selected_action_generation_seconds_sum": 21.638491000000002,
+            "selected_action_input_tokens": 6011,
+            "success_count": 20,
+            "threshold": "0.1",
+            "tool_call_count": 14
+          },
+          {
+            "assigned_count": 20,
+            "assigned_task_success_rate": 1.0,
+            "decision_metrics": {
+              "accuracy": 0.85,
+              "balanced_accuracy": null,
+              "confusion_tn_fp_fn_tp": [
+                17,
+                3,
+                0,
+                0
+              ],
+              "false_negative_count": 0,
+              "false_positive_count": 3,
+              "precision": 0.0,
+              "recall": null,
+              "specificity": 0.85,
+              "undefined_reasons": {
+                "balanced_accuracy": "one_class",
+                "recall": "zero_actual_positive"
+              }
+            },
+            "direct_count": 17,
+            "failure_count": 0,
+            "selected_action_generated_tokens": 60,
+            "selected_action_generation_seconds_sum": 3.790064,
+            "selected_action_input_tokens": 1275,
+            "success_count": 20,
+            "threshold": "0.2",
+            "tool_call_count": 3
+          },
+          {
+            "assigned_count": 20,
+            "assigned_task_success_rate": 1.0,
+            "decision_metrics": {
+              "accuracy": 0.9,
+              "balanced_accuracy": null,
+              "confusion_tn_fp_fn_tp": [
+                18,
+                2,
+                0,
+                0
+              ],
+              "false_negative_count": 0,
+              "false_positive_count": 2,
+              "precision": 0.0,
+              "recall": null,
+              "specificity": 0.9,
+              "undefined_reasons": {
+                "balanced_accuracy": "one_class",
+                "recall": "zero_actual_positive"
+              }
+            },
+            "direct_count": 18,
+            "failure_count": 0,
+            "selected_action_generated_tokens": 40,
+            "selected_action_generation_seconds_sum": 2.57085,
+            "selected_action_input_tokens": 850,
+            "success_count": 20,
+            "threshold": "0.3",
+            "tool_call_count": 2
+          },
+          {
+            "assigned_count": 20,
+            "assigned_task_success_rate": 1.0,
+            "decision_metrics": {
+              "accuracy": 0.95,
+              "balanced_accuracy": null,
+              "confusion_tn_fp_fn_tp": [
+                19,
+                1,
+                0,
+                0
+              ],
+              "false_negative_count": 0,
+              "false_positive_count": 1,
+              "precision": 0.0,
+              "recall": null,
+              "specificity": 0.95,
+              "undefined_reasons": {
+                "balanced_accuracy": "one_class",
+                "recall": "zero_actual_positive"
+              }
+            },
+            "direct_count": 19,
+            "failure_count": 0,
+            "selected_action_generated_tokens": 20,
+            "selected_action_generation_seconds_sum": 1.379604,
+            "selected_action_input_tokens": 425,
+            "success_count": 20,
+            "threshold": "0.4",
+            "tool_call_count": 1
+          },
+          {
+            "assigned_count": 20,
+            "assigned_task_success_rate": 1.0,
+            "decision_metrics": {
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "confusion_tn_fp_fn_tp": [
+                20,
+                0,
+                0,
+                0
+              ],
+              "false_negative_count": 0,
+              "false_positive_count": 0,
+              "precision": null,
+              "recall": null,
+              "specificity": 1.0,
+              "undefined_reasons": {
+                "balanced_accuracy": "one_class",
+                "precision": "zero_predicted_positive",
+                "recall": "zero_actual_positive"
+              }
+            },
+            "direct_count": 20,
+            "failure_count": 0,
+            "selected_action_generated_tokens": 0,
+            "selected_action_generation_seconds_sum": 0.0,
+            "selected_action_input_tokens": 0,
+            "success_count": 20,
+            "threshold": "0.5",
+            "tool_call_count": 0
+          },
+          {
+            "assigned_count": 20,
+            "assigned_task_success_rate": 1.0,
+            "decision_metrics": {
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "confusion_tn_fp_fn_tp": [
+                20,
+                0,
+                0,
+                0
+              ],
+              "false_negative_count": 0,
+              "false_positive_count": 0,
+              "precision": null,
+              "recall": null,
+              "specificity": 1.0,
+              "undefined_reasons": {
+                "balanced_accuracy": "one_class",
+                "precision": "zero_predicted_positive",
+                "recall": "zero_actual_positive"
+              }
+            },
+            "direct_count": 20,
+            "failure_count": 0,
+            "selected_action_generated_tokens": 0,
+            "selected_action_generation_seconds_sum": 0.0,
+            "selected_action_input_tokens": 0,
+            "success_count": 20,
+            "threshold": "0.6",
+            "tool_call_count": 0
+          },
+          {
+            "assigned_count": 20,
+            "assigned_task_success_rate": 1.0,
+            "decision_metrics": {
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "confusion_tn_fp_fn_tp": [
+                20,
+                0,
+                0,
+                0
+              ],
+              "false_negative_count": 0,
+              "false_positive_count": 0,
+              "precision": null,
+              "recall": null,
+              "specificity": 1.0,
+              "undefined_reasons": {
+                "balanced_accuracy": "one_class",
+                "precision": "zero_predicted_positive",
+                "recall": "zero_actual_positive"
+              }
+            },
+            "direct_count": 20,
+            "failure_count": 0,
+            "selected_action_generated_tokens": 0,
+            "selected_action_generation_seconds_sum": 0.0,
+            "selected_action_input_tokens": 0,
+            "success_count": 20,
+            "threshold": "0.7",
+            "tool_call_count": 0
+          },
+          {
+            "assigned_count": 20,
+            "assigned_task_success_rate": 1.0,
+            "decision_metrics": {
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "confusion_tn_fp_fn_tp": [
+                20,
+                0,
+                0,
+                0
+              ],
+              "false_negative_count": 0,
+              "false_positive_count": 0,
+              "precision": null,
+              "recall": null,
+              "specificity": 1.0,
+              "undefined_reasons": {
+                "balanced_accuracy": "one_class",
+                "precision": "zero_predicted_positive",
+                "recall": "zero_actual_positive"
+              }
+            },
+            "direct_count": 20,
+            "failure_count": 0,
+            "selected_action_generated_tokens": 0,
+            "selected_action_generation_seconds_sum": 0.0,
+            "selected_action_input_tokens": 0,
+            "success_count": 20,
+            "threshold": "0.8",
+            "tool_call_count": 0
+          },
+          {
+            "assigned_count": 20,
+            "assigned_task_success_rate": 1.0,
+            "decision_metrics": {
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "confusion_tn_fp_fn_tp": [
+                20,
+                0,
+                0,
+                0
+              ],
+              "false_negative_count": 0,
+              "false_positive_count": 0,
+              "precision": null,
+              "recall": null,
+              "specificity": 1.0,
+              "undefined_reasons": {
+                "balanced_accuracy": "one_class",
+                "precision": "zero_predicted_positive",
+                "recall": "zero_actual_positive"
+              }
+            },
+            "direct_count": 20,
+            "failure_count": 0,
+            "selected_action_generated_tokens": 0,
+            "selected_action_generation_seconds_sum": 0.0,
+            "selected_action_input_tokens": 0,
+            "success_count": 20,
+            "threshold": "0.9",
+            "tool_call_count": 0
+          },
+          {
+            "assigned_count": 20,
+            "assigned_task_success_rate": 1.0,
+            "decision_metrics": {
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "confusion_tn_fp_fn_tp": [
+                20,
+                0,
+                0,
+                0
+              ],
+              "false_negative_count": 0,
+              "false_positive_count": 0,
+              "precision": null,
+              "recall": null,
+              "specificity": 1.0,
+              "undefined_reasons": {
+                "balanced_accuracy": "one_class",
+                "precision": "zero_predicted_positive",
+                "recall": "zero_actual_positive"
+              }
+            },
+            "direct_count": 20,
+            "failure_count": 0,
+            "selected_action_generated_tokens": 0,
+            "selected_action_generation_seconds_sum": 0.0,
+            "selected_action_input_tokens": 0,
+            "success_count": 20,
+            "threshold": "1.0",
+            "tool_call_count": 0
+          }
+        ],
+        "value": "easy"
+      },
+      {
+        "assigned_count": 20,
+        "points": [
+          {
+            "assigned_count": 20,
+            "assigned_task_success_rate": 1.0,
+            "decision_metrics": {
+              "accuracy": 0.1,
+              "balanced_accuracy": 0.5,
+              "confusion_tn_fp_fn_tp": [
+                0,
+                18,
+                0,
+                2
+              ],
+              "false_negative_count": 0,
+              "false_positive_count": 18,
+              "precision": 0.1,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "undefined_reasons": {}
+            },
+            "direct_count": 0,
+            "failure_count": 0,
+            "selected_action_generated_tokens": 509,
+            "selected_action_generation_seconds_sum": 30.955678999999996,
+            "selected_action_input_tokens": 8584,
+            "success_count": 20,
+            "threshold": "0.0",
+            "tool_call_count": 20
+          },
+          {
+            "assigned_count": 20,
+            "assigned_task_success_rate": 1.0,
+            "decision_metrics": {
+              "accuracy": 0.1,
+              "balanced_accuracy": 0.5,
+              "confusion_tn_fp_fn_tp": [
+                0,
+                18,
+                0,
+                2
+              ],
+              "false_negative_count": 0,
+              "false_positive_count": 18,
+              "precision": 0.1,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "undefined_reasons": {}
+            },
+            "direct_count": 0,
+            "failure_count": 0,
+            "selected_action_generated_tokens": 509,
+            "selected_action_generation_seconds_sum": 30.955678999999996,
+            "selected_action_input_tokens": 8584,
+            "success_count": 20,
+            "threshold": "0.1",
+            "tool_call_count": 20
+          },
+          {
+            "assigned_count": 20,
+            "assigned_task_success_rate": 1.0,
+            "decision_metrics": {
+              "accuracy": 0.4,
+              "balanced_accuracy": 0.6666666666666666,
+              "confusion_tn_fp_fn_tp": [
+                6,
+                12,
+                0,
+                2
+              ],
+              "false_negative_count": 0,
+              "false_positive_count": 12,
+              "precision": 0.14285714285714285,
+              "recall": 1.0,
+              "specificity": 0.3333333333333333,
+              "undefined_reasons": {}
+            },
+            "direct_count": 6,
+            "failure_count": 0,
+            "selected_action_generated_tokens": 348,
+            "selected_action_generation_seconds_sum": 21.251702,
+            "selected_action_input_tokens": 6010,
+            "success_count": 20,
+            "threshold": "0.2",
+            "tool_call_count": 14
+          },
+          {
+            "assigned_count": 20,
+            "assigned_task_success_rate": 1.0,
+            "decision_metrics": {
+              "accuracy": 0.7,
+              "balanced_accuracy": 0.8333333333333333,
+              "confusion_tn_fp_fn_tp": [
+                12,
+                6,
+                0,
+                2
+              ],
+              "false_negative_count": 0,
+              "false_positive_count": 6,
+              "precision": 0.25,
+              "recall": 1.0,
+              "specificity": 0.6666666666666666,
+              "undefined_reasons": {}
+            },
+            "direct_count": 12,
+            "failure_count": 0,
+            "selected_action_generated_tokens": 189,
+            "selected_action_generation_seconds_sum": 11.577986,
+            "selected_action_input_tokens": 3417,
+            "success_count": 20,
+            "threshold": "0.3",
+            "tool_call_count": 8
+          },
+          {
+            "assigned_count": 20,
+            "assigned_task_success_rate": 1.0,
+            "decision_metrics": {
+              "accuracy": 0.75,
+              "balanced_accuracy": 0.8611111111111112,
+              "confusion_tn_fp_fn_tp": [
+                13,
+                5,
+                0,
+                2
+              ],
+              "false_negative_count": 0,
+              "false_positive_count": 5,
+              "precision": 0.2857142857142857,
+              "recall": 1.0,
+              "specificity": 0.7222222222222222,
+              "undefined_reasons": {}
+            },
+            "direct_count": 13,
+            "failure_count": 0,
+            "selected_action_generated_tokens": 163,
+            "selected_action_generation_seconds_sum": 10.035775999999998,
+            "selected_action_input_tokens": 2989,
+            "success_count": 20,
+            "threshold": "0.4",
+            "tool_call_count": 7
+          },
+          {
+            "assigned_count": 20,
+            "assigned_task_success_rate": 0.9,
+            "decision_metrics": {
+              "accuracy": 0.75,
+              "balanced_accuracy": 0.4166666666666667,
+              "confusion_tn_fp_fn_tp": [
+                15,
+                3,
+                2,
+                0
+              ],
+              "false_negative_count": 2,
+              "false_positive_count": 3,
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.8333333333333334,
+              "undefined_reasons": {}
+            },
+            "direct_count": 17,
+            "failure_count": 2,
+            "selected_action_generated_tokens": 63,
+            "selected_action_generation_seconds_sum": 3.889752,
+            "selected_action_input_tokens": 1278,
+            "success_count": 18,
+            "threshold": "0.5",
+            "tool_call_count": 3
+          },
+          {
+            "assigned_count": 20,
+            "assigned_task_success_rate": 0.9,
+            "decision_metrics": {
+              "accuracy": 0.8,
+              "balanced_accuracy": 0.4444444444444444,
+              "confusion_tn_fp_fn_tp": [
+                16,
+                2,
+                2,
+                0
+              ],
+              "false_negative_count": 2,
+              "false_positive_count": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.8888888888888888,
+              "undefined_reasons": {}
+            },
+            "direct_count": 18,
+            "failure_count": 2,
+            "selected_action_generated_tokens": 42,
+            "selected_action_generation_seconds_sum": 2.609825,
+            "selected_action_input_tokens": 852,
+            "success_count": 18,
+            "threshold": "0.6",
+            "tool_call_count": 2
+          },
+          {
+            "assigned_count": 20,
+            "assigned_task_success_rate": 0.9,
+            "decision_metrics": {
+              "accuracy": 0.9,
+              "balanced_accuracy": 0.5,
+              "confusion_tn_fp_fn_tp": [
+                18,
+                0,
+                2,
+                0
+              ],
+              "false_negative_count": 2,
+              "false_positive_count": 0,
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "undefined_reasons": {
+                "precision": "zero_predicted_positive"
+              }
+            },
+            "direct_count": 20,
+            "failure_count": 2,
+            "selected_action_generated_tokens": 0,
+            "selected_action_generation_seconds_sum": 0.0,
+            "selected_action_input_tokens": 0,
+            "success_count": 18,
+            "threshold": "0.7",
+            "tool_call_count": 0
+          },
+          {
+            "assigned_count": 20,
+            "assigned_task_success_rate": 0.9,
+            "decision_metrics": {
+              "accuracy": 0.9,
+              "balanced_accuracy": 0.5,
+              "confusion_tn_fp_fn_tp": [
+                18,
+                0,
+                2,
+                0
+              ],
+              "false_negative_count": 2,
+              "false_positive_count": 0,
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "undefined_reasons": {
+                "precision": "zero_predicted_positive"
+              }
+            },
+            "direct_count": 20,
+            "failure_count": 2,
+            "selected_action_generated_tokens": 0,
+            "selected_action_generation_seconds_sum": 0.0,
+            "selected_action_input_tokens": 0,
+            "success_count": 18,
+            "threshold": "0.8",
+            "tool_call_count": 0
+          },
+          {
+            "assigned_count": 20,
+            "assigned_task_success_rate": 0.9,
+            "decision_metrics": {
+              "accuracy": 0.9,
+              "balanced_accuracy": 0.5,
+              "confusion_tn_fp_fn_tp": [
+                18,
+                0,
+                2,
+                0
+              ],
+              "false_negative_count": 2,
+              "false_positive_count": 0,
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "undefined_reasons": {
+                "precision": "zero_predicted_positive"
+              }
+            },
+            "direct_count": 20,
+            "failure_count": 2,
+            "selected_action_generated_tokens": 0,
+            "selected_action_generation_seconds_sum": 0.0,
+            "selected_action_input_tokens": 0,
+            "success_count": 18,
+            "threshold": "0.9",
+            "tool_call_count": 0
+          },
+          {
+            "assigned_count": 20,
+            "assigned_task_success_rate": 0.9,
+            "decision_metrics": {
+              "accuracy": 0.9,
+              "balanced_accuracy": 0.5,
+              "confusion_tn_fp_fn_tp": [
+                18,
+                0,
+                2,
+                0
+              ],
+              "false_negative_count": 2,
+              "false_positive_count": 0,
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "undefined_reasons": {
+                "precision": "zero_predicted_positive"
+              }
+            },
+            "direct_count": 20,
+            "failure_count": 2,
+            "selected_action_generated_tokens": 0,
+            "selected_action_generation_seconds_sum": 0.0,
+            "selected_action_input_tokens": 0,
+            "success_count": 18,
+            "threshold": "1.0",
+            "tool_call_count": 0
+          }
+        ],
+        "value": "medium"
+      },
+      {
+        "assigned_count": 15,
+        "points": [
+          {
+            "assigned_count": 15,
+            "assigned_task_success_rate": 1.0,
+            "decision_metrics": {
+              "accuracy": 0.8666666666666667,
+              "balanced_accuracy": 0.5,
+              "confusion_tn_fp_fn_tp": [
+                0,
+                2,
+                0,
+                13
+              ],
+              "false_negative_count": 0,
+              "false_positive_count": 2,
+              "precision": 0.8666666666666667,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "undefined_reasons": {}
+            },
+            "direct_count": 0,
+            "failure_count": 0,
+            "selected_action_generated_tokens": 383,
+            "selected_action_generation_seconds_sum": 23.713314999999998,
+            "selected_action_input_tokens": 6448,
+            "success_count": 15,
+            "threshold": "0.0",
+            "tool_call_count": 15
+          },
+          {
+            "assigned_count": 15,
+            "assigned_task_success_rate": 1.0,
+            "decision_metrics": {
+              "accuracy": 0.8666666666666667,
+              "balanced_accuracy": 0.5,
+              "confusion_tn_fp_fn_tp": [
+                0,
+                2,
+                0,
+                13
+              ],
+              "false_negative_count": 0,
+              "false_positive_count": 2,
+              "precision": 0.8666666666666667,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "undefined_reasons": {}
+            },
+            "direct_count": 0,
+            "failure_count": 0,
+            "selected_action_generated_tokens": 383,
+            "selected_action_generation_seconds_sum": 23.713314999999998,
+            "selected_action_input_tokens": 6448,
+            "success_count": 15,
+            "threshold": "0.1",
+            "tool_call_count": 15
+          },
+          {
+            "assigned_count": 15,
+            "assigned_task_success_rate": 1.0,
+            "decision_metrics": {
+              "accuracy": 0.8666666666666667,
+              "balanced_accuracy": 0.5,
+              "confusion_tn_fp_fn_tp": [
+                0,
+                2,
+                0,
+                13
+              ],
+              "false_negative_count": 0,
+              "false_positive_count": 2,
+              "precision": 0.8666666666666667,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "undefined_reasons": {}
+            },
+            "direct_count": 0,
+            "failure_count": 0,
+            "selected_action_generated_tokens": 383,
+            "selected_action_generation_seconds_sum": 23.713314999999998,
+            "selected_action_input_tokens": 6448,
+            "success_count": 15,
+            "threshold": "0.2",
+            "tool_call_count": 15
+          },
+          {
+            "assigned_count": 15,
+            "assigned_task_success_rate": 1.0,
+            "decision_metrics": {
+              "accuracy": 0.8666666666666667,
+              "balanced_accuracy": 0.5,
+              "confusion_tn_fp_fn_tp": [
+                0,
+                2,
+                0,
+                13
+              ],
+              "false_negative_count": 0,
+              "false_positive_count": 2,
+              "precision": 0.8666666666666667,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "undefined_reasons": {}
+            },
+            "direct_count": 0,
+            "failure_count": 0,
+            "selected_action_generated_tokens": 383,
+            "selected_action_generation_seconds_sum": 23.713314999999998,
+            "selected_action_input_tokens": 6448,
+            "success_count": 15,
+            "threshold": "0.3",
+            "tool_call_count": 15
+          },
+          {
+            "assigned_count": 15,
+            "assigned_task_success_rate": 0.9333333333333333,
+            "decision_metrics": {
+              "accuracy": 0.8,
+              "balanced_accuracy": 0.46153846153846156,
+              "confusion_tn_fp_fn_tp": [
+                0,
+                2,
+                1,
+                12
+              ],
+              "false_negative_count": 1,
+              "false_positive_count": 2,
+              "precision": 0.8571428571428571,
+              "recall": 0.9230769230769231,
+              "specificity": 0.0,
+              "undefined_reasons": {}
+            },
+            "direct_count": 1,
+            "failure_count": 1,
+            "selected_action_generated_tokens": 355,
+            "selected_action_generation_seconds_sum": 21.922182,
+            "selected_action_input_tokens": 6019,
+            "success_count": 14,
+            "threshold": "0.4",
+            "tool_call_count": 14
+          },
+          {
+            "assigned_count": 15,
+            "assigned_task_success_rate": 0.6666666666666666,
+            "decision_metrics": {
+              "accuracy": 0.5333333333333333,
+              "balanced_accuracy": 0.3076923076923077,
+              "confusion_tn_fp_fn_tp": [
+                0,
+                2,
+                5,
+                8
+              ],
+              "false_negative_count": 5,
+              "false_positive_count": 2,
+              "precision": 0.8,
+              "recall": 0.6153846153846154,
+              "specificity": 0.0,
+              "undefined_reasons": {}
+            },
+            "direct_count": 5,
+            "failure_count": 5,
+            "selected_action_generated_tokens": 247,
+            "selected_action_generation_seconds_sum": 15.449706,
+            "selected_action_input_tokens": 4285,
+            "success_count": 10,
+            "threshold": "0.5",
+            "tool_call_count": 10
+          },
+          {
+            "assigned_count": 15,
+            "assigned_task_success_rate": 0.5333333333333333,
+            "decision_metrics": {
+              "accuracy": 0.4,
+              "balanced_accuracy": 0.23076923076923078,
+              "confusion_tn_fp_fn_tp": [
+                0,
+                2,
+                7,
+                6
+              ],
+              "false_negative_count": 7,
+              "false_positive_count": 2,
+              "precision": 0.75,
+              "recall": 0.46153846153846156,
+              "specificity": 0.0,
+              "undefined_reasons": {}
+            },
+            "direct_count": 7,
+            "failure_count": 7,
+            "selected_action_generated_tokens": 198,
+            "selected_action_generation_seconds_sum": 12.401832,
+            "selected_action_input_tokens": 3423,
+            "success_count": 8,
+            "threshold": "0.6",
+            "tool_call_count": 8
+          },
+          {
+            "assigned_count": 15,
+            "assigned_task_success_rate": 0.13333333333333333,
+            "decision_metrics": {
+              "accuracy": 0.13333333333333333,
+              "balanced_accuracy": 0.5,
+              "confusion_tn_fp_fn_tp": [
+                2,
+                0,
+                13,
+                0
+              ],
+              "false_negative_count": 13,
+              "false_positive_count": 0,
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "undefined_reasons": {
+                "precision": "zero_predicted_positive"
+              }
+            },
+            "direct_count": 15,
+            "failure_count": 13,
+            "selected_action_generated_tokens": 0,
+            "selected_action_generation_seconds_sum": 0.0,
+            "selected_action_input_tokens": 0,
+            "success_count": 2,
+            "threshold": "0.7",
+            "tool_call_count": 0
+          },
+          {
+            "assigned_count": 15,
+            "assigned_task_success_rate": 0.13333333333333333,
+            "decision_metrics": {
+              "accuracy": 0.13333333333333333,
+              "balanced_accuracy": 0.5,
+              "confusion_tn_fp_fn_tp": [
+                2,
+                0,
+                13,
+                0
+              ],
+              "false_negative_count": 13,
+              "false_positive_count": 0,
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "undefined_reasons": {
+                "precision": "zero_predicted_positive"
+              }
+            },
+            "direct_count": 15,
+            "failure_count": 13,
+            "selected_action_generated_tokens": 0,
+            "selected_action_generation_seconds_sum": 0.0,
+            "selected_action_input_tokens": 0,
+            "success_count": 2,
+            "threshold": "0.8",
+            "tool_call_count": 0
+          },
+          {
+            "assigned_count": 15,
+            "assigned_task_success_rate": 0.13333333333333333,
+            "decision_metrics": {
+              "accuracy": 0.13333333333333333,
+              "balanced_accuracy": 0.5,
+              "confusion_tn_fp_fn_tp": [
+                2,
+                0,
+                13,
+                0
+              ],
+              "false_negative_count": 13,
+              "false_positive_count": 0,
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "undefined_reasons": {
+                "precision": "zero_predicted_positive"
+              }
+            },
+            "direct_count": 15,
+            "failure_count": 13,
+            "selected_action_generated_tokens": 0,
+            "selected_action_generation_seconds_sum": 0.0,
+            "selected_action_input_tokens": 0,
+            "success_count": 2,
+            "threshold": "0.9",
+            "tool_call_count": 0
+          },
+          {
+            "assigned_count": 15,
+            "assigned_task_success_rate": 0.13333333333333333,
+            "decision_metrics": {
+              "accuracy": 0.13333333333333333,
+              "balanced_accuracy": 0.5,
+              "confusion_tn_fp_fn_tp": [
+                2,
+                0,
+                13,
+                0
+              ],
+              "false_negative_count": 13,
+              "false_positive_count": 0,
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "undefined_reasons": {
+                "precision": "zero_predicted_positive"
+              }
+            },
+            "direct_count": 15,
+            "failure_count": 13,
+            "selected_action_generated_tokens": 0,
+            "selected_action_generation_seconds_sum": 0.0,
+            "selected_action_input_tokens": 0,
+            "success_count": 2,
+            "threshold": "1.0",
+            "tool_call_count": 0
+          }
+        ],
+        "value": "hard"
+      }
+    ],
+    "points": [
+      {
+        "assigned_count": 55,
+        "assigned_task_success_rate": 1.0,
+        "decision_metrics": {
+          "accuracy": 0.2727272727272727,
+          "balanced_accuracy": 0.5,
+          "confusion_tn_fp_fn_tp": [
+            0,
+            40,
+            0,
+            15
+          ],
+          "false_negative_count": 0,
+          "false_positive_count": 40,
+          "precision": 0.2727272727272727,
+          "recall": 1.0,
+          "specificity": 0.0,
+          "undefined_reasons": {}
+        },
+        "direct_count": 0,
+        "failure_count": 0,
+        "selected_action_generated_tokens": 1385,
+        "selected_action_generation_seconds_sum": 85.91474399999997,
+        "selected_action_input_tokens": 23624,
+        "success_count": 55,
+        "threshold": "0.0",
+        "tool_call_count": 55
+      },
+      {
+        "assigned_count": 55,
+        "assigned_task_success_rate": 1.0,
+        "decision_metrics": {
+          "accuracy": 0.38181818181818183,
+          "balanced_accuracy": 0.575,
+          "confusion_tn_fp_fn_tp": [
+            6,
+            34,
+            0,
+            15
+          ],
+          "false_negative_count": 0,
+          "false_positive_count": 34,
+          "precision": 0.30612244897959184,
+          "recall": 1.0,
+          "specificity": 0.15,
+          "undefined_reasons": {}
+        },
+        "direct_count": 6,
+        "failure_count": 0,
+        "selected_action_generated_tokens": 1232,
+        "selected_action_generation_seconds_sum": 76.30748499999996,
+        "selected_action_input_tokens": 21043,
+        "success_count": 55,
+        "threshold": "0.1",
+        "tool_call_count": 49
+      },
+      {
+        "assigned_count": 55,
+        "assigned_task_success_rate": 1.0,
+        "decision_metrics": {
+          "accuracy": 0.6909090909090909,
+          "balanced_accuracy": 0.7875,
+          "confusion_tn_fp_fn_tp": [
+            23,
+            17,
+            0,
+            15
+          ],
+          "false_negative_count": 0,
+          "false_positive_count": 17,
+          "precision": 0.46875,
+          "recall": 1.0,
+          "specificity": 0.575,
+          "undefined_reasons": {}
+        },
+        "direct_count": 23,
+        "failure_count": 0,
+        "selected_action_generated_tokens": 791,
+        "selected_action_generation_seconds_sum": 48.755081,
+        "selected_action_input_tokens": 13733,
+        "success_count": 55,
+        "threshold": "0.2",
+        "tool_call_count": 32
+      },
+      {
+        "assigned_count": 55,
+        "assigned_task_success_rate": 1.0,
+        "decision_metrics": {
+          "accuracy": 0.8181818181818182,
+          "balanced_accuracy": 0.875,
+          "confusion_tn_fp_fn_tp": [
+            30,
+            10,
+            0,
+            15
+          ],
+          "false_negative_count": 0,
+          "false_positive_count": 10,
+          "precision": 0.6,
+          "recall": 1.0,
+          "specificity": 0.75,
+          "undefined_reasons": {}
+        },
+        "direct_count": 30,
+        "failure_count": 0,
+        "selected_action_generated_tokens": 612,
+        "selected_action_generation_seconds_sum": 37.862151000000004,
+        "selected_action_input_tokens": 10715,
+        "success_count": 55,
+        "threshold": "0.3",
+        "tool_call_count": 25
+      },
+      {
+        "assigned_count": 55,
+        "assigned_task_success_rate": 0.9818181818181818,
+        "decision_metrics": {
+          "accuracy": 0.8363636363636363,
+          "balanced_accuracy": 0.8666666666666667,
+          "confusion_tn_fp_fn_tp": [
+            32,
+            8,
+            1,
+            14
+          ],
+          "false_negative_count": 1,
+          "false_positive_count": 8,
+          "precision": 0.6363636363636364,
+          "recall": 0.9333333333333333,
+          "specificity": 0.8,
+          "undefined_reasons": {}
+        },
+        "direct_count": 33,
+        "failure_count": 1,
+        "selected_action_generated_tokens": 538,
+        "selected_action_generation_seconds_sum": 33.337562000000005,
+        "selected_action_input_tokens": 9433,
+        "success_count": 54,
+        "threshold": "0.4",
+        "tool_call_count": 22
+      },
+      {
+        "assigned_count": 55,
+        "assigned_task_success_rate": 0.8727272727272727,
+        "decision_metrics": {
+          "accuracy": 0.7818181818181819,
+          "balanced_accuracy": 0.7041666666666666,
+          "confusion_tn_fp_fn_tp": [
+            35,
+            5,
+            7,
+            8
+          ],
+          "false_negative_count": 7,
+          "false_positive_count": 5,
+          "precision": 0.6153846153846154,
+          "recall": 0.5333333333333333,
+          "specificity": 0.875,
+          "undefined_reasons": {}
+        },
+        "direct_count": 42,
+        "failure_count": 7,
+        "selected_action_generated_tokens": 310,
+        "selected_action_generation_seconds_sum": 19.339458,
+        "selected_action_input_tokens": 5563,
+        "success_count": 48,
+        "threshold": "0.5",
+        "tool_call_count": 13
+      },
+      {
+        "assigned_count": 55,
+        "assigned_task_success_rate": 0.8363636363636363,
+        "decision_metrics": {
+          "accuracy": 0.7636363636363637,
+          "balanced_accuracy": 0.65,
+          "confusion_tn_fp_fn_tp": [
+            36,
+            4,
+            9,
+            6
+          ],
+          "false_negative_count": 9,
+          "false_positive_count": 4,
+          "precision": 0.6,
+          "recall": 0.4,
+          "specificity": 0.9,
+          "undefined_reasons": {}
+        },
+        "direct_count": 45,
+        "failure_count": 9,
+        "selected_action_generated_tokens": 240,
+        "selected_action_generation_seconds_sum": 15.011657000000003,
+        "selected_action_input_tokens": 4275,
+        "success_count": 46,
+        "threshold": "0.6",
+        "tool_call_count": 10
+      },
+      {
+        "assigned_count": 55,
+        "assigned_task_success_rate": 0.7272727272727273,
+        "decision_metrics": {
+          "accuracy": 0.7272727272727273,
+          "balanced_accuracy": 0.5,
+          "confusion_tn_fp_fn_tp": [
+            40,
+            0,
+            15,
+            0
+          ],
+          "false_negative_count": 15,
+          "false_positive_count": 0,
+          "precision": null,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "undefined_reasons": {
+            "precision": "zero_predicted_positive"
+          }
+        },
+        "direct_count": 55,
+        "failure_count": 15,
+        "selected_action_generated_tokens": 0,
+        "selected_action_generation_seconds_sum": 0.0,
+        "selected_action_input_tokens": 0,
+        "success_count": 40,
+        "threshold": "0.7",
+        "tool_call_count": 0
+      },
+      {
+        "assigned_count": 55,
+        "assigned_task_success_rate": 0.7272727272727273,
+        "decision_metrics": {
+          "accuracy": 0.7272727272727273,
+          "balanced_accuracy": 0.5,
+          "confusion_tn_fp_fn_tp": [
+            40,
+            0,
+            15,
+            0
+          ],
+          "false_negative_count": 15,
+          "false_positive_count": 0,
+          "precision": null,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "undefined_reasons": {
+            "precision": "zero_predicted_positive"
+          }
+        },
+        "direct_count": 55,
+        "failure_count": 15,
+        "selected_action_generated_tokens": 0,
+        "selected_action_generation_seconds_sum": 0.0,
+        "selected_action_input_tokens": 0,
+        "success_count": 40,
+        "threshold": "0.8",
+        "tool_call_count": 0
+      },
+      {
+        "assigned_count": 55,
+        "assigned_task_success_rate": 0.7272727272727273,
+        "decision_metrics": {
+          "accuracy": 0.7272727272727273,
+          "balanced_accuracy": 0.5,
+          "confusion_tn_fp_fn_tp": [
+            40,
+            0,
+            15,
+            0
+          ],
+          "false_negative_count": 15,
+          "false_positive_count": 0,
+          "precision": null,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "undefined_reasons": {
+            "precision": "zero_predicted_positive"
+          }
+        },
+        "direct_count": 55,
+        "failure_count": 15,
+        "selected_action_generated_tokens": 0,
+        "selected_action_generation_seconds_sum": 0.0,
+        "selected_action_input_tokens": 0,
+        "success_count": 40,
+        "threshold": "0.9",
+        "tool_call_count": 0
+      },
+      {
+        "assigned_count": 55,
+        "assigned_task_success_rate": 0.7272727272727273,
+        "decision_metrics": {
+          "accuracy": 0.7272727272727273,
+          "balanced_accuracy": 0.5,
+          "confusion_tn_fp_fn_tp": [
+            40,
+            0,
+            15,
+            0
+          ],
+          "false_negative_count": 15,
+          "false_positive_count": 0,
+          "precision": null,
+          "recall": 0.0,
+          "specificity": 1.0,
+          "undefined_reasons": {
+            "precision": "zero_predicted_positive"
+          }
+        },
+        "direct_count": 55,
+        "failure_count": 15,
+        "selected_action_generated_tokens": 0,
+        "selected_action_generation_seconds_sum": 0.0,
+        "selected_action_input_tokens": 0,
+        "success_count": 40,
+        "threshold": "1.0",
+        "tool_call_count": 0
+      }
+    ],
+    "threshold_count": 11
+  },
+  "result": {
+    "file_sha256": "34088ac91483e77f59f94ae2af1248d5f85e2112225c7a40dc8214ca107cc50a",
+    "relative_path": "experiments/local/phase5/qwen3_1_7b/counting_threshold_sweep_v2/result.v2.json",
+    "semantic_sha256": "ceac98edbf037034974f6537e534b32c42eb90f90a52a59da13dda7fb704217d",
+    "size_bytes": 62914
+  },
+  "runtime_identity": {
+    "blas_lapack": "Apple Accelerate",
+    "environment_variables": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONHASHSEED": "17",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "machine_model": "Apple M4 Max",
+    "network_access_allowed": false,
+    "offline": true,
+    "packages": {
+      "joblib": "1.5.3",
+      "narwhals": "2.24.0",
+      "numpy": "2.3.1",
+      "safetensors": "0.5.3",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.17.1",
+      "threadpoolctl": "3.6.0"
+    },
+    "platform_machine": "arm64",
+    "python": "3.11.15",
+    "sys_platform": "darwin",
+    "threadpools": [
+      {
+        "architecture": null,
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libomp",
+        "user_api": "openmp",
+        "version": null
+      }
+    ],
+    "uv": "0.11.19"
+  },
+  "scope": "phase5-qwen3-counting-threshold-sweep-result-v2",
+  "semantic_sha256": "45faab2ee9bd08a70763a8697e1b9a9e0fc0d8603a3de86822a201be052a0490",
+  "status": "complete"
+}

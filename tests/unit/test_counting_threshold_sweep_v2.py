@@ -127,11 +127,21 @@ class CountingThresholdSweepV2Tests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), digest)
             self.assertEqual(path.stat().st_ino, inode)
 
-    def test_v2_production_outputs_are_absent_before_commit(self) -> None:
+    def test_v2_production_paths_are_fixed_and_disjoint_from_v1(self) -> None:
         paths = sweep.SweepPaths.production()
-        self.assertFalse(paths.candidate.exists())
-        self.assertFalse(paths.final.exists())
-        self.assertFalse(paths.tracked_result.exists())
+        self.assertEqual(
+            paths.candidate.relative_to(paths.root).as_posix(),
+            sweep.CANDIDATE_RELATIVE_PATH,
+        )
+        self.assertEqual(
+            paths.final.relative_to(paths.root).as_posix(),
+            sweep.FINAL_RELATIVE_PATH,
+        )
+        self.assertEqual(
+            paths.tracked_result.relative_to(paths.root).as_posix(),
+            sweep.TRACKED_RESULT_RELATIVE_PATH,
+        )
+        self.assertNotIn("sweep_v1", paths.candidate.as_posix())
 
 
 if __name__ == "__main__":
