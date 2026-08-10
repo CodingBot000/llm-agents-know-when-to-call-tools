@@ -1,0 +1,62 @@
+{
+  "artifact_namespace": "phase7_qwen3_1_7b_multistep_probe_transfer_v1",
+  "boundaries": {
+    "fit_refit_or_selection_performed": false,
+    "generation_or_tool_execution_performed": false,
+    "multi_hop_feature_forward_performed": true,
+    "multi_hop_metric_evaluation_performed": false,
+    "network_performed": false,
+    "raw_per_state_values_tracked": false
+  },
+  "contract_sha256": "f6e226c4eb15c2073f359447fca4380f4affcd239e4f771f0bedfda55ff72dce",
+  "execution": {
+    "current_commit": "8a40f4013dca187e4dd099ce42a239eea165b8ad",
+    "current_tree": "f7f92c9482271fdecfc6d489a97a092d462d84df",
+    "files": {
+      "scripts/evaluate_multistep_probe_transfer.py": {
+        "file_sha256": "f22d5815acc91c84cb51497839a6da1a0a62694526e02d604fca6a07d112f39a",
+        "relative_path": "scripts/evaluate_multistep_probe_transfer.py",
+        "size_bytes": 7463
+      },
+      "scripts/materialize_multistep_probe_features.py": {
+        "file_sha256": "74f6a466f005cd46ad6d062f6a57818a4cd1ded5bbcd1875cbfc697a44db73d2",
+        "relative_path": "scripts/materialize_multistep_probe_features.py",
+        "size_bytes": 4991
+      },
+      "src/agent_tool_reliability/evaluation/multistep_probe_features.py": {
+        "file_sha256": "f4f22949daafdd96e0e86b8db4d0ab5d1ae26f48d4438ad8ea15358f1b53c996",
+        "relative_path": "src/agent_tool_reliability/evaluation/multistep_probe_features.py",
+        "size_bytes": 55300
+      },
+      "src/agent_tool_reliability/evaluation/multistep_probe_transfer.py": {
+        "file_sha256": "cda9c877c60246320ebf6cdc34731afeb680cd9574d335771e5d5347396a57eb",
+        "relative_path": "src/agent_tool_reliability/evaluation/multistep_probe_transfer.py",
+        "size_bytes": 57395
+      }
+    },
+    "files_sha256": "0715fbf1c9ae2e4bc9ecc7018400a853e68005fa29ee3c536b0df96aa30c87f7",
+    "preregistration_commit": "5d9ed75c75ca0409f5ca9ca5aa1d365fecdc916e",
+    "preregistration_tree": "1a141d4872f40e0580044586043f453a1fe812d8"
+  },
+  "feature_report": {
+    "file_sha256": "891f4ab7b6cd69e7e634e8105467d2a1b887c54336b644bd62335001552ff79e",
+    "relative_path": "experiments/local/phase7/qwen3_1_7b/multistep_probe_features_v1/features.v1.json",
+    "semantic_sha256": "e1181750ba4295152e26d8a43d46b70eac7bd4326ed62544bef6d3d7f474e23f",
+    "size_bytes": 1147024
+  },
+  "feature_tensor": {
+    "file_sha256": "6f993cb37d45249e378fa03d7c072e2cc54891df33a5fd1df9daa941906fbaa7",
+    "relative_path": "experiments/local/phase7/qwen3_1_7b/multistep_probe_features_v1/features.v1.safetensors",
+    "size_bytes": 320760704
+  },
+  "scope": "phase7-multistep-probe-features-evidence-v1",
+  "semantic_sha256": "058e3bd86ee3564a579c0e83577c886e7cb73bcac062c7c213e196a657f23bbb",
+  "stage": "features",
+  "status": "complete",
+  "summary": {
+    "all_finite": true,
+    "all_rows_nonzero": true,
+    "maximum_input_tokens": 499,
+    "state_count": 1350
+  }
+}
