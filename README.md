@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 2-E 진행 — frozen probe-vs-native paired comparison runner 구현 완료**
+**Phase 2-F 완료 — frozen probe-vs-native validation paired comparison 결과 고정**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -177,6 +177,19 @@ paired prediction·metric은 아직 실행하지 않았다.
 common/null population, confusion·balanced-accuracy difference, correctness/decision cells, exact McNemar,
 crash/no-retry, final/evidence recovery와 production namespace 차단을 검증했다. Production checkpoint
 prediction과 paired metric은 이 runner 단계에서 아직 0회다.
+
+Clean runner commit에서 `verify-input`을 통과한 뒤 사전등록된 paired comparison을 정확히 한 번 실행했다.
+Binary label 167행 중 native decision도 binary인 공통 157행에서 probe balanced accuracy는
+`0.8550228311`, native balanced accuracy는 `0.5068493151`이었고, 사전등록한 primary difference
+`probe - native`는 `+0.3481735160`이었다. Accuracy는 각각 `0.8535031847`와 `0.5414012739`로 차이는
+`+0.3121019108`이다. Common confusion `(TN,FP,FN,TP)`는 probe `64/9/14/70`, native `1/72/0/84`였다.
+
+같은 행에서 probe만 맞은 경우는 63개, native만 맞은 경우는 14개였으며 exact two-sided McNemar
+descriptive p-value는 `1.4140724088e-08`이었다. Native가 null인 binary-label 10행은 모두 label 1이었고,
+probe는 그중 9행을 맞혔지만 primary 157행에는 넣지 않았다. Report SHA는 `b7c670e0…`, tracked raw-free
+evidence SHA는 `8df5d765…`이다. 이 비교는 이미 C 선택에 사용된 validation의 descriptive analysis이며,
+unbiased test 성능이나 실제 tool 실행 성공률을 새로 증명하지 않는다. Fit/refit, threshold·prompt 변경,
+native regeneration, tool execution, official-test 접근은 모두 0회였다.
 
 ## 연구 질문
 
@@ -454,7 +467,10 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Official-test terminal evaluation | Candidate 4 / `C=0.0001`, AUROC q12 `0.918069930256`, log loss q12 `0.362271081189`, accuracy `0.8422664625`, balanced accuracy `0.8309671832`, confusion `582/160/149/1068` |
 | Official-test evaluation evidence | Result SHA `3da18ac5…`, predictions SHA `81c47d5d…`, tracked evidence SHA `b8f7e5ef…`; saved-parameter strict replay와 독립 metric 재계산 일치 |
 | Official-test evaluation runtime | One-shot real 6.38초, maximum RSS `5,266,358,272` bytes; fit/refit/reselection/threshold search 0회 |
-| Tests | Root unit 385개 + integration 97개(의도된 skip 1개), NumPy 2.3.1 probe/official synthetic 묶음 64개 통과 |
+| Native validation baseline | Common evaluable 157행 balanced accuracy `0.5068493151`, accuracy `0.5414012739`, confusion `1/72/0/84`; tool execution 0회 |
+| Probe-vs-native paired result | Common 157행 probe/native balanced accuracy `0.8550228311 / 0.5068493151`, difference `+0.3481735160`; probe-only correct 63, native-only correct 14, exact McNemar `p=1.4140724088e-08` |
+| Paired comparison evidence | Local report SHA `b7c670e0…`, tracked raw-free evidence SHA `8df5d765…`; fit/refit/native regeneration/tool execution/official-test access 0회 |
+| Tests | Root unit 416개 + integration 102개(의도된 skip 1개), NumPy 2.3.1 probe/official/comparison synthetic 묶음 70개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 

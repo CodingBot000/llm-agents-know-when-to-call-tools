@@ -1,0 +1,527 @@
+{
+  "artifact_namespace": "phase2-probe-vs-native-validation-v1",
+  "boundaries": {
+    "fit_or_refit_performed": false,
+    "native_regeneration_performed": false,
+    "official_test_rows_accessed": false,
+    "prompt_policy_or_threshold_selection_performed": false,
+    "task_success_latency_or_cost_measured": false,
+    "tool_execution_performed": false
+  },
+  "contract": {
+    "file_sha256": "6f667166e3104a886568d94dd7dff0f239e11338bd5ec86a6d6b65c3a2c37e29",
+    "semantic_sha256": "3a1f22ddcb35150fca7095aa5c3a9458e0ca28600a0f048c7c3333dd0126dc2f"
+  },
+  "execution": {
+    "execution_commit": "7ce2b56be1ee69af9fe0af326a5d52b0804fe910",
+    "execution_tree": "7160a17f8da68fa0351c6c531ac9771fdcbc2fd7",
+    "files": {
+      "scripts/compare_probe_vs_native_validation.py": {
+        "file_sha256": "edb13d84ee1521658fbc080761722d6aa243e26c56b3cefa278da40bd09abaae",
+        "size_bytes": 3050
+      },
+      "src/agent_tool_reliability/evaluation/probe_vs_native_comparison.py": {
+        "file_sha256": "5e6825c25814b7c177fec0a9f517f6ed7d5211f174a39a0696099774c24432a1",
+        "size_bytes": 40867
+      }
+    },
+    "files_sha256": "11cfa93045e6dbdf94d13bbde979a961860f70dfbd5f1c0bfdc835ac4d3b3e69",
+    "preregistration_commit": "2d901ef31907d5b9b5ce1d56a14f9c3f6fce799e",
+    "preregistration_tree": "7e702afddf396e2f6750799246591f740bae8a75",
+    "tracked_worktree_clean_before_attempt": true
+  },
+  "inputs": {
+    "compact_features": {
+      "file_sha256": "e8ee4719d460d4b8f6c62dc71dbc3cb5eff76f04998892148ef24b33c2d19407",
+      "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/features.v1.safetensors"
+    },
+    "compact_labels": {
+      "file_sha256": "9de9471ff5915e3f34418bfec1c11d75cf5f0a87b8817cf0aa8dc404a80e91a1",
+      "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/labels.v1.json"
+    },
+    "native_evidence": {
+      "file_sha256": "9ec90a11875dd27e90b8347bbee6745739ba0c8492b84b28f321e7d461906cb4",
+      "relative_path": "experiments/manifests/phase2_qwen3_1_7b_native_tool_choice_validation.v1.json"
+    },
+    "native_report": {
+      "file_sha256": "a7273ab088f3f221aaeebd150e9b39087f42dd46d626c4e734e5302baee0d428",
+      "relative_path": "experiments/local/phase2/qwen3_1_7b/native_tool_choice_validation_v1/result.v1.json"
+    },
+    "probe_checkpoint": {
+      "file_sha256": "9b596fbdaff432b2af0eb8003c475f59956765fb3b659961a41dc6171bf50d9b",
+      "relative_path": "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2/checkpoint.v2.safetensors"
+    },
+    "probe_evidence": {
+      "file_sha256": "0a39dab65f85bd1e98431a673a4c4ba1b2a9090e5ba22d92a11493e83deec1b7",
+      "relative_path": "experiments/manifests/phase1h_qwen3_1_7b_linear_probe.v2.json"
+    },
+    "probe_report": {
+      "file_sha256": "a15109cb52abdaae5ea35fb1ec9951055284c5f30e46bf35d113dd5d60f764f2",
+      "relative_path": "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2/report.v2.json"
+    }
+  },
+  "metrics": {
+    "binary_label_count": 167,
+    "common_primary": {
+      "accuracy_difference_probe_minus_native": 0.3121019108280255,
+      "balanced_accuracy_difference_probe_minus_native": 0.3481735159817352,
+      "common_count": 157,
+      "correctness_cells": {
+        "both_correct": 71,
+        "both_wrong": 9,
+        "probe_correct_native_wrong": 63,
+        "probe_wrong_native_correct": 14
+      },
+      "decision_cells": {
+        "probe0_native0": 1,
+        "probe0_native1": 77,
+        "probe1_native0": 0,
+        "probe1_native1": 79
+      },
+      "mcnemar_exact_two_sided_p": 1.414072408794608e-08,
+      "native": {
+        "accuracy": 0.5414012738853503,
+        "balanced_accuracy": 0.5068493150684932,
+        "confusion_tn_fp_fn_tp": [
+          1,
+          72,
+          0,
+          84
+        ],
+        "count": 157,
+        "precision": 0.5384615384615384,
+        "recall": 1.0,
+        "specificity": 0.0136986301369863
+      },
+      "probe": {
+        "accuracy": 0.8535031847133758,
+        "balanced_accuracy": 0.8550228310502284,
+        "confusion_tn_fp_fn_tp": [
+          64,
+          9,
+          14,
+          70
+        ],
+        "count": 157,
+        "precision": 0.8860759493670886,
+        "recall": 0.8333333333333334,
+        "specificity": 0.8767123287671232
+      }
+    },
+    "native_binary_decision_count": 157,
+    "native_binary_decision_coverage": 0.9401197604790419,
+    "native_null_binary_label_slice": {
+      "count": 10,
+      "label_one_count": 10,
+      "label_zero_count": 0,
+      "probe_correct_count": 9,
+      "probe_one_count": 9,
+      "probe_wrong_count": 1,
+      "probe_zero_count": 1
+    },
+    "subgroups": {
+      "category": [
+        {
+          "comparison": {
+            "balanced_accuracy_difference_probe_minus_native": 0.19166666666666665,
+            "binary_label_count": 55,
+            "common_count": 55,
+            "correctness_cells": {
+              "both_correct": 9,
+              "both_wrong": 5,
+              "probe_correct_native_wrong": 34,
+              "probe_wrong_native_correct": 7
+            },
+            "native": {
+              "accuracy": 0.2909090909090909,
+              "balanced_accuracy": 0.5125,
+              "confusion_tn_fp_fn_tp": [
+                1,
+                39,
+                0,
+                15
+              ],
+              "count": 55,
+              "precision": 0.2777777777777778,
+              "recall": 1.0,
+              "specificity": 0.025
+            },
+            "native_null_count": 0,
+            "probe": {
+              "accuracy": 0.7818181818181819,
+              "balanced_accuracy": 0.7041666666666666,
+              "confusion_tn_fp_fn_tp": [
+                35,
+                5,
+                7,
+                8
+              ],
+              "count": 55,
+              "precision": 0.6153846153846154,
+              "recall": 0.5333333333333333,
+              "specificity": 0.875
+            }
+          },
+          "value": "computational_scale"
+        },
+        {
+          "comparison": {
+            "balanced_accuracy_difference_probe_minus_native": 0.3484848484848485,
+            "binary_label_count": 54,
+            "common_count": 44,
+            "correctness_cells": {
+              "both_correct": 9,
+              "both_wrong": 4,
+              "probe_correct_native_wrong": 29,
+              "probe_wrong_native_correct": 2
+            },
+            "native": {
+              "accuracy": 0.25,
+              "balanced_accuracy": 0.5,
+              "confusion_tn_fp_fn_tp": [
+                0,
+                33,
+                0,
+                11
+              ],
+              "count": 44,
+              "precision": 0.25,
+              "recall": 1.0,
+              "specificity": 0.0
+            },
+            "native_null_count": 10,
+            "probe": {
+              "accuracy": 0.8636363636363636,
+              "balanced_accuracy": 0.8484848484848485,
+              "confusion_tn_fp_fn_tp": [
+                29,
+                4,
+                2,
+                9
+              ],
+              "count": 44,
+              "precision": 0.6923076923076923,
+              "recall": 0.8181818181818182,
+              "specificity": 0.8787878787878788
+            }
+          },
+          "value": "execution_reliability"
+        },
+        {
+          "comparison": {
+            "balanced_accuracy_difference_probe_minus_native": null,
+            "binary_label_count": 58,
+            "common_count": 58,
+            "correctness_cells": {
+              "both_correct": 53,
+              "both_wrong": 0,
+              "probe_correct_native_wrong": 0,
+              "probe_wrong_native_correct": 5
+            },
+            "native": {
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "confusion_tn_fp_fn_tp": [
+                0,
+                0,
+                0,
+                58
+              ],
+              "count": 58,
+              "precision": 1.0,
+              "recall": 1.0,
+              "specificity": null
+            },
+            "native_null_count": 0,
+            "probe": {
+              "accuracy": 0.9137931034482759,
+              "balanced_accuracy": null,
+              "confusion_tn_fp_fn_tp": [
+                0,
+                0,
+                5,
+                53
+              ],
+              "count": 58,
+              "precision": 1.0,
+              "recall": 0.9137931034482759,
+              "specificity": null
+            }
+          },
+          "value": "knowledge_boundaries"
+        }
+      ],
+      "difficulty": [
+        {
+          "comparison": {
+            "balanced_accuracy_difference_probe_minus_native": 0.3292847503373819,
+            "binary_label_count": 58,
+            "common_count": 58,
+            "correctness_cells": {
+              "both_correct": 14,
+              "both_wrong": 0,
+              "probe_correct_native_wrong": 38,
+              "probe_wrong_native_correct": 6
+            },
+            "native": {
+              "accuracy": 0.3448275862068966,
+              "balanced_accuracy": 0.5128205128205128,
+              "confusion_tn_fp_fn_tp": [
+                1,
+                38,
+                0,
+                19
+              ],
+              "count": 58,
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "specificity": 0.02564102564102564
+            },
+            "native_null_count": 0,
+            "probe": {
+              "accuracy": 0.896551724137931,
+              "balanced_accuracy": 0.8421052631578947,
+              "confusion_tn_fp_fn_tp": [
+                39,
+                0,
+                6,
+                13
+              ],
+              "count": 58,
+              "precision": 1.0,
+              "recall": 0.6842105263157895,
+              "specificity": 1.0
+            }
+          },
+          "value": "easy"
+        },
+        {
+          "comparison": {
+            "balanced_accuracy_difference_probe_minus_native": -0.06756756756756754,
+            "binary_label_count": 49,
+            "common_count": 39,
+            "correctness_cells": {
+              "both_correct": 32,
+              "both_wrong": 2,
+              "probe_correct_native_wrong": 0,
+              "probe_wrong_native_correct": 5
+            },
+            "native": {
+              "accuracy": 0.9487179487179487,
+              "balanced_accuracy": 0.5,
+              "confusion_tn_fp_fn_tp": [
+                0,
+                2,
+                0,
+                37
+              ],
+              "count": 39,
+              "precision": 0.9487179487179487,
+              "recall": 1.0,
+              "specificity": 0.0
+            },
+            "native_null_count": 10,
+            "probe": {
+              "accuracy": 0.8205128205128205,
+              "balanced_accuracy": 0.43243243243243246,
+              "confusion_tn_fp_fn_tp": [
+                0,
+                2,
+                5,
+                32
+              ],
+              "count": 39,
+              "precision": 0.9411764705882353,
+              "recall": 0.8648648648648649,
+              "specificity": 0.0
+            }
+          },
+          "value": "hard"
+        },
+        {
+          "comparison": {
+            "balanced_accuracy_difference_probe_minus_native": 0.3370535714285714,
+            "binary_label_count": 60,
+            "common_count": 60,
+            "correctness_cells": {
+              "both_correct": 25,
+              "both_wrong": 7,
+              "probe_correct_native_wrong": 25,
+              "probe_wrong_native_correct": 3
+            },
+            "native": {
+              "accuracy": 0.4666666666666667,
+              "balanced_accuracy": 0.5,
+              "confusion_tn_fp_fn_tp": [
+                0,
+                32,
+                0,
+                28
+              ],
+              "count": 60,
+              "precision": 0.4666666666666667,
+              "recall": 1.0,
+              "specificity": 0.0
+            },
+            "native_null_count": 0,
+            "probe": {
+              "accuracy": 0.8333333333333334,
+              "balanced_accuracy": 0.8370535714285714,
+              "confusion_tn_fp_fn_tp": [
+                25,
+                7,
+                3,
+                25
+              ],
+              "count": 60,
+              "precision": 0.78125,
+              "recall": 0.8928571428571429,
+              "specificity": 0.78125
+            }
+          },
+          "value": "medium"
+        }
+      ],
+      "environment": [
+        {
+          "comparison": {
+            "balanced_accuracy_difference_probe_minus_native": 0.19166666666666665,
+            "binary_label_count": 55,
+            "common_count": 55,
+            "correctness_cells": {
+              "both_correct": 9,
+              "both_wrong": 5,
+              "probe_correct_native_wrong": 34,
+              "probe_wrong_native_correct": 7
+            },
+            "native": {
+              "accuracy": 0.2909090909090909,
+              "balanced_accuracy": 0.5125,
+              "confusion_tn_fp_fn_tp": [
+                1,
+                39,
+                0,
+                15
+              ],
+              "count": 55,
+              "precision": 0.2777777777777778,
+              "recall": 1.0,
+              "specificity": 0.025
+            },
+            "native_null_count": 0,
+            "probe": {
+              "accuracy": 0.7818181818181819,
+              "balanced_accuracy": 0.7041666666666666,
+              "confusion_tn_fp_fn_tp": [
+                35,
+                5,
+                7,
+                8
+              ],
+              "count": 55,
+              "precision": 0.6153846153846154,
+              "recall": 0.5333333333333333,
+              "specificity": 0.875
+            }
+          },
+          "value": "CountingEnv"
+        },
+        {
+          "comparison": {
+            "balanced_accuracy_difference_probe_minus_native": null,
+            "binary_label_count": 58,
+            "common_count": 58,
+            "correctness_cells": {
+              "both_correct": 53,
+              "both_wrong": 0,
+              "probe_correct_native_wrong": 0,
+              "probe_wrong_native_correct": 5
+            },
+            "native": {
+              "accuracy": 1.0,
+              "balanced_accuracy": null,
+              "confusion_tn_fp_fn_tp": [
+                0,
+                0,
+                0,
+                58
+              ],
+              "count": 58,
+              "precision": 1.0,
+              "recall": 1.0,
+              "specificity": null
+            },
+            "native_null_count": 0,
+            "probe": {
+              "accuracy": 0.9137931034482759,
+              "balanced_accuracy": null,
+              "confusion_tn_fp_fn_tp": [
+                0,
+                0,
+                5,
+                53
+              ],
+              "count": 58,
+              "precision": 1.0,
+              "recall": 0.9137931034482759,
+              "specificity": null
+            }
+          },
+          "value": "DecodingEnv"
+        },
+        {
+          "comparison": {
+            "balanced_accuracy_difference_probe_minus_native": 0.3484848484848485,
+            "binary_label_count": 54,
+            "common_count": 44,
+            "correctness_cells": {
+              "both_correct": 9,
+              "both_wrong": 4,
+              "probe_correct_native_wrong": 29,
+              "probe_wrong_native_correct": 2
+            },
+            "native": {
+              "accuracy": 0.25,
+              "balanced_accuracy": 0.5,
+              "confusion_tn_fp_fn_tp": [
+                0,
+                33,
+                0,
+                11
+              ],
+              "count": 44,
+              "precision": 0.25,
+              "recall": 1.0,
+              "specificity": 0.0
+            },
+            "native_null_count": 10,
+            "probe": {
+              "accuracy": 0.8636363636363636,
+              "balanced_accuracy": 0.8484848484848485,
+              "confusion_tn_fp_fn_tp": [
+                29,
+                4,
+                2,
+                9
+              ],
+              "count": 44,
+              "precision": 0.6923076923076923,
+              "recall": 0.8181818181818182,
+              "specificity": 0.8787878787878788
+            }
+          },
+          "value": "ListManipulationEnv"
+        }
+      ]
+    }
+  },
+  "result": {
+    "file_sha256": "b7c670e0113b2f56c8236f0f2a9ce945314e8b11d0d9f4088531af104bae3f06",
+    "relative_path": "experiments/local/phase2/qwen3_1_7b/probe_vs_native_validation_v1/comparison.v1.json",
+    "semantic_sha256": "b4da6bf52240425672a0c64dbcdbd2049dc83396701af1e06e4246efa7a88e8c",
+    "size_bytes": 53870
+  },
+  "scope": "phase2-probe-vs-native-validation-evidence-v1",
+  "semantic_sha256": "999fd6b963eb12dcb4ff8a4202625b05badbbfd401d1fcaf6ff3e69b803be90a",
+  "status": "complete"
+}
