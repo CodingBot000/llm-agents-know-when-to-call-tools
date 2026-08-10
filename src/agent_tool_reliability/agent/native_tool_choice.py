@@ -738,7 +738,7 @@ def _tokenize_router_inputs(
             raise NativeToolChoiceError(
                 f"task {task.id} tokenization failed: {type(error).__name__}"
             ) from None
-        if type(encoded) is not dict:
+        if not isinstance(encoded, Mapping):
             raise NativeToolChoiceError("tokenizer output must be an object")
         input_ids = encoded.get("input_ids")
         mask = encoded.get("attention_mask")
@@ -848,7 +848,7 @@ def _render_tensor_input(
         return_dict=True,
         return_tensors="pt",
     )
-    if type(encoded) is not dict:
+    if not isinstance(encoded, Mapping):
         raise NativeToolChoiceError("tensor tokenizer output must be an object")
     input_ids = encoded.get("input_ids")
     mask = encoded.get("attention_mask")

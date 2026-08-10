@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import copy
+from collections import UserDict
 from dataclasses import replace
 import json
 from pathlib import Path
@@ -87,6 +88,31 @@ def _model_runtime() -> dict[str, object]:
 
 
 class NativeToolChoiceParserTests(unittest.TestCase):
+    def test_huggingface_mapping_tokenizer_output_is_accepted(self) -> None:
+        task = When2ToolTask(
+            id=1,
+            difficulty="easy",
+            multi_step=False,
+            instruction="fixture",
+            env_name="FixtureEnv",
+            tools=("factorial",),
+            parameters={},
+            answer="1",
+            steps=(),
+            tags=(),
+        )
+
+        class Tokenizer:
+            def apply_chat_template(self, *args, **kwargs):
+                return UserDict({"input_ids": [1, 2], "attention_mask": [1, 1]})
+
+        with (
+            patch.object(native.prompt_protocol, "build_feature_messages", return_value=[]),
+            patch.object(native.prompt_protocol, "task_tool_schemas", return_value=[]),
+        ):
+            result = native._tokenize_router_inputs(Tokenizer(), (task,))
+        self.assertEqual((result[0].task_id, result[0].input_token_count), (1, 2))
+
     def test_direct_and_exact_tool_call(self) -> None:
         direct = parse_router_response(
             "The answer is 5.", finish_reason="eos", allowed_tool_names=("factorial",)
