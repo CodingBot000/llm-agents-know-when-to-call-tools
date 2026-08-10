@@ -1,0 +1,78 @@
+{
+  "artifact_namespace": "toolfailbench_routing_pilot_materialization_v1",
+  "attempt": {
+    "attempt_number": 1,
+    "automatic_retry_allowed": false,
+    "candidate_inventory": {
+      "attempt.v1.json": {
+        "file_sha256": "9350d2f2e52c6006dcb435c73c4cf5653f41d495ee526c1565363445a71af99d",
+        "size_bytes": 2532
+      },
+      "features.v1.safetensors": {
+        "file_sha256": "1728037136f55e152dc952442f85a98476233a7e14032c5fb784b88760479513",
+        "size_bytes": 9503896
+      },
+      "materialization.v1.json": {
+        "file_sha256": "df2cd6ed8032eb8d59d49714abd1704d1a664866fe689e7edf8f8162de458bc4",
+        "size_bytes": 71461
+      }
+    },
+    "candidate_preserved": true,
+    "marker_status": "routing_pilot_materialization_boundary_armed"
+  },
+  "boundary_facts": {
+    "evaluation_metric_computed": false,
+    "feature_forward_performed": true,
+    "generation_performed": true,
+    "model_loaded": true,
+    "probe_fit_or_refit_performed": false,
+    "route_predictions_observed": true,
+    "tool_execution_performed": false
+  },
+  "candidate_aggregate": {
+    "corrected_runtime_full_candidate_verification": "pass",
+    "pilot_rows": 40,
+    "report_semantic_sha256": "cd11fd02139306c3ccda67000dd5ff0f24a34ad0d20827fcff82db818a1f650f",
+    "row_aggregate_sha256": "f1a338500b3077662b171b89d44879350f4402ab81ef5fe45b679c7cef6753f9",
+    "tensor_file_sha256": "1728037136f55e152dc952442f85a98476233a7e14032c5fb784b88760479513",
+    "tensor_size_bytes": 9503896
+  },
+  "diagnosis": {
+    "actual_loading_info_key": "error_msgs",
+    "actual_parameter_device": "mps",
+    "cause_established": true,
+    "failure_stage": "post-numeric candidate strict report validation",
+    "incorrect_validator_loading_info_key": "error_messages",
+    "incorrect_validator_parameter_device": "mps:0",
+    "model_or_data_failure_established": false,
+    "normalized_cause": "runner runtime validator disagreed with the shared Qwen runtime schema"
+  },
+  "execution": {
+    "contract_file_sha256": "c789746baa8089d79f6ffb8341ac77cf8b06b84a810eb7e87507772c44de8d76",
+    "dataset_fingerprint": "fd109ba82485fe296837626ae60210728d41a2feb4bd23494aded7682edfa1d4",
+    "execution_commit": "aba0357a466b86592a33f819eadce17d6c607482",
+    "execution_files_sha256": "10eda03be95afe8c18b914fcbaa41179ff01af6bc21bce7b734d6323120d7827",
+    "execution_tree": "a1ec925c274121f4c60599bb78b1dba2a463fe55",
+    "tokenization_fingerprint": "004028f176d68b390eb5cacbb15d8d26c5e89a71d3db2001020fb494e90fc18a"
+  },
+  "failure_version": 1,
+  "next_boundary": {
+    "same_v1_attempt_retry_allowed": false,
+    "v1_candidate_deletion_or_mutation_allowed": false,
+    "versioned_recovery_contract_required": true
+  },
+  "process_observation": {
+    "exit_code": 2,
+    "maximum_resident_set_size_bytes": 8243838976,
+    "normalized_error": "model runtime value differs",
+    "timing_seconds": {
+      "real_elapsed": 811.74,
+      "system_cpu": 74.58,
+      "user_cpu": 350.85
+    }
+  },
+  "raw_free": true,
+  "scope": "phase8-toolfailbench-routing-pilot-materialization-attempt1-failure-v1",
+  "semantic_sha256": "ce54916f43d4d96c6887143225653624aee4dfbc5296fa99e700c4a1a32c9af8",
+  "status": "terminal-failure-recorded"
+}
