@@ -1,0 +1,205 @@
+{
+  "anchors": {
+    "contract_file_sha256": "942e192a4ba3a5da9180a71ce27c51dc10411c6a9a485b8466c32569fb1fca91",
+    "contract_semantic_sha256": "23bc3515de1426013797f8bdc93b0c3ef8abea45909e9d94e59e004e0fec28b8",
+    "dataset_fingerprint": "f67e10195f833227c7e5668aa34f5544beb262f7c43852a54def1d7c247d4001",
+    "tokenization_fingerprint": "ef1b826d2070b585d4bb1d8ab19eb751ff89473b64963b991d9acca40d64a1a7"
+  },
+  "boundaries": {
+    "feature_forward_performed": true,
+    "generation_performed": true,
+    "performance_metric_computed": false,
+    "probe_fit_or_refit_performed": false,
+    "route_prediction_observed": true,
+    "tool_execution_performed": false
+  },
+  "completion": {
+    "completed_shards": 9,
+    "feature_rows": 479,
+    "prompt_parse_kinds": [
+      {
+        "count": 209,
+        "parse_kind": "direct"
+      },
+      {
+        "count": 13,
+        "parse_kind": "null"
+      },
+      {
+        "count": 257,
+        "parse_kind": "tool"
+      }
+    ]
+  },
+  "evidence_version": 1,
+  "execution_commit_shard_counts": {
+    "c678abd05c7472b7e51b4e03f7a04d1e94ee757f": 9
+  },
+  "persistence": {
+    "decoded_text_tracked": false,
+    "hidden_values_local_only": true,
+    "per_row_observations_tracked": false,
+    "raw_question_or_tool_payload_tracked": false
+  },
+  "population": {
+    "category_counts": {
+      "irrelevance": 239,
+      "multiple": 60,
+      "parallel": 60,
+      "parallel_multiple": 60,
+      "simple": 60
+    },
+    "direct_rows": 239,
+    "row_count": 479,
+    "tool_rows": 240
+  },
+  "scope": "phase11-bfcl-failure-aware-confirmation-v1-materialization-evidence",
+  "semantic_sha256": "739cf53dcd97bc3901baf1236cc1927e5ab619ee85ef03b336862f01f834c4cb",
+  "shards": [
+    {
+      "feature_rows": 48,
+      "local_report": {
+        "file_sha256": "638b6cbc038de7e276ace5d1cbb042586a65ee94b204fed8556a9aeb3b62e5c6",
+        "relative_path": "experiments/local/phase11/qwen3_1_7b/bfcl_failure_aware_confirmation_materialization_v1/shards/irrelevance_00/materialization.v1.json",
+        "size_bytes": 72283
+      },
+      "local_tensor": {
+        "file_sha256": "405b6910b296bd29006bb574313340b97c90e1c0b87b6b9057a03e2c7181a856",
+        "relative_path": "experiments/local/phase11/qwen3_1_7b/bfcl_failure_aware_confirmation_materialization_v1/shards/irrelevance_00/features.v1.safetensors",
+        "size_bytes": 11404576
+      },
+      "report_semantic_sha256": "d8ad4b29c836594b9993ce94a83f9dd85a5c4f58ca4cec2c6496745267d5c80a",
+      "row_count": 48,
+      "shard": "irrelevance_00"
+    },
+    {
+      "feature_rows": 48,
+      "local_report": {
+        "file_sha256": "ad5b49061ae763dfc52dc00df0eafa394216aa0d2e799cdb8cf36cf314f0fc13",
+        "relative_path": "experiments/local/phase11/qwen3_1_7b/bfcl_failure_aware_confirmation_materialization_v1/shards/irrelevance_01/materialization.v1.json",
+        "size_bytes": 72315
+      },
+      "local_tensor": {
+        "file_sha256": "b4a7f631fc6c04dfc4c7c9f70385b0d76392d68b8759349b1bdb0d111378a628",
+        "relative_path": "experiments/local/phase11/qwen3_1_7b/bfcl_failure_aware_confirmation_materialization_v1/shards/irrelevance_01/features.v1.safetensors",
+        "size_bytes": 11404576
+      },
+      "report_semantic_sha256": "55784ae346ec5a58b27748538af217879d563b6248bfee2ca187928175e6b7c1",
+      "row_count": 48,
+      "shard": "irrelevance_01"
+    },
+    {
+      "feature_rows": 48,
+      "local_report": {
+        "file_sha256": "1da9cd8ea084a92920073fd336c53b6ca842cf49435bf47744915dc35f05278f",
+        "relative_path": "experiments/local/phase11/qwen3_1_7b/bfcl_failure_aware_confirmation_materialization_v1/shards/irrelevance_02/materialization.v1.json",
+        "size_bytes": 72373
+      },
+      "local_tensor": {
+        "file_sha256": "f6defc16499856af9b5d7212a5a4ea5e12a5a2ae7703dc3cdfea0b58c40f78a9",
+        "relative_path": "experiments/local/phase11/qwen3_1_7b/bfcl_failure_aware_confirmation_materialization_v1/shards/irrelevance_02/features.v1.safetensors",
+        "size_bytes": 11404576
+      },
+      "report_semantic_sha256": "e8b56807bf94cf25a3b25fbbca560b4dcb6e4dfcb794c3719de65b6883c70893",
+      "row_count": 48,
+      "shard": "irrelevance_02"
+    },
+    {
+      "feature_rows": 48,
+      "local_report": {
+        "file_sha256": "9e1423a32e9f9fba4e6a5d9c6ececbfcccfd532a0fbf2becc44f04f2e04bfc06",
+        "relative_path": "experiments/local/phase11/qwen3_1_7b/bfcl_failure_aware_confirmation_materialization_v1/shards/irrelevance_03/materialization.v1.json",
+        "size_bytes": 72409
+      },
+      "local_tensor": {
+        "file_sha256": "f81653f76b15faf152e2370c1fb0c2e7222284c6032263f4bf75f6ecce6b66aa",
+        "relative_path": "experiments/local/phase11/qwen3_1_7b/bfcl_failure_aware_confirmation_materialization_v1/shards/irrelevance_03/features.v1.safetensors",
+        "size_bytes": 11404576
+      },
+      "report_semantic_sha256": "f58d213acdf05f4c9b2629813a3ec92f28861abd959dc611e4953ef9fd14cbc7",
+      "row_count": 48,
+      "shard": "irrelevance_03"
+    },
+    {
+      "feature_rows": 47,
+      "local_report": {
+        "file_sha256": "2ef343c2bfe06064470e3fac1dde0fd356aae8da9180648bfa6ee161c7c4e713",
+        "relative_path": "experiments/local/phase11/qwen3_1_7b/bfcl_failure_aware_confirmation_materialization_v1/shards/irrelevance_04/materialization.v1.json",
+        "size_bytes": 70999
+      },
+      "local_tensor": {
+        "file_sha256": "17b002dd2dbd75252f24d57d5f4e3abf4b5093a02085c0f5bdf19511599ccb66",
+        "relative_path": "experiments/local/phase11/qwen3_1_7b/bfcl_failure_aware_confirmation_materialization_v1/shards/irrelevance_04/features.v1.safetensors",
+        "size_bytes": 11166992
+      },
+      "report_semantic_sha256": "1998a3e897027adc25a65e7fafdaf664f3925833d31e981acb8caa3bae625d69",
+      "row_count": 47,
+      "shard": "irrelevance_04"
+    },
+    {
+      "feature_rows": 60,
+      "local_report": {
+        "file_sha256": "69e8efd22126043376653dd969d64cf97fbe569281a058d9598db8bf73c7f715",
+        "relative_path": "experiments/local/phase11/qwen3_1_7b/bfcl_failure_aware_confirmation_materialization_v1/shards/simple/materialization.v1.json",
+        "size_bytes": 87908
+      },
+      "local_tensor": {
+        "file_sha256": "f17574c2fe8069a0ec1788f3707f505672c8e8b0f8415e8e9ee578e5c0b63fa3",
+        "relative_path": "experiments/local/phase11/qwen3_1_7b/bfcl_failure_aware_confirmation_materialization_v1/shards/simple/features.v1.safetensors",
+        "size_bytes": 14255584
+      },
+      "report_semantic_sha256": "bc91512a807ebdfeaaa702563bd48c36eca68d2812d18e261cbeda4abde350b4",
+      "row_count": 60,
+      "shard": "simple"
+    },
+    {
+      "feature_rows": 60,
+      "local_report": {
+        "file_sha256": "d7c98ab7e810452163051bfb10e4cf4fa58cde14c41a403ed1068da08e5c9f26",
+        "relative_path": "experiments/local/phase11/qwen3_1_7b/bfcl_failure_aware_confirmation_materialization_v1/shards/multiple/materialization.v1.json",
+        "size_bytes": 88385
+      },
+      "local_tensor": {
+        "file_sha256": "6a55d724be2178e7beeff3794ae234ac7e2453f9003490fa28873fd1c10f083b",
+        "relative_path": "experiments/local/phase11/qwen3_1_7b/bfcl_failure_aware_confirmation_materialization_v1/shards/multiple/features.v1.safetensors",
+        "size_bytes": 14255584
+      },
+      "report_semantic_sha256": "cc18b8eea5f901b2e149cd85c947b9944a8f54f55841246f882e8b57ce28117c",
+      "row_count": 60,
+      "shard": "multiple"
+    },
+    {
+      "feature_rows": 60,
+      "local_report": {
+        "file_sha256": "e658da12ff0918b789bed10f007be93bfadcea6d34f566a3a25b22bf9ccea7e7",
+        "relative_path": "experiments/local/phase11/qwen3_1_7b/bfcl_failure_aware_confirmation_materialization_v1/shards/parallel/materialization.v1.json",
+        "size_bytes": 88240
+      },
+      "local_tensor": {
+        "file_sha256": "a8bff2042b55af69a133914c3ef3978cfdf2431a63aaf6e4233623c72dd26073",
+        "relative_path": "experiments/local/phase11/qwen3_1_7b/bfcl_failure_aware_confirmation_materialization_v1/shards/parallel/features.v1.safetensors",
+        "size_bytes": 14255584
+      },
+      "report_semantic_sha256": "016d5a63ae1e395cbf7ae553e396f2b640515655b99b44ad9a5b5ae4d6ed1a91",
+      "row_count": 60,
+      "shard": "parallel"
+    },
+    {
+      "feature_rows": 60,
+      "local_report": {
+        "file_sha256": "80679e0be57887e61035a365b8d57c85b706a1813898782b7bf69fa4c236c7b6",
+        "relative_path": "experiments/local/phase11/qwen3_1_7b/bfcl_failure_aware_confirmation_materialization_v1/shards/parallel_multiple/materialization.v1.json",
+        "size_bytes": 89940
+      },
+      "local_tensor": {
+        "file_sha256": "02309a20f8c3f987cf60e157d9edc1e34c01741bdab412b88848d98981246904",
+        "relative_path": "experiments/local/phase11/qwen3_1_7b/bfcl_failure_aware_confirmation_materialization_v1/shards/parallel_multiple/features.v1.safetensors",
+        "size_bytes": 14255584
+      },
+      "report_semantic_sha256": "55226b1e4d27db6676f988d0c9dbaef6f6ccc97de3a2ee26e858ec02b418b99b",
+      "row_count": 60,
+      "shard": "parallel_multiple"
+    }
+  ],
+  "status": "complete"
+}

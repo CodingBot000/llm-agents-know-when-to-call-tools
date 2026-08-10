@@ -21,8 +21,11 @@ probe보다 나빴던 사실을 prior observation으로 숨기지 않았고, BFC
 `strict-replay`의 여섯 command만 제공한다. Materialization은 9개 resumable shard에서 exact prompt-router
 generation과 `[29,2048]` hidden feature만 만들고, raw-free manifest가 별도 commit되기 전에는 평가를 막는다.
 평가는 frozen linear-probe v2 candidate 4를 fit/refit 없이 적용하고 사전등록한 null·4:1 cost만 계산한다.
-Runner 단계의 검증은 저장소 밖 synthetic artifact만 사용했으며 BFCL production generation·feature·prediction·
-metric은 아직 실행하지 않았다.
+Production materialization은 9/9 shard와 479/479 feature를 완료했고 모든 row가 finite/nonzero다. Prompt parser
+aggregate는 direct 209, tool 257, null 13이며 이는 아직 target과 비교하지 않은 output coverage다. 첫 aggregate
+manifest는 raw-key scanner 오탐으로 게시 전 중단됐지만, 과학 정책과 shard bytes를 바꾸지 않는 count-encoding 정정을
+별도 commit한 뒤 manifest SHA `1dde2e79…`로 완료했다. Probe/prompt/risk 성능 metric과 fit/refit은 아직 0회이며,
+manifest를 별도 commit한 clean descendant에서만 one-shot 평가를 시작한다.
 
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
@@ -922,6 +925,7 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | ToolFailBench risk-aware holdout materialization | 20/20 shard, 959/959행 generation·feature 완료; manifest `4c7a9c69…`, evaluation 전 fit/refit·metric 0회 |
 | ToolFailBench risk-aware holdout result | Accuracy default/prompt/probe/risk-aware `0.6184 / 0.6382 / 0.8884 / 0.8123`; 4:1 cost `1.0553 / 1.3785 / 0.2993 / 0.6820`; risk-aware가 frozen probe보다 나쁜 부정적 결과, strict replay PASS |
 | ToolFailBench risk-aware report | Committed evidence-only Markdown SHA `d1a2f338…`; overall/domain/failure-mode/same-row/band와 미채택 결론, 새 metric·prediction·selection 0회 |
+| BFCL failure-aware materialization | 9/9 shard, 479/479 prompt generation·feature 완료; prompt parse direct/tool/null `209/257/13`, feature finite/nonzero `479/479`, manifest `1dde2e79…`; performance metric·fit/refit 0회 |
 | ToolFailBench failure analysis | 180 error 중 uncertainty branch 171; probe-only/risk-only correct `121/48`; raw-free 24 categorical cases, tracked analysis SHA `94dc8ce8…` |
 | Unified evaluation catalog | 9개 committed result의 provenance·population·scientific role·metric을 표준화; JSON `7c971d97…`, Markdown `37e6c360…`; cross-population ranking/metric recomputation 없음 |
 | Runtime observability | RSS·virtual size·current-process peak RSS·physical memory를 byte 단위로 분리; 현재 예시 RSS `20,332,544` vs VSZ `445,776,068,608`, 과거 99GB 원인 미확정 |
