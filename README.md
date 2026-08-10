@@ -11,6 +11,13 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 사전 조사 중 Hugging Face 검색 preview에 노출된 `RI-FIN-001` 한 행은 숨기지 않고 기록하며, 이후 primary metric과
 failure sampling에서 제외한다. Source access 단계에서는 Qwen/probe/tool/metric을 실행하지 않는다.
 
+이 계약을 소비하는 fixed-path source runner도 구현했다. CLI는 offline `verify-input`, 명시적 확인이 필요한 유일한
+online `index-source`, offline `verify`만 제공한다. 첫 remote body read 전에 durable marker를 fsync하고, 고정된
+15개 blob의 byte size와 Git blob SHA-1을 검증한 뒤 raw source에서 1,000행 index를 매번 재구성해 ID·domain·mode·
+single-turn·population을 확인한다. Local raw/index/report는 Git에서 제외하고 task ID·text·tool payload가 없는
+aggregate manifest만 마지막에 no-clobber로 게시한다. Runner commit 전 검증은 저장소 밖 synthetic fixture로만
+수행했으며 actual 15개 source body와 task row는 아직 읽지 않았다.
+
 Phase 5의 11-point threshold trade-off는 모든 점을 보고했지만 winner를 고르지 않았다. Phase 6은 그 결과를
 보고 threshold를 바꾸지 않고, 이미 선행 pilot에서 고정했던 `0.5` decision을 그대로 LangGraph 분기에 연결한다.
 새 `environments/workflow/`는 Python `3.11.15`, uv `0.11.19`, LangGraph `1.2.9`를 별도 lock으로 고정해
