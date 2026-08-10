@@ -1,0 +1,145 @@
+{
+  "artifact_namespace": "phase6-counting-langgraph-replay-v1",
+  "boundaries": {
+    "frozen_action_reexecuted": false,
+    "graph_invocation_performed": true,
+    "metric_evaluation_performed": true,
+    "model_generation_performed": false,
+    "official_test_rows_accessed": false,
+    "threshold_or_model_selection_performed": false,
+    "tool_execution_performed": false
+  },
+  "contract": {
+    "file_sha256": "90df46a104a705c41df1b65bc01871001b8da43d76151b7162943a99d8cf4138",
+    "relative_path": "configs/workflows/qwen3_1_7b_counting_langgraph_replay.v1.json",
+    "semantic_sha256": "36376af382dfe7259c5980df50331f08685c6590b64f2601e0a73edfc875be36",
+    "size_bytes": 6433
+  },
+  "dataset": {
+    "assigned_count": 55,
+    "difficulty_counts": {
+      "easy": 20,
+      "hard": 15,
+      "medium": 20
+    },
+    "fingerprint_sha256": "a423bbd627a6c5edac983c38cad82076ac335aec049b988b5a0f6df33b90bba1",
+    "label_one_count": 15,
+    "label_zero_count": 40,
+    "route_direct_count": 42,
+    "route_tool_count": 13
+  },
+  "execution": {
+    "execution_commit": "f97c7ed49b3049d7b3a0ce1535b3615b25ab2785",
+    "execution_tree": "12614ffee6845fdd8524aef36f7c6cb5a9e04301",
+    "files": {
+      "scripts/run_counting_langgraph_workflow.py": {
+        "file_sha256": "5bb5f9466d7ca5ef9304dc4c033781981624d40cb60a5724ebb828a4dae01441",
+        "size_bytes": 2590
+      },
+      "src/agent_tool_reliability/agent/counting_langgraph_workflow.py": {
+        "file_sha256": "496b3320fc70a7651d4a7b515befe837036d613f2bbd56eb544208bb28cc6a6c",
+        "size_bytes": 10061
+      },
+      "src/agent_tool_reliability/evaluation/counting_langgraph_workflow_artifacts.py": {
+        "file_sha256": "a841e941ad10e2290d2809a72d1d678e4c58455e52d0a7b047acd389a41a201e",
+        "size_bytes": 43241
+      }
+    },
+    "files_sha256": "c9c0ede35fdd6fe326d0b534460391d8aae09f02b53416ebd0cd5cc5418c5c93",
+    "preregistration_commit": "90087d4d5b11696b64470c3c0983b68a16e16daa",
+    "preregistration_tree": "972d8a488bfd227ab07adc6e44d92d51424c69ee",
+    "tracked_worktree_clean_before_attempt": true
+  },
+  "graph": {
+    "direct_path": [
+      "validate_input",
+      "route",
+      "direct_answer",
+      "finalize"
+    ],
+    "fallback_path": [
+      "validate_input",
+      "route",
+      "tool_result",
+      "fallback_abstain",
+      "finalize"
+    ],
+    "framework": "LangGraph",
+    "maximum_retries": 0,
+    "tool_success_path": [
+      "validate_input",
+      "route",
+      "tool_result",
+      "finalize"
+    ],
+    "version": "1.2.9"
+  },
+  "metrics": {
+    "assigned_count": 55,
+    "difficulty": [
+      {
+        "assigned_count": 20,
+        "failure_count": 0,
+        "route_counts": {
+          "direct": 20
+        },
+        "success_count": 20,
+        "value": "easy"
+      },
+      {
+        "assigned_count": 20,
+        "failure_count": 2,
+        "route_counts": {
+          "direct": 17,
+          "tool": 3
+        },
+        "success_count": 18,
+        "value": "medium"
+      },
+      {
+        "assigned_count": 15,
+        "failure_count": 5,
+        "route_counts": {
+          "direct": 5,
+          "tool": 10
+        },
+        "success_count": 10,
+        "value": "hard"
+      }
+    ],
+    "failure_count": 7,
+    "outcome_counts": {
+      "direct-failure": 7,
+      "direct-success": 35,
+      "tool-success": 13
+    },
+    "path_counts": {
+      "direct": 42,
+      "tool-failure-abstain": 0,
+      "tool-success": 13
+    },
+    "route_counts": {
+      "direct": 42,
+      "tool": 13
+    },
+    "success_count": 48,
+    "transition_counts": {
+      "START->validate_input": 55,
+      "direct_answer->finalize": 42,
+      "finalize->END": 55,
+      "route->direct_answer": 42,
+      "route->tool_result": 13,
+      "tool_result->finalize": 13,
+      "validate_input->route": 55
+    }
+  },
+  "result": {
+    "file_sha256": "32e5f9abb5eb6c9ea188066007a2134b1851c98e30fafdb444997cd29522163f",
+    "relative_path": "experiments/local/phase6/qwen3_1_7b/counting_langgraph_replay_v1/result.v1.json",
+    "semantic_sha256": "b1c866e5d1f526900b4db5293135428d8b741479c0666db24d3c281142689b4d",
+    "size_bytes": 24886
+  },
+  "scope": "phase6-qwen3-counting-langgraph-replay-evidence-v1",
+  "semantic_sha256": "a43703098c1a3a761e7b45fc75ba74385a385713d2173087df1c3e6f182e3a9f",
+  "status": "completed"
+}

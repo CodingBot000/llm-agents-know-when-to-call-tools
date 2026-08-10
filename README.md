@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 6-B 진행 — CountingEnv LangGraph workflow runner 구현 완료**
+**Phase 6-C 완료 — CountingEnv LangGraph workflow replay 검증 완료**
 
 Phase 5의 11-point threshold trade-off는 모든 점을 보고했지만 winner를 고르지 않았다. Phase 6은 그 결과를
 보고 threshold를 바꾸지 않고, 이미 선행 pilot에서 고정했던 `0.5` decision을 그대로 LangGraph 분기에 연결한다.
@@ -18,8 +18,16 @@ orchestration replay하는 것이며, 새 unbiased performance estimate나 live 
 `run`, structural `verify`, graph `strict-replay` 네 command만 제공한다. `StateGraph`는 direct/tool/fallback을
 conditional edge로 연결하며 marker를 첫 graph construction/invocation 전에 fsync한다. Warning·crash·orphan은
 같은 version의 자동 재시도를 막고, local row trace report를 먼저 검증한 뒤 directory를 no-clobber publish하고
-raw-free aggregate evidence를 마지막에 쓴다. 현재 runner 검증은 저장소 밖 4행 synthetic fixture에서만
-수행했으며 production 55행 graph invoke와 workflow metric은 아직 0회다.
+raw-free aggregate evidence를 마지막에 쓴다. Runner 구현 commit의 검증은 저장소 밖 4행 synthetic fixture로
+제한한 뒤, clean commit에서 fixed 55행 production replay를 별도 one-shot으로 실행했다.
+
+LangGraph replay는 55행을 모두 완료했고 direct 42, tool 13, success 48, failure 7이었다. Outcome은
+`direct-success=35`, `direct-failure=7`, `tool-success=13`, `tool-failure-abstain=0`이며 모든 retry count는 0이다.
+이는 선행 pilot에서 이미 알려진 결과를 그대로 재현한 orchestration integration 결과이지 새 성능 추정이 아니다.
+One-shot은 model generation·tool execution·threshold/model selection·official-test 접근을 하지 않았다. V1 generic
+read-only verifier에는 fresh context의 clean flag를 잘못 전달하는 adapter 오류가 있었지만 report/evidence와 original
+runner bytes를 수정하지 않고 stored execution provenance를 사용하는 additive verifier v2를 추가했다. Structural
+verify와 graph strict replay가 모두 통과했고 report/evidence bytes·mtime은 불변이었다.
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
