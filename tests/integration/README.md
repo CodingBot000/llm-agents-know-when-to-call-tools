@@ -4,6 +4,8 @@
 
 현재는 다음 경계를 검증한다.
 
+- Phase 7 multi-step feature/score CLI의 offline·exclusive-confirm gate, numeric import 전 probe-v2 환경 검사, 실제 수행 여부를 반영한 machine-readable summary
+
 - synthetic Parquet으로 When2Tool strict decode와 12개 선택 pipeline
 - synthetic tokenizer와 synthetic 입력을 이용한 deterministic tokenization 규칙
 - 실제 weight 대신 tiny synthetic Qwen3를 이용한 CPU full-forward 연결성

@@ -50,7 +50,12 @@ Probe는 이미 validation에서 선택된 candidate 4, `C=0.0001`, threshold `0
 threshold search는 금지한다. 이 binary probe는 tool 이름이나 실제 결과를 만들지 않으므로 Phase 7의 chain success는
 "세 단계 모두 tool로 route"했다는 뜻일 뿐 end-to-end tool execution 성공을 뜻하지 않는다. 같은 세 환경의 기존
 single-hop positive recall `123/170`과 feature-forward latency를 score 관찰 전에 비교 기준으로 고정했다. 다음은 이
-계약을 소비하는 fixed-path runner를 synthetic fixture로만 검증하고, 별도 commit 뒤 27-state infrastructure preflight를
+계약을 소비하는 fixed-path runner다. Root feature CLI와 NumPy 2.3.1 score CLI를 분리해 27-state infrastructure
+preflight evidence를 먼저 commit한 뒤에만 1,350-state full campaign을 열도록 구현했다. Candidate marker는
+tokenizer/model load와 saved-parameter score보다 먼저 fsync되며 warning·crash 뒤 동일 버전 재시도는 금지한다.
+합성 fixture에서 marker 순서, finite/threshold 검사, no-clobber/raw-free evidence, first-FN chain metric과 CLI 확인
+플래그를 검증했으며 production tokenizer/model/hidden forward/probe score/multi-step metric은 아직 실행하지 않았다.
+다음 경계는 이 runner를 별도 commit으로 고정한 뒤 clean commit에서 27-state infrastructure preflight를 정확히 한 번
 실행하는 단계다.
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.

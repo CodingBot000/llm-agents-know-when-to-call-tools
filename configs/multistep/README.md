@@ -12,3 +12,8 @@ canonical JSON으로 누적한 neutral/current prompt다. Frozen probe candidate
 사용하며 refit·selection·threshold search를 하지 않는다. 모든 step target은 tool로 두되 이는 source가 독립적인
 per-step binary label을 제공해서가 아니라 3-step tool task를 평가하기 위한 project operational target임을 명시한다.
 Chain success는 oracle tool execution을 가정한 세 번의 routing 성공이며 end-to-end agent success가 아니다.
+
+이 계약을 소비하는 runner는 두 환경으로 분리한다. Root 환경은 27-state preflight와 1,350-state hidden feature만 만들고,
+`probe_v2` 환경은 saved scaler/candidate 4의 수동 logit replay만 수행한다. Preflight는 prediction 분포나 성능 metric을
+tracked evidence에 남기지 않고 finite/no-warning 여부만 판정하며, 통과 evidence를 별도 commit하기 전에는 full feature
+materialization을 시작할 수 없다. Runner 구현·합성 검증 단계에서는 production tokenizer/model/score/metric을 실행하지 않는다.
