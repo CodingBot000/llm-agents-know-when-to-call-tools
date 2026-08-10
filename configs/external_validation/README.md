@@ -17,3 +17,6 @@ When2Tool 밖의 benchmark에서 frozen routing mechanism을 평가하기 전에
 - `toolfailbench_routing_pilot_evaluation.v2.json`: committed recovery evidence와 original candidate를 기존 v1
   evaluation policy에 연결한다. Original contract의 metrics·routers·runtime·selection·study boundary를 canonical
   subtree hash로 exact 상속하며 candidate 4, threshold 0.5, null 포함 metric과 no-winner 경계를 바꾸지 않는다.
+- `toolfailbench_risk_aware_holdout.v1.json`: 이미 관찰한 40행 pilot과 사전 노출 1행을 제외한 model-output-unseen
+  959행을 Phase 9 holdout으로 고정한다. Probe `≤0.2` direct, `≥0.8` tool, 중간은 fixed prompt router로 2차 확인하고
+  prompt null은 tool fail-safe로 보내는 FN:FP=4:1 risk policy를 holdout output 전에 사전등록한다.

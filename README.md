@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 8 진행 — ToolFailBench recovered routing-only pilot 결과**
+**Phase 9 진행 — ToolFailBench risk-aware 959-row holdout 사전등록**
 
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
@@ -90,6 +90,12 @@ routing-only descriptive pilot이다. Tool은 실행하지 않았고 Result-Igno
 이 committed evidence만 읽는 deterministic Phase 8 report도 별도로 생성했다. 새 prediction이나 metric 계산 없이
 overall·same-row·domain·failure-mode 표와 Mermaid 흐름, 해석 경계를 렌더링하며 output SHA는 `1cf093f0…`이다.
 보고서에도 task ID, row prediction, probability, logit, prompt, hidden value를 넣지 않았다.
+
+Phase 8의 cross-domain routing table을 고정한 뒤 Phase 9 reliability extension은 별도의 unseen holdout으로 분리한다.
+사전 노출 1행과 이미 관찰한 40행 pilot을 제외한 나머지 959행을 source order로 고정하고, false negative:false positive
+비용을 `4:1`로 둔다. Frozen probe 확률 `≤0.2`는 direct, `≥0.8`은 tool, 열린 중간 구간은 fixed prompt router를
+secondary check로 사용하며 prompt null은 tool fail-safe로 처리한다. 이 기준은 40행 pilot을 이미 봤다는 사실을 숨기지
+않지만, 959행 model output·prediction·metric을 보기 전 고정하며 holdout에서 threshold나 winner를 다시 고르지 않는다.
 
 Phase 5의 11-point threshold trade-off는 모든 점을 보고했지만 winner를 고르지 않았다. Phase 6은 그 결과를
 보고 threshold를 바꾸지 않고, 이미 선행 pilot에서 고정했던 `0.5` decision을 그대로 LangGraph 분기에 연결한다.
