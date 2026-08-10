@@ -16,7 +16,15 @@ online `index-source`, offline `verify`만 제공한다. 첫 remote body read �
 15개 blob의 byte size와 Git blob SHA-1을 검증한 뒤 raw source에서 1,000행 index를 매번 재구성해 ID·domain·mode·
 single-turn·population을 확인한다. Local raw/index/report는 Git에서 제외하고 task ID·text·tool payload가 없는
 aggregate manifest만 마지막에 no-clobber로 게시한다. Runner commit 전 검증은 저장소 밖 synthetic fixture로만
-수행했으며 actual 15개 source body와 task row는 아직 읽지 않았다.
+수행했다.
+
+Clean runner commit `ca0ede91…`에서 source one-shot도 terminal success로 끝났다. 15개 blob과 1,000개 unique task가
+검증됐고, 각 domain은 200행, 각 domain×mode cell은 50행, 각 domain tool schema는 9개였다. Tool-required/control은
+750/250이며 사전 노출된 `RI-FIN-001` 한 행을 제외한 primary population은 999다. Tracked raw-free manifest SHA-256은
+`714e1096…`이고 local index/report는 raw source에서 다시 재구성해 exact PASS했다. 이 source stage에서는 model·tool·
+failure classification·performance metric을 실행하지 않았다. 다음 경계는 이 manifest를 commit한 뒤, 어떤 project
+model output도 보기 전에 bounded external-evaluation pilot의 prompt·tool execution·classifier·metric 규칙을 별도
+계약으로 사전등록하는 것이다.
 
 Phase 5의 11-point threshold trade-off는 모든 점을 보고했지만 winner를 고르지 않았다. Phase 6은 그 결과를
 보고 threshold를 바꾸지 않고, 이미 선행 pilot에서 고정했던 `0.5` decision을 그대로 LangGraph 분기에 연결한다.

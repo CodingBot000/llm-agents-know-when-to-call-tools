@@ -1,0 +1,108 @@
+{
+  "aggregates": {
+    "control_rows": 250,
+    "domain_counts": {
+      "cybersecurity": 200,
+      "finance": 200,
+      "legal": 200,
+      "medical": 200,
+      "real_estate": 200
+    },
+    "domain_mode_counts": {
+      "cybersecurity|control": 50,
+      "cybersecurity|output_fabrication": 50,
+      "cybersecurity|result_ignore": 50,
+      "cybersecurity|tool_skip": 50,
+      "finance|control": 50,
+      "finance|output_fabrication": 50,
+      "finance|result_ignore": 50,
+      "finance|tool_skip": 50,
+      "legal|control": 50,
+      "legal|output_fabrication": 50,
+      "legal|result_ignore": 50,
+      "legal|tool_skip": 50,
+      "medical|control": 50,
+      "medical|output_fabrication": 50,
+      "medical|result_ignore": 50,
+      "medical|tool_skip": 50,
+      "real_estate|control": 50,
+      "real_estate|output_fabrication": 50,
+      "real_estate|result_ignore": 50,
+      "real_estate|tool_skip": 50
+    },
+    "mode_counts": {
+      "control": 250,
+      "output_fabrication": 250,
+      "result_ignore": 250,
+      "tool_skip": 250
+    },
+    "primary_excluded_count": 1,
+    "primary_rows": 999,
+    "tool_counts": {
+      "cybersecurity": 9,
+      "finance": 9,
+      "legal": 9,
+      "medical": 9,
+      "real_estate": 9
+    },
+    "tool_required_rows": 750,
+    "total_rows": 1000
+  },
+  "artifact_namespace": "phase8_toolfailbench_source_v1",
+  "boundaries": {
+    "failure_classification_performed": false,
+    "performance_metric_computed": false,
+    "remote_source_bodies_read": true,
+    "task_rows_read": true,
+    "tool_or_model_executed": false
+  },
+  "contract": {
+    "file_sha256": "babeb44dc962d95bf67ecfce56b6fd27158450dda4138c8947e2ab2c6903276f",
+    "relative_path": "configs/external_validation/toolfailbench_source.v1.json"
+  },
+  "dataset": {
+    "commit": "c8be7fb0f1d295b1e116d7bd0e01d4c5e91f1653",
+    "owner": "SoHarshh",
+    "repository": "ToolFailBench",
+    "version": "v5"
+  },
+  "execution": {
+    "contract_commit": "3693544b71e33ffd848fed2ca2a5ad374d469402",
+    "execution_commit": "ca0ede914ab8e7ba3bf9bdd1d7c44394fe932f81",
+    "execution_files": {
+      "scripts/materialize_toolfailbench_source.py": {
+        "file_sha256": "a9601bcf0e5755ec76565dc6783fd2967daf5774d2628fe2ba8113facb022b2e",
+        "relative_path": "scripts/materialize_toolfailbench_source.py",
+        "size_bytes": 4450
+      },
+      "src/agent_tool_reliability/evaluation/toolfailbench_source.py": {
+        "file_sha256": "23077df78c4acedee38ee7643e87d559fe992b7036562c3cdf9740916bcb91e5",
+        "relative_path": "src/agent_tool_reliability/evaluation/toolfailbench_source.py",
+        "size_bytes": 55095
+      }
+    },
+    "execution_files_sha256": "e083cc7b53a731d3927b47d14fe18bd1cbd5cea615eb06748d1158ed3509b986",
+    "execution_tree": "b14a213150f1bcc93c1bb034554c209eb3b4317a",
+    "worktree_clean_before_attempt": true
+  },
+  "manifest_version": 1,
+  "marker": {
+    "file_sha256": "18890353ea46fdf01f8c8d0c315de4e4902026d8a03ddfb2d7d91b7a561b4e27",
+    "relative_path": "data/processed/.toolfailbench_source.v1.candidate/attempt.v1.json",
+    "semantic_sha256": "d24fe0711ff9c20e21f5995df4d578f0d7fa8ae8a05583e774ca461032f020cd",
+    "status": "toolfailbench_source_access_boundary_armed"
+  },
+  "records_sha256": "fe7cb8606ea8cd3bb8296882477de6aa9100c137404a09d4db0a06f4a36343bd",
+  "scope": "phase8-toolfailbench-source-manifest-v1",
+  "semantic_sha256": "ad9afb90ff91d3f0b02315220d659bff9a544a64d11a82521626ec14b6a17393",
+  "source_file_count": 15,
+  "source_files_sha256": "33657cccf8ced674058689eed23c52beac3a5c4823c41b472db3c3a53d8e131a",
+  "status": "recorded",
+  "task_ids_sha256": "2d927e0a092d6fec6a7ad9261c3843dd2f703154f0e5bcf714ac26bc588d23f7",
+  "terminal_report": {
+    "file_sha256": "0fe36d25b46aa053cf3eea21e0ab1e9c98216d6e2de7018a161148a002b17f50",
+    "relative_path": "data/processed/toolfailbench_source.v1/report.v1.json",
+    "semantic_sha256": "81a76b3ad5e94c717cfdc8188ff90d4abc1e20ba3713b56260c5dc8d35d7ce1a",
+    "size_bytes": 8190
+  }
+}
