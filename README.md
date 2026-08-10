@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 5-C 진행 — CountingEnv probe threshold sweep v1 fail-closed 실패 기록 완료**
+**Phase 5-D 진행 — CountingEnv probe threshold sweep v2 수정 계약 사전등록 완료**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -331,6 +331,15 @@ V1 candidate의 marker/failure bytes를 보존했고 final/tracked result는 abs
 다음 경계는 threshold grid·metric·population을 바꾸지 않고 이 API argument binding만 고친 별도 v2 계약을
 결과 관찰 전에 사전등록하는 것이다.
 
+별도 v2 계약은 v1 실패를 이미 안다는 사실을 명시하고, preserved marker·failure record·tracked failure evidence를
+exact hash로 묶었다. Population 55행, selected candidate 4/C `0.0001`, train-only scaler, stable sigmoid,
+`0.0..1.0` 11개 grid, threshold 0.5 재현, success·confusion·difficulty·token/time proxy, no-fit/no-winner 규칙의
+aggregate SHA는 v1과 v2가 `352bd702…`로 exact 같다. 유일한 동작 수정은 probe-v2 structural verifier의
+`anchors` 인자에 context 전체가 아니라 `context.execution_anchors`를 넘기는 것이다. V2는 disjoint
+candidate/final/tracked-result 경로를 쓰며 v1 candidate를 수정하지 않는다. Contract file SHA는
+`9c976b7f…`, semantic SHA는 `9dc0a847…`이고 author/verify에서 probability replay·threshold metric·generation·
+tool execution·official-test 접근·v1 retry는 모두 0회였다.
+
 ## 연구 질문
 
 > LLM이 답변을 생성하기 직전의 hidden state에는 외부 도구의 필요성을 구분할 수 있는 신호가 존재하는가?
@@ -624,7 +633,8 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Counting threshold contract | Fixed `0.0..1.0` step 0.1, saved candidate 4 no-fit replay, all points/no winner, success·tool count·token/time proxy; contract `0ca39f80…` |
 | Counting threshold runner | Fixed 4-command probe_v2 CLI, marker-before-checkpoint/feature read, structural verify, no-fit strict replay, final-only aggregate recovery |
 | Counting threshold v1 attempt | Marker 뒤 structural-verifier argument TypeError로 terminal fail-closed; prediction replay·threshold metric 0회, same-v1 retry 금지; failure evidence semantic `d88150f7…` |
-| Tests | Root unit 512개 + integration 114개(의도된 skip 1개), NumPy 2.3.1 probe/official/comparison synthetic 묶음 70개 통과 |
+| Counting threshold v2 contract | V1 policy digest exact `352bd702…`, sole behavior fix `context.execution_anchors`, disjoint outputs, preserved v1 failure; contract `9c976b7f…` / semantic `9dc0a847…` |
+| Tests | Root unit 521개 + integration 114개(의도된 skip 1개), NumPy 2.3.1 probe/official/comparison synthetic 묶음 70개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 
