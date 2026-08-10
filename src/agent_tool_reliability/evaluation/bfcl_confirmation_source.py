@@ -1741,4 +1741,5 @@ def verify_production_artifacts() -> TransactionSummary:
         manifest_path=paths.tracked_manifest,
         manifest=manifest,
         network=False,
+        row_values_read=True,
     )

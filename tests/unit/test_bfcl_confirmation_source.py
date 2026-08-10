@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 import warnings
 
 from agent_tool_reliability.evaluation import bfcl_confirmation_source as source
@@ -386,6 +387,33 @@ class BFCLConfirmationSourceTests(unittest.TestCase):
             clean_manifest["semantic_sha256"] = contract.semantic_sha256(clean_manifest)
             with self.assertRaisesRegex(source.BFCLConfirmationSourceError, "reference"):
                 source.validate_manifest(clean_manifest, source_file_count=3)
+
+    def test_production_verifier_reports_local_row_rebuild(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            paths = source.SourcePaths.synthetic(Path(directory))
+            paths.tracked_manifest.parent.mkdir(parents=True, exist_ok=True)
+            paths.tracked_manifest.write_bytes(b"{}")
+            manifest = {
+                "aggregates": {
+                    "selected_direct_rows": 239,
+                    "selected_rows": 479,
+                    "selected_tool_rows": 240,
+                    "source_rows": 1240,
+                },
+                "execution": {},
+                "semantic_sha256": "a" * 64,
+            }
+            with (
+                patch.object(source, "_require_clean"),
+                patch.object(source.SourcePaths, "production", return_value=paths),
+                patch.object(source, "verify_manifest", return_value=manifest),
+                patch.object(source, "_validate_stored_execution"),
+            ):
+                summary = source.verify_production_artifacts()
+            self.assertEqual(summary.action, "verified")
+            self.assertFalse(summary.network_performed)
+            self.assertTrue(summary.source_bytes_read)
+            self.assertTrue(summary.task_row_values_read)
 
 
 if __name__ == "__main__":
