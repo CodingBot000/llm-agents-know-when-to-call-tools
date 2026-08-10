@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 2-D 진행 — frozen probe-vs-native paired validation comparison 사전등록 완료**
+**Phase 2-E 진행 — frozen probe-vs-native paired comparison runner 구현 완료**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -169,6 +169,14 @@ correctness/decision discordance와 exact two-sided McNemar p-value는 사전 �
 native null 10개 binary-label 행은 0/1로 대체하지 않고 별도 coverage slice로 보고한다. Probe fit/refit,
 threshold 변경, native regeneration, prompt selection, tool execution과 official-test 접근은 금지하며 실제
 paired prediction·metric은 아직 실행하지 않았다.
+
+그 계약을 소비하는 NumPy 2.3.1 fixed-path runner도 구현했다. CLI는 `verify-input`, explicit confirm이
+필요한 one-shot `compare`, structural `verify`, saved-parameter `strict-replay`만 제공한다. Runner는
+사전등록 commit의 clean descendant, exact checkpoint/feature/label/native result bytes와 167행 row order를
+검증하고 first probe matrix prediction 전에 durable marker를 fsync한다. Tiny paired fixture에서
+common/null population, confusion·balanced-accuracy difference, correctness/decision cells, exact McNemar,
+crash/no-retry, final/evidence recovery와 production namespace 차단을 검증했다. Production checkpoint
+prediction과 paired metric은 이 runner 단계에서 아직 0회다.
 
 ## 연구 질문
 

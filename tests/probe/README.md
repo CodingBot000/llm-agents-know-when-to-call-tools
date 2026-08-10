@@ -11,6 +11,7 @@ Root materialization 환경과 분리한 `environments/probe`와 `environments/p
 - 별도 `probe_v2` suite는 production과 겹칠 수 없는 temp namespace와 tiny synthetic data만 사용해 one-shot preflight/training, Git evidence commit gate, first-warning terminal, checkpoint/report no-clobber, crash/orphan recovery, raw-free exact schema, dataset·subgroup·count·confusion·Q12 selection 결속을 검증한다. 실제 `identity(15) @ identity(15)`와 602/167행 production fit은 실행하지 않는다.
 - Official-test suite는 tiny synthetic label·feature·saved-parameter fixture로 C-order flatten, threshold equality, null 제외, confusion algebra를 검증한다. 실제 2,250행 source, Qwen generation·hidden extraction, official prediction·metric은 읽거나 실행하지 않는다.
 - Official-test v2 handoff suite는 temp namespace에서 marker-before-prediction, warning/crash no-retry, no-clobber, evidence-only recovery와 saved-parameter strict replay를 검증한다. Production v3 tensor와 official metric은 이 suite에서 실행하지 않는다.
+- Probe-vs-native comparison suite는 tiny paired rows로 common population, decision/correctness cells, exact McNemar, native-null slice, marker/no-retry와 evidence-only recovery를 검증한다. Production checkpoint·feature·native records는 읽지 않는다.
 
 ```bash
 PYTHONHASHSEED=17 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
@@ -26,5 +27,6 @@ PYTHONPATH=src PYTHONHASHSEED=17 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NU
   uv run --project environments/probe_v2 --locked --offline --no-build --python 3.11.15 \
   python -m unittest -v tests.probe.test_probe_training_v2 \
     tests.probe.test_probe_official_test \
-    tests.probe.test_probe_official_test_v2
+    tests.probe.test_probe_official_test_v2 \
+    tests.probe.test_probe_vs_native_comparison
 ```
