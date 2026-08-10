@@ -1,0 +1,215 @@
+{
+  "artifact_namespace": "phase11_bfcl_failure_aware_confirmation_source_v1",
+  "authoring_boundary": {
+    "dataset_card_body_read": true,
+    "dataset_viewer_rows_available": false,
+    "hf_repository_metadata_read": true,
+    "model_probe_prompt_or_metric_executed": false,
+    "remote_task_file_bodies_read": false,
+    "remote_task_row_values_read": false,
+    "search_preview_exposed_one_row_before_contract": true,
+    "source_selection_ids_computed": false
+  },
+  "contract_version": 1,
+  "fixed_references": {
+    "development_failure_analysis": {
+      "file_sha256": "94dc8ce8469456a86dbaaff979b4879f1e15332966bcaeb58d51d219ecb1a233",
+      "relative_path": "experiments/analysis/phase9_qwen3_1_7b_toolfailbench_failure_analysis.v1.json",
+      "size_bytes": 10541
+    },
+    "development_holdout_contract": {
+      "file_sha256": "686e5846467f4c250e2697a2192f1c1e666dbdca71a49cbd5a145a6a3e839992",
+      "relative_path": "configs/external_validation/toolfailbench_risk_aware_holdout.v1.json",
+      "size_bytes": 14227
+    },
+    "development_holdout_evidence": {
+      "file_sha256": "09eabe15b91bd7d5e67ee28c19a71d785f1044d189925ef701974e254e406c47",
+      "relative_path": "experiments/manifests/phase9_qwen3_1_7b_toolfailbench_risk_aware_holdout.v1.json",
+      "size_bytes": 41210
+    }
+  },
+  "implementation": {
+    "scripts/prepare_bfcl_confirmation_source.py": {
+      "file_sha256": "a41cac09996912615c41d41f6c7d4c7418869b6072406eb523ab6bbfdfee5c97",
+      "relative_path": "scripts/prepare_bfcl_confirmation_source.py",
+      "size_bytes": 2315
+    },
+    "src/agent_tool_reliability/evaluation/bfcl_confirmation_source_contract.py": {
+      "file_sha256": "8a042a7616422bad2fd65afb3c0a9fca9d881580d812cd015b8f257efaeea920",
+      "relative_path": "src/agent_tool_reliability/evaluation/bfcl_confirmation_source_contract.py",
+      "size_bytes": 19058
+    }
+  },
+  "official_metadata_observed": {
+    "README.md": {
+      "file_sha256": "22234ad32a0bb921809278d01ed65e932b4e611690dfa17d1e0eb6ba74ab4e27",
+      "git_blob_sha1": "570408e04f9ac5967adc825381ad7f1bdbb73c84",
+      "last_file_commit": "ba55ab5da12bf93c0d64c7a5ecab10740fb73fe5",
+      "size_bytes": 15282
+    }
+  },
+  "planned_execution": {
+    "body_access_only_after_contract_commit": true,
+    "download_only_fixed_remote_files": true,
+    "execution_source_paths": [
+      "scripts/materialize_bfcl_confirmation_source.py",
+      "src/agent_tool_reliability/evaluation/bfcl_confirmation_source.py"
+    ],
+    "first_warning_is_terminal": true,
+    "git_contract_commit_must_precede_access": true,
+    "git_execution_commit_must_be_clean_descendant": true,
+    "operation_order": [
+      "verify_committed_contract_clean_git_and_absent_outputs",
+      "durably_write_attempt_marker",
+      "download_five_pinned_blobs",
+      "verify_size_and_git_blob_sha1_before_parse",
+      "parse_jsonl_and_validate_expected_counts_unique_ids_and_categories",
+      "exclude_prior_exposed_row",
+      "rank_ids_by_fixed_content_blind_sha256_rule",
+      "publish_local_selected_index_and_report_atomically",
+      "publish_tracked_raw_free_manifest_last"
+    ],
+    "same_version_retry_after_marker": false,
+    "scheme_exact": "https",
+    "selection_may_read_row_id_and_category_only": true,
+    "selection_must_not_read_query_function_or_answer_values": true,
+    "source_body_access_allowed": true,
+    "tracked_manifest_contains_row_id_array": false,
+    "tracked_manifest_contains_task_or_function_payload": false
+  },
+  "population_and_selection": {
+    "category_order": [
+      "irrelevance",
+      "simple",
+      "multiple",
+      "parallel",
+      "parallel_multiple"
+    ],
+    "direct_category": "irrelevance",
+    "direct_rows_after_exclusion_expected": 239,
+    "excluded_row_ids": [
+      "irrelevance_62"
+    ],
+    "expected_selected_direct_rows": 239,
+    "expected_selected_rows": 479,
+    "expected_selected_tool_rows": 240,
+    "positive_rows_per_category": 60,
+    "selection_key_encoding": "utf-8(namespace + NUL + source_revision + NUL + category + NUL + row_id)",
+    "selection_key_hash": "sha256",
+    "selection_namespace": "phase11-bfcl-failure-aware-confirmation-v1",
+    "selection_rule": "take the 60 lexicographically smallest (sha256_hex,row_id) pairs within each tool-positive category; take every eligible irrelevance row",
+    "tool_positive_categories": [
+      "simple",
+      "multiple",
+      "parallel",
+      "parallel_multiple"
+    ],
+    "total_source_rows_expected": 1240
+  },
+  "prior_observations": {
+    "development_dataset_role": {
+      "confirmation_policy_selection_from_toolfailbench_forbidden": true,
+      "development_failure_analysis_already_observed": true,
+      "development_population": "ToolFailBench v5 959-row risk-aware holdout"
+    },
+    "search_preview_exposure": {
+      "exclude_from_all_selection_evaluation_and_failure_analysis": true,
+      "exposed_row_ids": [
+        "irrelevance_62"
+      ],
+      "raw_query_or_function_text_persisted": false,
+      "scope": "A web search result exposed one irrelevance row ID and a bounded query/function snippet before this contract. Only the ID is retained."
+    }
+  },
+  "remote_source_files": {
+    "BFCL_v3_irrelevance.json": {
+      "category": "irrelevance",
+      "expected_rows": 240,
+      "git_blob_sha1": "9daeeff29ddb6ba7edb6383d42ca322a3ad0d7fe",
+      "last_file_commit": "70882e013073db2d6731d9f165a5eed992e28615",
+      "raw_url": "https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard/raw/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda/BFCL_v3_irrelevance.json",
+      "relative_path": "BFCL_v3_irrelevance.json",
+      "routing_label": "direct",
+      "size_bytes": 160114
+    },
+    "BFCL_v3_multiple.json": {
+      "category": "multiple",
+      "expected_rows": 200,
+      "git_blob_sha1": "83643fa853e7a29a50e7303b0279284c37dd63c8",
+      "last_file_commit": "70882e013073db2d6731d9f165a5eed992e28615",
+      "raw_url": "https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard/raw/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda/BFCL_v3_multiple.json",
+      "relative_path": "BFCL_v3_multiple.json",
+      "routing_label": "tool",
+      "size_bytes": 316583
+    },
+    "BFCL_v3_parallel.json": {
+      "category": "parallel",
+      "expected_rows": 200,
+      "git_blob_sha1": "adb343e9d4139976924239026c3689ae4886ed6d",
+      "last_file_commit": "f087fb14f26dd1829604c83abc0ceaec62269fd8",
+      "raw_url": "https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard/raw/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda/BFCL_v3_parallel.json",
+      "relative_path": "BFCL_v3_parallel.json",
+      "routing_label": "tool",
+      "size_bytes": 172094
+    },
+    "BFCL_v3_parallel_multiple.json": {
+      "category": "parallel_multiple",
+      "expected_rows": 200,
+      "git_blob_sha1": "832039d6758e2569d65342b3fc9524924a03832a",
+      "last_file_commit": "887f152b51d152d43573441b2d199ff3b1b1ac07",
+      "raw_url": "https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard/raw/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda/BFCL_v3_parallel_multiple.json",
+      "relative_path": "BFCL_v3_parallel_multiple.json",
+      "routing_label": "tool",
+      "size_bytes": 347080
+    },
+    "BFCL_v3_simple.json": {
+      "category": "simple",
+      "expected_rows": 400,
+      "git_blob_sha1": "927611976758b084570299cbda641199b9368765",
+      "last_file_commit": "887f152b51d152d43573441b2d199ff3b1b1ac07",
+      "raw_url": "https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard/raw/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda/BFCL_v3_simple.json",
+      "relative_path": "BFCL_v3_simple.json",
+      "routing_label": "tool",
+      "size_bytes": 280474
+    }
+  },
+  "semantic_sha256": "e4e9aa251422f23e0754b517271bc5beecb74315e68a6ccbf24798bf369b4308",
+  "source": {
+    "dataset_viewer_is_valid_response": {
+      "filter": false,
+      "preview": false,
+      "search": false,
+      "statistics": false,
+      "viewer": false
+    },
+    "hf_api_url": "https://huggingface.co/api/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+    "last_modified_utc": "2026-04-29T00:03:02.000Z",
+    "license": "Apache-2.0",
+    "official_github_url": "https://github.com/ShishirPatil/gorilla",
+    "public": true,
+    "repository": "gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+    "revision": "61fc0608cfd831fcfbbaa676ebdfef0ed963eeda",
+    "ungated": true
+  },
+  "storage_policy": {
+    "candidate_directory": "data/processed/.bfcl_failure_aware_confirmation_source.v1.candidate",
+    "final_index": "data/processed/bfcl_failure_aware_confirmation_source.v1/index.v1.json",
+    "final_report": "data/processed/bfcl_failure_aware_confirmation_source.v1/report.v1.json",
+    "marker": "data/processed/.bfcl_failure_aware_confirmation_source.v1.candidate/attempt.v1.json",
+    "raw_directory": "data/raw/bfcl_confirmation/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda",
+    "tracked_manifest": "data/manifests/bfcl_failure_aware_confirmation_source.v1.json"
+  },
+  "study_boundary": {
+    "bfcl_official_answer_correctness_claim_allowed": false,
+    "confirmation_metric_observed": false,
+    "exact_failure_aware_policy_must_be_separately_preregistered": true,
+    "fit_refit_reselection_or_threshold_search_performed": false,
+    "future_comparison_baseline": "frozen probe-v2 p_tool>=0.5 router",
+    "future_primary_cost": "(4*false_negative + false_positive)/assigned",
+    "future_task": "independent confirmation of routing adequacy, not BFCL leaderboard reproduction",
+    "model_prompt_or_probe_execution_performed": false,
+    "policy_selection_on_confirmation_rows_forbidden": true,
+    "source_access_preregistration_only": true,
+    "tool_execution_or_final_answer_evaluation_allowed": false
+  }
+}

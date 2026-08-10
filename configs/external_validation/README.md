@@ -20,3 +20,8 @@ When2Tool 밖의 benchmark에서 frozen routing mechanism을 평가하기 전에
 - `toolfailbench_risk_aware_holdout.v1.json`: 이미 관찰한 40행 pilot과 사전 노출 1행을 제외한 model-output-unseen
   959행을 Phase 9 holdout으로 고정한다. Probe `≤0.2` direct, `≥0.8` tool, 중간은 fixed prompt router로 2차 확인하고
   prompt null은 tool fail-safe로 보내는 FN:FP=4:1 risk policy를 holdout output 전에 사전등록한다.
+- `bfcl_failure_aware_confirmation_source.v1.json`: 이미 개발·분석에 사용한 ToolFailBench를 재사용하지 않고,
+  BFCL official dataset revision `61fc0608…`의 `irrelevance`와 네 tool-positive source blob을 새 독립 confirmation
+  population으로 고정한다. 계약 전 검색 preview에 노출된 `irrelevance_62`는 영구 제외하고, 나머지 direct 239행
+  전부와 각 positive category에서 ID 기반 SHA-256 순위 60행씩을 고르는 479행 규칙을 task body·model output·metric
+  관찰 전에 사전등록한다.
