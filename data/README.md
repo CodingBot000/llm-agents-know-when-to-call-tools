@@ -55,3 +55,5 @@ uv run --locked --offline python scripts/materialize_when2tool_multihop_source.p
 ```
 
 Runner 구현·synthetic 검증 commit과 실제 online `index` 실행은 분리한다. `index` 성공 뒤 raw Parquet와 row-hash index는 ignored local artifact로 남고, aggregate count/schema/hash만 `data/manifests/when2tool_multi_hop_source.v2.json`에 추적한다.
+
+V2 one-shot index는 train 180/test 450, total 630행으로 통과했다. `CalculatorEnv`, `CodeExecutorEnv`, `RetrieverEnv`가 train 각 60/test 각 150이고 easy/medium/hard도 train 각 60/test 각 150이다. 9개 environment×difficulty group은 train 20/test 50행이며 모든 row가 `multi_step=true`, strict JSON 3-step이다. 이 결과는 source 자격 확인이며 probe/model 성능 결과가 아니다.

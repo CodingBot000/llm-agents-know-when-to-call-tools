@@ -36,7 +36,9 @@ maximum step·loop/termination·retry·tool-result carry-over·population/metric
 
 Source runner는 network/Parquet import보다 먼저 durable marker를 남기고, 두 exact shard 외 다운로드를 거부하며,
 local row-hash index와 raw-free tracked manifest를 분리한다. Runner commit까지는 synthetic fixture만 사용하고 실제
-`multi_hop` 630행 다운로드·read는 clean runner commit의 다음 one-shot 단계로 남겨 둔다.
+`multi_hop` source는 clean runner commit에서 정확히 한 번 index했다. 결과는 train 180/test 450, 세 환경·세 난이도,
+9개 group, 전 행 `multi_step=true`와 strict 3-step으로 계약과 일치했다. 이 단계에서는 model/probe/tool/metric을
+실행하지 않았으며, 다음은 committed source를 입력으로 step별 evaluation protocol을 score 관찰 전에 고정하는 일이다.
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 

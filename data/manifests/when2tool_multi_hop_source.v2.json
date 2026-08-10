@@ -1,0 +1,125 @@
+{
+  "aggregates": {
+    "test": {
+      "difficulty_counts": {
+        "easy": 150,
+        "hard": 150,
+        "medium": 150
+      },
+      "environment_counts": {
+        "CalculatorEnv": 150,
+        "CodeExecutorEnv": 150,
+        "RetrieverEnv": 150
+      },
+      "environment_difficulty_counts": {
+        "CalculatorEnv/easy": 50,
+        "CalculatorEnv/hard": 50,
+        "CalculatorEnv/medium": 50,
+        "CodeExecutorEnv/easy": 50,
+        "CodeExecutorEnv/hard": 50,
+        "CodeExecutorEnv/medium": 50,
+        "RetrieverEnv/easy": 50,
+        "RetrieverEnv/hard": 50,
+        "RetrieverEnv/medium": 50
+      },
+      "row_count": 450
+    },
+    "train": {
+      "difficulty_counts": {
+        "easy": 60,
+        "hard": 60,
+        "medium": 60
+      },
+      "environment_counts": {
+        "CalculatorEnv": 60,
+        "CodeExecutorEnv": 60,
+        "RetrieverEnv": 60
+      },
+      "environment_difficulty_counts": {
+        "CalculatorEnv/easy": 20,
+        "CalculatorEnv/hard": 20,
+        "CalculatorEnv/medium": 20,
+        "CodeExecutorEnv/easy": 20,
+        "CodeExecutorEnv/hard": 20,
+        "CodeExecutorEnv/medium": 20,
+        "RetrieverEnv/easy": 20,
+        "RetrieverEnv/hard": 20,
+        "RetrieverEnv/medium": 20
+      },
+      "row_count": 180
+    }
+  },
+  "artifact_namespace": "phase7_when2tool_multihop_source_v2",
+  "boundaries": {
+    "model_or_probe_loaded": false,
+    "official_multihop_test_source_accessed": true,
+    "performance_metric_computed": false,
+    "probe_training_or_refit_performed": false,
+    "tool_or_model_executed": false
+  },
+  "contract": {
+    "file_sha256": "9c68ee4aaa3558b40796b5f46a3a058197db394090408c8cf4cb3406ed96a5d7",
+    "relative_path": "configs/multistep/when2tool_multihop_source.v2.json"
+  },
+  "dataset": {
+    "config": "multi_hop",
+    "repo_id": "cesun/When2Tool",
+    "revision": "4a6d05f2ac8fc366c9fe5760c395ebe0f0320537"
+  },
+  "execution": {
+    "contract_commit": "ad0d77253759c5d42b138f7955b65d60da3b82fa",
+    "execution_commit": "e6d6606d3abdd94c97d9cdb51c3b232ed7ec0854",
+    "execution_files": {
+      "scripts/materialize_when2tool_multihop_source.py": {
+        "file_sha256": "b03b04a848a5b7787a765a3d38afab3e470df241ecf9fb02b9e741b4b5405743",
+        "relative_path": "scripts/materialize_when2tool_multihop_source.py",
+        "size_bytes": 4064
+      },
+      "src/agent_tool_reliability/evaluation/when2tool_multihop_source.py": {
+        "file_sha256": "538ae91fdd79eda4e0d1ca3d6270fbf815c26326c410c9f3716e82fb77a1923d",
+        "relative_path": "src/agent_tool_reliability/evaluation/when2tool_multihop_source.py",
+        "size_bytes": 54535
+      }
+    },
+    "execution_files_sha256": "abf27e71dd9e689cef7c305e02e67b553eab84beb5960abd0641cda0951b97b2",
+    "execution_tree": "3f5b52085be51f4403c64d603bbe02b9148c6d10",
+    "tracked_and_untracked_worktree_clean_before_attempt": true
+  },
+  "index_reference": {
+    "file_sha256": "2cda3dbf06d6174ec484674373968313e6361da32e58e17edcdde2938533e459",
+    "relative_path": "data/processed/when2tool_multi_hop_source.v2/index.v2.json",
+    "semantic_sha256": "f64fe45b2cf5bcb4995089599ce5871a04a67ea16399ba5e8f571025470757a2",
+    "size_bytes": 159478
+  },
+  "manifest_version": 2,
+  "marker": {
+    "file_sha256": "4d1ce3e98fddbceef21ddb49491c48f0ec642149bbf401a413671ae7e1b01b38",
+    "relative_path": "data/processed/.when2tool_multi_hop_source.v2.candidate/attempt.v2.json",
+    "semantic_sha256": "b4fd4ab1db40515bb505b13744207a1e51d8721b7514d971499057d9841e65e3",
+    "status": "multihop_source_access_boundary_armed"
+  },
+  "records_sha256": "65b1f0be6c50dfa85aa12c66ac03071334df13c77ed18f08c6241464cb106fdd",
+  "scope": "phase7-when2tool-multihop-source-manifest-v2",
+  "semantic_sha256": "f8cf14065bbe189b0d18ae0a94374af1925db6b8fa90436772787499e203101a",
+  "source_files": {
+    "test": {
+      "file_sha256": "2a8bb3450f5afcc834dae260aa56e33674f5edbc9c6ce7096693198d372f634a",
+      "relative_path": "data/raw/when2tool/4a6d05f2ac8fc366c9fe5760c395ebe0f0320537/multi_hop/test-00000-of-00001.parquet",
+      "size_bytes": 158017
+    },
+    "train": {
+      "file_sha256": "3ce97ecbff40e1bdcab0863fc67b9aa012b7b3b5310d4935d8c28f575abe8be2",
+      "relative_path": "data/raw/when2tool/4a6d05f2ac8fc366c9fe5760c395ebe0f0320537/multi_hop/train-00000-of-00001.parquet",
+      "size_bytes": 79725
+    }
+  },
+  "status": "recorded",
+  "task_ids_sha256": "174b47ecc4621d2b2e44693632f9ed3c4b73da9c81d39d4fc88310f8de1934fb",
+  "terminal_report": {
+    "file_sha256": "53970951292096addb84227ae1c73a9cd7b6e66880dd703cc0e29db1a2002034",
+    "relative_path": "data/processed/when2tool_multi_hop_source.v2/report.v2.json",
+    "semantic_sha256": "a9345e07dfe4f8912005fdfabdb18e4e09a64e43f8bbe383eca2d8431476688e",
+    "size_bytes": 4512
+  },
+  "total_rows": 630
+}
