@@ -26,7 +26,7 @@ MODULE_PATH = PROJECT_ROOT / (
 class ToolFailBenchRiskAwareHoldoutRecoveryContractTests(unittest.TestCase):
     def _value(self):
         return contract.build_contract(
-            require_runner_absent=False, require_outputs_absent=True
+            require_runner_absent=False, require_outputs_absent=False
         )
 
     def test_only_validator_representation_changes(self) -> None:

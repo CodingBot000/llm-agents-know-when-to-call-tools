@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 9 진행 — ToolFailBench risk-aware 959-row holdout runner 구현**
+**Phase 9 진행 — ToolFailBench risk-aware 959-row holdout materialization 완료, no-fit evaluation 대기**
 
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
@@ -106,6 +106,19 @@ tool, 열린 구간 prompt secondary check, prompt null tool fail-safe를 적용
 `verify-input`, 확인이 필요한 `materialize`, `verify-materialization`, 확인이 필요한 `evaluate`, structural `verify`,
 `strict-replay`만 제공한다. Runner 검증에서는 저장소 밖 synthetic tensor/route만 사용했고 production 959행 generation·
 feature·prediction·metric은 아직 실행하지 않았다.
+
+첫 `cybersecurity/control` shard는 generation·feature까지 끝난 뒤 runtime validator가 실제 `error_msgs`와
+`parameter_devices=["mps"]` 대신 잘못된 key/device spelling을 요구해 게시 전에 fail-closed했다. Source candidate를
+수정·삭제·재실행하지 않고 raw-free failure evidence와 validator-only recovery v2를 먼저 고정한 뒤, preserved report와
+tensor를 비수치로 재검증해 첫 shard final을 복구했다. 이어 같은 과학적 정책으로 나머지 19개 shard를 실행해 20/20,
+959/959행 materialization을 완료했다. 전체 tensor/report와 aggregate manifest의 별도 strict verification도 통과했다.
+
+Tracked raw-free manifest는 `25,353` bytes, file SHA-256 `4c7a9c69…`, semantic SHA-256 `0d443b77…`다. Default
+agent route completion은 direct `437`, tool `409`, null `113`; fixed prompt router는 direct `543`, tool `416`이다.
+이는 아직 metric이 아니라 materialization에서 관찰된 route completion 집계다. Probe fit/refit, tool execution,
+evaluation metric, threshold/winner selection은 0회이며 evaluation candidate/final/evidence도 모두 absent다. 다음 경계는
+이 manifest를 commit한 clean descendant에서 NumPy 2.3.1 `probe_v2` 환경으로 frozen candidate 4를 no-fit 적용하는
+one-shot evaluation이다.
 
 Phase 5의 11-point threshold trade-off는 모든 점을 보고했지만 winner를 고르지 않았다. Phase 6은 그 결과를
 보고 threshold를 바꾸지 않고, 이미 선행 pilot에서 고정했던 `0.5` decision을 그대로 LangGraph 분기에 연결한다.

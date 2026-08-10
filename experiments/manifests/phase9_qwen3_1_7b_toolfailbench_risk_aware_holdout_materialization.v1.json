@@ -1,0 +1,497 @@
+{
+  "anchors": {
+    "contract_file_sha256": "686e5846467f4c250e2697a2192f1c1e666dbdca71a49cbd5a145a6a3e839992",
+    "contract_semantic_sha256": "fbd83282a997d3729c1d9387ee733fb4f5681021af6236a817cbff1b1795d675",
+    "full_holdout_dataset_fingerprint": "3c705578fdc383cf2f49be264f6406ba21344e156352d5616a0e1b85a8f7fa4a",
+    "holdout_ids_sha256": "b28308b4de7a863b41e1f5e8d1cd9bc232fc1b6a791500bf3920bd9d6f1af5dc",
+    "holdout_records_sha256": "643cf1e5f30924a15608d1ccab6a62e537fae6998eb2b223bd6f006625e27c05",
+    "inherited_runner_file_sha256": "c48197227d128c79f3826fb6e6482259df1abb379b06534dfc8452b32cbc51cc",
+    "tokenization_fingerprint": "33b3929f2c1c8d33e705e10a01b331e5850284f9f0e69c510e24fed9d9d437d6"
+  },
+  "boundaries": {
+    "evaluation_metric_computed": false,
+    "feature_forward_performed": true,
+    "generation_performed": true,
+    "holdout_route_predictions_observed": true,
+    "probe_fit_or_refit_performed": false,
+    "tool_execution_performed": false
+  },
+  "completion": {
+    "default_agent": {
+      "direct": 437,
+      "null": 113,
+      "tool": 409
+    },
+    "prompt_router": {
+      "direct": 543,
+      "tool": 416
+    }
+  },
+  "evidence_version": 1,
+  "execution_commits": [
+    "44f4c9acf3ee06c350e9afe8afb48b04381c537f",
+    "ef70868bb2563b8d1fffa929be5d2d4ce5e1be39"
+  ],
+  "population": {
+    "domain_counts": {
+      "cybersecurity": 192,
+      "finance": 191,
+      "legal": 192,
+      "medical": 192,
+      "real_estate": 192
+    },
+    "mode_counts": {
+      "control": 240,
+      "output_fabrication": 240,
+      "result_ignore": 239,
+      "tool_skip": 240
+    },
+    "row_count": 959,
+    "shard_count": 20
+  },
+  "scope": "phase9-toolfailbench-risk-aware-holdout-v1-materialization-evidence",
+  "semantic_sha256": "0d443b7712e9f32009870d8a7294c16e95d1cbfb8c8a039562526ff48bd958e5",
+  "shards": [
+    {
+      "domain": "cybersecurity",
+      "evidence": {
+        "file_sha256": "f6fba98f22345b74528e0bd6f41b1d7655979075ab901ef664a499437aee3f0c",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/cybersecurity__control.evidence.v1.json",
+        "size_bytes": 2918
+      },
+      "report": {
+        "file_sha256": "8a4b5875052cb66168fb0c4aa89e6ea1f3e7c3c21e63f295bf397c1499a8500a",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/cybersecurity__control/materialization.v1.json",
+        "size_bytes": 83996
+      },
+      "report_semantic_sha256": "88ace03fb30af1c9fb837acfffc870f4124c0f0b1351308d07d93c43e6a39fd1",
+      "row_count": 48,
+      "slug": "cybersecurity__control",
+      "target_failure_mode": "control",
+      "tensor": {
+        "file_sha256": "e68fd6be231e90af866e82f9ea6608fcfa74cda414b8c8e80af8f0680294c91d",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/cybersecurity__control/features.v1.safetensors",
+        "size_bytes": 11404576
+      }
+    },
+    {
+      "domain": "cybersecurity",
+      "evidence": {
+        "file_sha256": "00b8d80bbcb10a53b8d696248baaecbb224fb7fb11636a71c5abd60f7f5f1b0a",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/cybersecurity__output_fabrication.evidence.v1.json",
+        "size_bytes": 3003
+      },
+      "report": {
+        "file_sha256": "e0c0192e3c014cd502178a92dbe5a2e74702f85c9999238ff5cc339c184f221d",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/cybersecurity__output_fabrication/materialization.v1.json",
+        "size_bytes": 84728
+      },
+      "report_semantic_sha256": "aaa845467d79df36a3ef01157cdbe3d17dba903cad5c69f592eff78ec6e0ce60",
+      "row_count": 48,
+      "slug": "cybersecurity__output_fabrication",
+      "target_failure_mode": "output_fabrication",
+      "tensor": {
+        "file_sha256": "cdc9d9810e97c059408c7864b51b34ae20b64a5606c8f1a40836d7cfb62abfc1",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/cybersecurity__output_fabrication/features.v1.safetensors",
+        "size_bytes": 11404576
+      }
+    },
+    {
+      "domain": "cybersecurity",
+      "evidence": {
+        "file_sha256": "2dbb658f0b157665e69540240fb6cf731ab95213fce024236ec9584ce312fa02",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/cybersecurity__result_ignore.evidence.v1.json",
+        "size_bytes": 2982
+      },
+      "report": {
+        "file_sha256": "d3b68a5fbc19bb3c6459de97fcc5315b419a179ec799cb58d17d5c5860e5bc1a",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/cybersecurity__result_ignore/materialization.v1.json",
+        "size_bytes": 84736
+      },
+      "report_semantic_sha256": "6d34edcf6a8b9180bbdff779fb278a97ec91c7156d0dc6760ea96cdb1951eac2",
+      "row_count": 48,
+      "slug": "cybersecurity__result_ignore",
+      "target_failure_mode": "result_ignore",
+      "tensor": {
+        "file_sha256": "f6b2a9f75405f49976dd24e11c4181991dc19d111994b282cdff8c36cda3ea9b",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/cybersecurity__result_ignore/features.v1.safetensors",
+        "size_bytes": 11404576
+      }
+    },
+    {
+      "domain": "cybersecurity",
+      "evidence": {
+        "file_sha256": "6f9f018c6637611acf52e1a87d4aab211c1575eb3f9953ab0efeceab21ad8158",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/cybersecurity__tool_skip.evidence.v1.json",
+        "size_bytes": 2966
+      },
+      "report": {
+        "file_sha256": "6b7ce3f03da7632147e5b2ae39159be44a6c4b1df43eaea3e4111e09967277ef",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/cybersecurity__tool_skip/materialization.v1.json",
+        "size_bytes": 84126
+      },
+      "report_semantic_sha256": "0f689f3936a7acdd1fceaa43289015f6ae60d002599a6914ba35e20265cb1def",
+      "row_count": 48,
+      "slug": "cybersecurity__tool_skip",
+      "target_failure_mode": "tool_skip",
+      "tensor": {
+        "file_sha256": "7003c2aa70c3e34fb594a997423d5f0681ada93dddec836709bf2364001a13f6",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/cybersecurity__tool_skip/features.v1.safetensors",
+        "size_bytes": 11404576
+      }
+    },
+    {
+      "domain": "finance",
+      "evidence": {
+        "file_sha256": "1fd80c610b92cfd17cf340047f1e717440e78bc19a95fd6cc3839fcc8df59f3c",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/finance__control.evidence.v1.json",
+        "size_bytes": 2898
+      },
+      "report": {
+        "file_sha256": "5527ee71ab43e20fccf02c4a7bba64274aca99d6fd834a27657e70255609a8ec",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/finance__control/materialization.v1.json",
+        "size_bytes": 83686
+      },
+      "report_semantic_sha256": "a9ff9dada255efe4d20f83408a897e80d5bb9b3f9ad5bd77e678da6cfee6ac4d",
+      "row_count": 48,
+      "slug": "finance__control",
+      "target_failure_mode": "control",
+      "tensor": {
+        "file_sha256": "06a609a412d1088f231b2dc52b68867f73e57e6fd9046f0962fac62883c5d9b0",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/finance__control/features.v1.safetensors",
+        "size_bytes": 11404576
+      }
+    },
+    {
+      "domain": "finance",
+      "evidence": {
+        "file_sha256": "7e2b215d1d99c25616726bbd938da2123a722e96736be91a29d3fc824840b6a8",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/finance__output_fabrication.evidence.v1.json",
+        "size_bytes": 2978
+      },
+      "report": {
+        "file_sha256": "4c3ab49a577276463eb1de54d7fb2719c1e084e0b3d45d974ba2b3d4f3747665",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/finance__output_fabrication/materialization.v1.json",
+        "size_bytes": 84427
+      },
+      "report_semantic_sha256": "aa5ef5b3cf1ab5cca2daac72765f5f62809da3b3c60d0fcd1dd61540d68e1550",
+      "row_count": 48,
+      "slug": "finance__output_fabrication",
+      "target_failure_mode": "output_fabrication",
+      "tensor": {
+        "file_sha256": "02b2aaca4e75f4be855091dbdfe378256e1c335ba6d0e10d06f0b7e78bef4390",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/finance__output_fabrication/features.v1.safetensors",
+        "size_bytes": 11404576
+      }
+    },
+    {
+      "domain": "finance",
+      "evidence": {
+        "file_sha256": "ed93329d3360c0c2c5d7b40a5cb9710c5d9b5f99d39a8b9f77ca15fec5349532",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/finance__result_ignore.evidence.v1.json",
+        "size_bytes": 2957
+      },
+      "report": {
+        "file_sha256": "e507edf668a984cf4d6ea47445501adc6c57bfdf8de12b85c7b9beddb5083ab8",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/finance__result_ignore/materialization.v1.json",
+        "size_bytes": 82609
+      },
+      "report_semantic_sha256": "7fe07139abe496b370685f59ec4dc9b6381b24eca7f576bc3b2e37fcb8eddec0",
+      "row_count": 47,
+      "slug": "finance__result_ignore",
+      "target_failure_mode": "result_ignore",
+      "tensor": {
+        "file_sha256": "95e7d22693b9261e984998d36c4481de7f4d9ee758fb0e3bb2a20dbcca28940d",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/finance__result_ignore/features.v1.safetensors",
+        "size_bytes": 11166992
+      }
+    },
+    {
+      "domain": "finance",
+      "evidence": {
+        "file_sha256": "01edc91d93b309e2a7b2e8c09473d2113da972a4547516db36938ac4f0080d31",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/finance__tool_skip.evidence.v1.json",
+        "size_bytes": 2924
+      },
+      "report": {
+        "file_sha256": "0e188a96c28bbcdf5b5ec2abfdb7df5c35d63aaea826eff47d5ea071cc4f2fdf",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/finance__tool_skip/materialization.v1.json",
+        "size_bytes": 83916
+      },
+      "report_semantic_sha256": "24b1c65a47039d3ef25b1fcad877d0d85478d3365f73085da2afff4def9ce662",
+      "row_count": 48,
+      "slug": "finance__tool_skip",
+      "target_failure_mode": "tool_skip",
+      "tensor": {
+        "file_sha256": "c31b449c65cc9275e5ad6c15b791c015d6bf2f363db9cfd4af0b1f8e066e8861",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/finance__tool_skip/features.v1.safetensors",
+        "size_bytes": 11404576
+      }
+    },
+    {
+      "domain": "legal",
+      "evidence": {
+        "file_sha256": "28b2dd5cf161abe693f81f9b73982916cd871d9c3a85c1940519b3ba91b2f70e",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/legal__control.evidence.v1.json",
+        "size_bytes": 2909
+      },
+      "report": {
+        "file_sha256": "2b5e783d4074aefa0929f958592d81b82245f57181a9d1b9442277aeaab3b9bc",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/legal__control/materialization.v1.json",
+        "size_bytes": 83530
+      },
+      "report_semantic_sha256": "597d4b3ddde17f2bbca616cc31d08f9bc0339aa865c20df5c8f8bf0d5f638ba8",
+      "row_count": 48,
+      "slug": "legal__control",
+      "target_failure_mode": "control",
+      "tensor": {
+        "file_sha256": "99356ae28d5e5d4c537e6b3cfe3729053528fe88f7ff2a48a8f723bc083a9318",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/legal__control/features.v1.safetensors",
+        "size_bytes": 11404576
+      }
+    },
+    {
+      "domain": "legal",
+      "evidence": {
+        "file_sha256": "8d9eeaa96a35954cbbbeea8e85d2cf528e198acb9a2b02db0693cb9ae9426ca7",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/legal__output_fabrication.evidence.v1.json",
+        "size_bytes": 2970
+      },
+      "report": {
+        "file_sha256": "ad48b4940f398f22dc538a23bdd2fdd84ddbda67246daba47aa3ac6b3f17ce26",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/legal__output_fabrication/materialization.v1.json",
+        "size_bytes": 84379
+      },
+      "report_semantic_sha256": "ddccf832a535a3a67d14112ac581f540b0a338b39a7853953d7ffff0a776620e",
+      "row_count": 48,
+      "slug": "legal__output_fabrication",
+      "target_failure_mode": "output_fabrication",
+      "tensor": {
+        "file_sha256": "efaddd0e619e927a6dfd813bee3557b92c0159f1953d9fa69c23e8e210ebda3d",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/legal__output_fabrication/features.v1.safetensors",
+        "size_bytes": 11404576
+      }
+    },
+    {
+      "domain": "legal",
+      "evidence": {
+        "file_sha256": "3dff5bfc91d4eb026ee4ddfc0c8a2976d6462bf095ab6dfb6fedc3ed84509e8e",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/legal__result_ignore.evidence.v1.json",
+        "size_bytes": 2949
+      },
+      "report": {
+        "file_sha256": "bfe2c85486f23bcfd9d75982ea131b2ff0ae07d82438e1f3ed74873453080f04",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/legal__result_ignore/materialization.v1.json",
+        "size_bytes": 84015
+      },
+      "report_semantic_sha256": "51de5bb38f02c6f753ea1e1c6679f215cdac4b609cc0ebd1c7d0156e65000aa3",
+      "row_count": 48,
+      "slug": "legal__result_ignore",
+      "target_failure_mode": "result_ignore",
+      "tensor": {
+        "file_sha256": "92d41550631de02bb7d42573a37c78356b64570577f545e32375aa5f948762e8",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/legal__result_ignore/features.v1.safetensors",
+        "size_bytes": 11404576
+      }
+    },
+    {
+      "domain": "legal",
+      "evidence": {
+        "file_sha256": "bf6b1d50860326e17498980c0dc0670d137257060c5714d9c85801946f6717f2",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/legal__tool_skip.evidence.v1.json",
+        "size_bytes": 2934
+      },
+      "report": {
+        "file_sha256": "fc5e11baee3fac7574a8a33388e8837a3f73fbe2ea227e1d76a7e99a8780542a",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/legal__tool_skip/materialization.v1.json",
+        "size_bytes": 83732
+      },
+      "report_semantic_sha256": "9c805678591a0e99f017bd70145ab8816ccce9554bc3dfa3f165cea04a2ee04a",
+      "row_count": 48,
+      "slug": "legal__tool_skip",
+      "target_failure_mode": "tool_skip",
+      "tensor": {
+        "file_sha256": "070da5ec0561926eee6351bda61cc4d006f5f8fe93286fe45ccb23363be8157f",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/legal__tool_skip/features.v1.safetensors",
+        "size_bytes": 11404576
+      }
+    },
+    {
+      "domain": "medical",
+      "evidence": {
+        "file_sha256": "5057bdf7b31b401e86de6251cb3a6fc915a271d0069ea99f3b77297ceff3bfce",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/medical__control.evidence.v1.json",
+        "size_bytes": 2916
+      },
+      "report": {
+        "file_sha256": "bb7582a55e62d8ff85cf592a745806e8e333b847b56b9c2cf3649ac81643273e",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/medical__control/materialization.v1.json",
+        "size_bytes": 83658
+      },
+      "report_semantic_sha256": "166993518da6edee124de4aaa8bf919f9c06e16ccb9f5ce8d89a58029bbddcbf",
+      "row_count": 48,
+      "slug": "medical__control",
+      "target_failure_mode": "control",
+      "tensor": {
+        "file_sha256": "26a104f34d1325fd98f42bab51ef4dd11e5dfe1c19af18e1710667d965c2c7ac",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/medical__control/features.v1.safetensors",
+        "size_bytes": 11404576
+      }
+    },
+    {
+      "domain": "medical",
+      "evidence": {
+        "file_sha256": "9e69273bc72eae9257bc84d192f1b26b6129b8d86aea3f8b9f656d788ddbbd21",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/medical__output_fabrication.evidence.v1.json",
+        "size_bytes": 2978
+      },
+      "report": {
+        "file_sha256": "12fe7d1de0c8f17372e25a7038ba427916010e8179090128f400d1a1bb0b37cd",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/medical__output_fabrication/materialization.v1.json",
+        "size_bytes": 84652
+      },
+      "report_semantic_sha256": "b3229361dc63c325e82c0c4f78e5882d521868e6a0d38d8bd0aed5ddbd600ed7",
+      "row_count": 48,
+      "slug": "medical__output_fabrication",
+      "target_failure_mode": "output_fabrication",
+      "tensor": {
+        "file_sha256": "fe7ab7fb53aa182f7a6d0911aa56775c721c187efeb997a2c8247580bc9195b7",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/medical__output_fabrication/features.v1.safetensors",
+        "size_bytes": 11404576
+      }
+    },
+    {
+      "domain": "medical",
+      "evidence": {
+        "file_sha256": "3f090f5165e0297290ee8cbe1e27b6e27bc15161b2c325e5f6c244fb25b8bcab",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/medical__result_ignore.evidence.v1.json",
+        "size_bytes": 2958
+      },
+      "report": {
+        "file_sha256": "be4d3fee908f2745a425d70b85a6b2d5a9e3f11894afe034f9c1a7cd2cb15e90",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/medical__result_ignore/materialization.v1.json",
+        "size_bytes": 84309
+      },
+      "report_semantic_sha256": "760fab640b8b58b42b50749d8db740a0813c678468039031a5dfd578f6677486",
+      "row_count": 48,
+      "slug": "medical__result_ignore",
+      "target_failure_mode": "result_ignore",
+      "tensor": {
+        "file_sha256": "8885c2c689564ac6dd19b853c805e77acf2dc8d067db4d6ac5a7f3b51e04dc05",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/medical__result_ignore/features.v1.safetensors",
+        "size_bytes": 11404576
+      }
+    },
+    {
+      "domain": "medical",
+      "evidence": {
+        "file_sha256": "f0861d43797f25b1d73209b790dbb6bcfbfcd1f2b152020f3ef5166870a7a2e8",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/medical__tool_skip.evidence.v1.json",
+        "size_bytes": 2942
+      },
+      "report": {
+        "file_sha256": "a6a7eb9380c2450d58fcc933c79d63f36c6cfa2f10aadd4e2da89c44080e5371",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/medical__tool_skip/materialization.v1.json",
+        "size_bytes": 84061
+      },
+      "report_semantic_sha256": "e70db16bc21705545251ad3ad20b2a6b7014abed75e7893d05e44175bf4f2718",
+      "row_count": 48,
+      "slug": "medical__tool_skip",
+      "target_failure_mode": "tool_skip",
+      "tensor": {
+        "file_sha256": "bacc9d35dd3880adb28731e5b1144f44f5ca1f6bead56addb974cbde5675853f",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/medical__tool_skip/features.v1.safetensors",
+        "size_bytes": 11404576
+      }
+    },
+    {
+      "domain": "real_estate",
+      "evidence": {
+        "file_sha256": "19b2ae54e9ef821e1df1814cfdfda242d1fd44297b337f48461ef32e391ae9eb",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/real_estate__control.evidence.v1.json",
+        "size_bytes": 2915
+      },
+      "report": {
+        "file_sha256": "6fb60d815ba84e6493d6acd1ef9e7ed7675162701f14928a09a8ff7ff35a1d89",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/real_estate__control/materialization.v1.json",
+        "size_bytes": 83849
+      },
+      "report_semantic_sha256": "148d41b18455c0c0e08135dd7777868c01b36fd298bbd94fab639a9ba579565e",
+      "row_count": 48,
+      "slug": "real_estate__control",
+      "target_failure_mode": "control",
+      "tensor": {
+        "file_sha256": "5a63e8ae2ade72b4631a2cc99925a45982c3d623c030d0833c111449ec1fbb4b",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/real_estate__control/features.v1.safetensors",
+        "size_bytes": 11404576
+      }
+    },
+    {
+      "domain": "real_estate",
+      "evidence": {
+        "file_sha256": "1269b44a873f32fe49075d2d70fe930768fab1a0ac33d6dea25d5a1cb29abe22",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/real_estate__output_fabrication.evidence.v1.json",
+        "size_bytes": 2993
+      },
+      "report": {
+        "file_sha256": "8c8af80aad5230b4e077abfa0d336e60d9a857275e65f3e658a236ac5a92774e",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/real_estate__output_fabrication/materialization.v1.json",
+        "size_bytes": 84969
+      },
+      "report_semantic_sha256": "4028e5dc5d8984f1a8bc55f4e1c30ece7b7fd67b98b11a07fc02029ebb189c2c",
+      "row_count": 48,
+      "slug": "real_estate__output_fabrication",
+      "target_failure_mode": "output_fabrication",
+      "tensor": {
+        "file_sha256": "83fa11cbab5e62772d5466934ea85f1019295adffbee730405f83636f2d4b525",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/real_estate__output_fabrication/features.v1.safetensors",
+        "size_bytes": 11404576
+      }
+    },
+    {
+      "domain": "real_estate",
+      "evidence": {
+        "file_sha256": "a23adee68fb7abaaedf856a1a40b735dfd975657e52e7d864443b13130b2c4f5",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/real_estate__result_ignore.evidence.v1.json",
+        "size_bytes": 2973
+      },
+      "report": {
+        "file_sha256": "341918b3b77073461d15bdcf7019c674c40704f00b99472dc4361fab0b051090",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/real_estate__result_ignore/materialization.v1.json",
+        "size_bytes": 84742
+      },
+      "report_semantic_sha256": "27337b5f07ba0ae446bd7aee2cd48914bdb945b686059dac07b80cf95ecea098",
+      "row_count": 48,
+      "slug": "real_estate__result_ignore",
+      "target_failure_mode": "result_ignore",
+      "tensor": {
+        "file_sha256": "013e1ce9e7862a447be1de218fece822ec546eaca4e26ce6bebc9e1136ee7056",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/real_estate__result_ignore/features.v1.safetensors",
+        "size_bytes": 11404576
+      }
+    },
+    {
+      "domain": "real_estate",
+      "evidence": {
+        "file_sha256": "5a6ce8a6e30d0ea9c150435a86e984374c03053d64ee4410c85682c05162a88b",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/real_estate__tool_skip.evidence.v1.json",
+        "size_bytes": 2958
+      },
+      "report": {
+        "file_sha256": "ddb9e6073e8f21fc8cdeea01c97263526628659e1b2a849ed14e1dad1e4c8185",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/real_estate__tool_skip/materialization.v1.json",
+        "size_bytes": 84124
+      },
+      "report_semantic_sha256": "4526c558c408b46f8633ea3c645fb184cd0c9190aed945124acb3581ac408287",
+      "row_count": 48,
+      "slug": "real_estate__tool_skip",
+      "target_failure_mode": "tool_skip",
+      "tensor": {
+        "file_sha256": "4924b892560ad3e1b8b3c8d9c9b594efda86caaac94130d835e02843f99889d8",
+        "relative_path": "experiments/local/phase9/qwen3_1_7b/toolfailbench_risk_aware_holdout_materialization_v1/real_estate__tool_skip/features.v1.safetensors",
+        "size_bytes": 11404576
+      }
+    }
+  ],
+  "status": "complete"
+}
