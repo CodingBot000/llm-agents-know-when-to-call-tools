@@ -8,7 +8,8 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 빠른 검토: [Portfolio](PORTFOLIO.md) · [Experiments](EXPERIMENTS.md) · [Architecture](ARCHITECTURE.md) ·
 [Failure analysis](FAILURE_ANALYSIS.md) · [Observability](OBSERVABILITY.md) ·
-[Unified catalog](experiments/evaluation/catalog.v1.md)
+[Unified catalog](experiments/evaluation/catalog.v1.md) ·
+[BFCL confirmation report](experiments/external_validation/qwen3_1_7b_bfcl_failure_aware_confirmation.v1.md)
 
 후속 독립 확인은 BFCL revision `61fc0608…`에서 content-blind하게 고정한 direct 239 + tool 240 = 479행을
 사용한다. Model output 전에 BFCL tool-schema adapter, Qwen input representation, frozen probe/prompt/risk policy와
@@ -29,9 +30,13 @@ candidate 4를 fit/refit 없이 정확히 한 번 적용했고 structural verify
 aggregate를 재현했다. Overall accuracy는 probe/prompt/risk-aware 순서로
 `0.549060542797 / 0.847599164927 / 0.716075156576`, 사전등록한 4:1 cost는
 `0.638830897704 / 0.327766179541 / 0.340292275574`였다. Risk-aware는 BFCL에서 frozen probe의 FN을 `30→9`로
-줄여 probe보다 나았지만, prompt router보다 accuracy와 cost가 모두 근소하게 나빴다. 이는 router·threshold·winner를
+줄여 probe보다 나았지만, prompt router보다 cost는 근소하게, accuracy는 뚜렷하게 나빴다. 이는 router·threshold·winner를
 사후 선택하지 않은 고정 정책 결과이며, actual tool execution이나 BFCL answer correctness 평가는 아니다. Local report
 SHA는 `456a33de…`, tracked raw-free evidence SHA는 `5fca7f3d…`다.
+Committed evidence만 읽는 deterministic Markdown 보고서도 발행했다. Overall·same-row·probability-band·category·
+routing-label aggregate와 해석 경계를 byte-for-byte 재현하며 output SHA는 `00d138ff…`이다. Builder는 source
+evidence hash·semantic과 count/confusion/cost/pairwise/subgroup 대수를 fail-closed 검증하고 새 prediction·metric·fit·
+tool operation 또는 policy/winner selection을 하지 않는다.
 
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
@@ -932,12 +937,13 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | ToolFailBench risk-aware holdout result | Accuracy default/prompt/probe/risk-aware `0.6184 / 0.6382 / 0.8884 / 0.8123`; 4:1 cost `1.0553 / 1.3785 / 0.2993 / 0.6820`; risk-aware가 frozen probe보다 나쁜 부정적 결과, strict replay PASS |
 | ToolFailBench risk-aware report | Committed evidence-only Markdown SHA `d1a2f338…`; overall/domain/failure-mode/same-row/band와 미채택 결론, 새 metric·prediction·selection 0회 |
 | BFCL failure-aware materialization | 9/9 shard, 479/479 prompt generation·feature 완료; prompt parse direct/tool/null `209/257/13`, feature finite/nonzero `479/479`, manifest `1dde2e79…`; performance metric·fit/refit 0회 |
-| BFCL failure-aware result | Accuracy probe/prompt/risk-aware `0.5491 / 0.8476 / 0.7161`; 4:1 cost `0.6388 / 0.3278 / 0.3403`; risk-aware가 probe보다 개선됐지만 prompt보다 근소하게 나쁨, strict replay PASS |
+| BFCL failure-aware result | Accuracy probe/prompt/risk-aware `0.5491 / 0.8476 / 0.7161`; 4:1 cost `0.6388 / 0.3278 / 0.3403`; risk-aware가 probe보다 개선됐지만 prompt보다 나쁨, strict replay PASS |
+| BFCL failure-aware report | Committed evidence-only Markdown SHA `00d138ff…`; overall/category/routing-label/same-row/band와 no-retuning 경계, 새 metric·prediction·selection 0회 |
 | ToolFailBench failure analysis | 180 error 중 uncertainty branch 171; probe-only/risk-only correct `121/48`; raw-free 24 categorical cases, tracked analysis SHA `94dc8ce8…` |
 | Unified evaluation catalog | 9개 committed result의 provenance·population·scientific role·metric을 표준화; JSON `7c971d97…`, Markdown `37e6c360…`; cross-population ranking/metric recomputation 없음 |
 | Runtime observability | RSS·virtual size·current-process peak RSS·physical memory를 byte 단위로 분리; 현재 예시 RSS `20,332,544` vs VSZ `445,776,068,608`, 과거 99GB 원인 미확정 |
 | Portable CI | Clean-checkout explicit 19 modules / 116 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
-| Tests | Root unit 787개 + integration 192개(의도된 skip 1개), portfolio facts/links 4개 포함 |
+| Tests | Root unit 793개 + integration 193개(의도된 skip 1개), portfolio facts/links 4개 포함 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 
