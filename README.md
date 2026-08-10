@@ -87,6 +87,10 @@ evidence SHA는 `bbf1610c…`이며 verify·strict replay 전후 bytes·inode·m
 routing-only descriptive pilot이다. Tool은 실행하지 않았고 Result-Ignore/Output-Fabrication의 최종 답변을 판정하지
 않았으며 full 999-row external result나 winner 선택을 뜻하지 않는다.
 
+이 committed evidence만 읽는 deterministic Phase 8 report도 별도로 생성했다. 새 prediction이나 metric 계산 없이
+overall·same-row·domain·failure-mode 표와 Mermaid 흐름, 해석 경계를 렌더링하며 output SHA는 `1cf093f0…`이다.
+보고서에도 task ID, row prediction, probability, logit, prompt, hidden value를 넣지 않았다.
+
 Phase 5의 11-point threshold trade-off는 모든 점을 보고했지만 winner를 고르지 않았다. Phase 6은 그 결과를
 보고 threshold를 바꾸지 않고, 이미 선행 pilot에서 고정했던 `0.5` decision을 그대로 LangGraph 분기에 연결한다.
 새 `environments/workflow/`는 Python `3.11.15`, uv `0.11.19`, LangGraph `1.2.9`를 별도 lock으로 고정해
