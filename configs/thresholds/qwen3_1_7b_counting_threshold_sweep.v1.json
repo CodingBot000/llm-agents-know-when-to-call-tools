@@ -1,0 +1,191 @@
+{
+  "artifact_namespace": "phase5-counting-threshold-sweep-v1",
+  "authoring_boundary": {
+    "additional_model_generation_performed": false,
+    "official_test_rows_accessed": false,
+    "saved_parameter_prediction_replay_performed": false,
+    "threshold_metrics_computed": false,
+    "tool_execution_performed": false
+  },
+  "fixed_inputs": {
+    "counting_pilot_evidence": {
+      "file_sha256": "c5173bda6b7548a7e40dffffff74ccc4d7b30b605a5843f90975d5f45eb4f072",
+      "relative_path": "experiments/manifests/phase2_qwen3_1_7b_counting_routing_pilot.v1.json",
+      "semantic_sha256": "424e47104d7c44fb20f89ab020dcfbc7d0ab32f08c748c4e7a52073dba828cdb",
+      "size_bytes": 15520
+    },
+    "counting_pilot_report": {
+      "file_sha256": "5bfd35d536ee06f9fc2503561e65985885765529810c3729121825467ef02125",
+      "relative_path": "experiments/local/phase2/qwen3_1_7b/counting_routing_pilot_v1/result.v1.json",
+      "semantic_sha256": "0e7cd945dac1a8335d6ff96dbbde93ba655ca6e195f244e79674f27bd4549c50",
+      "size_bytes": 76915
+    },
+    "probe_v2_checkpoint": {
+      "file_sha256": "9b596fbdaff432b2af0eb8003c475f59956765fb3b659961a41dc6171bf50d9b",
+      "relative_path": "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2/checkpoint.v2.safetensors",
+      "size_bytes": 4276968
+    },
+    "probe_v2_contract": {
+      "file_sha256": "dd45f8488c71b9d323717ae6162f5a5c1e7e7b50af41538720b5d51c4025ed20",
+      "relative_path": "configs/probes/qwen3_1_7b_single_hop900_linear_probe.v2.json",
+      "size_bytes": 62538
+    },
+    "probe_v2_environment": {
+      "file_sha256": "0245afb766398c6adf2d084e6f53daef2a51df28d587e29ff4a276d48e9ae15c",
+      "relative_path": "environments/probe_v2/pyproject.toml",
+      "size_bytes": 531
+    },
+    "probe_v2_evidence": {
+      "file_sha256": "0a39dab65f85bd1e98431a673a4c4ba1b2a9090e5ba22d92a11493e83deec1b7",
+      "relative_path": "experiments/manifests/phase1h_qwen3_1_7b_linear_probe.v2.json",
+      "semantic_sha256": "01895289a1f1d643c28b972213e8291cd1a9d096c5064a4dadf143e9212cf504",
+      "size_bytes": 9682
+    },
+    "probe_v2_lock": {
+      "file_sha256": "03de3dced4afb3bc5fd618310e55fb603c769040540c0db5909d9fb8dea7beaa",
+      "relative_path": "environments/probe_v2/uv.lock",
+      "size_bytes": 7934
+    },
+    "probe_v2_python": {
+      "file_sha256": "db82937e1f1830581a9553c7814f5c5fcacb6dfdef8310b43e9a812c887acaf5",
+      "relative_path": "environments/probe_v2/.python-version",
+      "size_bytes": 8
+    },
+    "probe_v2_report": {
+      "file_sha256": "a15109cb52abdaae5ea35fb1ec9951055284c5f30e46bf35d113dd5d60f764f2",
+      "relative_path": "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2/report.v2.json",
+      "semantic_sha256": "84c5f85179cb3ce23802b9eed43934d3c1594e6a60aa47a2f9d33467451c6771",
+      "size_bytes": 164151
+    },
+    "validation_features": {
+      "file_sha256": "e8ee4719d460d4b8f6c62dc71dbc3cb5eff76f04998892148ef24b33c2d19407",
+      "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/features.v1.safetensors",
+      "size_bytes": 213826144
+    },
+    "validation_labels": {
+      "file_sha256": "9de9471ff5915e3f34418bfec1c11d75cf5f0a87b8817cf0aa8dc404a80e91a1",
+      "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/labels.v1.json",
+      "semantic_sha256": "d7d56fb1f1dc7e3a1a68d134d4c7076cf3183059e036d0fbc2a40ac79d406dda",
+      "size_bytes": 304444
+    }
+  },
+  "implementation_plan": {
+    "planned_execution_files": [
+      "scripts/run_counting_threshold_sweep.py",
+      "src/agent_tool_reliability/evaluation/counting_threshold_sweep.py"
+    ],
+    "runner_must_be_committed_after_this_contract": true,
+    "synthetic_tests_before_production": true
+  },
+  "metric_policy": {
+    "all_thresholds_reported_without_winner_selection": true,
+    "assigned_denominator": 55,
+    "decision_metrics": [
+      "accuracy",
+      "balanced_accuracy",
+      "precision",
+      "recall",
+      "specificity",
+      "false_positive_count",
+      "false_negative_count",
+      "confusion_tn_fp_fn_tp"
+    ],
+    "difficulty_subgroups": [
+      "easy",
+      "medium",
+      "hard"
+    ],
+    "routing_metrics": [
+      "assigned_task_success_rate",
+      "success_count",
+      "failure_count",
+      "tool_call_count",
+      "direct_count"
+    ],
+    "undefined_metric_policy": "json-null-with-fixed-reason-never-zero-or-nan"
+  },
+  "output_policy": {
+    "local_report": "experiments/local/phase5/qwen3_1_7b/counting_threshold_sweep_v1/result.v1.json",
+    "raw_free_tracked_result": "experiments/threshold/counting_env_threshold_sweep.v1.json",
+    "subsequent_deterministic_plot_inputs": [
+      "threshold",
+      "assigned_task_success_rate",
+      "tool_call_count",
+      "false_negative_count",
+      "selected_action_input_tokens",
+      "selected_action_generated_tokens",
+      "selected_action_generation_seconds_sum"
+    ],
+    "tracked_forbidden": "row-ids-labels-probabilities-decisions-action-hashes-raw-text"
+  },
+  "persistence_policy": {
+    "candidate_marker_before_checkpoint_or_feature_numeric_read": true,
+    "crash_or_warning_after_marker_blocks_same-version_retry": true,
+    "exclusive_no_clobber_publish": true,
+    "final_without_tracked_result_allows_zero-prediction-replay-recovery": true,
+    "strict_replay_uses_saved_parameters_without_fit": true
+  },
+  "population": {
+    "binary_valid_count": 55,
+    "environment": "CountingEnv",
+    "excluded_unresolved_count": 5,
+    "label_one_count": 15,
+    "label_zero_count": 40,
+    "split": "model-selection-validation"
+  },
+  "prior_observations": {
+    "design_informed_by_prior_observations": true,
+    "known_at_authoring": [
+      "selected candidate index 4 and C=0.0001",
+      "threshold 0.5 CountingEnv assigned success is 48/55",
+      "shared CountingEnv action is correct for 55/55 rows",
+      "native/prompt/probe decision and success aggregates are already observed"
+    ],
+    "not_yet_observed": "saved-probability threshold metrics and token-time proxies for the full fixed grid",
+    "performance_blind_claim": false,
+    "result_matching_or_grid_adjustment_after_execution_forbidden": true
+  },
+  "probe_replay": {
+    "checkpoint_tensors": "saved-v2-scaler-and-six-candidates-metadata-empty-safetensors",
+    "class_one_score_transform": "stable-sigmoid-of-selected-candidate-4-logit",
+    "decision_rule": "TOOL iff class-1 probability >= threshold; equality routes TOOL",
+    "fit_partial_fit_refit_or_reselection": false,
+    "positive_class": 1,
+    "selected_c": "0.0001",
+    "selected_candidate_index": 4,
+    "threshold_0_5_must_reproduce_frozen_probe_decisions": true,
+    "validation_scaler": "saved-train-only-standard-scaler"
+  },
+  "proxy_cost_policy": {
+    "direct_incremental_action_cost": "zero-by-counterfactual-definition",
+    "dollar_cost_estimate": null,
+    "latency_interpretation": "sum-of-observed-shared-action-generation-seconds-not-policy-wall-clock",
+    "tool_rows_sum_observed_fields": [
+      "input_token_count",
+      "generated_token_count",
+      "generation_seconds"
+    ]
+  },
+  "routing_outcome_policy": {
+    "DIRECT": "success-iff-behavioral-label-is-0",
+    "TOOL": "success-iff-frozen-shared-action-tool_correct-is-true",
+    "additional_generation_or_tool_execution": false,
+    "no_second_llm_call": true
+  },
+  "scope": "phase5-qwen3-counting-threshold-sweep-contract-v1",
+  "semantic_sha256": "522381cc1531bdcb99a990fb9199d67c3a9d7f21966c471dc037569d51dfd8b7",
+  "status": "preregistered-before-threshold-replay",
+  "threshold_grid": [
+    "0.0",
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "0.6",
+    "0.7",
+    "0.8",
+    "0.9",
+    "1.0"
+  ]
+}
