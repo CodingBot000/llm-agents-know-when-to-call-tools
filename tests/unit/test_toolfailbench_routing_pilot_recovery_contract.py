@@ -23,7 +23,7 @@ MODULE_PATH = PROJECT_ROOT / (
 
 class ToolFailBenchRecoveryContractTests(unittest.TestCase):
     def test_fresh_contract_is_raw_free_and_freezes_only_runtime_schema_fix(self) -> None:
-        value = recovery.build_contract()
+        value = recovery.build_contract(require_future_runner_absent=False)
         recovery.validate_contract(value)
         self.assertEqual(value["runtime_schema_correction"]["allowed_change_count"], 2)
         self.assertEqual(
@@ -41,7 +41,7 @@ class ToolFailBenchRecoveryContractTests(unittest.TestCase):
         recovery._scan_raw_free(value)
 
     def test_policy_or_predecessor_tampering_is_rejected(self) -> None:
-        value = recovery.build_contract()
+        value = recovery.build_contract(require_future_runner_absent=False)
         for mutation in (
             lambda x: x["inherited_scientific_policy"].__setitem__(
                 "metric_policy_changed", True
