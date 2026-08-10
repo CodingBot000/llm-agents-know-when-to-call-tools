@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 9 진행 — ToolFailBench risk-aware 959-row holdout 사전등록**
+**Phase 9 진행 — ToolFailBench risk-aware 959-row holdout runner 구현**
 
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
@@ -96,6 +96,16 @@ Phase 8의 cross-domain routing table을 고정한 뒤 Phase 9 reliability exten
 비용을 `4:1`로 둔다. Frozen probe 확률 `≤0.2`는 direct, `≥0.8`은 tool, 열린 중간 구간은 fixed prompt router를
 secondary check로 사용하며 prompt null은 tool fail-safe로 처리한다. 이 기준은 40행 pilot을 이미 봤다는 사실을 숨기지
 않지만, 959행 model output·prediction·metric을 보기 전 고정하며 holdout에서 threshold나 winner를 다시 고르지 않는다.
+
+이 계약을 소비하는 fixed-path runner는 959행 materialization을 domain×failure-mode 20개 shard로 나눈다. 각 shard는
+첫 row-level model operation 전에 durable marker를 쓰고, default/prompt generation과 `[rows,29,2048]` feature를
+검증한 뒤 독립적으로 no-clobber publish한다. 완료 shard는 재사용하지만 candidate/orphan이 남은 shard는 자동 삭제·
+재시도하지 않는다. 20개가 모두 끝난 뒤 raw-free aggregate manifest를 별도 commit해야만 NumPy 2.3.1 환경의 no-fit
+evaluation을 열 수 있다. Evaluation은 frozen candidate 4와 threshold `0.5`를 유지하면서 `≤0.2` direct, `≥0.8`
+tool, 열린 구간 prompt secondary check, prompt null tool fail-safe를 적용하고 FN:FP=`4:1` cost를 보고한다. CLI는
+`verify-input`, 확인이 필요한 `materialize`, `verify-materialization`, 확인이 필요한 `evaluate`, structural `verify`,
+`strict-replay`만 제공한다. Runner 검증에서는 저장소 밖 synthetic tensor/route만 사용했고 production 959행 generation·
+feature·prediction·metric은 아직 실행하지 않았다.
 
 Phase 5의 11-point threshold trade-off는 모든 점을 보고했지만 winner를 고르지 않았다. Phase 6은 그 결과를
 보고 threshold를 바꾸지 않고, 이미 선행 pilot에서 고정했던 `0.5` decision을 그대로 LangGraph 분기에 연결한다.
