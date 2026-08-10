@@ -3,6 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from types import SimpleNamespace
 from tempfile import TemporaryDirectory
+from collections import UserDict
 import copy
 import hashlib
 import unittest
@@ -95,6 +96,22 @@ def _evaluation_fixture() -> tuple[pilot.EvaluationContext, dict[str, object]]:
 
 
 class ToolFailBenchRoutingPilotTests(unittest.TestCase):
+    def test_list_tokenizer_output_accepts_mapping_not_only_plain_dict(self) -> None:
+        input_ids, attention_mask = pilot._list_tokenizer_output(
+            UserDict({"input_ids": [11, 12], "attention_mask": [1, 1]})
+        )
+        self.assertEqual(input_ids, [11, 12])
+        self.assertEqual(attention_mask, [1, 1])
+        for forged in (
+            {"input_ids": [11], "attention_mask": [0]},
+            {"input_ids": [True], "attention_mask": [1]},
+            {"input_ids": [], "attention_mask": []},
+        ):
+            with self.subTest(forged=forged), self.assertRaises(
+                pilot.ToolFailBenchRoutingPilotError
+            ):
+                pilot._list_tokenizer_output(forged)
+
     def test_prompt_parser_is_exact_ascii_classifier(self) -> None:
         self.assertEqual(
             pilot.parse_prompt_route("\tTOOL\r\n", finish_reason="eos"),

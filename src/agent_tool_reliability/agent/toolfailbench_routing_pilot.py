@@ -858,6 +858,24 @@ def _messages(row: PilotRow, variant: str) -> tuple[list[dict[str, str]], list[M
     raise ToolFailBenchRoutingPilotError("unknown routing input variant")
 
 
+def _list_tokenizer_output(encoded: Any) -> tuple[list[int], list[int]]:
+    if not isinstance(encoded, Mapping):
+        raise ToolFailBenchRoutingPilotError("tokenizer output is not a mapping")
+    input_ids = encoded.get("input_ids")
+    attention_mask = encoded.get("attention_mask")
+    if (
+        type(input_ids) is not list
+        or type(attention_mask) is not list
+        or not input_ids
+        or len(input_ids) != len(attention_mask)
+        or len(input_ids) > MAX_INPUT_TOKENS
+        or any(type(item) is not int for item in input_ids)
+        or any(type(item) is not int or item != 1 for item in attention_mask)
+    ):
+        raise ToolFailBenchRoutingPilotError("tokenized input contract differs")
+    return input_ids, attention_mask
+
+
 def _tokenize_inputs(tokenizer: Any, rows: Sequence[PilotRow]) -> dict[str, tuple[TokenInput, ...]]:
     expected = {
         "default_agent": (3_780, 4_552, 166_394, "be16e94c4b7d3efcdbbb0a97ac1c51f830d47848f513e6797b16aa930b23a201"),
@@ -883,20 +901,7 @@ def _tokenize_inputs(tokenizer: Any, rows: Sequence[PilotRow]) -> dict[str, tupl
                 raise ToolFailBenchRoutingPilotError(
                     f"{variant} tokenization failed: {type(error).__name__}"
                 ) from None
-            if type(encoded) is not dict:
-                raise ToolFailBenchRoutingPilotError("tokenizer output is not an object")
-            input_ids = encoded.get("input_ids")
-            attention_mask = encoded.get("attention_mask")
-            if (
-                type(input_ids) is not list
-                or type(attention_mask) is not list
-                or not input_ids
-                or len(input_ids) != len(attention_mask)
-                or len(input_ids) > MAX_INPUT_TOKENS
-                or any(type(item) is not int for item in input_ids)
-                or any(type(item) is not int or item != 1 for item in attention_mask)
-            ):
-                raise ToolFailBenchRoutingPilotError("tokenized input contract differs")
+            input_ids, attention_mask = _list_tokenizer_output(encoded)
             values.append(
                 TokenInput(
                     task_id=row.task_id,
