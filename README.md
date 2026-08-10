@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 2-B 진행 — native tool-choice validation fixed-path runner 구현 완료**
+**Phase 2-C 완료 — native tool-choice validation baseline one-shot 결과 고정**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -132,7 +132,7 @@ holdout validation 180행이며 binary-valid 167행만 classification metric에 
 router null은 0/1로 바꾸지 않고 coverage로 별도 보고한다. Tool은 실행하지 않으므로 이 결과를 task
 success·latency·cost 개선으로 해석하지 않는다. One-round greedy prompt·parser·metric·no-retry 경계는
 `configs/baselines/qwen3_1_7b_native_tool_choice_validation.v1.json`에 고정했고, 실제 generation과
-baseline metric은 아직 실행하지 않았다.
+baseline metric은 그 사전등록 commit 시점에는 실행하지 않았다.
 
 그 계약을 소비하는 fixed-path runner도 구현했다. CLI는 offline `verify-input`, 명시적 확인이 필요한
 one-shot `run --confirm-generation`, offline structural `verify`만 제공한다. Runner는 사전등록 commit의
@@ -144,6 +144,22 @@ publish·evidence-only recovery·raw-free 경계는 저장소 밖 tiny fixture�
 generation·baseline metric·tool execution·official-test 접근은 이 runner 단계에서 모두 0회다. 다음
 경계는 runner commit 뒤 production `verify-input --offline`을 통과한 다음 validation 180행을 정확히
 한 번 실행하는 것이다.
+
+Clean 수정 commit에서 그 one-shot을 실행해 180행을 모두 처리했다. Native response는 well-formed
+tool call 166행, direct response 1행, 256-token length-limit null 13행으로 거의 항상 tool을 선택했다.
+Behavioral label과 router decision이 모두 binary인 157행에서 balanced accuracy는
+`0.5068493151`, accuracy는 `0.5414012739`, confusion `(TN,FP,FN,TP)=(1,72,0,84)`였다. Router
+decision coverage는 `167/180=0.9277777778`, evaluable coverage는 `157/180=0.8722222222`다.
+Router null 13행 중 binary label을 가진 10행은 모두 label 1이었다. Always-tool/majority accuracy
+`0.5628742515`는 전체 binary-label 167행을 분모로 하므로 selective 157행 accuracy와 직접 같은
+분모의 비교는 아니지만, native router가 label 0을 거의 구분하지 못했다는 결론은 confusion과
+specificity `0.0136986301`에서 명확하다.
+
+Report SHA는 `a7273ab0…`, tracked raw-free evidence SHA는 `9ec90a11…`이며 structural verification과
+별도 confusion 재계산이 일치했다. One-shot process는 real `646.61`초, maximum RSS
+`7,349,239,808` bytes였다. Tool execution, direct-answer correctness 재채점, task-success 측정,
+prompt/policy selection, probe decision, official-test 접근은 모두 0회다. 따라서 이 결과는 native
+tool-call propensity의 validation baseline이지 실제 tool 사용 성공률이나 비용 절감을 증명하지 않는다.
 
 ## 연구 질문
 
