@@ -1,0 +1,61 @@
+{
+  "boundaries": {
+    "evaluation_metric_computed": false,
+    "feature_forward_reexecuted": false,
+    "generation_reexecuted": false,
+    "probe_fit_or_refit_performed": false,
+    "source_candidate_modified": false,
+    "tool_execution_performed": false
+  },
+  "contract": {
+    "file_sha256": "c9bdc8d983a40c99548e6546d506a64c60b5e94880c15aca448f711745bf15df",
+    "semantic_sha256": "fb17f05f1035091b88523babf82683b313475ac692eb9fca038d46f21811f5b4"
+  },
+  "evidence_version": 2,
+  "execution": {
+    "execution_commit": "8cdef226317f4c4a110e8c3e7e9495fcf55be0d7",
+    "execution_tree": "f297877a457c729f230d73fde4a515f2fc1c1c78",
+    "files": {
+      "scripts/recover_toolfailbench_routing_pilot_materialization_v2.py": {
+        "file_sha256": "f8f23874da83ca1139e69dccbba83a8bb02674f0d523eab35ce77ff2e30a1acd",
+        "size_bytes": 2770
+      },
+      "src/agent_tool_reliability/agent/toolfailbench_routing_pilot_recovery_v2.py": {
+        "file_sha256": "2a16895834e58accadad5c29686df5a5a4a9706a47f6bebc86f352756c65d7ef",
+        "size_bytes": 38010
+      }
+    },
+    "files_sha256": "7b8a3d52c355913c22c73cb55a7ca407fa13433deeed60a12a1b0db42732b09e",
+    "preregistration_commit": "617fa8b6d9aa4ae272793b6b93d49bf7869ab205",
+    "preregistration_tree": "7e1e37768835f6de65398f3d075df7e5cfeeb0ed",
+    "tracked_worktree_clean_before_attempt": true
+  },
+  "failure_evidence_file_sha256": "10964fb6a8ae3a39dcade2f43a3d46b9c5fe804adc7f35f0f9f865eff82cb9a0",
+  "local_recovery_report": {
+    "file_sha256": "618ba75fe2ca9ccde27d43d3f36a019dca7e3b337fc13026815a3b54e0d23bfc",
+    "relative_path": "experiments/local/phase8/qwen3_1_7b/toolfailbench_routing_pilot_materialization_recovery_v2/recovery.v2.json",
+    "size_bytes": 2851
+  },
+  "pilot_rows": 40,
+  "recovered_source": {
+    "report_semantic_sha256": "cd11fd02139306c3ccda67000dd5ff0f24a34ad0d20827fcff82db818a1f650f",
+    "source_files": {
+      "attempt.v1.json": {
+        "file_sha256": "9350d2f2e52c6006dcb435c73c4cf5653f41d495ee526c1565363445a71af99d",
+        "size_bytes": 2532
+      },
+      "features.v1.safetensors": {
+        "file_sha256": "1728037136f55e152dc952442f85a98476233a7e14032c5fb784b88760479513",
+        "size_bytes": 9503896
+      },
+      "materialization.v1.json": {
+        "file_sha256": "df2cd6ed8032eb8d59d49714abd1704d1a664866fe689e7edf8f8162de458bc4",
+        "size_bytes": 71461
+      }
+    }
+  },
+  "recovery_report_semantic_sha256": "71853fc48b3628716938e12bb5109f9773faf4680d4ecca29a2e8ae206d1343b",
+  "scope": "phase8-toolfailbench-routing-pilot-materialization-recovery-v2-evidence",
+  "semantic_sha256": "94ffd4ce766dde4a19c7042afed0ac832a0c8f704056263d401489fea32a631b",
+  "status": "recovery-evidence-complete"
+}

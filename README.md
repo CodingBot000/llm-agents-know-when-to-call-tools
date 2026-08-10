@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 8 진행 — ToolFailBench materialization recovery v2 runner 구현**
+**Phase 8 진행 — ToolFailBench materialization recovery v2 완료**
 
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
@@ -56,6 +56,13 @@ structural `verify` 세 command만 제공한다. Production recovery marker를 c
 세 파일의 inode·mtime·hash는 전후 동일해야 하며, 새 final은 raw-free `recovery.v2.json` 한 파일뿐이다. Crash·warning·
 orphan은 같은 v2 retry를 막고 final-only crash window는 generation·feature·metric 없이 evidence만 복구한다. Runner commit
 전 tests는 저장소 밖 fixture와 fake operation만 사용했고 production candidate recovery는 아직 0회다.
+
+Clean runner commit `8cdef226…`에서 recovery를 정확히 한 번 실행해 terminal success로 끝냈다. 보존 candidate의
+report/tensor 전체 검증은 PASS했고 source 세 파일의 inode·mtime·hash는 불변이었다. Recovery 자체는 4.14초,
+maximum RSS `463,929,344` bytes였으며 model load·generation·feature forward·prediction·metric·fit/refit·tool execution은
+모두 0회다. Local report SHA는 `618ba75f…`, tracked raw-free evidence SHA는 `2c719b7f…`이고 candidate/orphan은 없다.
+다음 경계는 이 evidence를 commit한 clean descendant에서, 기존에 사전등록된 동일 40행·세 router·candidate 4·threshold
+0.5 metric을 recovery handoff에 연결하는 additive evaluation adapter를 먼저 고정하는 것이다.
 
 Phase 5의 11-point threshold trade-off는 모든 점을 보고했지만 winner를 고르지 않았다. Phase 6은 그 결과를
 보고 threshold를 바꾸지 않고, 이미 선행 pilot에서 고정했던 `0.5` decision을 그대로 LangGraph 분기에 연결한다.
@@ -802,6 +809,7 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Counting threshold v2 result | Success/tool calls: t=0.0 `55/55`, t=0.3 `55/25`, t=0.4 `54/22`, t=0.5 `48/13`, t=0.7 `40/0`; all 11 points/no winner; result `c362de86…` |
 | Counting threshold report | Deterministic all-point Markdown `527e5a09…` + two-panel SVG `5ceb8045…`; source exact `c362de86…`, no selection/recompute |
 | ToolFailBench routing materialization v1 | 40행 generation·feature 완료 뒤 runtime validator key/device 오타로 게시 전 fail-closed; candidate 보존, metric/tool/fit 0회, same-v1 retry 금지 |
+| ToolFailBench materialization recovery v2 | Preserved report/tensor corrected full verify PASS; source bytes 불변, report `618ba75f…`, evidence `2c719b7f…`; numerical reexecution·metric 0회 |
 | Tests | Root unit 536개 + integration 121개(의도된 skip 1개), NumPy 2.3.1 probe/official/comparison synthetic 묶음 70개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
