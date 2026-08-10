@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-H-F-G-J 종료 — 최초 누수 없는 official-test linear-probe baseline 완료**
+**Phase 2-A 진행 — native tool-choice validation baseline 사전등록 완료**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -123,6 +123,16 @@ Binary coverage는 `1959/2250=0.8706666667`; null 291행은 대체 없이 covera
 별도 sklearn metric 재계산이 exact 일치했고 fit/refit/candidate selection/threshold search는 모두
 0회다. 이 결과는 local preregistered protocol 안의 편향 없는 test baseline이지 논문의 official
 reproduction이나 객관적 tool-necessity ground truth 성능은 아니다.
+
+다음 비교 대상을 결과 관찰 전에 별도 계약으로 고정했다. Phase 2의 첫 baseline은 probe를 쓰지 않고
+같은 Qwen3-1.7B에 각 task의 project-authored tool schema를 보여 준 뒤, native chat-template 응답이
+well-formed tool call인지 direct response인지 분류한다. 기존 behavioral label 생성은 도구를 금지한
+직접 답변의 정답 여부를 측정했으므로 이 baseline과 같은 실험이 아니다. 범위는 개발용 environment
+holdout validation 180행이며 binary-valid 167행만 classification metric에 사용한다. Label null과
+router null은 0/1로 바꾸지 않고 coverage로 별도 보고한다. Tool은 실행하지 않으므로 이 결과를 task
+success·latency·cost 개선으로 해석하지 않는다. One-round greedy prompt·parser·metric·no-retry 경계는
+`configs/baselines/qwen3_1_7b_native_tool_choice_validation.v1.json`에 고정했고, 실제 generation과
+baseline metric은 아직 실행하지 않았다.
 
 ## 연구 질문
 
