@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 5-A 진행 — CountingEnv probe threshold sweep 사전등록 완료**
+**Phase 5-B 진행 — CountingEnv probe threshold sweep 실행기 구현 완료**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -315,6 +315,13 @@ probe decision을 exact 재현해야 한다. 각 점은 assigned success, tool/d
 dollar cost는 계산하지 않는다. Contract SHA는 `0ca39f80…`, semantic SHA는 `522381cc…`이며 이 단계의 saved
 probability replay·threshold metric·추가 generation/tool execution·official-test 접근은 모두 0회다.
 
+이 계약을 소비하는 probe_v2-environment fixed-path runner도 구현했다. CLI는 `verify-input`, 확인이 필요한
+one-shot `sweep`, structural `verify`, saved-parameter `strict-replay` 네 명령만 제공한다. Durable marker는
+checkpoint·feature numeric read보다 먼저 fsync되고, candidate crash/orphan은 같은 version의 재시도를 막는다.
+Final local report만 남고 tracked result가 없는 crash window는 probability를 다시 계산하지 않고 aggregate만 복구한다.
+Synthetic 55행으로 endpoint·threshold equality·confusion·undefined metric·token/time algebra와 no-retry/no-clobber를
+검증했다. Production saved probability replay와 threshold metric은 아직 0회다.
+
 ## 연구 질문
 
 > LLM이 답변을 생성하기 직전의 hidden state에는 외부 도구의 필요성을 구분할 수 있는 신호가 존재하는가?
@@ -606,7 +613,8 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Counting routing pilot result | Shared action 55/55 parse·execute·correct; assigned success native/probe/prompt `1.0 / 0.8727272727 / 0.5454545455`; report `5bfd35d5…`, evidence `c5173bda…` |
 | Phase 2 aggregate v2 | Decision common 103행과 Counting success 55행을 분리한 raw-free versioned report; result `088ec4c6…`, semantic `f2ffb2d5…`, summary `e45ca1a4…` |
 | Counting threshold contract | Fixed `0.0..1.0` step 0.1, saved candidate 4 no-fit replay, all points/no winner, success·tool count·token/time proxy; contract `0ca39f80…` |
-| Tests | Root unit 501개 + integration 110개(의도된 skip 1개), NumPy 2.3.1 probe/official/comparison synthetic 묶음 70개 통과 |
+| Counting threshold runner | Fixed 4-command probe_v2 CLI, marker-before-checkpoint/feature read, structural verify, no-fit strict replay, final-only aggregate recovery |
+| Tests | Root unit 511개 + integration 114개(의도된 skip 1개), NumPy 2.3.1 probe/official/comparison synthetic 묶음 70개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 
