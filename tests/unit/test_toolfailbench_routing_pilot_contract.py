@@ -15,7 +15,18 @@ from agent_tool_reliability.evaluation import toolfailbench_routing_pilot_contra
 class ToolFailBenchRoutingPilotContractTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.value = contract.derive_current_contract()
+        # Preregistration required both future runner paths and all outputs to
+        # be absent.  Once the separately committed runner stage starts, keep
+        # testing the immutable scientific contract from its frozen inputs
+        # without reasserting that historical authoring-only boundary.
+        cls.value = contract.build_contract(
+            references=contract.verify_reference_files(),
+            implementation={
+                relative: contract._capture_file(relative)
+                for relative in contract.IMPLEMENTATION_RELATIVE_PATHS
+            },
+            selection=contract.derive_selection(),
+        )
 
     def test_authoring_is_score_blind_and_has_no_model_execution(self) -> None:
         boundary = self.value["authoring_boundary"]

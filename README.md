@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 8 진행 — ToolFailBench routing-only 40행 pilot을 model-output 관찰 전에 사전등록**
+**Phase 8 진행 — ToolFailBench routing-only 40행 pilot runner 구현·synthetic 검증**
 
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
@@ -28,8 +28,12 @@ default tool-choice route, 고정 exact `TOOL|DIRECT` prompt router, frozen prob
 세 가지다. 이 pilot에서는 tool을 실행하거나 Result-Ignore/Output-Fabrication의 최종 답변을 판정하지 않고, route
 adequacy와 null을 descriptive하게만 보고하며 winner·threshold를 고르지 않는다. 계약 authoring 전에 tokenizer-only
 길이 진단을 수행한 사실도 prior observation으로 기록했고, model weight·generation·forward·route prediction·metric은
-여전히 0회다. 다음 단계는 별도 runner를 구현·검증·commit한 후 generation과 probe feature materialization만 먼저
-one-shot으로 수행하고, 그 evidence를 별도 commit한 뒤에만 no-fit 평가를 실행하는 것이다.
+여전히 0회다. 이 계약을 소비하는 fixed-path runner는 materialization과 evaluation을 서로 다른 durable one-shot
+transaction으로 구현한다. CLI는 `verify-input`, 확인이 필요한 `materialize`, `verify-materialization`, 확인이 필요한
+`evaluate`, structural `verify`, saved-parameter `strict-replay`만 제공한다. Materialization은 default/prompt generation과
+probe feature만 만들고 metric을 계산하지 않으며, 그 raw-free evidence가 별도 commit된 clean descendant에서만 probe-v2
+candidate 4를 no-fit 적용해 세 router metric을 계산할 수 있다. Runner commit 전 검증은 parser·metric algebra와
+저장소 밖 marker/no-clobber fixture만 사용했으며 production 40행 generation·forward·prediction·metric은 0회다.
 
 Phase 5의 11-point threshold trade-off는 모든 점을 보고했지만 winner를 고르지 않았다. Phase 6은 그 결과를
 보고 threshold를 바꾸지 않고, 이미 선행 pilot에서 고정했던 `0.5` decision을 그대로 LangGraph 분기에 연결한다.
