@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 6 완료 — CountingEnv LangGraph workflow replay·보고서 검증 완료**
+**Phase 7 진행 중 — 실제 3-step source 검증 및 score-blind probe-transfer 계약 고정**
 
 Phase 5의 11-point threshold trade-off는 모든 점을 보고했지만 winner를 고르지 않았다. Phase 6은 그 결과를
 보고 threshold를 바꾸지 않고, 이미 선행 pilot에서 고정했던 `0.5` decision을 그대로 LangGraph 분기에 연결한다.
@@ -38,7 +38,20 @@ Source runner는 network/Parquet import보다 먼저 durable marker를 남기고
 local row-hash index와 raw-free tracked manifest를 분리한다. Runner commit까지는 synthetic fixture만 사용하고 실제
 `multi_hop` source는 clean runner commit에서 정확히 한 번 index했다. 결과는 train 180/test 450, 세 환경·세 난이도,
 9개 group, 전 행 `multi_step=true`와 strict 3-step으로 계약과 일치했다. 이 단계에서는 model/probe/tool/metric을
-실행하지 않았으며, 다음은 committed source를 입력으로 step별 evaluation protocol을 score 관찰 전에 고정하는 일이다.
+실행하지 않았다.
+
+그 committed source를 입력으로 첫 multi-step transfer 규칙도 probe score 전에 별도 계약으로 고정했다. Production
+평가는 test 450행의 3개 상태, 총 1,350개 state만 사용하고 train 180행은 score·tuning에서 제외한다. Step 1은
+기존 neutral feature prompt의 original instruction을 그대로 사용한다. Step 2와 3은 미래 결과를 보지 않고 이미
+완료된 gold tool observation만 canonical JSON으로 user content에 carry-over한다. 세 상태는 앞선 predicted route와
+무관하게 teacher forcing으로 모두 점수화하되, 정책의 chain 결과는 첫 false negative에서 종료한 것으로 계산한다.
+
+Probe는 이미 validation에서 선택된 candidate 4, `C=0.0001`, threshold `0.5`를 수정 없이 사용하며 fit·refit·재선택·
+threshold search는 금지한다. 이 binary probe는 tool 이름이나 실제 결과를 만들지 않으므로 Phase 7의 chain success는
+"세 단계 모두 tool로 route"했다는 뜻일 뿐 end-to-end tool execution 성공을 뜻하지 않는다. 같은 세 환경의 기존
+single-hop positive recall `123/170`과 feature-forward latency를 score 관찰 전에 비교 기준으로 고정했다. 다음은 이
+계약을 소비하는 fixed-path runner를 synthetic fixture로만 검증하고, 별도 commit 뒤 27-state infrastructure preflight를
+실행하는 단계다.
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 

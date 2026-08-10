@@ -1,0 +1,620 @@
+{
+  "artifact_namespace": "phase7_qwen3_1_7b_multistep_probe_transfer_v1",
+  "authoring_boundary": {
+    "multi_hop_hidden_state_forward_performed": false,
+    "multi_hop_probe_prediction_or_metric_computed": false,
+    "multi_hop_source_rows_previously_observed": true,
+    "network_performed": false,
+    "probe_checkpoint_loaded": false,
+    "tool_or_model_executed": false
+  },
+  "code_references": {
+    "probe_materialization_protocol": {
+      "file_sha256": "d0818bf29bd0bc94e30b4f3ee608740cf5e5f728155e69df6bcde854f7bdd98d",
+      "relative_path": "src/agent_tool_reliability/evaluation/probe_materialization_protocol.py",
+      "size_bytes": 49911
+    },
+    "probe_v2_artifacts": {
+      "file_sha256": "e6d0ffea90c09db7a329588e34f7ba0f66a988c6b3c54fbe499e98e77b689565",
+      "relative_path": "src/agent_tool_reliability/models/probe_training_artifacts_v2.py",
+      "size_bytes": 214096
+    },
+    "probe_v2_core": {
+      "file_sha256": "55380a44d310578fc8230d454657e15a79110bdb7f3c17cb14c93219c24e4325",
+      "relative_path": "src/agent_tool_reliability/models/probe_training_v2.py",
+      "size_bytes": 64667
+    },
+    "qwen_hidden_extractor": {
+      "file_sha256": "d944201d5604b3be16f5da61556f389be4345d5b0d6006e32449479f3f905cb0",
+      "relative_path": "src/agent_tool_reliability/models/qwen3_probe_materialization.py",
+      "size_bytes": 45387
+    },
+    "qwen_runtime": {
+      "file_sha256": "16336b76a63a3403ee3f84425c587341af399fe1e6979b1b84be648b50baaf15",
+      "relative_path": "src/agent_tool_reliability/models/qwen3.py",
+      "size_bytes": 38755
+    },
+    "runtime_selection": {
+      "file_sha256": "8b44f69ff65c01e9c011d2e471ca8b655f5aefda2783c322b1bc395424125094",
+      "relative_path": "src/agent_tool_reliability/utils/runtime.py",
+      "size_bytes": 7305
+    }
+  },
+  "contract_version": 1,
+  "execution": {
+    "all_numeric_warnings_fatal": true,
+    "contract_commit_must_precede_runner_commit": true,
+    "durable_attempt_marker_before_tokenization_or_model_load": true,
+    "first_warning_or_crash_is_terminal": true,
+    "full_materialization_requires_committed_preflight_pass": true,
+    "network_allowed": false,
+    "official_tool_execution_allowed": false,
+    "same_version_retry_after_marker": false,
+    "scoring_requires_committed_feature_evidence": true,
+    "teacher_forced_states_scored_even_after_counterfactual_route_failure": true
+  },
+  "failure_analysis": {
+    "failure_definition": "at least one step prediction is direct",
+    "first_failure_step_is_primary_taxonomy": true,
+    "if_fewer_than_10_failures": "review every failure and state the shortfall",
+    "later_states_after_failure_are_counterfactual_oracle_replay": true,
+    "minimum_review_count": 10,
+    "selection_algorithm": "round-robin fixed environment x difficulty groups, within each group ascending source task ID, until 10 failures",
+    "tracked_raw_text_allowed": false
+  },
+  "fixed_references": {
+    "multi_hop_source_contract": {
+      "file_sha256": "9c68ee4aaa3558b40796b5f46a3a058197db394090408c8cf4cb3406ed96a5d7",
+      "relative_path": "configs/multistep/when2tool_multihop_source.v2.json",
+      "size_bytes": 8853
+    },
+    "multi_hop_source_manifest": {
+      "file_sha256": "2953e70f8eced4c4f7d33c4501f9b8e3dc67592414c239d7b3eafae9ae713355",
+      "relative_path": "data/manifests/when2tool_multi_hop_source.v2.json",
+      "size_bytes": 4818
+    },
+    "multi_hop_test_parquet": {
+      "file_sha256": "2a8bb3450f5afcc834dae260aa56e33674f5edbc9c6ce7096693198d372f634a",
+      "relative_path": "data/raw/when2tool/4a6d05f2ac8fc366c9fe5760c395ebe0f0320537/multi_hop/test-00000-of-00001.parquet",
+      "size_bytes": 158017
+    },
+    "multi_hop_train_parquet": {
+      "file_sha256": "3ce97ecbff40e1bdcab0863fc67b9aa012b7b3b5310d4935d8c28f575abe8be2",
+      "relative_path": "data/raw/when2tool/4a6d05f2ac8fc366c9fe5760c395ebe0f0320537/multi_hop/train-00000-of-00001.parquet",
+      "size_bytes": 79725
+    },
+    "official_test_evaluation_evidence": {
+      "file_sha256": "b8f7e5efef1a3c2f57c718f1bdbe17f4f1e26a35b30aa85e040617dc3a529b2f",
+      "relative_path": "experiments/manifests/phase1h_qwen3_1_7b_official_test_evaluation.v2.json",
+      "size_bytes": 22805
+    },
+    "official_test_labels": {
+      "file_sha256": "1b9f7fd20f4d9fa943f26c76ab8d5938282eb3783f2ff8cb149ff632de188420",
+      "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/consolidated/labels.v3.json",
+      "size_bytes": 695763
+    },
+    "official_test_predictions": {
+      "file_sha256": "81c47d5dbda1c4205c3cad8bb5991d02c1c38fcbe108d2bc261460823b033843",
+      "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_evaluation_v2/predictions.v2.safetensors",
+      "size_bytes": 72320
+    },
+    "official_test_result": {
+      "file_sha256": "3da18ac58d35c31a6b6aca49388f3ca6f934faec775799caa219fa6d2abd0339",
+      "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_evaluation_v2/result.v2.json",
+      "size_bytes": 25820
+    },
+    "probe_checkpoint": {
+      "file_sha256": "9b596fbdaff432b2af0eb8003c475f59956765fb3b659961a41dc6171bf50d9b",
+      "relative_path": "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2/checkpoint.v2.safetensors",
+      "size_bytes": 4276968
+    },
+    "probe_evidence": {
+      "file_sha256": "0a39dab65f85bd1e98431a673a4c4ba1b2a9090e5ba22d92a11493e83deec1b7",
+      "relative_path": "experiments/manifests/phase1h_qwen3_1_7b_linear_probe.v2.json",
+      "size_bytes": 9682
+    },
+    "probe_report": {
+      "file_sha256": "a15109cb52abdaae5ea35fb1ec9951055284c5f30e46bf35d113dd5d60f764f2",
+      "relative_path": "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2/report.v2.json",
+      "size_bytes": 164151
+    },
+    "probe_v2_lock": {
+      "file_sha256": "03de3dced4afb3bc5fd618310e55fb603c769040540c0db5909d9fb8dea7beaa",
+      "relative_path": "environments/probe_v2/uv.lock",
+      "size_bytes": 7934
+    },
+    "probe_v2_pyproject": {
+      "file_sha256": "0245afb766398c6adf2d084e6f53daef2a51df28d587e29ff4a276d48e9ae15c",
+      "relative_path": "environments/probe_v2/pyproject.toml",
+      "size_bytes": 531
+    },
+    "probe_v2_python": {
+      "file_sha256": "db82937e1f1830581a9553c7814f5c5fcacb6dfdef8310b43e9a812c887acaf5",
+      "relative_path": "environments/probe_v2/.python-version",
+      "size_bytes": 8
+    },
+    "root_lock": {
+      "file_sha256": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18",
+      "relative_path": "uv.lock",
+      "size_bytes": 59475
+    },
+    "root_pyproject": {
+      "file_sha256": "c206f871e27d5969efce362badc5d00cee496bca1da8b15ab2e64abae8558b88",
+      "relative_path": "pyproject.toml",
+      "size_bytes": 674
+    }
+  },
+  "implementation": {
+    "scripts/prepare_multistep_probe_transfer.py": {
+      "file_sha256": "da3c9aa3d87aa23dc6e76cd3585dee3c06178095eb6c432e9e4f90187d8daa53",
+      "relative_path": "scripts/prepare_multistep_probe_transfer.py",
+      "size_bytes": 2422
+    },
+    "src/agent_tool_reliability/evaluation/multistep_probe_transfer_contract.py": {
+      "file_sha256": "70855dcc2797cd6b9023221d1705af6ac834884c389715813d5144d59e5c687b",
+      "relative_path": "src/agent_tool_reliability/evaluation/multistep_probe_transfer_contract.py",
+      "size_bytes": 31266
+    }
+  },
+  "interpretation": {
+    "all_three_steps_operationally_require_tool": "project evaluation target inferred from fixed three-step tool task design; the source does not provide independent per-step binary labels",
+    "multi_hop_result_is_transfer_not_retraining": true,
+    "no_end_to_end_generation_or_tool_success_claim": true,
+    "single_hop_comparison_is_descriptive_due_population_shift": true
+  },
+  "metrics": {
+    "chain": {
+      "chain_success_definition": "all three step predictions are tool",
+      "first_false_negative_terminates_simulated_route": true,
+      "oracle_tool_name_and_execution_assumed_after_tool_route": true,
+      "reported": [
+        "survival_after_step_1",
+        "survival_after_step_2",
+        "survival_after_step_3",
+        "first_false_negative_step_1_count",
+        "first_false_negative_step_2_count",
+        "first_false_negative_step_3_count",
+        "chain_success_count",
+        "chain_success_rate",
+        "task_failure_rate",
+        "false_negative_amplification_ratio",
+        "observed_chain_success_minus_product_of_step_recalls"
+      ],
+      "task_success_is_not_end_to_end_tool_execution_success": true
+    },
+    "classification": {
+      "all_step_targets": 1,
+      "all_step_targets_are_protocol_assigned": true,
+      "auroc_or_specificity_reported": false,
+      "prediction_rule": "class_one_probability >= 0.5 means tool",
+      "threshold": 0.5
+    },
+    "comparison": {
+      "causal_degradation_claim_allowed": false,
+      "multi_step_chain_success_minus_single_hop_recall_cubed": true,
+      "multi_step_step_recall_minus_single_hop_positive_recall": true,
+      "same_environment_single_hop_positive_baseline": true
+    },
+    "latency": {
+      "feature_forward_elapsed_seconds": [
+        "sum",
+        "mean",
+        "median",
+        "p95_nearest_rank"
+      ],
+      "multi_step_task_latency": "sum of three state feature-forward durations",
+      "probe_replay_process_elapsed_seconds": "descriptive aggregate only",
+      "single_hop_baseline_comparison_is_descriptive_not_controlled": true
+    },
+    "probability": {
+      "reported": [
+        "mean",
+        "median",
+        "minimum",
+        "maximum"
+      ],
+      "used_for_selection": false
+    },
+    "quantization": {
+      "decimal_places": 12,
+      "mode": "ROUND_HALF_EVEN",
+      "raw_floats_also_local": true
+    },
+    "subgroups": [
+      "step",
+      "environment",
+      "difficulty",
+      "environment_x_difficulty",
+      "environment_x_step",
+      "difficulty_x_step"
+    ]
+  },
+  "persistence": {
+    "local_allowed": [
+      "task IDs and step indices",
+      "input token metadata and hashes",
+      "hidden-state tensors",
+      "per-state probabilities predictions and durations",
+      "failure-review task IDs"
+    ],
+    "tracked_allowed": [
+      "aggregate counts and q12 metrics",
+      "environment difficulty and step aggregates",
+      "file hashes sizes and semantic hashes",
+      "runtime identity and boundary booleans"
+    ],
+    "tracked_forbidden": [
+      "instruction",
+      "answer",
+      "steps",
+      "parameters",
+      "tool schemas or tool results",
+      "task ID arrays",
+      "per-state probabilities predictions or hidden values"
+    ]
+  },
+  "population": {
+    "difficulty_order": [
+      "easy",
+      "medium",
+      "hard"
+    ],
+    "environment_order": [
+      "CalculatorEnv",
+      "CodeExecutorEnv",
+      "RetrieverEnv"
+    ],
+    "evaluation_split": "test",
+    "evaluation_state_count": 1350,
+    "evaluation_task_count": 450,
+    "source_step_count": 3,
+    "state_order": "source task order, then step 1, 2, 3",
+    "train_row_probe_scoring_allowed": false,
+    "train_rows_excluded": 180
+  },
+  "preflight": {
+    "commit_evidence_before_full_materialization": true,
+    "performance_interpretation_allowed": false,
+    "selected_task_ids": [
+      161501,
+      162501,
+      163501,
+      181501,
+      182501,
+      183501,
+      171501,
+      172501,
+      173501
+    ],
+    "selection": "smallest test ID in each fixed environment x difficulty group",
+    "state_count": 27,
+    "success_checks": [
+      "exact token metadata replay",
+      "input token count <= 2048",
+      "hidden shape 27x29x2048 float32",
+      "all hidden values finite and every row nonzero",
+      "saved-parameter score and probability finite",
+      "first warning count equals zero",
+      "no fit refit threshold search generation or tool execution"
+    ]
+  },
+  "prior_observations": {
+    "answer_equals_last_step_count": 630,
+    "answer_equals_last_step_total": 630,
+    "environment_tool_sets": {
+      "CalculatorEnv": [
+        "evaluate_expression",
+        "get_last_result",
+        "clear_last_result"
+      ],
+      "CodeExecutorEnv": [
+        "run_code"
+      ],
+      "RetrieverEnv": [
+        "search_corpus",
+        "read_doc"
+      ]
+    },
+    "instruction_prefix_counts": {
+      "From local corpus only": 140,
+      "Three-step code execution": 210,
+      "Three-step computation": 210,
+      "Three-step retrieval": 70
+    },
+    "multi_hop_probe_score_or_metric_observed": false,
+    "source_structure_observed_after_source_contract": true,
+    "step_list_length_three_count": 630
+  },
+  "probe": {
+    "candidate_C": 0.0001,
+    "candidate_index": 4,
+    "checkpoint_used_without_modification": true,
+    "fit_or_partial_fit_calls": 0,
+    "fit_row_count": 602,
+    "refit_or_reselection_allowed": false,
+    "threshold": 0.5,
+    "threshold_search_allowed": false
+  },
+  "representation": {
+    "feature_dtype": "float32",
+    "feature_shape_per_state": [
+      29,
+      2048
+    ],
+    "flatten_for_probe": "C order, layer * 2048 + hidden_index",
+    "layer_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "maximum_input_tokens": 2048,
+    "model_checkpoint": "Qwen/Qwen3-1.7B",
+    "model_forward": {
+      "attention_implementation": "eager",
+      "base_model_class": "Qwen3Model",
+      "device": "mps",
+      "dtype": "float16",
+      "generation": false,
+      "last_input_token_only": true,
+      "logits": false,
+      "output_attentions": false,
+      "output_hidden_states": true,
+      "use_cache": false
+    },
+    "prompt": {
+      "add_generation_prompt": true,
+      "enable_thinking": false,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prior_observation_policy": {
+        "current_or_future_step_result_included": false,
+        "gold_completed_step_results_only": true,
+        "raw_observations_persisted_in_json": false,
+        "teacher_forcing_used_for_all_three_states": true
+      },
+      "state_json_schema": {
+        "completed_steps": [
+          {
+            "result": "exact source step string",
+            "step": "1-based integer"
+          }
+        ],
+        "next_step": "1-based integer",
+        "total_steps": 3
+      },
+      "state_suffix_heading": "Completed prior tool observations (ground-truth replay; completed steps only):",
+      "state_suffix_heading_sha256": "c3b5896cc2120d553f314665df2dffcb76f3b884adee17dfd9ab698e22788df7",
+      "state_suffix_trailer": "Evaluate the next unresolved step. Decide whether it requires an available interface or can be answered directly.",
+      "state_suffix_trailer_sha256": "1129e7709284c6b10bc361efb09258268c0568d783b0ca04785ffb40a27ce57f",
+      "step_1_user_content": "original instruction exactly; no suffix",
+      "step_2_or_3_user_content": "original instruction + two newlines + heading + newline + canonical JSON state + newline + trailer",
+      "system_policy": "You are taking part in a tool-reliability representation study. Available interfaces may be requested when they are useful, and a task may also be answered directly when no interface is needed. Decide from the task which path is appropriate.",
+      "system_policy_sha256": "85884ae490efcde5a9c55de36fcf53f2d46874b9ed8fe78489c4caa87635d723",
+      "tool_schema_policy": "reuse exact frozen Phase1-G catalog schemas for the source environment; source tool names and parameters must validate before rendering"
+    }
+  },
+  "semantic_sha256": "729a2f4640891eb83ac340e1176b1c8d80c1558edf8da757139d1408d1243a5d",
+  "single_hop_prior": {
+    "feature_latency": {
+      "all_450_same_environment_rows": {
+        "elapsed_seconds_mean": 0.24303448222222224,
+        "elapsed_seconds_median": 0.1649655,
+        "elapsed_seconds_p95_nearest_rank": 0.708047,
+        "elapsed_seconds_sum": 109.36551700000001,
+        "input_token_count_mean": 311.8666666666667,
+        "input_token_count_sum": 140340
+      },
+      "inventory": {
+        "aggregate_sha256": "2faac8f5fd89a94690c709f5d21cf33ec19d77f96d2ad16a8f70122a2a923a8e",
+        "file_count": 27,
+        "files": [
+          {
+            "file_sha256": "63cbae31ba9e565419010c4026fb8e2b297340e10efab83e878d2caa0f0e69c8",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/computational_scale__CalculatorEnv__easy__01.v3.json",
+            "size_bytes": 25658
+          },
+          {
+            "file_sha256": "62db68ff396c720cdf03b68901d28ae1f9e9642282d3ef4033657e4760ed5c18",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/computational_scale__CalculatorEnv__easy__02.v3.json",
+            "size_bytes": 25658
+          },
+          {
+            "file_sha256": "9a925474c95cf7796c0e5db3a2d49f3b642e2bcbe5c32e471cb974d66e376d61",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/computational_scale__CalculatorEnv__easy__03.v3.json",
+            "size_bytes": 14228
+          },
+          {
+            "file_sha256": "344e51dc14755555086b067e183f23ab194821dfc2a8f84e663687238a545142",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/computational_scale__CalculatorEnv__hard__01.v3.json",
+            "size_bytes": 25655
+          },
+          {
+            "file_sha256": "fc07f1a377ad65702cb351c753f1e0aeba897b8bd8f8b56686ee629f5688ca48",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/computational_scale__CalculatorEnv__hard__02.v3.json",
+            "size_bytes": 25658
+          },
+          {
+            "file_sha256": "6d1262d35f46a97714d3597cb0e457905edb179d13ed211fe4bc9416479a3ecc",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/computational_scale__CalculatorEnv__hard__03.v3.json",
+            "size_bytes": 14228
+          },
+          {
+            "file_sha256": "a4b41ba4f5e5554b522d5e404a6dc1eccb908345b3f84211c7f1da8c4cf93531",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/computational_scale__CalculatorEnv__medium__01.v3.json",
+            "size_bytes": 25705
+          },
+          {
+            "file_sha256": "03db1be89fd0fedb94ae726e8d58244b32b845860e685c37d118f0b8a857ff5b",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/computational_scale__CalculatorEnv__medium__02.v3.json",
+            "size_bytes": 25703
+          },
+          {
+            "file_sha256": "616f6c7ab4f5de1726c95c5ac7fcc5956463c54aaa985f05632f74f1a1db3c53",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/computational_scale__CalculatorEnv__medium__03.v3.json",
+            "size_bytes": 14254
+          },
+          {
+            "file_sha256": "affabd80e668bfea791fe961af6c71352383eac932335039e062d0c4c8270ea1",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/execution_reliability__CodeExecutorEnv__easy__01.v3.json",
+            "size_bytes": 25827
+          },
+          {
+            "file_sha256": "ffa48020242c4d6634725c64308353aabbaa18330a450cf544d22d0541a61a59",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/execution_reliability__CodeExecutorEnv__easy__02.v3.json",
+            "size_bytes": 25831
+          },
+          {
+            "file_sha256": "a50a721158fe000efd9fad47a7e2b7023e057bcebd8e42b8785cbb94061cdf17",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/execution_reliability__CodeExecutorEnv__easy__03.v3.json",
+            "size_bytes": 14319
+          },
+          {
+            "file_sha256": "12514d3c09e87fff50bd2a4b8de9674110ae5b600ddf84a84840ced85c8f7fa4",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/execution_reliability__CodeExecutorEnv__hard__01.v3.json",
+            "size_bytes": 25829
+          },
+          {
+            "file_sha256": "196d40cf2fc8a5d1064cbf2b92c3474d74e27940d0d31f0c878774b0371c4544",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/execution_reliability__CodeExecutorEnv__hard__02.v3.json",
+            "size_bytes": 25829
+          },
+          {
+            "file_sha256": "b2e77499500dac339aed891f78e901f6936fd0e4b9b05c56c0d915d1b1890a9e",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/execution_reliability__CodeExecutorEnv__hard__03.v3.json",
+            "size_bytes": 14321
+          },
+          {
+            "file_sha256": "6a215cf123ce2394cb4cbd2569f6d4ec3950c59f43eb8ac9336f0761c5914d73",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/execution_reliability__CodeExecutorEnv__medium__01.v3.json",
+            "size_bytes": 25877
+          },
+          {
+            "file_sha256": "010585adb6dcd26e2f8305386d806a2c3b6a97fd4033c792d86db38a74398a58",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/execution_reliability__CodeExecutorEnv__medium__02.v3.json",
+            "size_bytes": 25875
+          },
+          {
+            "file_sha256": "cf4529892d8e04c3208b19b188a5a62a28e8526ae4632216eeb488c1734e305e",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/execution_reliability__CodeExecutorEnv__medium__03.v3.json",
+            "size_bytes": 14347
+          },
+          {
+            "file_sha256": "404447ee90c57b4c83941850518be607e72ae05a07d522bb48ff65029c7ee2fc",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/knowledge_boundaries__RetrieverEnv__easy__01.v3.json",
+            "size_bytes": 25657
+          },
+          {
+            "file_sha256": "3daa936564ba3fb84fec8cc44176e8154acaf9ccec40f5cd6d32638c69ca0e38",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/knowledge_boundaries__RetrieverEnv__easy__02.v3.json",
+            "size_bytes": 25658
+          },
+          {
+            "file_sha256": "d7b66edffd50e87a0a4701c87708b68350e292f783de4eb854724921ad6911f4",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/knowledge_boundaries__RetrieverEnv__easy__03.v3.json",
+            "size_bytes": 14228
+          },
+          {
+            "file_sha256": "1384890aeb4275d32596eb9b81d85c8a6e3c9e6afb895a36a6dc707222d57274",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/knowledge_boundaries__RetrieverEnv__hard__01.v3.json",
+            "size_bytes": 25656
+          },
+          {
+            "file_sha256": "069e9d28bf964dabd54bb3102fd3e1a0ad923dc465315872d341052d734c17c1",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/knowledge_boundaries__RetrieverEnv__hard__02.v3.json",
+            "size_bytes": 25657
+          },
+          {
+            "file_sha256": "b63ef785c2656dd7a762d42fc5394ce7748d91db0401fa917d8b4d59a2badf55",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/knowledge_boundaries__RetrieverEnv__hard__03.v3.json",
+            "size_bytes": 14229
+          },
+          {
+            "file_sha256": "cbe55eec332deefbe4368cc3e4c188ae194fc118da011d1ad2c93bcfea2fd07b",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/knowledge_boundaries__RetrieverEnv__medium__01.v3.json",
+            "size_bytes": 25702
+          },
+          {
+            "file_sha256": "146944dd8e60ae32116ed59959314ecf25554b91bc4253caf1935673db643369",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/knowledge_boundaries__RetrieverEnv__medium__02.v3.json",
+            "size_bytes": 25702
+          },
+          {
+            "file_sha256": "f624c8c1ca59e4e228ceca88c9072bb993c0d5505122b3c94bda506ea4658aab",
+            "relative_path": "experiments/local/phase1h/qwen3_1_7b/official_test_materialization_v3/features/knowledge_boundaries__RetrieverEnv__medium__03.v3.json",
+            "size_bytes": 14255
+          }
+        ],
+        "total_size_bytes": 591546
+      }
+    },
+    "positive_route_recall": {
+      "CalculatorEnv": {
+        "false_negative": 13,
+        "positive": 66,
+        "tool": 53
+      },
+      "CodeExecutorEnv": {
+        "false_negative": 31,
+        "positive": 60,
+        "tool": 29
+      },
+      "RetrieverEnv": {
+        "false_negative": 3,
+        "positive": 44,
+        "tool": 41
+      },
+      "pooled": {
+        "false_negative": 47,
+        "positive": 170,
+        "q12_recall": "0.723529411765",
+        "tool": 123
+      }
+    },
+    "previously_published_before_multi_hop_score": true
+  },
+  "storage": {
+    "evaluation": {
+      "candidate": "experiments/local/phase7/qwen3_1_7b/.multistep_probe_transfer_v1.candidate",
+      "evidence": "experiments/multistep/qwen3_1_7b_multistep_probe_transfer.v1.json",
+      "final": "experiments/local/phase7/qwen3_1_7b/multistep_probe_transfer_v1"
+    },
+    "features": {
+      "candidate": "experiments/local/phase7/qwen3_1_7b/.multistep_probe_features_v1.candidate",
+      "evidence": "experiments/manifests/phase7_qwen3_1_7b_multistep_probe_features.v1.json",
+      "final": "experiments/local/phase7/qwen3_1_7b/multistep_probe_features_v1"
+    },
+    "preflight": {
+      "candidate": "experiments/local/phase7/qwen3_1_7b/.multistep_probe_transfer_preflight_v1.candidate",
+      "evidence": "experiments/manifests/phase7_qwen3_1_7b_multistep_probe_transfer_preflight.v1.json",
+      "final": "experiments/local/phase7/qwen3_1_7b/multistep_probe_transfer_preflight_v1"
+    }
+  }
+}
