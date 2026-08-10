@@ -1,0 +1,16 @@
+[project]
+name = "agent-tool-reliability-workflow-environment"
+version = "0.1.0"
+description = "Isolated, wheel-only runtime for the preregistered LangGraph workflow"
+requires-python = "==3.11.15"
+dependencies = [
+    "langgraph==1.2.9",
+]
+
+[tool.uv]
+package = false
+no-build = true
+required-version = "==0.11.19"
+environments = [
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+]

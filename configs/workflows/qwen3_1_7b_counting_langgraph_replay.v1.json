@@ -1,0 +1,174 @@
+{
+  "artifact_namespace": "phase6-counting-langgraph-replay-v1",
+  "authoring_boundary": {
+    "assigned_workflow_rows_executed": 0,
+    "graph_constructed_or_invoked": false,
+    "langgraph_import_compatibility_check_performed": true,
+    "model_generation_performed": false,
+    "new_metric_evaluation_performed": false,
+    "official_test_rows_accessed": false,
+    "threshold_or_model_selection_performed": false,
+    "tool_execution_performed": false
+  },
+  "dependency_policy": {
+    "langgraph_version": "1.2.9",
+    "official_api": "langgraph.graph.StateGraph with START and END",
+    "official_docs": "https://docs.langchain.com/oss/python/langgraph/graph-api",
+    "package_index": "https://pypi.org/project/langgraph/1.2.9/",
+    "package_install_isolated_from_root_and_probe_locks": true,
+    "python_version": "3.11.15",
+    "uv_version": "0.11.19",
+    "wheel_only_no_build": true
+  },
+  "fixed_environment": {
+    "lock": {
+      "file_sha256": "028fcafc1b73972ba931dff0ab8eab51166fe3dc819ef645186eafe288eb1e35",
+      "relative_path": "environments/workflow/uv.lock",
+      "size_bytes": 34166
+    },
+    "project": {
+      "file_sha256": "940e6efb9a72613b422e0eee48b05d9f236d60e95d4ccc730e6094b87e93301a",
+      "relative_path": "environments/workflow/pyproject.toml",
+      "size_bytes": 397
+    },
+    "python_pin": {
+      "file_sha256": "db82937e1f1830581a9553c7814f5c5fcacb6dfdef8310b43e9a812c887acaf5",
+      "relative_path": "environments/workflow/.python-version",
+      "size_bytes": 8
+    }
+  },
+  "fixed_inputs": {
+    "routing_pilot_evidence": {
+      "file_sha256": "c5173bda6b7548a7e40dffffff74ccc4d7b30b605a5843f90975d5f45eb4f072",
+      "relative_path": "experiments/manifests/phase2_qwen3_1_7b_counting_routing_pilot.v1.json",
+      "semantic_sha256": "424e47104d7c44fb20f89ab020dcfbc7d0ab32f08c748c4e7a52073dba828cdb",
+      "size_bytes": 15520
+    },
+    "routing_pilot_report": {
+      "file_sha256": "5bfd35d536ee06f9fc2503561e65985885765529810c3729121825467ef02125",
+      "relative_path": "experiments/local/phase2/qwen3_1_7b/counting_routing_pilot_v1/result.v1.json",
+      "semantic_sha256": "0e7cd945dac1a8335d6ff96dbbde93ba655ca6e195f244e79674f27bd4549c50",
+      "size_bytes": 76915
+    },
+    "threshold_sweep_result": {
+      "file_sha256": "c362de86db1413124c4c1bc5f682ccdc8964dbebd80c9d46a8d925d534ed28ca",
+      "relative_path": "experiments/threshold/counting_env_threshold_sweep.v2.json",
+      "semantic_sha256": "45faab2ee9bd08a70763a8697e1b9a9e0fc0d8603a3de86822a201be052a0490",
+      "size_bytes": 46537
+    }
+  },
+  "implementation_plan": {
+    "planned_execution_files": [
+      "scripts/run_counting_langgraph_workflow.py",
+      "src/agent_tool_reliability/agent/counting_langgraph_workflow.py",
+      "src/agent_tool_reliability/evaluation/counting_langgraph_workflow_artifacts.py"
+    ],
+    "runner_commit_must_descend_from_contract_commit": true,
+    "synthetic_graph_tests_before_fixed_replay": true
+  },
+  "output_policy": {
+    "candidate_directory": "experiments/local/phase6/qwen3_1_7b/.counting_langgraph_replay_v1.candidate",
+    "local_report": "experiments/local/phase6/qwen3_1_7b/counting_langgraph_replay_v1/result.v1.json",
+    "raw_free_tracked_evidence": "experiments/workflows/counting_env_langgraph_replay.v1.json",
+    "tracked_per_row_ids_or_traces_forbidden": true
+  },
+  "persistence_policy": {
+    "durable_marker_before_first_graph_invoke": true,
+    "existing_orphan_or_distinct_output_blocks": true,
+    "final_without_evidence_allows_nonnumeric_evidence_finalize": true,
+    "one_shot_no_automatic_retry": true,
+    "report_verified_before_atomic_directory_publish": true,
+    "tracked_evidence_published_last": true
+  },
+  "population": {
+    "assigned_count": 55,
+    "difficulty_counts": {
+      "easy": 20,
+      "hard": 15,
+      "medium": 20
+    },
+    "environment": "CountingEnv",
+    "frozen_direct_route_count": 42,
+    "frozen_tool_route_count": 13,
+    "label_one_count": 15,
+    "label_zero_count": 40,
+    "source": "frozen binary-valid validation rows from routing pilot v1"
+  },
+  "prior_observations": {
+    "known_assigned_success_at_threshold_0_5": 48,
+    "known_direct_failure_count_at_threshold_0_5": 7,
+    "known_tool_success_count_at_threshold_0_5": 13,
+    "performance_blind_preregistration": false,
+    "purpose": "workflow transition and artifact integration, not a new performance estimate",
+    "threshold_sweep_observed_before_authoring": true,
+    "threshold_sweep_selected_no_winner": true
+  },
+  "routing_policy": {
+    "decision_source": "routing pilot v1 frozen probe_prediction",
+    "direct_route_value": 0,
+    "posthoc_threshold_choice_forbidden": true,
+    "threshold": "0.5",
+    "tool_route_value": 1
+  },
+  "scope": "phase6-qwen3-counting-langgraph-replay-contract-v1",
+  "semantic_sha256": "36376af382dfe7259c5980df50331f08685c6590b64f2601e0a73edfc875be36",
+  "state_schema": {
+    "internal_fields": [
+      "task_id",
+      "difficulty",
+      "label",
+      "probe_prediction",
+      "route",
+      "frozen_tool_correct",
+      "final_success",
+      "outcome",
+      "retry_count",
+      "status",
+      "trace"
+    ],
+    "raw_query_or_answer_persistence_forbidden": true,
+    "retry_count_initial": 0
+  },
+  "status": "preregistered-before-langgraph-construction-or-invocation",
+  "transition_policy": {
+    "direct_path": [
+      "validate_input",
+      "route",
+      "direct_answer",
+      "finalize"
+    ],
+    "direct_success_iff_frozen_label_zero": true,
+    "fallback_outcome": "tool-failure-abstain",
+    "fallback_path": [
+      "validate_input",
+      "route",
+      "tool_result",
+      "fallback_abstain",
+      "finalize"
+    ],
+    "hindsight_route_flip_forbidden": true,
+    "maximum_retries": 0,
+    "second_model_call_forbidden": true,
+    "tool_outcome_source": "frozen routing-pilot tool_correct observation; no re-execution",
+    "tool_success_path": [
+      "validate_input",
+      "route",
+      "tool_result",
+      "finalize"
+    ]
+  },
+  "verification_policy": {
+    "exact_55_row_inventory_and_order": true,
+    "exact_node_trace_per_allowed_path": true,
+    "graph_output_recomputed_in_strict_replay": true,
+    "metrics": [
+      "assigned_count",
+      "route_counts",
+      "success_count",
+      "outcome_counts",
+      "difficulty_route_and_success_counts",
+      "transition_counts"
+    ],
+    "no_new_claim_of_unbiased_or_end_to_end_performance": true
+  }
+}

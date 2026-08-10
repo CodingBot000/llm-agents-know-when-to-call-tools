@@ -68,3 +68,20 @@ uv pip check --python environments/probe_v2/.venv/bin/python
 preflight는 commit 뒤 durable one-shot transaction으로 한 번만 수행하고, warning 0개와 exact
 identity가 확인돼야 production training으로 넘어갈 수 있다. Preflight 실패·crash 뒤에는 자동
 재시도하거나 output을 덮어쓰지 않는다.
+
+## `workflow/` — LangGraph orchestration 환경
+
+`workflow/`는 Phase 6의 deterministic routing workflow 전용 환경이다. 기존 root·probe lock을 변경하지 않고
+Python `3.11.15`, uv `0.11.19`, LangGraph `1.2.9`와 exact transitive resolution을 별도 lock에 고정한다.
+`package=false`, `no-build=true`, macOS arm64 정책을 사용한다.
+
+```bash
+uv lock --project environments/workflow --check --offline --no-build \
+  --python 3.11.15
+uv sync --project environments/workflow --locked --offline --no-build \
+  --python 3.11.15 --check
+uv pip check --python environments/workflow/.venv/bin/python
+```
+
+계약 작성 단계에서는 import compatibility만 확인했고 `StateGraph`를 만들거나 invoke하지 않았다. 실제 graph는
+별도 runner commit과 synthetic 검증 뒤 고정 CountingEnv replay에서만 one-shot으로 호출한다.
