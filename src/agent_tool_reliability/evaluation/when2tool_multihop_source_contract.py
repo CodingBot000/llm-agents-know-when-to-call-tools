@@ -18,9 +18,9 @@ from typing import Any, Mapping
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
-ARTIFACT_NAMESPACE = "phase7_when2tool_multihop_source_v1"
-CONTRACT_VERSION = 1
-CONTRACT_RELATIVE_PATH = "configs/multistep/when2tool_multihop_source.v1.json"
+ARTIFACT_NAMESPACE = "phase7_when2tool_multihop_source_v2"
+CONTRACT_VERSION = 2
+CONTRACT_RELATIVE_PATH = "configs/multistep/when2tool_multihop_source.v2.json"
 
 SOURCE_REPO_ID = "cesun/When2Tool"
 SOURCE_REPO_TYPE = "dataset"
@@ -38,14 +38,14 @@ PLANNED_RUNNER_RELATIVE_PATHS = (
 )
 
 RAW_ROOT_RELATIVE_PATH = f"data/raw/when2tool/{SOURCE_REVISION}/multi_hop"
-PROCESSED_DIRECTORY_RELATIVE_PATH = "data/processed/when2tool_multi_hop_source.v1"
+PROCESSED_DIRECTORY_RELATIVE_PATH = "data/processed/when2tool_multi_hop_source.v2"
 CANDIDATE_DIRECTORY_RELATIVE_PATH = (
-    "data/processed/.when2tool_multi_hop_source.v1.candidate"
+    "data/processed/.when2tool_multi_hop_source.v2.candidate"
 )
-MARKER_RELATIVE_PATH = f"{CANDIDATE_DIRECTORY_RELATIVE_PATH}/attempt.v1.json"
-FINAL_INDEX_RELATIVE_PATH = f"{PROCESSED_DIRECTORY_RELATIVE_PATH}/index.v1.json"
-FINAL_REPORT_RELATIVE_PATH = f"{PROCESSED_DIRECTORY_RELATIVE_PATH}/report.v1.json"
-TRACKED_MANIFEST_RELATIVE_PATH = "data/manifests/when2tool_multi_hop_source.v1.json"
+MARKER_RELATIVE_PATH = f"{CANDIDATE_DIRECTORY_RELATIVE_PATH}/attempt.v2.json"
+FINAL_INDEX_RELATIVE_PATH = f"{PROCESSED_DIRECTORY_RELATIVE_PATH}/index.v2.json"
+FINAL_REPORT_RELATIVE_PATH = f"{PROCESSED_DIRECTORY_RELATIVE_PATH}/report.v2.json"
+TRACKED_MANIFEST_RELATIVE_PATH = "data/manifests/when2tool_multi_hop_source.v2.json"
 
 EXPECTED_REMOTE_FILES: dict[str, dict[str, Any]] = {
     "test": {
@@ -299,13 +299,15 @@ def build_contract(
         "fixed_references": deepcopy(dict(references)),
         "implementation": deepcopy(dict(implementation)),
         "planned_execution": {
-            "allowed_network_hosts": ["huggingface.co", "cdn-lfs.hf.co"],
+            "allowed_initial_request_host": "huggingface.co",
+            "allowed_redirect_host_suffix": ".hf.co",
             "download_only_fixed_remote_files": True,
             "execution_source_paths": list(PLANNED_RUNNER_RELATIVE_PATHS),
             "first_warning_is_terminal": True,
             "git_contract_commit_must_precede_access": True,
             "git_execution_commit_must_be_clean_descendant": True,
             "offline_after_download": True,
+            "redirect_scheme_exact": "https",
             "operation_order": [
                 "verify_contract_and_clean_git_context",
                 "durably_write_attempt_marker",
@@ -331,6 +333,12 @@ def build_contract(
                 "file_count": 6,
                 "files": deepcopy(EXPECTED_REMOTE_FILES),
                 "row_values_observed_by_this_lookup": False,
+            },
+            "v1_transport_correction": {
+                "fixed_before_source_access": True,
+                "original_contract_sha256": "c48234662771914f7eb82c90d47963ea315bb9940a7d02b68aa2180121539a5d",
+                "reason": "the pinned resolve endpoint redirects to an HTTPS subdomain of hf.co rather than only cdn-lfs.hf.co",
+                "row_values_observed": False,
             },
             "performance_or_probe_result_observed": False,
         },

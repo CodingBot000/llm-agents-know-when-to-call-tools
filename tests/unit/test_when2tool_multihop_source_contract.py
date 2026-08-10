@@ -71,6 +71,14 @@ class MultiHopSourceContractTests(unittest.TestCase):
             execution["operation_order"][-1],
             "publish_tracked_raw_free_manifest_last",
         )
+        self.assertEqual(execution["allowed_initial_request_host"], "huggingface.co")
+        self.assertEqual(execution["allowed_redirect_host_suffix"], ".hf.co")
+        self.assertEqual(execution["redirect_scheme_exact"], "https")
+        self.assertTrue(
+            self.value["prior_observations"]["v1_transport_correction"][
+                "fixed_before_source_access"
+            ]
+        )
 
     def test_mutations_reject(self) -> None:
         cases = []

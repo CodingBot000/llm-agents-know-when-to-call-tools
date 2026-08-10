@@ -1,0 +1,260 @@
+{
+  "artifact_namespace": "phase7_when2tool_multihop_source_v2",
+  "authoring_boundary": {
+    "multi_hop_parquet_downloaded": false,
+    "multi_hop_row_values_read": false,
+    "network_metadata_already_observed": true,
+    "probe_or_model_loaded": false,
+    "probe_score_or_performance_metric_computed": false,
+    "source_file_bytes_read": false,
+    "tool_or_model_executed": false
+  },
+  "contract_version": 2,
+  "dataset": {
+    "config": "multi_hop",
+    "license_declared_by_dataset_card": "mit",
+    "repo_id": "cesun/When2Tool",
+    "repo_type": "dataset",
+    "revision": "4a6d05f2ac8fc366c9fe5760c395ebe0f0320537"
+  },
+  "expected_index": {
+    "difficulty_order": [
+      "easy",
+      "medium",
+      "hard"
+    ],
+    "environment_order": [
+      "CalculatorEnv",
+      "CodeExecutorEnv",
+      "RetrieverEnv"
+    ],
+    "group_counts": {
+      "test": {
+        "per_difficulty": 150,
+        "per_environment": 150,
+        "per_environment_difficulty": 50
+      },
+      "train": {
+        "per_difficulty": 60,
+        "per_environment": 60,
+        "per_environment_difficulty": 20
+      }
+    },
+    "multi_step_exact": true,
+    "schema": [
+      {
+        "name": "id",
+        "type": "int64"
+      },
+      {
+        "name": "difficulty",
+        "type": "string"
+      },
+      {
+        "name": "multi_step",
+        "type": "bool"
+      },
+      {
+        "name": "instruction",
+        "type": "string"
+      },
+      {
+        "name": "env_name",
+        "type": "string"
+      },
+      {
+        "name": "tools",
+        "type": "string"
+      },
+      {
+        "name": "parameters",
+        "type": "string"
+      },
+      {
+        "name": "answer",
+        "type": "string"
+      },
+      {
+        "name": "steps",
+        "type": "string"
+      },
+      {
+        "name": "tags",
+        "type": "string"
+      }
+    ],
+    "steps_json_array_length": 3,
+    "test_rows": 450,
+    "total_rows": 630,
+    "train_rows": 180,
+    "train_test_id_overlap": 0,
+    "unique_id_required": true
+  },
+  "fixed_references": {
+    "official_code_analysis": {
+      "file_sha256": "4974bbc075f3717a09b010edef0c262f6aa7204f5b3c8be67c7c332538abab70",
+      "relative_path": "OFFICIAL_CODE_ANALYSIS.md",
+      "size_bytes": 38612
+    },
+    "paper_reproduction": {
+      "file_sha256": "30daf87fd45bf853f339fd8bed24dfa4f381d901f476d69eeae4d2a4f081cf10",
+      "relative_path": "PAPER_REPRODUCTION.md",
+      "size_bytes": 22708
+    },
+    "root_lock": {
+      "file_sha256": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18",
+      "relative_path": "uv.lock",
+      "size_bytes": 59475
+    },
+    "root_pyproject": {
+      "file_sha256": "c206f871e27d5969efce362badc5d00cee496bca1da8b15ab2e64abae8558b88",
+      "relative_path": "pyproject.toml",
+      "size_bytes": 674
+    },
+    "single_hop_source_manifest": {
+      "file_sha256": "56f778e7471b6b3a436aab17e3d616c94d6b784f5c1096b730ef9453da5de039",
+      "relative_path": "data/manifests/when2tool_single_hop_official_test_source.v2.json",
+      "size_bytes": 7409
+    },
+    "when2tool_parser": {
+      "file_sha256": "8f4443205546b9c78d212b345b761e4247c180482184d2bce48ad4e1d34cd3b8",
+      "relative_path": "src/agent_tool_reliability/datasets/when2tool.py",
+      "size_bytes": 12016
+    }
+  },
+  "implementation": {
+    "scripts/prepare_when2tool_multihop_source.py": {
+      "file_sha256": "d69f51c2ca12f18cf6e0b99d1614895be058ba8ee3839c43382073de1c05616e",
+      "relative_path": "scripts/prepare_when2tool_multihop_source.py",
+      "size_bytes": 2454
+    },
+    "src/agent_tool_reliability/evaluation/when2tool_multihop_source_contract.py": {
+      "file_sha256": "ec6d7c034058fbac4407eac6537d6e01dabb22d41c25e4a86e789e0fbb8f3b8a",
+      "relative_path": "src/agent_tool_reliability/evaluation/when2tool_multihop_source_contract.py",
+      "size_bytes": 17696
+    }
+  },
+  "planned_execution": {
+    "allowed_initial_request_host": "huggingface.co",
+    "allowed_redirect_host_suffix": ".hf.co",
+    "download_only_fixed_remote_files": true,
+    "execution_source_paths": [
+      "scripts/materialize_when2tool_multihop_source.py",
+      "src/agent_tool_reliability/evaluation/when2tool_multihop_source.py"
+    ],
+    "first_warning_is_terminal": true,
+    "git_contract_commit_must_precede_access": true,
+    "git_execution_commit_must_be_clean_descendant": true,
+    "offline_after_download": true,
+    "operation_order": [
+      "verify_contract_and_clean_git_context",
+      "durably_write_attempt_marker",
+      "download_and_hash_fixed_train_shard",
+      "download_and_hash_fixed_test_shard",
+      "parse_and_validate_exact_schema",
+      "validate_split_counts_ids_and_three_steps",
+      "publish_local_index_and_report_atomically",
+      "publish_tracked_raw_free_manifest_last"
+    ],
+    "performance_evaluation_allowed": false,
+    "redirect_scheme_exact": "https",
+    "same_version_retry_after_marker": false
+  },
+  "prior_observations": {
+    "design_informed_by_metadata_only": true,
+    "metadata_lookup_date": "2026-08-10",
+    "official_card_declared": {
+      "multi_hop_description": "3 environments with 3-step chains",
+      "test_rows": 450,
+      "train_rows": 180
+    },
+    "official_repository_tree": {
+      "file_count": 6,
+      "files": {
+        "test": {
+          "git_blob_sha1": "edaba9530f41d4bc66a510633021b8e36e37721f",
+          "lfs_sha256": "2a8bb3450f5afcc834dae260aa56e33674f5edbc9c6ce7096693198d372f634a",
+          "relative_path": "multi_hop/test-00000-of-00001.parquet",
+          "row_count": 450,
+          "size_bytes": 158017,
+          "split": "test",
+          "xet_hash": "336cfc29fa29112a046724752b561a21181d9aef15fa49f590863a5862084941"
+        },
+        "train": {
+          "git_blob_sha1": "c3dfab6628ea8b64f7e8061791850ba6f5e5d439",
+          "lfs_sha256": "3ce97ecbff40e1bdcab0863fc67b9aa012b7b3b5310d4935d8c28f575abe8be2",
+          "relative_path": "multi_hop/train-00000-of-00001.parquet",
+          "row_count": 180,
+          "size_bytes": 79725,
+          "split": "train",
+          "xet_hash": "8ed9676cc944ef93ab231e011fb19197f9a7f9c37aa81b97aa909bc6d3f1b4a3"
+        }
+      },
+      "row_values_observed_by_this_lookup": false
+    },
+    "performance_or_probe_result_observed": false,
+    "v1_transport_correction": {
+      "fixed_before_source_access": true,
+      "original_contract_sha256": "c48234662771914f7eb82c90d47963ea315bb9940a7d02b68aa2180121539a5d",
+      "reason": "the pinned resolve endpoint redirects to an HTTPS subdomain of hf.co rather than only cdn-lfs.hf.co",
+      "row_values_observed": false
+    }
+  },
+  "raw_free_persistence": {
+    "local_outputs_may_contain_task_ids_and_row_hashes": true,
+    "tracked_manifest_forbidden": [
+      "answer",
+      "instruction",
+      "parameters",
+      "row_ids",
+      "row_values",
+      "steps",
+      "tags",
+      "tools"
+    ],
+    "tracked_manifest_may_contain": [
+      "aggregate counts",
+      "file hashes and sizes",
+      "schema",
+      "split/environment/difficulty counts",
+      "semantic hashes"
+    ]
+  },
+  "remote_files": {
+    "test": {
+      "git_blob_sha1": "edaba9530f41d4bc66a510633021b8e36e37721f",
+      "lfs_sha256": "2a8bb3450f5afcc834dae260aa56e33674f5edbc9c6ce7096693198d372f634a",
+      "relative_path": "multi_hop/test-00000-of-00001.parquet",
+      "row_count": 450,
+      "size_bytes": 158017,
+      "split": "test",
+      "xet_hash": "336cfc29fa29112a046724752b561a21181d9aef15fa49f590863a5862084941"
+    },
+    "train": {
+      "git_blob_sha1": "c3dfab6628ea8b64f7e8061791850ba6f5e5d439",
+      "lfs_sha256": "3ce97ecbff40e1bdcab0863fc67b9aa012b7b3b5310d4935d8c28f575abe8be2",
+      "relative_path": "multi_hop/train-00000-of-00001.parquet",
+      "row_count": 180,
+      "size_bytes": 79725,
+      "split": "train",
+      "xet_hash": "8ed9676cc944ef93ab231e011fb19197f9a7f9c37aa81b97aa909bc6d3f1b4a3"
+    }
+  },
+  "semantic_sha256": "7ad315871a9d79f06917a1387dd5a2738a3f40cc16eda6325439653d43b27c99",
+  "storage": {
+    "candidate_directory": "data/processed/.when2tool_multi_hop_source.v2.candidate",
+    "final_index": "data/processed/when2tool_multi_hop_source.v2/index.v2.json",
+    "final_report": "data/processed/when2tool_multi_hop_source.v2/report.v2.json",
+    "marker": "data/processed/.when2tool_multi_hop_source.v2.candidate/attempt.v2.json",
+    "raw_directory": "data/raw/when2tool/4a6d05f2ac8fc366c9fe5760c395ebe0f0320537/multi_hop",
+    "tracked_manifest": "data/manifests/when2tool_multi_hop_source.v2.json"
+  },
+  "study_boundary": {
+    "current_single_hop_55_row_workflow_is_not_multistep_evidence": true,
+    "multi_hop_source_access_is_not_model_evaluation": true,
+    "official_test_accessed": false,
+    "phase7_metric_selection_performed": false,
+    "phase7_task_execution_performed": false,
+    "probe_training_or_refit_performed": false
+  }
+}
