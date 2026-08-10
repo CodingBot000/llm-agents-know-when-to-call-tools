@@ -14,3 +14,6 @@ When2Tool 밖의 benchmark에서 frozen routing mechanism을 평가하기 전에
   validator key/device를 요구해 게시 전 실패한 뒤, 보존 candidate exact bytes를 재생성 없이 검증·증거화하는 별도
   recovery를 고정한다. 유일한 correction은 `error_msgs`와 `parameter_devices=["mps"]`이며 source candidate와
   generation·feature·router·probe·threshold·metric 정책은 바꾸지 않는다.
+- `toolfailbench_routing_pilot_evaluation.v2.json`: committed recovery evidence와 original candidate를 기존 v1
+  evaluation policy에 연결한다. Original contract의 metrics·routers·runtime·selection·study boundary를 canonical
+  subtree hash로 exact 상속하며 candidate 4, threshold 0.5, null 포함 metric과 no-winner 경계를 바꾸지 않는다.

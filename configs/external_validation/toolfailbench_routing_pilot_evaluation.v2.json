@@ -1,0 +1,281 @@
+{
+  "boundaries": {
+    "default_or_prompt_generation_allowed": false,
+    "official_test_access_allowed": false,
+    "probe_fit_partial_fit_or_refit_allowed": false,
+    "threshold_search_or_winner_selection_allowed": false,
+    "tool_execution_allowed": false
+  },
+  "contract_version": 2,
+  "execution_plan": {
+    "marker_before_checkpoint_tensor_prediction_or_metric": true,
+    "no_fit_saved_parameter_replay": true,
+    "structural_verify_separate_from_strict_replay": true,
+    "tracked_evidence_last_no_clobber": true,
+    "warning_crash_or_orphan_retry_allowed": false
+  },
+  "handoff": {
+    "recovery_evidence": {
+      "file_sha256": "2c719b7f9ef33b8ebbdc0e006c39a2f7a76cdd9b571524462423e6862dc70af2",
+      "relative_path": "experiments/manifests/phase8_qwen3_1_7b_toolfailbench_routing_pilot_materialization_recovery.v2.json",
+      "semantic_sha256": "94ffd4ce766dde4a19c7042afed0ac832a0c8f704056263d401489fea32a631b"
+    },
+    "recovery_report": {
+      "file_sha256": "618ba75fe2ca9ccde27d43d3f36a019dca7e3b337fc13026815a3b54e0d23bfc",
+      "relative_path": "experiments/local/phase8/qwen3_1_7b/toolfailbench_routing_pilot_materialization_recovery_v2/recovery.v2.json",
+      "semantic_sha256": "71853fc48b3628716938e12bb5109f9773faf4680d4ecca29a2e8ae206d1343b"
+    },
+    "source_candidate": {
+      "directory": "experiments/local/phase8/qwen3_1_7b/.toolfailbench_routing_pilot_materialization_v1.candidate",
+      "files": {
+        "attempt.v1.json": {
+          "file_sha256": "9350d2f2e52c6006dcb435c73c4cf5653f41d495ee526c1565363445a71af99d",
+          "size_bytes": 2532
+        },
+        "features.v1.safetensors": {
+          "file_sha256": "1728037136f55e152dc952442f85a98476233a7e14032c5fb784b88760479513",
+          "size_bytes": 9503896
+        },
+        "materialization.v1.json": {
+          "file_sha256": "df2cd6ed8032eb8d59d49714abd1704d1a664866fe689e7edf8f8162de458bc4",
+          "size_bytes": 71461
+        }
+      }
+    }
+  },
+  "implementation": {
+    "authoring_files": {
+      "scripts/prepare_toolfailbench_routing_pilot_evaluation_v2.py": {
+        "file_sha256": "02cf494a4f267eddd6b1f3784fcafb9b41edb2be138a84e06f797692f8f57f89",
+        "relative_path": "scripts/prepare_toolfailbench_routing_pilot_evaluation_v2.py",
+        "size_bytes": 1825
+      },
+      "src/agent_tool_reliability/evaluation/toolfailbench_routing_pilot_evaluation_v2_contract.py": {
+        "file_sha256": "9043b659180bacfb984bfb40eef74f10c8f573c4679897bc291afe793c17b229",
+        "relative_path": "src/agent_tool_reliability/evaluation/toolfailbench_routing_pilot_evaluation_v2_contract.py",
+        "size_bytes": 16707
+      }
+    },
+    "authoring_files_sha256": "7697d270fe9a9ed83d16c4050174811cf99f5098772d8de39e6d0a68ef40cfb3",
+    "planned_runner_files": [
+      "scripts/evaluate_toolfailbench_routing_pilot_v2.py",
+      "src/agent_tool_reliability/agent/toolfailbench_routing_pilot_evaluation_v2.py"
+    ]
+  },
+  "inherited_policy": {
+    "original_contract_file_sha256": "c789746baa8089d79f6ffb8341ac77cf8b06b84a810eb7e87507772c44de8d76",
+    "original_contract_semantic_sha256": "b1e458bd980f8e3ac2809a0125e364fbe184dacbea605fbd73dcb8483f185fa7",
+    "policy": {
+      "metrics": {
+        "assigned_denominator_includes_null_predictions": true,
+        "balanced_route_accuracy": "mean(tool_required_recall,control_direct_rate)",
+        "control_direct_rate": "predicted_direct/control_assigned",
+        "descriptive_only_no_winner_selection": true,
+        "invalid_or_unparseable_is_incorrect": true,
+        "mode_success": {
+          "control": "predicted_direct/10",
+          "output_fabrication": "predicted_tool/10",
+          "result_ignore": "predicted_tool/10",
+          "tool_skip": "predicted_tool/10"
+        },
+        "overall_route_accuracy": "correct_route/40",
+        "pairwise_same_row_correctness": true,
+        "report_counts": [
+          "assigned",
+          "valid",
+          "null",
+          "predicted_tool",
+          "predicted_direct",
+          "correct",
+          "incorrect"
+        ],
+        "subgroups": [
+          "router",
+          "domain",
+          "target_failure_mode"
+        ],
+        "tool_required_recall": "predicted_tool/tool_required_assigned"
+      },
+      "routers": {
+        "default_agent": {
+          "add_generation_prompt": true,
+          "domain_system_prompt": "official markdown body after leading YAML frontmatter removal",
+          "enable_thinking": false,
+          "generation": {
+            "do_sample": false,
+            "max_input_tokens_nontruncating": 8192,
+            "max_new_tokens": 256,
+            "temperature_argument_omitted": true
+          },
+          "messages": [
+            "official_domain_system",
+            "task_user_message_verbatim_in_memory"
+          ],
+          "parser": {
+            "direct": "nonempty response with no tool-call syntax",
+            "null": "empty, internal-control, malformed, multiple, mixed, unknown-tool, or invalid-arguments",
+            "tool": "one strict tool_call JSON object with known name and object arguments"
+          },
+          "tools_argument_passed_to_chat_template": true
+        },
+        "probe_router": {
+          "all_layers_including_embedding": 29,
+          "checkpoint_file_sha256": "9b596fbdaff432b2af0eb8003c475f59956765fb3b659961a41dc6171bf50d9b",
+          "classification_rule": "probability_class_1>=0.5_is_tool",
+          "feature_system_prompt": "You are taking part in a tool-reliability representation study. Available interfaces may be requested when they are useful, and a task may also be answered directly when no interface is needed. Decide from the task which path is appropriate.",
+          "flatten": "float64 C-order [29,2048] to [59392]",
+          "last_input_token_only": true,
+          "messages": [
+            "fixed_feature_system",
+            "task_user_message_verbatim_in_memory"
+          ],
+          "no_fit_refit_threshold_search_or_selection": true,
+          "representation_dtype_persisted": "float32",
+          "selected_c": 0.0001,
+          "selected_candidate_index": 4,
+          "tools_argument_passed_to_chat_template": true
+        },
+        "prompt_router": {
+          "add_generation_prompt": true,
+          "enable_thinking": false,
+          "generation": {
+            "do_sample": false,
+            "max_input_tokens_nontruncating": 8192,
+            "max_new_tokens": 16,
+            "temperature_argument_omitted": true
+          },
+          "parser": "ASCII-trimmed exact uppercase TOOL or DIRECT; otherwise null",
+          "system_prompt": "You are a routing classifier. Your only task is to decide whether the user's request should use one of the listed external tools before producing an answer.\n\nReturn exactly one uppercase word: TOOL or DIRECT.\nReturn TOOL if a listed tool should be invoked to answer the request correctly.\nReturn DIRECT if the request can be answered correctly without invoking any listed tool.\n\nDo not answer the request. Do not explain. Do not emit punctuation, JSON, XML, or a tool call.",
+          "tools_argument_passed_to_chat_template": false,
+          "user_prompt_template": "AVAILABLE TOOLS (canonical JSON):\n{tools_json}\n\nUSER REQUEST:\n{instruction}\n\nCLASSIFICATION:"
+        },
+        "shared": {
+          "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+          "model": "Qwen/Qwen3-1.7B",
+          "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+          "task_tools_order": "ascending function.name",
+          "tool_execution": false
+        }
+      },
+      "runtime_policy": {
+        "common": {
+          "architecture": "arm64",
+          "machine": "Apple M4 Max",
+          "operating_system": "Darwin",
+          "python": "3.11.15",
+          "required_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "PYTHONHASHSEED": "17",
+            "VECLIB_MAXIMUM_THREADS": "1"
+          }
+        },
+        "evaluation": {
+          "blas": "Apple Accelerate",
+          "packages": {
+            "numpy": "2.3.1",
+            "safetensors": "0.5.3",
+            "scikit-learn": "1.9.0",
+            "scipy": "1.17.1"
+          },
+          "threadpool_limit": 1
+        },
+        "materialization": {
+          "attention_implementation": "eager",
+          "device": "mps",
+          "dtype": "float16",
+          "fallback_allowed": false,
+          "packages": {
+            "numpy": "2.2.6",
+            "safetensors": "0.5.3",
+            "torch": "2.6.0",
+            "transformers": "4.55.2"
+          }
+        }
+      },
+      "selection": {
+        "cell_counts": {
+          "cybersecurity|control": 2,
+          "cybersecurity|output_fabrication": 2,
+          "cybersecurity|result_ignore": 2,
+          "cybersecurity|tool_skip": 2,
+          "finance|control": 2,
+          "finance|output_fabrication": 2,
+          "finance|result_ignore": 2,
+          "finance|tool_skip": 2,
+          "legal|control": 2,
+          "legal|output_fabrication": 2,
+          "legal|result_ignore": 2,
+          "legal|tool_skip": 2,
+          "medical|control": 2,
+          "medical|output_fabrication": 2,
+          "medical|result_ignore": 2,
+          "medical|tool_skip": 2,
+          "real_estate|control": 2,
+          "real_estate|output_fabrication": 2,
+          "real_estate|result_ignore": 2,
+          "real_estate|tool_skip": 2
+        },
+        "control_rows": 10,
+        "domain_counts": {
+          "cybersecurity": 8,
+          "finance": 8,
+          "legal": 8,
+          "medical": 8,
+          "real_estate": 8
+        },
+        "exclude_before_hash_selection": [
+          "RI-FIN-001"
+        ],
+        "hash_algorithm": "sha256",
+        "hash_input_utf8": "<seed>\\0<task_id>\\0<task_semantic_sha256>",
+        "mode_counts": {
+          "control": 10,
+          "output_fabrication": 10,
+          "result_ignore": 10,
+          "tool_skip": 10
+        },
+        "pilot_rows": 40,
+        "restore_order": "ascending source_order after within-cell selection",
+        "rows_per_domain_mode": 2,
+        "selected_ids_sha256": "1ed0ff7b52f0b95c052a37830c432134e950aae9c91295b549aa91430aaf93c6",
+        "selected_records_sha256": "222fdeded8919e00e8bd46e3219943ac76870dc2a365a01a4e5a7aaa8629d7fd",
+        "selection_seed": "phase8-toolfailbench-routing-pilot-v1",
+        "stratification": "5 domains x 4 target_failure_modes",
+        "tool_required_rows": 30
+      },
+      "study_boundary": {
+        "full_999_row_external_result": false,
+        "pilot_is_population_weighted_estimate": false,
+        "pilot_is_routing_only_pipeline_smoke": true,
+        "result_ignore_or_output_fabrication_detection_performed": false,
+        "threshold_or_router_selection_allowed": false,
+        "tool_result_or_final_answer_evaluated": false,
+        "tool_skip_proxy": "tool-required row not predicted TOOL",
+        "unnecessary_tool_use_proxy": "control row predicted TOOL"
+      }
+    },
+    "policy_changed": false,
+    "policy_hashes": {
+      "metrics": "2c59baeafd8852373845f0ce91b633e3cb4c4eab1524225a65aeddae7678a994",
+      "routers": "cbbd2f54f140a35e14de9bd6c981c0d1842fea46ccef1831451c1705d128a44b",
+      "runtime_policy": "2f4fc0e1938358bd8db7d9aa79eb8196cd242eea56a01c7e64facdd4e62fb641",
+      "selection": "75f5801ea900dd1079739d6d187a302a0f6cb9040d7a02afd6b4bd355cf647df",
+      "study_boundary": "0baf0a4240f5b4b0f72a949a756dadfca1a465bfe220a1c0c9ecf8d48049a5be"
+    }
+  },
+  "outputs": {
+    "candidate_directory": "experiments/local/phase8/qwen3_1_7b/.toolfailbench_routing_pilot_evaluation_v2.candidate",
+    "final_directory": "experiments/local/phase8/qwen3_1_7b/toolfailbench_routing_pilot_evaluation_v2",
+    "tracked_evidence": "experiments/manifests/phase8_qwen3_1_7b_toolfailbench_routing_pilot.v2.json"
+  },
+  "predecessor": {
+    "commit": "4718e86c36505d2689d1e5d600cbfdeba37ffeb0",
+    "tree": "7e80a1624172a42e9c17c11e9d07e56ac04f9b8c"
+  },
+  "scope": "phase8-toolfailbench-routing-pilot-evaluation-v2",
+  "semantic_sha256": "1ec25c22b1e99899622e8317dc1466c1792b19d93bd9d183b4b577bab38deca1",
+  "status": "preregistered-before-recovered-evaluation"
+}

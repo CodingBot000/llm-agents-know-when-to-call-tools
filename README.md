@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 8 진행 — ToolFailBench materialization recovery v2 완료**
+**Phase 8 진행 — ToolFailBench recovered evaluation v2 사전등록**
 
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
@@ -63,6 +63,12 @@ maximum RSS `463,929,344` bytes였으며 model load·generation·feature forward
 모두 0회다. Local report SHA는 `618ba75f…`, tracked raw-free evidence SHA는 `2c719b7f…`이고 candidate/orphan은 없다.
 다음 경계는 이 evidence를 commit한 clean descendant에서, 기존에 사전등록된 동일 40행·세 router·candidate 4·threshold
 0.5 metric을 recovery handoff에 연결하는 additive evaluation adapter를 먼저 고정하는 것이다.
+
+Recovery evidence commit `4718e86c…`를 predecessor로 하는 evaluation v2 adapter 계약도 metric 실행 전에 고정했다.
+새 handoff는 recovery evidence/report와 원본 candidate 세 파일의 exact hash만 추가한다. Original v1 contract의
+`metrics`, `routers`, `runtime_policy`, `selection`, `study_boundary` subtree와 각각의 canonical digest를 그대로 복사해
+candidate 4, `C=0.0001`, threshold 0.5, null 포함 assigned denominator, 세 router 전체 보고/no-winner를 바꾸지 못하게
+했다. 이 계약 단계에서는 checkpoint/tensor prediction replay, metric, fit/refit, generation, tool execution이 모두 0회다.
 
 Phase 5의 11-point threshold trade-off는 모든 점을 보고했지만 winner를 고르지 않았다. Phase 6은 그 결과를
 보고 threshold를 바꾸지 않고, 이미 선행 pilot에서 고정했던 `0.5` decision을 그대로 LangGraph 분기에 연결한다.
