@@ -1,0 +1,53 @@
+{
+  "artifact_namespace": "phase5-counting-threshold-sweep-attempt1-failure-v1",
+  "boundaries": {
+    "durable_attempt_marker_written": true,
+    "fit_refit_or_reselection_performed": false,
+    "model_generation_performed": false,
+    "official_test_rows_accessed": false,
+    "probe_checkpoint_read_by_threshold_runner": false,
+    "probe_context_verification_entered": true,
+    "saved_parameter_prediction_replay_performed": false,
+    "threshold_metric_evaluation_performed": false,
+    "tool_execution_performed": false
+  },
+  "failure": {
+    "error_type": "TypeError",
+    "immediate_cause": "ProbeV2ExecutionContext was passed where the structural verifier requires its execution_anchors mapping",
+    "operation": "probe-v2-training-evidence-structural-verification",
+    "raw_error_message_persisted": false
+  },
+  "local_artifacts": {
+    "attempt_marker": {
+      "file_sha256": "d982b28254ec026e32fa2b493f66daa56ccd334d565b6fc519213efe1c340fb9",
+      "relative_path": "experiments/local/phase5/qwen3_1_7b/.counting_threshold_sweep_v1.candidate/attempt.v1.json",
+      "semantic_sha256": "25d299fcb40afe463f57422f19fbf434feed09545fd51095d229132558f43f72",
+      "size_bytes": 2362
+    },
+    "failure_record": {
+      "file_sha256": "2e0866fa20a73ab74fdd7b0eebf55da78fc04ccfabe44cef0e02e187b99a395a",
+      "relative_path": "experiments/local/phase5/qwen3_1_7b/.counting_threshold_sweep_v1.candidate/failure.v1.json",
+      "semantic_sha256": "05e98ac6f6295d7f0754c939525d203d9afc65117c2daa91d6d0af6be1192661",
+      "size_bytes": 261
+    }
+  },
+  "persistence": {
+    "candidate_directory_preserved": true,
+    "final_report_absent": true,
+    "same_version_retry_allowed": false,
+    "tracked_threshold_result_absent": true
+  },
+  "preregistered_contract": {
+    "file_sha256": "0ca39f8019b6cd8e6275f9686a771584e5788b8277ba970a410872b71b78b52a",
+    "relative_path": "configs/thresholds/qwen3_1_7b_counting_threshold_sweep.v1.json",
+    "semantic_sha256": "522381cc1531bdcb99a990fb9199d67c3a9d7f21966c471dc037569d51dfd8b7"
+  },
+  "scope": "phase5-qwen3-counting-threshold-sweep-attempt1-failure-evidence-v1",
+  "semantic_sha256": "d88150f706772dc0315419b6541fc6a228216740ba32f086333b5de44cae5e0e",
+  "status": "terminal-after-marker",
+  "versioning_decision": {
+    "correction_scope": "structural verifier argument binding only",
+    "new_version_required_before_retry": true,
+    "threshold_grid_or_metric_policy_change_allowed": false
+  }
+}
