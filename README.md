@@ -10,6 +10,12 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 [Failure analysis](FAILURE_ANALYSIS.md) · [Observability](OBSERVABILITY.md) ·
 [Unified catalog](experiments/evaluation/catalog.v1.md)
 
+현재 후속 독립 확인은 BFCL revision `61fc0608…`에서 content-blind하게 고정한 direct 239 + tool 240 = 479행을
+사용한다. Model output 전에 BFCL tool-schema adapter, Qwen input representation, frozen probe/prompt/risk policy와
+`(4*FN+FP)/assigned` metric을 별도 계약으로 사전등록했다. ToolFailBench 959행에서 risk-aware policy가 frozen
+probe보다 나빴던 사실을 prior observation으로 숨기지 않았고, BFCL 결과를 보고 threshold·prompt·winner를 다시
+고르는 것은 금지했다. 이 계약 단계에서는 BFCL generation·feature forward·prediction·metric이 모두 0회다.
+
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
 사전 조사 중 Hugging Face 검색 preview에 노출된 `RI-FIN-001` 한 행은 숨기지 않고 기록하며, 이후 primary metric과

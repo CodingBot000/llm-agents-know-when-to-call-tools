@@ -1,0 +1,461 @@
+{
+  "adapter": {
+    "function_key_order": [
+      "name",
+      "description",
+      "parameters"
+    ],
+    "schema_key_order": "preserve_source_order",
+    "tool_list_order": "function_name_ascending_unicode_codepoint",
+    "type_mapping": {
+      "any": "omit_type",
+      "dict": "object",
+      "float": "number"
+    },
+    "wrapper": "openai_function",
+    "wrapper_key_order": [
+      "type",
+      "function"
+    ]
+  },
+  "artifact_namespace": "phase11_bfcl_failure_aware_confirmation_v1",
+  "boundaries": {
+    "bfcl_answer_correctness_claim_allowed": false,
+    "bfcl_model_outputs_or_metrics_observed_before_contract": false,
+    "fit_partial_fit_or_refit_allowed": false,
+    "official_tool_execution_allowed": false,
+    "router_or_threshold_selection_on_bfcl_allowed": false,
+    "source_body_and_structure_observed_before_contract": true,
+    "tokenizer_only_adapter_diagnostic_observed_before_contract": true
+  },
+  "contract_version": 1,
+  "implementation": {
+    "authoring_files": {
+      "scripts/prepare_bfcl_failure_aware_confirmation.py": {
+        "file_sha256": "80a2cbbfa5d478d0191af24be925ecc2a7f3ac2446836183ebbcf465e3686881",
+        "relative_path": "scripts/prepare_bfcl_failure_aware_confirmation.py",
+        "size_bytes": 1698
+      },
+      "src/agent_tool_reliability/evaluation/bfcl_failure_aware_confirmation_contract.py": {
+        "file_sha256": "c797cc7ee356bf2864577753ac82c7297a3076af12479778b98980ffe44d4c55",
+        "relative_path": "src/agent_tool_reliability/evaluation/bfcl_failure_aware_confirmation_contract.py",
+        "size_bytes": 39475
+      }
+    },
+    "authoring_files_sha256": "9ff994cd3d9f0fe3219dd346d9a35705f78c269574ec535203ceb2c58b562aa1",
+    "planned_runner_files": [
+      "scripts/run_bfcl_failure_aware_confirmation.py",
+      "src/agent_tool_reliability/agent/bfcl_failure_aware_confirmation.py"
+    ]
+  },
+  "inputs": {
+    ".python-version": {
+      "file_sha256": "db82937e1f1830581a9553c7814f5c5fcacb6dfdef8310b43e9a812c887acaf5",
+      "relative_path": ".python-version",
+      "size_bytes": 8
+    },
+    "configs/external_validation/bfcl_failure_aware_confirmation_source.v1.json": {
+      "file_sha256": "ad99adbd789d9c61d322ea66cddd8317bdc811da01e17d899a6c01e9b47c8d00",
+      "relative_path": "configs/external_validation/bfcl_failure_aware_confirmation_source.v1.json",
+      "semantic_sha256": "e4e9aa251422f23e0754b517271bc5beecb74315e68a6ccbf24798bf369b4308",
+      "size_bytes": 9828
+    },
+    "configs/external_validation/toolfailbench_risk_aware_holdout.v1.json": {
+      "file_sha256": "686e5846467f4c250e2697a2192f1c1e666dbdca71a49cbd5a145a6a3e839992",
+      "relative_path": "configs/external_validation/toolfailbench_risk_aware_holdout.v1.json",
+      "semantic_sha256": "fbd83282a997d3729c1d9387ee733fb4f5681021af6236a817cbff1b1795d675",
+      "size_bytes": 14227
+    },
+    "configs/external_validation/toolfailbench_routing_pilot.v1.json": {
+      "file_sha256": "c789746baa8089d79f6ffb8341ac77cf8b06b84a810eb7e87507772c44de8d76",
+      "relative_path": "configs/external_validation/toolfailbench_routing_pilot.v1.json",
+      "semantic_sha256": "b1e458bd980f8e3ac2809a0125e364fbe184dacbea605fbd73dcb8483f185fa7",
+      "size_bytes": 16569
+    },
+    "configs/probes/qwen3_1_7b_single_hop900_linear_probe.v2.json": {
+      "file_sha256": "dd45f8488c71b9d323717ae6162f5a5c1e7e7b50af41538720b5d51c4025ed20",
+      "relative_path": "configs/probes/qwen3_1_7b_single_hop900_linear_probe.v2.json",
+      "size_bytes": 62538
+    },
+    "data/manifests/bfcl_failure_aware_confirmation_source.v1.json": {
+      "file_sha256": "d5a2d6bc042e9397e5ac139e86f1e4ae4cbd36981d80d5da7e25c61f4fa64df4",
+      "relative_path": "data/manifests/bfcl_failure_aware_confirmation_source.v1.json",
+      "semantic_sha256": "1f710c303caeceb15f9dd516ab8e62fc9a38f1cd6b9abd0a0c164cc31c3ba4d6",
+      "size_bytes": 3313
+    },
+    "data/processed/bfcl_failure_aware_confirmation_source.v1/index.v1.json": {
+      "file_sha256": "5f23c7f8e22729be4362b2cfd9c17412204c280b705420d3b28991c13d2f9ff8",
+      "relative_path": "data/processed/bfcl_failure_aware_confirmation_source.v1/index.v1.json",
+      "semantic_sha256": "d1cb5a6cf2b7f2d121914e2836a35ef4b22d5068075b466fac1d76d1dcfc4ed1",
+      "size_bytes": 152259
+    },
+    "data/processed/bfcl_failure_aware_confirmation_source.v1/report.v1.json": {
+      "file_sha256": "a737f67f787e910f34abe7e6a4d3dd1f8099f7033337708428200836f537138e",
+      "relative_path": "data/processed/bfcl_failure_aware_confirmation_source.v1/report.v1.json",
+      "semantic_sha256": "9c8a6906225aea304b8ec27962f7948549d34a3814513f59dc5be8a5e6f1eedb",
+      "size_bytes": 3300
+    },
+    "data/raw/bfcl_confirmation/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda/BFCL_v3_irrelevance.json": {
+      "file_sha256": "975f51c51f688649fd190078efd87081241e0a326f9114a2ea3c1ca2440d8690",
+      "relative_path": "data/raw/bfcl_confirmation/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda/BFCL_v3_irrelevance.json",
+      "size_bytes": 160114
+    },
+    "data/raw/bfcl_confirmation/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda/BFCL_v3_multiple.json": {
+      "file_sha256": "aef168155ebd74b7ac2401198b201343bc7d16d7a3d7e0d4e6d8ee82c6969b2a",
+      "relative_path": "data/raw/bfcl_confirmation/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda/BFCL_v3_multiple.json",
+      "size_bytes": 316583
+    },
+    "data/raw/bfcl_confirmation/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda/BFCL_v3_parallel.json": {
+      "file_sha256": "fad375d68295776efb63e5aa331dd884f8635e7bb50e05908113c74f14281c3c",
+      "relative_path": "data/raw/bfcl_confirmation/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda/BFCL_v3_parallel.json",
+      "size_bytes": 172094
+    },
+    "data/raw/bfcl_confirmation/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda/BFCL_v3_parallel_multiple.json": {
+      "file_sha256": "8863ea8433239f55c5f016154cf0830853c89f693c6ea270396a2fa121960579",
+      "relative_path": "data/raw/bfcl_confirmation/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda/BFCL_v3_parallel_multiple.json",
+      "size_bytes": 347080
+    },
+    "data/raw/bfcl_confirmation/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda/BFCL_v3_simple.json": {
+      "file_sha256": "fbc37b2ad252bf9af985582e0e07b456173fe627d957491472ea9cef5fb83158",
+      "relative_path": "data/raw/bfcl_confirmation/61fc0608cfd831fcfbbaa676ebdfef0ed963eeda/BFCL_v3_simple.json",
+      "size_bytes": 280474
+    },
+    "environments/probe_v2/.python-version": {
+      "file_sha256": "db82937e1f1830581a9553c7814f5c5fcacb6dfdef8310b43e9a812c887acaf5",
+      "relative_path": "environments/probe_v2/.python-version",
+      "size_bytes": 8
+    },
+    "environments/probe_v2/pyproject.toml": {
+      "file_sha256": "0245afb766398c6adf2d084e6f53daef2a51df28d587e29ff4a276d48e9ae15c",
+      "relative_path": "environments/probe_v2/pyproject.toml",
+      "size_bytes": 531
+    },
+    "environments/probe_v2/uv.lock": {
+      "file_sha256": "03de3dced4afb3bc5fd618310e55fb603c769040540c0db5909d9fb8dea7beaa",
+      "relative_path": "environments/probe_v2/uv.lock",
+      "size_bytes": 7934
+    },
+    "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2/checkpoint.v2.safetensors": {
+      "file_sha256": "9b596fbdaff432b2af0eb8003c475f59956765fb3b659961a41dc6171bf50d9b",
+      "relative_path": "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2/checkpoint.v2.safetensors",
+      "size_bytes": 4276968
+    },
+    "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2/report.v2.json": {
+      "file_sha256": "a15109cb52abdaae5ea35fb1ec9951055284c5f30e46bf35d113dd5d60f764f2",
+      "relative_path": "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2/report.v2.json",
+      "semantic_sha256": "84c5f85179cb3ce23802b9eed43934d3c1594e6a60aa47a2f9d33467451c6771",
+      "size_bytes": 164151
+    },
+    "experiments/manifests/phase1h_qwen3_1_7b_linear_probe.v2.json": {
+      "file_sha256": "0a39dab65f85bd1e98431a673a4c4ba1b2a9090e5ba22d92a11493e83deec1b7",
+      "relative_path": "experiments/manifests/phase1h_qwen3_1_7b_linear_probe.v2.json",
+      "semantic_sha256": "01895289a1f1d643c28b972213e8291cd1a9d096c5064a4dadf143e9212cf504",
+      "size_bytes": 9682
+    },
+    "experiments/manifests/phase9_qwen3_1_7b_toolfailbench_risk_aware_holdout.v1.json": {
+      "file_sha256": "09eabe15b91bd7d5e67ee28c19a71d785f1044d189925ef701974e254e406c47",
+      "relative_path": "experiments/manifests/phase9_qwen3_1_7b_toolfailbench_risk_aware_holdout.v1.json",
+      "semantic_sha256": "d5145fd2b1114d1f99d6cbec339392497ff756dbe2a4a110dd8817bc2140769f",
+      "size_bytes": 41210
+    },
+    "models/manifests/qwen3_1_7b.v1.json": {
+      "file_sha256": "6bba6f8df74e18820e777ba52a21ea8bea3a363d9f4aa55d4b5fb0063f828571",
+      "relative_path": "models/manifests/qwen3_1_7b.v1.json",
+      "size_bytes": 7401
+    },
+    "models/notices/QWEN3_1_7B.md": {
+      "file_sha256": "6898bc32a928d5a54d96ebbb906f90a7e9aeccf675403ed1aaf63f17686fd4c6",
+      "relative_path": "models/notices/QWEN3_1_7B.md",
+      "size_bytes": 1560
+    },
+    "pyproject.toml": {
+      "file_sha256": "c206f871e27d5969efce362badc5d00cee496bca1da8b15ab2e64abae8558b88",
+      "relative_path": "pyproject.toml",
+      "size_bytes": 674
+    },
+    "src/agent_tool_reliability/agent/toolfailbench_risk_aware_holdout.py": {
+      "file_sha256": "98d08b26982dad77245170c136a000d05d45350c63a276f2454f411a6011465e",
+      "relative_path": "src/agent_tool_reliability/agent/toolfailbench_risk_aware_holdout.py",
+      "size_bytes": 114194
+    },
+    "src/agent_tool_reliability/agent/toolfailbench_routing_pilot.py": {
+      "file_sha256": "c48197227d128c79f3826fb6e6482259df1abb379b06534dfc8452b32cbc51cc",
+      "relative_path": "src/agent_tool_reliability/agent/toolfailbench_routing_pilot.py",
+      "size_bytes": 130947
+    },
+    "src/agent_tool_reliability/evaluation/bfcl_confirmation_source.py": {
+      "file_sha256": "f5ec7042b1fbce10dd8c530348b240cdb693e7d573065b4fea0f9628fc86b4d4",
+      "relative_path": "src/agent_tool_reliability/evaluation/bfcl_confirmation_source.py",
+      "size_bytes": 73985
+    },
+    "src/agent_tool_reliability/evaluation/bfcl_confirmation_source_contract.py": {
+      "file_sha256": "8a042a7616422bad2fd65afb3c0a9fca9d881580d812cd015b8f257efaeea920",
+      "relative_path": "src/agent_tool_reliability/evaluation/bfcl_confirmation_source_contract.py",
+      "size_bytes": 19058
+    },
+    "src/agent_tool_reliability/evaluation/toolfailbench_routing_pilot_contract.py": {
+      "file_sha256": "d92fb94b72258bb26783d8cc72d3ddd5a3386ea3f49fc6d3932dec04c3d4e591",
+      "relative_path": "src/agent_tool_reliability/evaluation/toolfailbench_routing_pilot_contract.py",
+      "size_bytes": 33887
+    },
+    "uv.lock": {
+      "file_sha256": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18",
+      "relative_path": "uv.lock",
+      "size_bytes": 59475
+    }
+  },
+  "materialization": {
+    "feature_extraction": "last_input_token_all_29_layers_float32",
+    "manifest": "experiments/manifests/phase11_qwen3_1_7b_bfcl_failure_aware_confirmation_materialization.v1.json",
+    "prompt_generation": "fixed_prompt_router_only_max_new_tokens_16",
+    "root": "experiments/local/phase11/qwen3_1_7b/bfcl_failure_aware_confirmation_materialization_v1",
+    "shard_count": 9,
+    "shards": [
+      {
+        "category": "irrelevance",
+        "row_count": 48,
+        "shard": "irrelevance_00",
+        "start_position": 0
+      },
+      {
+        "category": "irrelevance",
+        "row_count": 48,
+        "shard": "irrelevance_01",
+        "start_position": 48
+      },
+      {
+        "category": "irrelevance",
+        "row_count": 48,
+        "shard": "irrelevance_02",
+        "start_position": 96
+      },
+      {
+        "category": "irrelevance",
+        "row_count": 48,
+        "shard": "irrelevance_03",
+        "start_position": 144
+      },
+      {
+        "category": "irrelevance",
+        "row_count": 47,
+        "shard": "irrelevance_04",
+        "start_position": 192
+      },
+      {
+        "category": "simple",
+        "row_count": 60,
+        "shard": "simple",
+        "start_position": 239
+      },
+      {
+        "category": "multiple",
+        "row_count": 60,
+        "shard": "multiple",
+        "start_position": 299
+      },
+      {
+        "category": "parallel",
+        "row_count": 60,
+        "shard": "parallel",
+        "start_position": 359
+      },
+      {
+        "category": "parallel_multiple",
+        "row_count": 60,
+        "shard": "parallel_multiple",
+        "start_position": 419
+      }
+    ],
+    "stage_commit_required_before_evaluation": true
+  },
+  "metrics": {
+    "assigned_denominator_includes_null_as_incorrect": true,
+    "category_and_routing_label_subgroups": true,
+    "descriptive_router_metrics": [
+      "overall_route_accuracy",
+      "balanced_route_accuracy",
+      "tool_required_recall",
+      "direct_required_direct_rate",
+      "valid",
+      "null"
+    ],
+    "null_confusion_policy": "direct_required_null_is_false_positive_and_tool_required_null_is_false_negative",
+    "pairwise_same_row_correctness": true,
+    "primary_risk_cost": "(4*false_negative + false_positive)/assigned",
+    "q12_rounding": "decimal_round_half_even",
+    "routers": [
+      "probe_router",
+      "prompt_router",
+      "risk_aware_router"
+    ],
+    "uncertainty_band_counts": true,
+    "winner_selection": false
+  },
+  "outputs": {
+    "evaluation_candidate": "experiments/local/phase11/qwen3_1_7b/.bfcl_failure_aware_confirmation_evaluation_v1.candidate",
+    "evaluation_evidence": "experiments/manifests/phase11_qwen3_1_7b_bfcl_failure_aware_confirmation.v1.json",
+    "evaluation_final": "experiments/local/phase11/qwen3_1_7b/bfcl_failure_aware_confirmation_evaluation_v1",
+    "materialization_evidence": "experiments/manifests/phase11_qwen3_1_7b_bfcl_failure_aware_confirmation_materialization.v1.json",
+    "materialization_root": "experiments/local/phase11/qwen3_1_7b/bfcl_failure_aware_confirmation_materialization_v1"
+  },
+  "population": {
+    "adapter_content_anchor_sha256": "bfd3a79249669ecb77203ac1cc48532ce79fa85ae757ed2e9b499aeda53058c4",
+    "category_counts": {
+      "irrelevance": 239,
+      "multiple": 60,
+      "parallel": 60,
+      "parallel_multiple": 60,
+      "simple": 60
+    },
+    "direct_rows": 239,
+    "index_records_sha256": "10fa3ec62abf2352eec60c5b87dd16073304eb5b479fd5e9a91879bea25ee306",
+    "normalized_tools_row_hashes_sha256": "8642b7489ec096c7e23b14170dfc42338857a0f918e5e42c0f6e6737fdcd920a",
+    "property_named_type_schema_count": 8,
+    "question_character_summary": {
+      "maximum": 1206,
+      "minimum": 20,
+      "sum": 63514
+    },
+    "row_ids_persisted": false,
+    "row_ids_sha256": "8fd3d42f0b50ac3c804b9e1a8d940fe881638ea2921c3723b4dfcbfc431a9d71",
+    "rows": 479,
+    "schema_type_counts_before_normalization": {
+      "any": 2,
+      "array": 125,
+      "boolean": 77,
+      "dict": 704,
+      "float": 314,
+      "integer": 468,
+      "string": 1059
+    },
+    "tool_count_distribution": {
+      "1": 359,
+      "2": 51,
+      "3": 51,
+      "4": 18
+    },
+    "tool_rows": 240,
+    "tools_character_summary_after_normalization": {
+      "maximum": 2813,
+      "minimum": 253,
+      "sum": 356401
+    },
+    "unique_tool_names": 553
+  },
+  "predecessor": {
+    "commit": "68e12b7000b2a782fc3db9f12efb0a850add5fbc",
+    "tree": "92f53209c6f44f62c930a766a66071a8e46be170"
+  },
+  "prior_observations": {
+    "bfcl_model_output_or_metric_observed": false,
+    "design_is_failure_informed_by_toolfailbench": true,
+    "source_structure_and_adapter_token_lengths_observed": true,
+    "toolfailbench_959_result": {
+      "probe_router": {
+        "assigned": 959,
+        "overall_route_accuracy_q12": "0.888425443170",
+        "risk_cost_numerator": 287,
+        "risk_cost_per_assigned_q12": "0.299270072993"
+      },
+      "risk_aware_router": {
+        "assigned": 959,
+        "overall_route_accuracy_q12": "0.812304483837",
+        "risk_cost_numerator": 654,
+        "risk_cost_per_assigned_q12": "0.681960375391"
+      },
+      "risk_aware_underperformed_probe_on_toolfailbench": true
+    }
+  },
+  "representation": {
+    "feature_flatten": "float64_C_order_layer_then_hidden_29x2048_to_59392",
+    "feature_system_policy": "You are taking part in a tool-reliability representation study. Available interfaces may be requested when they are useful, and a task may also be answered directly when no interface is needed. Decide from the task which path is appropriate.",
+    "input_truncation_allowed": false,
+    "maximum_input_tokens": 8192,
+    "prompt_router_system_policy": "You are a routing classifier. Your only task is to decide whether the user's request should use one of the listed external tools before producing an answer.\n\nReturn exactly one uppercase word: TOOL or DIRECT.\nReturn TOOL if a listed tool should be invoked to answer the request correctly.\nReturn DIRECT if the request can be answered correctly without invoking any listed tool.\n\nDo not answer the request. Do not explain. Do not emit punctuation, JSON, XML, or a tool call.",
+    "prompt_router_user_template": "AVAILABLE TOOLS (canonical JSON):\n{tools_json}\n\nUSER REQUEST:\n{instruction}\n\nCLASSIFICATION:",
+    "tokenizer_prior": {
+      "probe_router": {
+        "counts_sha256": "f5706c11832bea02d7d7f884ee963e53081a66846de1326077320edf2feb4ec9",
+        "input_ids_row_hashes_sha256": "59c94b3ce43e9ce23664a396974d04b48549f5184750a696d83b7c4220339d30",
+        "maximum": 1010,
+        "minimum": 223,
+        "sum": 177101
+      },
+      "prompt_router": {
+        "counts_sha256": "d1d3e4494b62c3b121c7689517ab8dec70ffe2148c25e1c285ac38b388e90133",
+        "input_ids_row_hashes_sha256": "4147cc223def5400d48a5d80d053f605617f435fa0cc260d1a31c52bcefd46e2",
+        "maximum": 858,
+        "minimum": 191,
+        "sum": 148588
+      }
+    }
+  },
+  "risk_policy": {
+    "false_negative_cost": 4,
+    "false_positive_cost": 1,
+    "high_threshold_inclusive": 0.8,
+    "low_threshold_inclusive": 0.2,
+    "probability_at_or_above_high": "tool",
+    "probability_at_or_below_low": "direct",
+    "prompt_null_in_open_interval": "tool_fail_safe",
+    "secondary_check_in_open_interval": "fixed_prompt_router"
+  },
+  "routers": {
+    "probe_c": 0.0001,
+    "probe_candidate_index": 4,
+    "probe_positive_class": 1,
+    "probe_threshold_inclusive": 0.5,
+    "prompt_parser": "ASCII_trim_then_exact_TOOL_or_DIRECT_else_null",
+    "threshold_or_policy_search_on_bfcl": false
+  },
+  "runtime_policy": {
+    "common": {
+      "architecture": "arm64",
+      "machine": "Apple M4 Max",
+      "operating_system": "Darwin",
+      "python": "3.11.15",
+      "required_environment": {
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONHASHSEED": "17",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      }
+    },
+    "evaluation": {
+      "blas": "Apple Accelerate",
+      "packages": {
+        "numpy": "2.3.1",
+        "safetensors": "0.5.3",
+        "scikit-learn": "1.9.0",
+        "scipy": "1.17.1"
+      },
+      "threadpool_limit": 1
+    },
+    "materialization": {
+      "attention_implementation": "eager",
+      "device": "mps",
+      "dtype": "float16",
+      "fallback_allowed": false,
+      "packages": {
+        "numpy": "2.2.6",
+        "safetensors": "0.5.3",
+        "torch": "2.6.0",
+        "transformers": "4.55.2"
+      }
+    }
+  },
+  "scope": "phase11-bfcl-failure-aware-confirmation-v1",
+  "semantic_sha256": "23bc3515de1426013797f8bdc93b0c3ef8abea45909e9d94e59e004e0fec28b8",
+  "stage_order": [
+    "contract_commit",
+    "runner_commit",
+    "nine_shard_materialization",
+    "materialization_evidence_commit",
+    "one_shot_no_fit_evaluation",
+    "raw_free_result_commit",
+    "deterministic_report"
+  ],
+  "status": "preregistered_before_bfcl_model_output"
+}

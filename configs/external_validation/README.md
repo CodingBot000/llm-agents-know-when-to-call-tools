@@ -27,3 +27,10 @@ When2Tool 밖의 benchmark에서 frozen routing mechanism을 평가하기 전에
   관찰 전에 사전등록했다. Committed runner와 synthetic fixture 검증 뒤 다섯 pinned blob 1,240행을 one-shot으로
   materialize했고, 사전등록 selection 479행과 raw-free manifest를 고정했다. 이 source 단계에서는 model·probe·failure-aware
   policy·metric·tool/final-answer 평가는 수행하지 않았다.
+- `bfcl_failure_aware_confirmation.v1.json`: 위 479행을 대상으로 frozen probe-v2 candidate 4, exact prompt router,
+  ToolFailBench 전에 고정했던 `≤0.2` direct / `≥0.8` tool / 열린 구간 prompt-secondary risk policy를 그대로 적용한다.
+  BFCL의 `dict`·`float`·`any` schema vocabulary를 OpenAI function wrapper로 결정적으로 정규화하고, tokenizer-only
+  진단에서 probe/prompt 최대 길이 `1,010/858` tokens와 8,192-token 초과 0행을 model output 전에 고정했다.
+  Primary metric은 `(4*FN+FP)/479`이며 null은 target이 tool이면 FN, direct이면 FP로 보수적으로 센다. Threshold·prompt·
+  winner 선택, fit/refit, tool execution, BFCL answer correctness 주장은 금지한다. ToolFailBench에서 risk-aware가 probe보다
+  나빴던 기존 부정적 결과도 prior observation으로 명시한다.
