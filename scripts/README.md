@@ -77,3 +77,5 @@
 - `build_toolfailbench_risk_aware_holdout_report.py`: committed raw-free Phase 9 holdout evidence만 읽어 네 router의 overall·domain·failure-mode·same-row·uncertainty-band 결과와 부정적 결론을 결정적 Markdown으로 build·verify한다. 새 prediction·metric·fit·tool operation이나 policy/winner 선택은 수행하지 않는다.
 - `build_toolfailbench_failure_analysis.py`: exact local terminal result에서 post-hoc categorical failure pattern과 24개 raw-free 대표 case를 결정적으로 추출하고 `FAILURE_ANALYSIS.md`를 build한다. Verify는 tracked analysis만 읽으며 새 prediction·metric·fit·tool operation 또는 policy/prompt/threshold 선택을 하지 않는다.
 - `evaluate.py`: 9개 canonical committed result의 exact hash·semantic을 source-specific adapter로 검증해 uniform metric record를 가진 Phase 10 JSON + Markdown catalog로 build·verify·list한다. 서로 다른 population을 ranking하지 않고 model/prediction/metric/tool operation을 재실행하지 않는다.
+- `observe_resources.py`: process RSS·virtual size·current-process peak RSS·physical memory를 byte 단위로 분리해 snapshot/sample하고, 64GiB보다 큰 UI 숫자를 곧바로 resident 사용량으로 해석하지 않는 경계를 출력한다.
+- `check.py`: clean checkout에서 재현 가능한 explicit portable module suite와 local ignored experiment artifact가 필요한 full discovery를 구분해 compile/test/diff 검증을 실행한다.

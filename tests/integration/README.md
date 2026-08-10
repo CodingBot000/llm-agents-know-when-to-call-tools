@@ -29,6 +29,7 @@
 - ToolFailBench risk-aware holdout report CLI는 committed raw-free aggregate를 결정적 Markdown으로 build·verify하며 새 prediction·metric·model/tool operation과 policy/winner 선택을 수행하지 않는지 확인한다.
 - ToolFailBench failure-analysis CLI는 tracked raw-free categorical analysis와 Markdown을 offline read-only로 verify하고, verify 경로에서 local row read·descriptive recomputation·policy selection이 없는지 확인한다.
 - Unified evaluation CLI는 9개 fixed source를 list/verify하고 source-specific population·scientific role을 uniform schema로 보존하며 metric/model/tool 재실행이나 cross-population winner 선택을 하지 않는지 확인한다.
+- Resource observer CLI는 RSS·VSZ·peak·physical memory의 byte 단위와 offline 경계를 확인하며 과거 99GB 원인을 소급 확정하지 않는다. Project check CLI는 clean-checkout portable list와 local-artifact full 경계를 분리한다.
 - Counting threshold sweep CLI의 probe_v2 환경 gate와 `verify-input`/`sweep`/`verify`/`strict-replay` dispatch, exclusive confirmation과 path override 부재를 검증한다. Numeric core는 synthetic probability만 사용하며 production checkpoint·feature prediction replay와 threshold metric은 실행하지 않는다.
 - Counting LangGraph workflow CLI의 offline/confirmation gate, `verify-input`/`run`/`verify`/`strict-replay` 비중첩 dispatch, path override 부재와 action-aware graph/metric summary를 검증한다. 실제 graph·persistence는 별도 `environments/workflow`의 저장소 밖 synthetic fixture에서만 실행하고 production 55행은 runner test에서 invoke하지 않는다.
 - Counting workflow result verifier v2 CLI는 offline gate와 structural `verify`/graph `strict-replay` dispatch가 겹치지 않는지 확인한다. Adapter unit test는 fresh read-only provenance가 아니라 immutable report에 저장된 execution provenance를 context에 결속하는지 검증한다.

@@ -1,0 +1,29 @@
+name: portable-ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install pinned uv
+        uses: astral-sh/setup-uv@v9.0.0
+        with:
+          version: 0.11.19
+          enable-cache: true
+      - name: Install pinned Python
+        run: uv python install 3.11.15
+      - name: Sync locked dependencies
+        run: uv sync --locked --python 3.11.15
+      - name: Run clean-checkout portable boundary
+        run: uv run --locked --python 3.11.15 python scripts/check.py portable --offline
