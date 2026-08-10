@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 7 진행 중 — 실제 3-step source 검증 및 score-blind probe-transfer 계약 고정**
+**Phase 7 완료 — frozen single-hop probe의 3-step transfer 결과와 결정적 보고서 발행**
 
 Phase 5의 11-point threshold trade-off는 모든 점을 보고했지만 winner를 고르지 않았다. Phase 6은 그 결과를
 보고 threshold를 바꾸지 않고, 이미 선행 pilot에서 고정했던 `0.5` decision을 그대로 LangGraph 분기에 연결한다.
@@ -79,6 +79,11 @@ Step tool recall은 `380/1350 = 0.281481481481`, chain success는 `12/450 = 0.02
 세제곱 대비 chain success 차이는 `-0.352097225049`다. 이는 population shift가 있는 no-refit transfer 결과이며
 end-to-end tool execution 성공률이 아니다. Local result/prediction SHA-256은 `9f65898f…`/`18672fa3…`, tracked
 raw-free result SHA-256은 `040355a0…`다.
+
+이 committed evidence를 새 score나 metric 계산 없이 읽는 결정적 Markdown 보고서도 발행한다. 보고서는 chain-survival
+funnel, step/environment/difficulty 표, single-hop descriptive comparison, 고정 10건 failure-review coverage와 해석
+경계를 한곳에 모은다. Phase 7의 결론은 single-hop probe가 original-instruction step 1에서는 비슷한 recall을 보이지만,
+gold observation이 붙은 step 2/3 representation으로 그대로 transfer될 때 tool score가 급락한다는 것이다.
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
