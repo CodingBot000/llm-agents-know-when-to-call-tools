@@ -28,3 +28,10 @@ null·coverage·metric·one-shot persistence 규칙을 고정한다.
 durable marker, warning/crash 후 no-retry, exclusive local publish와 raw-free aggregate evidence를 강제한다.
 Raw prompt·output·tool schema는 artifact에 저장하지 않고 per-row 0/1/null과 finish metadata만 local
 ignored result에 남긴다.
+
+`qwen3_1_7b_counting_routing_pilot.v1.json`은 decision-only 결과 다음의 bounded task-success pilot을
+사전등록한다. Validation CountingEnv binary-valid 55행 모두에 shared tool-action generation을 한 번씩
+수행하고, 세 frozen router는 같은 tool outcome을 사용한다. DIRECT는 frozen behavioral label을
+counterfactual outcome으로 재사용한다. Primary denominator는 항상 55이며 router null·parse·execute 실패를
+제외하지 않는다. `combination`·`factorial`·`permutation`만 bounded local Python으로 실행하고 network,
+dynamic code, official test, router 변경, direct regeneration, tool-result 뒤 두 번째 LLM call은 금지한다.
