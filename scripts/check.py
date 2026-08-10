@@ -39,7 +39,6 @@ def commands_for(scope: str) -> tuple[tuple[str, ...], ...]:
         return (
             (sys.executable, "-m", "compileall", "-q", "src", "scripts", "tests"),
             (sys.executable, "-m", "unittest", "-v", *PORTABLE_TEST_MODULES),
-            ("git", "diff", "--check"),
         )
     if scope == "full":
         return (

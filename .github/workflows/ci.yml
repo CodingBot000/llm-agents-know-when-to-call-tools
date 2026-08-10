@@ -27,3 +27,7 @@ jobs:
         run: uv sync --locked --python 3.11.15
       - name: Run clean-checkout portable boundary
         run: uv run --locked --python 3.11.15 python scripts/check.py portable --offline
+      - name: Verify checks did not mutate tracked or untracked files
+        run: |
+          git diff --check
+          test -z "$(git status --short)"

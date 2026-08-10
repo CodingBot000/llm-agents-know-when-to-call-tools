@@ -14,6 +14,7 @@ class ProjectChecksTests(unittest.TestCase):
         self.assertNotIn("discover", test_command)
         self.assertIn("tests.unit.test_resource_snapshot", test_command)
         self.assertIn("tests.integration.test_unified_eval_harness_cli", test_command)
+        self.assertFalse(any(command[0] == "git" for command in commands))
 
     def test_full_scope_is_explicitly_local_artifact_dependent(self) -> None:
         commands = check.commands_for("full")

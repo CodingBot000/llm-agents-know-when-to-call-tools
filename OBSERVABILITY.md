@@ -52,5 +52,7 @@ uv run --locked --offline python scripts/check.py portable --offline
 uv run --locked --offline python scripts/check.py full --offline
 ```
 
-`.github/workflows/ci.yml`은 Ubuntu clean checkout에서 `portable` 경계만 실행한다. Local ignored artifact가 필요한 테스트를
-hosted CI가 실행했다고 과장하지 않는다. Workflow는 Python `3.11.15`, uv `0.11.19`, locked dependency를 사용한다.
+`.github/workflows/ci.yml`은 Ubuntu clean checkout에서 `portable` 경계를 실행한 뒤 Git checkout 자체의 diff/status가
+깨끗한지 별도 확인한다. Source export에는 `.git/`가 없어도 portable compile/test가 동작한다. Local ignored artifact가
+필요한 테스트를 hosted CI가 실행했다고 과장하지 않는다. Workflow는 Python `3.11.15`, uv `0.11.19`, locked dependency를
+사용한다.
