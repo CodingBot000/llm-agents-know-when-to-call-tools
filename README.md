@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 6-A 진행 — CountingEnv LangGraph workflow 계약 사전등록 완료**
+**Phase 6-B 진행 — CountingEnv LangGraph workflow runner 구현 완료**
 
 Phase 5의 11-point threshold trade-off는 모든 점을 보고했지만 winner를 고르지 않았다. Phase 6은 그 결과를
 보고 threshold를 바꾸지 않고, 이미 선행 pilot에서 고정했던 `0.5` decision을 그대로 LangGraph 분기에 연결한다.
@@ -13,6 +13,13 @@ Phase 5의 11-point threshold trade-off는 모든 점을 보고했지만 winner�
 retry 0회, no hindsight route flip, raw-free trace/evidence와 one-shot persistence 규칙을 executable contract로
 사전등록했다. 이 workflow 단계는 이미 관찰된 CountingEnv 55행의 frozen decision과 action outcome을
 orchestration replay하는 것이며, 새 unbiased performance estimate나 live end-to-end agent 결과가 아니다.
+
+사전등록 commit을 조상으로 요구하는 fixed-path runner도 구현했다. CLI는 `verify-input`, 확인이 필요한 one-shot
+`run`, structural `verify`, graph `strict-replay` 네 command만 제공한다. `StateGraph`는 direct/tool/fallback을
+conditional edge로 연결하며 marker를 첫 graph construction/invocation 전에 fsync한다. Warning·crash·orphan은
+같은 version의 자동 재시도를 막고, local row trace report를 먼저 검증한 뒤 directory를 no-clobber publish하고
+raw-free aggregate evidence를 마지막에 쓴다. 현재 runner 검증은 저장소 밖 4행 synthetic fixture에서만
+수행했으며 production 55행 graph invoke와 workflow metric은 아직 0회다.
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 

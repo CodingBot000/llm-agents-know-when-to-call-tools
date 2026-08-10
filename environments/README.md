@@ -85,3 +85,10 @@ uv pip check --python environments/workflow/.venv/bin/python
 
 계약 작성 단계에서는 import compatibility만 확인했고 `StateGraph`를 만들거나 invoke하지 않았다. 실제 graph는
 별도 runner commit과 synthetic 검증 뒤 고정 CountingEnv replay에서만 one-shot으로 호출한다.
+
+Runner와 synthetic workflow suite는 다음처럼 이 환경에서 실행한다.
+
+```bash
+PYTHONPATH=src uv run --project environments/workflow --locked --offline --no-build \
+  --python 3.11.15 python -m unittest discover -s tests/workflow -p 'test_*.py' -v
+```
