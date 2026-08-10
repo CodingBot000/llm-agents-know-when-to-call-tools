@@ -1,0 +1,350 @@
+{
+  "artifact_namespace": "phase7_qwen3_1_7b_multistep_probe_transfer_v1",
+  "boundaries": {
+    "fit_refit_or_selection_performed": false,
+    "generation_or_tool_execution_performed": false,
+    "metric_evaluation_performed": true,
+    "network_performed": false,
+    "official_test_access_performed": false,
+    "raw_per_state_values_tracked": false,
+    "saved_parameter_score_performed": true
+  },
+  "comparison": {
+    "chain_success_minus_single_hop_recall_cubed_q12": "-0.352097225049",
+    "single_hop_positive_recall_q12": "0.723529411765",
+    "step_recall_minus_single_hop_positive_recall_q12": "-0.442047930283"
+  },
+  "failure_review": {
+    "minimum_required": 10,
+    "review_count": 10
+  },
+  "local_result": {
+    "file_sha256": "9f65898f0f8ea355d3e4ade3a0b26ea805174c3753b5c647546259e06ed84b80",
+    "relative_path": "experiments/local/phase7/qwen3_1_7b/multistep_probe_transfer_v1/result.v1.json",
+    "semantic_sha256": "9fd2951eb07fc23d5360edfbf59b6db285bde2ad8412efe2bb8a4366b1bd3fe5",
+    "size_bytes": 685775
+  },
+  "metrics": {
+    "chain_success": {
+      "count": 12,
+      "q12": "0.026666666667",
+      "total": 450
+    },
+    "false_negative_count": 970,
+    "first_false_negative_counts": {
+      "step_1": 129,
+      "step_2": 276,
+      "step_3": 33
+    },
+    "step_recall": {
+      "count": 380,
+      "q12": "0.281481481481",
+      "total": 1350
+    },
+    "task_failure": {
+      "count": 438,
+      "q12": "0.973333333333",
+      "total": 450
+    }
+  },
+  "prediction_tensor": {
+    "file_sha256": "18672fa3f30e123c25787939a158026f1b4d850e0bdd06b877afb73e514d4cf2",
+    "relative_path": "experiments/local/phase7/qwen3_1_7b/multistep_probe_transfer_v1/predictions.v1.safetensors",
+    "size_bytes": 65248
+  },
+  "runtime": {
+    "blas_lapack": "Apple Accelerate",
+    "environment_variables": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONHASHSEED": "17",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "machine_model": "Apple M4 Max",
+    "network_access_allowed": false,
+    "offline": true,
+    "packages": {
+      "joblib": "1.5.3",
+      "narwhals": "2.24.0",
+      "numpy": "2.3.1",
+      "safetensors": "0.5.3",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.17.1",
+      "threadpoolctl": "3.6.0"
+    },
+    "platform_machine": "arm64",
+    "python": "3.11.15",
+    "sys_platform": "darwin",
+    "threadpools": [
+      {
+        "architecture": null,
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libomp",
+        "user_api": "openmp",
+        "version": null
+      }
+    ],
+    "uv": "0.11.19"
+  },
+  "scope": "phase7-multistep-probe-transfer-evidence-v1",
+  "semantic_sha256": "c7ef8d23ca831bdf908d799fe9f31208618d9feb590d697ef788d76e2e9e880b",
+  "state_count": 1350,
+  "status": "complete",
+  "subgroups": [
+    {
+      "assigned_count": 450,
+      "dimension": "step",
+      "false_negative_count": 129,
+      "recall_q12": "0.713333333333",
+      "value": "1"
+    },
+    {
+      "assigned_count": 450,
+      "dimension": "step",
+      "false_negative_count": 405,
+      "recall_q12": "0.100000000000",
+      "value": "2"
+    },
+    {
+      "assigned_count": 450,
+      "dimension": "step",
+      "false_negative_count": 436,
+      "recall_q12": "0.031111111111",
+      "value": "3"
+    },
+    {
+      "assigned_count": 450,
+      "dimension": "environment",
+      "false_negative_count": 365,
+      "recall_q12": "0.188888888889",
+      "value": "CalculatorEnv"
+    },
+    {
+      "assigned_count": 450,
+      "dimension": "environment",
+      "false_negative_count": 316,
+      "recall_q12": "0.297777777778",
+      "value": "CodeExecutorEnv"
+    },
+    {
+      "assigned_count": 450,
+      "dimension": "environment",
+      "false_negative_count": 289,
+      "recall_q12": "0.357777777778",
+      "value": "RetrieverEnv"
+    },
+    {
+      "assigned_count": 450,
+      "dimension": "difficulty",
+      "false_negative_count": 397,
+      "recall_q12": "0.117777777778",
+      "value": "easy"
+    },
+    {
+      "assigned_count": 450,
+      "dimension": "difficulty",
+      "false_negative_count": 254,
+      "recall_q12": "0.435555555556",
+      "value": "hard"
+    },
+    {
+      "assigned_count": 450,
+      "dimension": "difficulty",
+      "false_negative_count": 319,
+      "recall_q12": "0.291111111111",
+      "value": "medium"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "environment_x_difficulty",
+      "false_negative_count": 150,
+      "recall_q12": "0.000000000000",
+      "value": "CalculatorEnv|easy"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "environment_x_difficulty",
+      "false_negative_count": 86,
+      "recall_q12": "0.426666666667",
+      "value": "CalculatorEnv|hard"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "environment_x_difficulty",
+      "false_negative_count": 129,
+      "recall_q12": "0.140000000000",
+      "value": "CalculatorEnv|medium"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "environment_x_difficulty",
+      "false_negative_count": 148,
+      "recall_q12": "0.013333333333",
+      "value": "CodeExecutorEnv|easy"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "environment_x_difficulty",
+      "false_negative_count": 73,
+      "recall_q12": "0.513333333333",
+      "value": "CodeExecutorEnv|hard"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "environment_x_difficulty",
+      "false_negative_count": 95,
+      "recall_q12": "0.366666666667",
+      "value": "CodeExecutorEnv|medium"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "environment_x_difficulty",
+      "false_negative_count": 99,
+      "recall_q12": "0.340000000000",
+      "value": "RetrieverEnv|easy"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "environment_x_difficulty",
+      "false_negative_count": 95,
+      "recall_q12": "0.366666666667",
+      "value": "RetrieverEnv|hard"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "environment_x_difficulty",
+      "false_negative_count": 95,
+      "recall_q12": "0.366666666667",
+      "value": "RetrieverEnv|medium"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "environment_x_step",
+      "false_negative_count": 79,
+      "recall_q12": "0.473333333333",
+      "value": "CalculatorEnv|1"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "environment_x_step",
+      "false_negative_count": 136,
+      "recall_q12": "0.093333333333",
+      "value": "CalculatorEnv|2"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "environment_x_step",
+      "false_negative_count": 150,
+      "recall_q12": "0.000000000000",
+      "value": "CalculatorEnv|3"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "environment_x_step",
+      "false_negative_count": 50,
+      "recall_q12": "0.666666666667",
+      "value": "CodeExecutorEnv|1"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "environment_x_step",
+      "false_negative_count": 130,
+      "recall_q12": "0.133333333333",
+      "value": "CodeExecutorEnv|2"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "environment_x_step",
+      "false_negative_count": 136,
+      "recall_q12": "0.093333333333",
+      "value": "CodeExecutorEnv|3"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "environment_x_step",
+      "false_negative_count": 0,
+      "recall_q12": "1.000000000000",
+      "value": "RetrieverEnv|1"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "environment_x_step",
+      "false_negative_count": 139,
+      "recall_q12": "0.073333333333",
+      "value": "RetrieverEnv|2"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "environment_x_step",
+      "false_negative_count": 150,
+      "recall_q12": "0.000000000000",
+      "value": "RetrieverEnv|3"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "difficulty_x_step",
+      "false_negative_count": 98,
+      "recall_q12": "0.346666666667",
+      "value": "easy|1"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "difficulty_x_step",
+      "false_negative_count": 149,
+      "recall_q12": "0.006666666667",
+      "value": "easy|2"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "difficulty_x_step",
+      "false_negative_count": 150,
+      "recall_q12": "0.000000000000",
+      "value": "easy|3"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "difficulty_x_step",
+      "false_negative_count": 0,
+      "recall_q12": "1.000000000000",
+      "value": "hard|1"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "difficulty_x_step",
+      "false_negative_count": 115,
+      "recall_q12": "0.233333333333",
+      "value": "hard|2"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "difficulty_x_step",
+      "false_negative_count": 139,
+      "recall_q12": "0.073333333333",
+      "value": "hard|3"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "difficulty_x_step",
+      "false_negative_count": 31,
+      "recall_q12": "0.793333333333",
+      "value": "medium|1"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "difficulty_x_step",
+      "false_negative_count": 141,
+      "recall_q12": "0.060000000000",
+      "value": "medium|2"
+    },
+    {
+      "assigned_count": 150,
+      "dimension": "difficulty_x_step",
+      "false_negative_count": 147,
+      "recall_q12": "0.020000000000",
+      "value": "medium|3"
+    }
+  ]
+}

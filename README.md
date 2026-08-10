@@ -72,6 +72,14 @@ hidden tensor는 `[1350,29,2048]` FP32이며 1,350/1,350 rows가 finite/nonzero�
 evidence SHA-256은 `566844b5…`다. Probe score·multi-step metric은 아직 0회이며, 다음은 feature evidence를 commit한
 clean descendant에서 frozen candidate 4를 1,350 states에 정확히 한 번 replay하는 단계다.
 
+Feature evidence commit `f62fffb7…` 뒤 frozen candidate 4를 정확히 한 번 replay했고 strict replay도 exact PASS했다.
+Step tool recall은 `380/1350 = 0.281481481481`, chain success는 `12/450 = 0.026666666667`이다. Step별 recall은
+1=`0.713333333333`, 2=`0.100000000000`, 3=`0.031111111111`; 첫 false negative는 step 1/2/3에서 각각
+129/276/33 tasks였다. Single-hop positive recall 대비 전체 step recall 차이는 `-0.442047930283`, single-hop recall의
+세제곱 대비 chain success 차이는 `-0.352097225049`다. 이는 population shift가 있는 no-refit transfer 결과이며
+end-to-end tool execution 성공률이 아니다. Local result/prediction SHA-256은 `9f65898f…`/`18672fa3…`, tracked
+raw-free result SHA-256은 `040355a0…`다.
+
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
 그 계약과 실행기 commit을 동결한 뒤 production `train`을 정확히 한 번 호출했다. Train-only `StandardScaler` 단계는 통과했지만 첫 `C=1.0` candidate에서 fatal `RuntimeWarning`이 발생해 전체 run이 중단됐다. 기존 `linear_probe_v1` marker와 failure evidence는 그대로 보존하며 v1을 재시도하지 않는다.
