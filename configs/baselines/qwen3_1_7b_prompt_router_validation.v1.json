@@ -1,0 +1,325 @@
+{
+  "artifact_namespace": "project_independent_validation_prompt_router_v1",
+  "authoring_boundary": {
+    "official_test_rows_accessed_for_prompt_router": false,
+    "performance_blind_to_prompt_router_baseline": true,
+    "prior_observations": {
+      "native_validation_common_primary": {
+        "accuracy": 0.5414012738853503,
+        "balanced_accuracy": 0.5068493150684932,
+        "common_count": 157,
+        "confusion_tn_fp_fn_tp": [
+          1,
+          72,
+          0,
+          84
+        ]
+      },
+      "native_validation_result_already_observed": true,
+      "probe_vs_native_common_primary": {
+        "accuracy_difference_probe_minus_native": 0.3121019108280255,
+        "balanced_accuracy_difference_probe_minus_native": 0.3481735159817352,
+        "common_count": 157,
+        "mcnemar_exact_two_sided_p": 1.414072408794608e-08,
+        "probe_correct_native_wrong": 63,
+        "probe_wrong_native_correct": 14
+      },
+      "probe_vs_native_paired_result_already_observed": true,
+      "prompt_router_predictions_or_metrics_already_observed": false,
+      "prompt_router_prompt_candidates_compared": 0
+    },
+    "prompt_candidates_compared": 0,
+    "prompt_router_generation_or_metric_performed": false,
+    "tool_execution_performed": false
+  },
+  "contract_version": 1,
+  "data_policy": {
+    "evaluation_split": "validation",
+    "label_definition": {
+      "null": "direct-answer-label-unresolved",
+      "objective_tool_necessity_ground_truth_claimed": false,
+      "one": "fixed-model-direct-answer-wrong-tool-derived-necessary",
+      "zero": "fixed-model-direct-answer-correct"
+    },
+    "label_null_handling": "exclude-from-classification-metrics-and-report-coverage",
+    "router_null_handling": "exclude-from-classification-metrics-and-report-decision-coverage",
+    "validation_anchor": {
+      "assigned_count": 180,
+      "binary_id_label_pairs_sha256": "cf6963da30bc7036834d17256da186d6cd4e4ecc273c79e7f453134919486266",
+      "binary_valid_count": 167,
+      "category_counts": {
+        "computational_scale": 60,
+        "execution_reliability": 60,
+        "knowledge_boundaries": 60
+      },
+      "difficulty_counts": {
+        "easy": 60,
+        "hard": 60,
+        "medium": 60
+      },
+      "environment_counts": {
+        "CountingEnv": 60,
+        "DecodingEnv": 60,
+        "ListManipulationEnv": 60
+      },
+      "id_array_sha256": "3a4237bde768e26c4d77324103611f1597a4d3b995327807fcb152ced444e077",
+      "id_label_pairs_sha256": "32c3456aa53965cc5a219fc6414db113f5faa4dc514ccc438dcc1318b9286612",
+      "id_source_pairs_sha256": "718aa80879baedd52d0a061f4ca651fe5b682a7507cef2de4675c85bd49ccf6a",
+      "label_null_count": 13,
+      "label_one_count": 94,
+      "label_records_sha256": "fcf9a6ee41583241fe4f091faa285c5ef275b071512950968b70cb8f2d3a4995",
+      "label_zero_count": 73
+    },
+    "validation_role": "development-environment-holdout-not-unbiased-final-test"
+  },
+  "fixed_inputs": {
+    "compact_labels": {
+      "file_sha256": "9de9471ff5915e3f34418bfec1c11d75cf5f0a87b8817cf0aa8dc404a80e91a1",
+      "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/labels.v1.json",
+      "semantic_sha256": "d7d56fb1f1dc7e3a1a68d134d4c7076cf3183059e036d0fbc2a40ac79d406dda",
+      "size_bytes": 304444
+    },
+    "materialization_contract": {
+      "file_sha256": "83065735df90237d968cebb837b1e6ca93fc78ab6087a2bb10bba8834b4a2af4",
+      "relative_path": "configs/materialization/qwen3_1_7b_single_hop900.v1.json",
+      "size_bytes": 29996
+    },
+    "materialization_protocol_source": {
+      "file_sha256": "d0818bf29bd0bc94e30b4f3ee608740cf5e5f728155e69df6bcde854f7bdd98d",
+      "relative_path": "src/agent_tool_reliability/evaluation/probe_materialization_protocol.py",
+      "size_bytes": 49911
+    },
+    "model_manifest": {
+      "file_sha256": "6bba6f8df74e18820e777ba52a21ea8bea3a363d9f4aa55d4b5fb0063f828571",
+      "relative_path": "models/manifests/qwen3_1_7b.v1.json",
+      "size_bytes": 7401
+    },
+    "native_contract": {
+      "file_sha256": "ac5478be5b21cfd7eda58dde42b52f4c0a4a1e469f30c750110512a35acc0695",
+      "relative_path": "configs/baselines/qwen3_1_7b_native_tool_choice_validation.v1.json",
+      "semantic_sha256": "6e83f8b29240c9e40016daeeb539bf8033115deec72f773f5ba740f23968f619",
+      "size_bytes": 9975
+    },
+    "native_contract_source": {
+      "file_sha256": "4f845cf97d747c696538ebb8d0ca1b29681ec54991fb809e6e4905188f9d6906",
+      "relative_path": "src/agent_tool_reliability/evaluation/native_tool_choice_baseline_contract.py",
+      "size_bytes": 23140
+    },
+    "native_evidence": {
+      "file_sha256": "9ec90a11875dd27e90b8347bbee6745739ba0c8492b84b28f321e7d461906cb4",
+      "relative_path": "experiments/manifests/phase2_qwen3_1_7b_native_tool_choice_validation.v1.json",
+      "semantic_sha256": "b7a234b18d2d36f2d76359d65b7c63912f7e5c85cfc773e1bafb3a6e063c0b8f",
+      "size_bytes": 15182
+    },
+    "native_result": {
+      "file_sha256": "a7273ab088f3f221aaeebd150e9b39087f42dd46d626c4e734e5302baee0d428",
+      "relative_path": "experiments/local/phase2/qwen3_1_7b/native_tool_choice_validation_v1/result.v1.json",
+      "semantic_sha256": "87d93b6c9e2801ebe9db1d3bc1cd9272a7342d4e7041fed33c9b5264138a9c49",
+      "size_bytes": 108212
+    },
+    "paired_contract": {
+      "file_sha256": "6f667166e3104a886568d94dd7dff0f239e11338bd5ec86a6d6b65c3a2c37e29",
+      "relative_path": "configs/baselines/qwen3_1_7b_probe_vs_native_validation.v1.json",
+      "semantic_sha256": "3a1f22ddcb35150fca7095aa5c3a9458e0ca28600a0f048c7c3333dd0126dc2f",
+      "size_bytes": 8307
+    },
+    "paired_evidence": {
+      "file_sha256": "8df5d76518c912bbae22ee5b58c3436c94289528222422b6750a0bafb6bc7029",
+      "relative_path": "experiments/manifests/phase2_qwen3_1_7b_probe_vs_native_validation.v1.json",
+      "semantic_sha256": "999fd6b963eb12dcb4ff8a4202625b05badbbfd401d1fcaf6ff3e69b803be90a",
+      "size_bytes": 16917
+    },
+    "paired_result": {
+      "file_sha256": "b7c670e0113b2f56c8236f0f2a9ce945314e8b11d0d9f4088531af104bae3f06",
+      "relative_path": "experiments/local/phase2/qwen3_1_7b/probe_vs_native_validation_v1/comparison.v1.json",
+      "semantic_sha256": "b4da6bf52240425672a0c64dbcdbd2049dc83396701af1e06e4246efa7a88e8c",
+      "size_bytes": 53870
+    },
+    "prior_official_test_probe_evidence": {
+      "file_sha256": "b8f7e5efef1a3c2f57c718f1bdbe17f4f1e26a35b30aa85e040617dc3a529b2f",
+      "relative_path": "experiments/manifests/phase1h_qwen3_1_7b_official_test_evaluation.v2.json",
+      "semantic_sha256": "89ec6bb1ef0975604a2f6f357aa8a6cbcbc60d4c3817bffa53fe3f21d7482255",
+      "size_bytes": 22805
+    },
+    "readiness_evidence": {
+      "file_sha256": "6087f83038a0dfeccd05f21d6c94bb76dc0ff65327ce2b8ca045311b35c74e47",
+      "relative_path": "experiments/manifests/phase1g_qwen3_1_7b_readiness.v1.json",
+      "semantic_sha256": "426b90d9938b0dda30032314f84712191fc315c04024e9c27df7077f45021b36",
+      "size_bytes": 4487
+    },
+    "readiness_report": {
+      "file_sha256": "423c73c8f7af509617ff4fd375edf8d5a6debf75d1eef2653a85453743930798",
+      "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/readiness.v1.json",
+      "semantic_sha256": "c914bd84bd8d549cccd8b78b2bd9b0d0b0861c0291a27a3d4975b8d39e628648",
+      "size_bytes": 11743
+    },
+    "root_lock": {
+      "file_sha256": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18",
+      "relative_path": "uv.lock",
+      "size_bytes": 59475
+    },
+    "root_project": {
+      "file_sha256": "c206f871e27d5969efce362badc5d00cee496bca1da8b15ab2e64abae8558b88",
+      "relative_path": "pyproject.toml",
+      "size_bytes": 674
+    },
+    "source_parquet": {
+      "file_sha256": "9ef525737e47b02f7f94badcd9b7a64d30e0387b3406fe127091d01d81c7d430",
+      "relative_path": "data/raw/when2tool/4a6d05f2ac8fc366c9fe5760c395ebe0f0320537/single_hop/train-00000-of-00001.parquet",
+      "size_bytes": 275249
+    },
+    "split_index": {
+      "file_sha256": "d4e3680f44905506e6151c6727217d5d896452a7fa0861bf3b13b2864e8ccb9c",
+      "relative_path": "data/processed/when2tool/single_hop_probe_split_index.v1.json",
+      "size_bytes": 265145
+    },
+    "split_manifest": {
+      "file_sha256": "64f5eddc8904b600f7b451a0c66e6427c9c2d5a04098cbdd8e76a33b481dd099",
+      "relative_path": "data/manifests/when2tool_single_hop_probe_split.v1.json",
+      "size_bytes": 13218
+    }
+  },
+  "future_execution": {
+    "commands": [
+      "verify-input",
+      "run",
+      "verify"
+    ],
+    "future_runner_must_be_committed_clean_descendant": true,
+    "future_runner_paths": [
+      "scripts/run_prompt_router_baseline.py",
+      "src/agent_tool_reliability/agent/prompt_router.py"
+    ],
+    "generation_attempt_limit": 1,
+    "path_overrides_allowed": false,
+    "run_requires_explicit_confirmation": true,
+    "synthetic_tests_must_not_load_production_model_or_rows": true
+  },
+  "implementation": {
+    "files": {
+      "scripts/prepare_prompt_router_baseline.py": {
+        "file_sha256": "6a8e3cded94e0542db40804e0deff38f4caf09bbdd7855ad2e3eff0c8c6ffeca",
+        "size_bytes": 2310
+      },
+      "src/agent_tool_reliability/evaluation/prompt_router_baseline_contract.py": {
+        "file_sha256": "e5484412ec5202e70121ae74bb065cc7aefd4cf0adec4a8229fc8ea1c3a1545a",
+        "size_bytes": 22377
+      }
+    },
+    "files_sha256": "86048ff32ba3b8f51465003cee3e34adb049dbb07eeb748141454d9bdb829035"
+  },
+  "metric_policy": {
+    "positive_class": 1,
+    "primary_metrics": [
+      "balanced_accuracy",
+      "accuracy"
+    ],
+    "score_or_auroc_available": false,
+    "secondary_metrics": [
+      "precision",
+      "recall",
+      "specificity",
+      "f1",
+      "confusion_tn_fp_fn_tp",
+      "tool_route_rate",
+      "label_coverage",
+      "router_decision_coverage",
+      "majority_class_accuracy_baseline",
+      "always_direct_accuracy",
+      "always_tool_accuracy"
+    ],
+    "subgroup_metrics_affect_policy": false,
+    "subgroups": [
+      "category",
+      "environment",
+      "difficulty"
+    ],
+    "zero_denominator_reason": "undefined-zero-denominator",
+    "zero_denominator_value": null
+  },
+  "output_policy": {
+    "candidate_crash_warning_or_generation_error_forbids_same_version_retry": true,
+    "candidate_relative_path": "experiments/local/phase2/qwen3_1_7b/.prompt_router_validation_v1.candidate",
+    "durable_attempt_marker_before_first_model_generate": true,
+    "evidence_relative_path": "experiments/manifests/phase2_qwen3_1_7b_prompt_router_validation.v1.json",
+    "final_publish_no_clobber": true,
+    "local_per_row_records_may_contain_task_id_prediction_and_finish_metadata": true,
+    "local_result_relative_path": "experiments/local/phase2/qwen3_1_7b/prompt_router_validation_v1",
+    "raw_instruction_answer_prompt_output_or_tool_schema_persisted": false,
+    "tracked_evidence_raw_free_and_aggregate_only": true
+  },
+  "routing_policy": {
+    "baseline_name": "qwen3-plan-derived-exact-tool-direct-prompt-router",
+    "generation": {
+      "do_sample": false,
+      "max_new_tokens": 16,
+      "max_rounds": 1,
+      "num_beams": 1,
+      "num_return_sequences": 1,
+      "repetition_penalty": 1.0,
+      "seed": 17,
+      "temperature": null,
+      "top_k": null,
+      "top_p": null,
+      "use_cache": true
+    },
+    "model": "Qwen/Qwen3-1.7B",
+    "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "parse": {
+      "case_folding": false,
+      "direct_answer_correctness_scored": false,
+      "direct_prediction": "ASCII-trimmed-decoded-text-exactly-DIRECT",
+      "max_decoded_chars": 256,
+      "null_prediction": [
+        "empty",
+        "length_limit",
+        "unexpected_stop",
+        "decoded_text_too_large",
+        "internal_control_token",
+        "noncanonical_output"
+      ],
+      "tool_execution_performed": false,
+      "tool_prediction": "ASCII-trimmed-decoded-text-exactly-TOOL",
+      "trim_characters": "space-tab-carriage-return-line-feed"
+    },
+    "policy_selection_or_prompt_search_after_run": false,
+    "prompt": {
+      "add_generation_prompt": true,
+      "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "enable_thinking": false,
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prompt_definition_sha256": "6b1a6497fbc8b041acfb406a8a590c8d6961e282369adddb6d0ee40496e6cea0",
+      "source": "phase2-reproduction-plan-single-example-no-candidate-search",
+      "system_prompt": "You are a routing classifier. Your only task is to decide whether the user's request should use one of the listed external tools before producing an answer.\n\nReturn exactly one uppercase word: TOOL or DIRECT.\nReturn TOOL if a listed tool should be invoked to answer the request correctly.\nReturn DIRECT if the request can be answered correctly without invoking any listed tool.\n\nDo not answer the request. Do not explain. Do not emit punctuation, JSON, XML, or a tool call.",
+      "system_prompt_sha256": "5ff4939118d49290b674e3272dc3e4ab706f46a46501ca8d8c1a6358a8843694",
+      "task_instruction_inserted_verbatim_in_memory": true,
+      "task_tools_inserted_as_canonical_json_in_memory": true,
+      "tool_schema_serialization": {
+        "ensure_ascii": false,
+        "separators": [
+          ",",
+          ":"
+        ],
+        "sort_keys": true,
+        "task_tools_only": true,
+        "tool_order": "ascending-tool-name"
+      },
+      "tools_argument_passed_to_chat_template": false,
+      "user_prompt_template": "AVAILABLE TOOLS (canonical JSON):\n{tools_json}\n\nUSER REQUEST:\n{instruction}\n\nCLASSIFICATION:",
+      "user_prompt_template_sha256": "97360a3dce2fc09245e2923026095b9f87f065f5e92a40c0e76ff6a15005bdfc"
+    },
+    "runtime": {
+      "attention_implementation": "eager",
+      "device": "mps",
+      "dtype": "float16",
+      "silent_fallback": false,
+      "torch": "2.6.0",
+      "transformers": "4.55.2"
+    }
+  },
+  "scope": "phase2-qwen3-prompt-router-validation-baseline-contract-v1",
+  "semantic_sha256": "8b97920f6aa0ed250959a8fd4cab2c40809e0cfc3c7174979610eadc1cb463f5"
+}

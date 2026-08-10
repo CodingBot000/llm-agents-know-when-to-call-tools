@@ -17,3 +17,9 @@ tracked evidence에는 aggregate coverage·metric·hash만 남긴다.
 같은 validation 행에서 비교하기 전에 paired population·coverage·balanced-accuracy difference·correctness
 discordance·descriptive exact McNemar 규칙을 고정한다. Probe refit·threshold 변경, native regeneration,
 tool execution은 허용하지 않는다.
+
+`qwen3_1_7b_prompt_router_validation.v1.json`은 Phase 2의 두 번째 probe-free baseline이다. 원 계획의
+prompt-router 예시에서 단일 system/user template를 고정하고 task instruction과 task별 tool schema를
+text로 보여 준 뒤, 정확히 `TOOL` 또는 `DIRECT`만 허용한다. Native/paired 결과를 이미 본 사실은 숨기지
+않되 prompt candidate comparison은 0회이며, 실제 prompt-router generation·metric 전에 별도 namespace,
+null·coverage·metric·one-shot persistence 규칙을 고정한다.

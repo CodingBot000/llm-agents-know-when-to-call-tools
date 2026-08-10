@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 2-F 완료 — frozen probe-vs-native validation paired comparison 결과 고정**
+**Phase 2-G 진행 — prompt-based router validation baseline 사전등록 완료**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -190,6 +190,18 @@ probe는 그중 9행을 맞혔지만 primary 157행에는 넣지 않았다. Repo
 evidence SHA는 `8df5d765…`이다. 이 비교는 이미 C 선택에 사용된 validation의 descriptive analysis이며,
 unbiased test 성능이나 실제 tool 실행 성공률을 새로 증명하지 않는다. Fit/refit, threshold·prompt 변경,
 native regeneration, tool execution, official-test 접근은 모두 0회였다.
+
+Phase 2의 두 번째 probe-free baseline도 실제 출력을 보기 전에 별도 계약으로 고정했다. 원 재현 계획의
+단일 예시를 그대로 구체화해, Qwen3-1.7B가 task instruction과 canonical JSON tool schema를 읽고 설명이나
+정답 대신 정확히 대문자 `TOOL` 또는 `DIRECT` 하나만 출력하도록 한다. Chat-template native tool-call
+기능은 사용하지 않으므로 첫 baseline과 decision interface가 다르다. Greedy one-round, thinking disabled,
+`max_new_tokens=16`, ASCII 외곽 공백만 제거하는 case-sensitive exact parser로 고정했다.
+
+Native와 paired validation 결과를 이미 관찰했다는 사실과 exact aggregate도 contract에 명시했다. 하지만
+prompt 후보를 비교한 횟수는 0이며 결과를 보고 prompt·parser·population을 조정하지 않는다. Evaluation은
+같은 validation 180행과 binary-valid 167행, label/router null 제외·coverage 보존, balanced accuracy와
+accuracy primary를 사용한다. Contract SHA는 `72b53c78…`, semantic SHA는 `8b97920f…`이다. 이
+사전등록 단계의 prompt-router generation·metric·tool execution·official-test row 접근은 모두 0회다.
 
 ## 연구 질문
 
@@ -470,7 +482,7 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Native validation baseline | Common evaluable 157행 balanced accuracy `0.5068493151`, accuracy `0.5414012739`, confusion `1/72/0/84`; tool execution 0회 |
 | Probe-vs-native paired result | Common 157행 probe/native balanced accuracy `0.8550228311 / 0.5068493151`, difference `+0.3481735160`; probe-only correct 63, native-only correct 14, exact McNemar `p=1.4140724088e-08` |
 | Paired comparison evidence | Local report SHA `b7c670e0…`, tracked raw-free evidence SHA `8df5d765…`; fit/refit/native regeneration/tool execution/official-test access 0회 |
-| Tests | Root unit 416개 + integration 102개(의도된 skip 1개), NumPy 2.3.1 probe/official/comparison synthetic 묶음 70개 통과 |
+| Tests | Root unit 426개 + integration 102개(의도된 skip 1개), NumPy 2.3.1 probe/official/comparison synthetic 묶음 70개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 
