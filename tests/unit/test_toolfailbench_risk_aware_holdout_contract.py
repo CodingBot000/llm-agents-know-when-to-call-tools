@@ -14,7 +14,7 @@ from agent_tool_reliability.evaluation import (
 class ToolFailBenchRiskAwareHoldoutContractTests(unittest.TestCase):
     def _value(self):
         return contract.build_contract(
-            require_runner_absent=False, require_outputs_absent=True
+            require_runner_absent=False, require_outputs_absent=False
         )
 
     def test_holdout_partition_is_exact_and_ids_are_not_persisted(self) -> None:

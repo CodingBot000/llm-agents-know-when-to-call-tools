@@ -1,0 +1,80 @@
+{
+  "artifact_namespace": "toolfailbench_risk_aware_holdout_materialization_v1",
+  "attempt": {
+    "attempt_number": 1,
+    "automatic_retry_allowed": false,
+    "candidate_inventory": {
+      "attempt.v1.json": {
+        "file_sha256": "9291ba097d62e7c5567a927df57f4ea7af237c4001e101465aecf16022975ca9",
+        "size_bytes": 2894
+      },
+      "features.v1.safetensors": {
+        "file_sha256": "e68fd6be231e90af866e82f9ea6608fcfa74cda414b8c8e80af8f0680294c91d",
+        "size_bytes": 11404576
+      },
+      "materialization.v1.json": {
+        "file_sha256": "8a4b5875052cb66168fb0c4aa89e6ea1f3e7c3c21e63f295bf397c1499a8500a",
+        "size_bytes": 83996
+      }
+    },
+    "candidate_preserved": true,
+    "marker_status": "risk-aware-holdout-shard-boundary-armed",
+    "shard": "cybersecurity__control"
+  },
+  "boundary_facts": {
+    "evaluation_metric_computed": false,
+    "feature_forward_performed": true,
+    "generation_performed": true,
+    "model_loaded": true,
+    "probe_fit_or_refit_performed": false,
+    "route_predictions_observed": true,
+    "tool_execution_performed": false
+  },
+  "candidate_aggregate": {
+    "corrected_runtime_full_candidate_verification": "pass",
+    "report_semantic_sha256": "88ace03fb30af1c9fb837acfffc870f4124c0f0b1351308d07d93c43e6a39fd1",
+    "row_aggregate_sha256": "6d6e0fafd5bd2f7daf4c1764c2a3c9d47fccf9ae916daf5f71ad6a7044e1aaf3",
+    "shard_rows": 48,
+    "tensor_file_sha256": "e68fd6be231e90af866e82f9ea6608fcfa74cda414b8c8e80af8f0680294c91d",
+    "tensor_size_bytes": 11404576
+  },
+  "diagnosis": {
+    "actual_loading_info_key": "error_msgs",
+    "actual_parameter_device": "mps",
+    "cause_established": true,
+    "failure_stage": "post-numeric first-shard strict report validation",
+    "incorrect_validator_loading_info_key": "error_messages",
+    "incorrect_validator_parameter_device": "mps:0",
+    "model_or_data_failure_established": false,
+    "normalized_cause": "runner runtime validator disagreed with the shared Qwen runtime schema"
+  },
+  "execution": {
+    "contract_file_sha256": "686e5846467f4c250e2697a2192f1c1e666dbdca71a49cbd5a145a6a3e839992",
+    "execution_commit": "ef70868bb2563b8d1fffa929be5d2d4ce5e1be39",
+    "execution_files_sha256": "46dbb4147ac33d17bbeb1fe5ab0da5804d806f1d93252b1308bffb4be4b39344",
+    "execution_tree": "062731f7f64031d55f05d898554841dfbb327c77",
+    "full_holdout_dataset_fingerprint": "3c705578fdc383cf2f49be264f6406ba21344e156352d5616a0e1b85a8f7fa4a",
+    "shard_dataset_fingerprint": "255fcc366533fd382778c2a90fda4b70fe0afd1738e49709cd96e8d8dea6de5e",
+    "tokenization_fingerprint": "de17b9f5ad35a56818aff24439d4f197b10a73264dda9c70bb000233595a577d"
+  },
+  "failure_version": 1,
+  "next_boundary": {
+    "same_v1_attempt_retry_allowed": false,
+    "source_candidate_deletion_or_mutation_allowed": false,
+    "versioned_validator_only_recovery_contract_required": true
+  },
+  "process_observation": {
+    "exit_code": 2,
+    "maximum_resident_set_size_bytes": 7305347072,
+    "normalized_error": "model runtime value differs",
+    "timing_seconds": {
+      "real_elapsed": 1163.67,
+      "system_cpu": 120.1,
+      "user_cpu": 566.23
+    }
+  },
+  "raw_free": true,
+  "scope": "phase9-toolfailbench-risk-aware-holdout-materialization-attempt1-failure-v1",
+  "semantic_sha256": "e4e16d4a4628d3736c8f51e6c2c5669aa7fb1add468bc26c41efab309af7bf41",
+  "status": "terminal-failure-recorded"
+}
