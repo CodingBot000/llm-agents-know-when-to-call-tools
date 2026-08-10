@@ -1,0 +1,108 @@
+# Architecture and evidence flow
+
+## 한 문장 구조
+
+고정 source에서 model-specific label과 all-layer hidden feature를 만들고, train-only linear probe를 one-shot test와 routing policy에
+적용하되, 각 numerical stage 앞에는 immutable contract·durable marker·no-retry boundary를 둔다.
+
+```mermaid
+flowchart LR
+    A["Fixed dataset revisions"] --> B["No-tool label materialization"]
+    A --> C["Neutral-prompt hidden features"]
+    B --> D["Compact labels + readiness"]
+    C --> D
+    D --> E["Train-only scaler + six L2 candidates"]
+    E --> F["Frozen candidate 4 / C=0.0001"]
+    F --> G["One-shot official test"]
+    F --> H["Validation and routing pilots"]
+    F --> I["Multi-step transfer"]
+    F --> J["ToolFailBench holdout"]
+    G --> K["Raw-free committed evidence"]
+    H --> K
+    I --> K
+    J --> K
+    K --> L["Unified evaluation catalog"]
+```
+
+## Code responsibilities
+
+| Namespace | 책임 |
+|---|---|
+| `datasets` | fixed revision, strict decode, split/source identity |
+| `models` | verified Qwen load, generation, hidden extraction, probe application |
+| `evaluation` | contracts, metrics, evidence validation, reports, catalog |
+| `agent` | routing decision, bounded tool action, LangGraph orchestration |
+| `observability` | RSS/VSZ/peak/physical-memory explicit-unit observation |
+| `scripts` | fixed command surface, confirmations, stdlib-first environment gates |
+
+## Artifact state machine
+
+수치 실행은 단순히 output file을 덮어쓰지 않는다.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Absent
+    Absent --> Armed: marker fsync before first defining operation
+    Armed --> Candidate: payload fsync + strict verify
+    Armed --> TerminalFailure: warning / crash / validation failure
+    Candidate --> Final: exclusive directory publish + parent fsync
+    Final --> Complete: raw-free evidence published last
+    Final --> EvidenceRecovery: crash window, no fit/generation replay
+    EvidenceRecovery --> Complete
+    TerminalFailure --> [*]: same version retry forbidden
+    Complete --> [*]: immutable verify / strict replay
+```
+
+핵심 규칙은 다음과 같다.
+
+- Marker 뒤 warning/crash는 candidate를 보존하고 같은 version 재시도를 막는다.
+- Existing distinct bytes와 symlink/path escape를 덮어쓰지 않는다.
+- Final-only crash window는 numerical work를 다시 하지 않고 evidence만 복구한다.
+- Structural verify와 saved-parameter strict replay를 구분한다.
+- 실패 원인을 바꾸려면 기존 marker를 삭제하지 않고 새 versioned contract를 먼저 만든다.
+
+## Environment isolation
+
+```text
+root                 Transformers / Torch / MPS materialization
+environments/probe   sklearn 1.9 + NumPy 2.2.6, preserved failed v1
+environments/probe_v2
+                     same graph, NumPy 2.3.1 only scientific runtime delta
+environments/workflow
+                     LangGraph orchestration replay
+```
+
+NumPy 2.2.6 + Apple Accelerate warning을 무시하지 않았다. 별도 diagnostic에서 scikit-learn matrix multiplication site를
+포착한 뒤, NumPy 2.3.1만 바꾼 v2 계약을 성능 관찰 전에 고정했다. V1 marker와 failure evidence는 계속 남아 있다.
+
+## Data and privacy boundary
+
+Tracked:
+
+- contract/config
+- aggregate result/evidence
+- file/semantic hashes, counts, runtime identity
+- deterministic Markdown/JSON reports
+
+Local ignored:
+
+- raw source cache
+- model outputs
+- per-row IDs/predictions
+- hidden tensors and Safetensors checkpoints
+
+Raw-free는 “아무 데이터도 없다”는 뜻이 아니라, 공개 검증에 필요한 aggregate와 provenance만 Git에 남긴다는 뜻이다.
+
+## Evaluation boundary
+
+[`scripts/evaluate.py`](scripts/evaluate.py)는 9개 committed result를 source-specific adapter로 읽는다. Metric 이름을 통일하지만
+population과 scientific role을 함께 보존하고 cross-population leaderboard를 만들지 않는다. 자세한 숫자는
+[EXPERIMENTS.md](EXPERIMENTS.md), failure mechanism은 [FAILURE_ANALYSIS.md](FAILURE_ANALYSIS.md)에 있다.
+
+## 현재 범위 밖
+
+- 공식 vLLM/BF16/tensor-parallel pipeline의 exact runtime reproduction
+- 논문 Probe&Prefill downstream generation grid의 six-model/three-seed reproduction
+- Multi-step live tool execution success
+- ToolFailBench Result-Ignore/Output-Fabrication 최종 answer-quality evaluation
+- Docker image와 hosted CI의 실제 성공 관찰

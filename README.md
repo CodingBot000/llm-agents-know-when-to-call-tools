@@ -6,6 +6,10 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 **Phase 10 완료 — unified evaluation catalog + runtime observability + portable CI 경계 발행**
 
+빠른 검토: [Portfolio](PORTFOLIO.md) · [Experiments](EXPERIMENTS.md) · [Architecture](ARCHITECTURE.md) ·
+[Failure analysis](FAILURE_ANALYSIS.md) · [Observability](OBSERVABILITY.md) ·
+[Unified catalog](experiments/evaluation/catalog.v1.md)
+
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
 사전 조사 중 Hugging Face 검색 preview에 노출된 `RI-FIN-001` 한 행은 숨기지 않고 기록하며, 이후 primary metric과
@@ -150,7 +154,7 @@ threshold·prompt·winner 선택도 수행하지 않는다. Catalog JSON/Markdow
 긴 Python/MPS 실행의 memory 표시는 [OBSERVABILITY.md](OBSERVABILITY.md)의 explicit-unit observer로 구분한다. 현재 RSS,
 virtual address size, 현재 process peak RSS, installed physical memory를 별도 field로 기록하며 과거 Activity Monitor의
 `99GB` 원인은 당시 counters가 없으므로 확정하지 않는다. `scripts/check.py portable`은 tracked source/evidence만 사용하는
-112-test clean-checkout 경계를, `full`은 local ignored artifact까지 필요한 전체 연구 검증을 실행한다. GitHub Actions는
+116-test clean-checkout 경계를, `full`은 local ignored artifact까지 필요한 전체 연구 검증을 실행한다. GitHub Actions는
 portable 경계만 구성했으며 hosted run 성공을 아직 측정했다고 주장하지 않는다.
 
 Phase 5의 11-point threshold trade-off는 모든 점을 보고했지만 winner를 고르지 않았다. Phase 6은 그 결과를
@@ -907,8 +911,8 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | ToolFailBench failure analysis | 180 error 중 uncertainty branch 171; probe-only/risk-only correct `121/48`; raw-free 24 categorical cases, tracked analysis SHA `94dc8ce8…` |
 | Unified evaluation catalog | 9개 committed result의 provenance·population·scientific role·metric을 표준화; JSON `7c971d97…`, Markdown `37e6c360…`; cross-population ranking/metric recomputation 없음 |
 | Runtime observability | RSS·virtual size·current-process peak RSS·physical memory를 byte 단위로 분리; 현재 예시 RSS `20,332,544` vs VSZ `445,776,068,608`, 과거 99GB 원인 미확정 |
-| Portable CI | Clean-checkout explicit 18 modules / 112 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
-| Tests | Root unit 735개 + integration 180개(의도된 skip 1개), observability/CI targeted 11개 통과 |
+| Portable CI | Clean-checkout explicit 19 modules / 116 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
+| Tests | Root unit 739개 + integration 180개(의도된 skip 1개), portfolio facts/links 4개 포함 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 

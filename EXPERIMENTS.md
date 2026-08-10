@@ -1,0 +1,73 @@
+# Experiment portfolio
+
+이 문서는 프로젝트의 대표 실험을 reviewer가 빠르게 읽을 수 있게 정리한 **결과 지도**다. 숫자의 canonical source는
+[`experiments/evaluation/catalog.v1.json`](experiments/evaluation/catalog.v1.json)이며, 아래 표는 서로 다른 population을
+leaderboard 하나로 합치지 않는다.
+
+## 핵심 질문과 답
+
+1. **Qwen3-1.7B hidden state에서 tool necessity를 선형으로 읽을 수 있는가?**  
+   독립 local protocol의 one-shot official test에서 frozen train-only linear probe AUROC는 `0.918069930256`이었다.
+2. **그 신호가 기존 router보다 validation에서 유용한가?**  
+   세 router가 모두 binary-valid인 103행에서 balanced accuracy는 probe `0.860942249240`, prompt `0.676671732523`,
+   native `0.510638297872`였다. 이 validation은 독립 test가 아니다.
+3. **Single-hop probe가 multi-hop으로 그대로 transfer되는가?**  
+   Teacher-forced 1,350 state의 step recall은 `0.281481481481`, 450 chain success는 `0.026666666667`로 급락했다.
+4. **Cross-domain external routing에서도 유지되는가?**  
+   ToolFailBench 959-row fixed holdout에서 frozen probe route accuracy는 `0.888425443170`, 4:1 risk cost는
+   `0.299270072993`였다.
+5. **Uncertainty band에서 prompt secondary를 쓰면 더 안전한가?**  
+   아니었다. 사전 고정한 risk-aware extension은 accuracy `0.812304483837`, cost `0.681960375391`로 probe보다 나빴다.
+
+## 실험 지도
+
+| Stage | Population | 역할 | 대표 결과 | 해석 경계 |
+|---|---|---|---|---|
+| Linear-probe validation | 167 binary-valid | model selection | AUROC `0.931069658992` | C 선택에 사용, unbiased 아님 |
+| Linear-probe official test | 1,959 binary-valid / 2,250 assigned | one-shot independent test | AUROC `0.918069930256`, accuracy `0.842266462481`, coverage `0.870666666667` | 독립 local protocol, official code reproduction 아님 |
+| Three-router validation | 103 common rows | paired descriptive | BA probe/prompt/native `0.861 / 0.677 / 0.511` | validation common denominator |
+| Counting action pilot | 55 assigned | bounded action success | success native/probe/prompt `1.000 / 0.873 / 0.545` | 계산 도구가 항상 맞는 작은 pilot |
+| Threshold sweep | 55 assigned × 11 thresholds | descriptive trade-off | 모든 point 공개, winner 없음 | 이미 본 validation |
+| LangGraph replay | 55 assigned | orchestration replay | success `0.872727272727`, tool route 13 | 새 성능 추정 아님 |
+| Multi-step transfer | 1,350 states / 450 chains | external transfer | step `0.281481481481`, chain `0.026666666667` | teacher-forced routing, end-to-end tool success 아님 |
+| ToolFailBench pilot | 40 rows | descriptive external pilot | accuracy default/probe/prompt `0.650 / 0.875 / 0.725` | routing-only, no winner |
+| ToolFailBench holdout | 959 rows | one-shot external holdout | probe `0.888425443170`; risk-aware `0.812304483837` | fixed extension의 부정적 결과 |
+
+## 중요한 부정적 결과
+
+### Multi-step representation shift
+
+Single-hop neutral instruction에서 학습한 all-layer representation은 completed tool observation이 포함된 뒤 step에서 잘 transfer되지
+않았다. 이는 앞 step의 잘못된 route가 prompt를 오염시킨 결과가 아니다. 세 state를 gold observation으로 teacher-force했기
+때문이다. 자세한 구분은 catalog의 `teacher_forced_routing_chain_not_end_to_end_tool_success` 경계를 따른다.
+
+### Risk-aware extension의 역효과
+
+Risk-aware router는 uncertainty band에서 fixed prompt router가 probe 결정을 덮어쓰게 했다. 180 error 중 171개가 이 branch에
+있었고, probe-correct 121행을 잃는 동안 probe error 48행만 고쳤다. 상세 분해는 [FAILURE_ANALYSIS.md](FAILURE_ANALYSIS.md)에
+있다. 이 holdout을 보고 threshold나 prompt를 다시 고르지 않았다.
+
+## 재현 명령
+
+```bash
+# Exact committed source 검증과 catalog 읽기
+uv run --locked --offline python scripts/evaluate.py verify --offline
+uv run --locked --offline python scripts/evaluate.py list --offline
+
+# Clean checkout에서 가능한 portable checks
+uv run --locked --offline python scripts/check.py portable --offline
+
+# Local ignored experiment artifact까지 가진 workstation의 전체 checks
+uv run --locked --offline python scripts/check.py full --offline
+```
+
+## 증거 경계
+
+- Tracked result/evidence는 aggregate와 hash 중심이며 raw prompt, answer, hidden value, per-row probability를 넣지 않는다.
+- Local ignored artifact는 strict replay와 forensic verification에 사용하지만 Git에 게시하지 않는다.
+- Validation, official test, pilot, holdout, post-hoc analysis의 역할을 바꾸지 않는다.
+- Threshold·prompt·winner를 결과를 본 뒤 다시 선택하지 않는다.
+- 논문의 exact vLLM/BF16/tensor-parallel Probe&Prefill reproduction을 완료했다고 주장하지 않는다.
+
+관련 문서: [PAPER_REPRODUCTION.md](PAPER_REPRODUCTION.md), [ARCHITECTURE.md](ARCHITECTURE.md),
+[OBSERVABILITY.md](OBSERVABILITY.md), [PORTFOLIO.md](PORTFOLIO.md).

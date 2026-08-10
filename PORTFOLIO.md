@@ -1,0 +1,80 @@
+# Agent Tool Reliability — portfolio brief
+
+## 프로젝트 요약
+
+Qwen3-1.7B가 외부 도구의 필요성을 hidden representation에 얼마나 담고 있는지 측정하고, 그 신호를 실제 routing decision으로
+옮길 때 어디서 신뢰성이 깨지는지 분석한 독립 재현·확장 프로젝트다. 단일 좋은 숫자보다 **누수 방지, 실패 보존, 독립 test,
+부정적 결과 공개, 재현 가능한 evidence flow**를 우선했다.
+
+## 내가 구축한 것
+
+- When2Tool fixed-revision ingestion과 model-specific no-tool label protocol
+- 29개 layer × 2,048 hidden dimension의 all-layer feature materialization
+- Train 602행에만 fit한 scaler와 six-C L2 logistic-regression selection
+- 2,250 assigned official-test one-shot evaluation과 null/coverage 처리
+- Native/prompt/probe paired validation, threshold trade-off, LangGraph routing replay
+- 450 three-step chain에 대한 teacher-forced multi-step transfer evaluation
+- ToolFailBench 40-row pilot와 unseen 959-row risk-aware holdout
+- Raw-free failure analysis, 9-source unified evaluation catalog
+- Durable marker/no-clobber/no-retry artifact transactions
+- RSS/VSZ/peak memory observability와 116-test clean-export portable CI boundary
+
+## 대표 결과
+
+| Result | Value | Meaning |
+|---|---:|---|
+| Official-test probe AUROC | `0.918069930256` | 독립 local protocol의 binary-valid 1,959행 |
+| Official-test accuracy | `0.842266462481` | threshold 0.5, null 제외 binary-valid denominator |
+| Official-test coverage | `0.870666666667` | 2,250 assigned 중 binary-valid 비율 |
+| Three-router common validation BA | probe `0.861`, prompt `0.677`, native `0.511` | 103 same-row common denominator, validation |
+| Multi-step step recall / chain success | `0.281481481481 / 0.026666666667` | single-hop representation의 transfer 실패 |
+| ToolFailBench holdout probe accuracy | `0.888425443170` | 959-row fixed holdout routing |
+| Risk-aware extension accuracy | `0.812304483837` | probe보다 나쁜 사전등록 extension |
+
+## 가장 중요한 엔지니어링 판단
+
+### 1. 실패를 지우지 않았다
+
+NumPy 2.2.6/M4 warning, HTTP/Xet access warning, ID-domain mismatch, runtime-schema validator 오류가 생길 때 marker를 지우고 재실행하지
+않았다. 실패 evidence → 별도 diagnostic/correction contract → 새 namespace 순서를 유지했다. 이 때문에 Git history는 길지만,
+“최초 실행”과 “수정 뒤 실행”을 구분할 수 있다.
+
+### 2. 결과를 본 뒤 규칙을 바꾸지 않았다
+
+Split, feature layout, C grid, q12 tie-break, threshold 0.5, null policy, holdout policy를 수치 전에 고정했다. Risk-aware extension이
+probe보다 나빴지만 threshold와 prompt를 holdout에 맞춰 다시 고르지 않았다.
+
+### 3. 비교 가능한 것만 비교했다
+
+Validation 167, official-test 1,959 binary-valid, Counting 55, multi-step 1,350 state, ToolFailBench 959의 분모와 과학적 지위가
+다르다. Unified catalog는 이들을 같은 schema로 표시하지만 하나의 winner ranking으로 합치지 않는다.
+
+### 4. 메모리 숫자의 의미를 분리했다
+
+64GiB Mac의 짧은 Python process에서도 VSZ 약 446GB, RSS 약 20MB가 동시에 관찰됐다. 따라서 과거 Activity Monitor 99GB를
+resident RAM으로 단정하지 않고 다음 run부터 RSS/VSZ/peak/physical counters를 별도로 남기게 했다.
+
+## 실패에서 얻은 연구 결론
+
+- Linear decodability가 곧 robust multi-step reasoning은 아니다.
+- Prompt secondary check가 항상 risk를 줄이지 않는다. 이 실험에서는 probe-correct 121행을 잃고 48행만 복구했다.
+- Hard routing accuracy와 end-to-end tool execution quality는 다른 문제다.
+- Null/coverage를 숨기면 accuracy가 과장될 수 있다.
+- Reproducibility는 seed 하나보다 source revision, prompt, parser, runtime, artifact lifecycle 전체 계약에 달려 있다.
+
+## 검증 규모와 한계
+
+- Local full suite: unit `739`, integration `180` (intentional skip `1`)
+- Clean source export: portable `116` tests
+- GitHub Actions: workflow configured, hosted success는 아직 미측정
+- Exact official paper reproduction은 아님: Apple MPS/FP16 independent protocol이며 official vLLM/BF16/tensor-parallel grid를 실행하지 않음
+- Docker, live multi-step tool execution, final-answer ToolFailBench evaluation은 남아 있음
+
+## 빠른 검토 순서
+
+1. [EXPERIMENTS.md](EXPERIMENTS.md) — 숫자와 해석 경계
+2. [FAILURE_ANALYSIS.md](FAILURE_ANALYSIS.md) — 부정적 결과의 mechanism
+3. [ARCHITECTURE.md](ARCHITECTURE.md) — pipeline과 durable artifact 설계
+4. [PAPER_REPRODUCTION.md](PAPER_REPRODUCTION.md) — 논문과 독립 구현의 차이
+5. [OBSERVABILITY.md](OBSERVABILITY.md) — memory와 CI 경계
+6. [Unified catalog](experiments/evaluation/catalog.v1.md) — canonical normalized inventory
