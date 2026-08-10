@@ -52,15 +52,22 @@ class PromptRouterBaselineContractTests(unittest.TestCase):
         self.assertIn("exclude", data["router_null_handling"])
         self.assertIn("not-unbiased-final-test", data["validation_role"])
 
-    def test_output_paths_are_new_absent_and_distinct(self) -> None:
+    def test_output_paths_are_distinct_and_current_result_is_complete(self) -> None:
         paths = {
             contract.CANDIDATE_RELATIVE_PATH,
             contract.LOCAL_RESULT_RELATIVE_PATH,
             contract.EVIDENCE_RELATIVE_PATH,
         }
         self.assertEqual(len(paths), 3)
-        for relative in paths:
-            self.assertFalse((contract.PROJECT_ROOT / relative).exists())
+        self.assertFalse(
+            (contract.PROJECT_ROOT / contract.CANDIDATE_RELATIVE_PATH).exists()
+        )
+        self.assertTrue(
+            (contract.PROJECT_ROOT / contract.LOCAL_RESULT_RELATIVE_PATH).is_dir()
+        )
+        self.assertTrue(
+            (contract.PROJECT_ROOT / contract.EVIDENCE_RELATIVE_PATH).is_file()
+        )
 
     def test_tampered_prompt_or_generation_is_rejected(self) -> None:
         value = contract.build_contract()
