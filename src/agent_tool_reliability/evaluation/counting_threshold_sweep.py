@@ -377,7 +377,7 @@ def _dataset_anchor(rows: Sequence[SweepInputRow]) -> dict[str, Any]:
             canonical_json_bytes([row.task_id for row in rows])
         ).hexdigest(),
         "id_label_pairs_sha256": hashlib.sha256(canonical_json_bytes([
-            {"label": row.label, "task_id": row.task_id} for row in rows
+            [row.task_id, row.label] for row in rows
         ])).hexdigest(),
         "label_one_count": sum(row.label == 1 for row in rows),
         "label_zero_count": sum(row.label == 0 for row in rows),
@@ -1117,7 +1117,7 @@ def run_fixture_transaction(
         "dataset": {
             "assigned_count": len(rows), "difficulty_counts": dict(sorted(Counter(row.difficulty for row in rows).items())),
             "id_array_sha256": hashlib.sha256(canonical_json_bytes([row.task_id for row in rows])).hexdigest(),
-            "id_label_pairs_sha256": hashlib.sha256(canonical_json_bytes([{"label": row.label, "task_id": row.task_id} for row in rows])).hexdigest(),
+            "id_label_pairs_sha256": hashlib.sha256(canonical_json_bytes([[row.task_id, row.label] for row in rows])).hexdigest(),
             "label_one_count": sum(row.label == 1 for row in rows), "label_zero_count": sum(row.label == 0 for row in rows),
         },
         "execution": execution, "fixed_inputs_sha256": "0" * 64,

@@ -25,6 +25,27 @@ def rows() -> tuple[sweep.SweepRow, ...]:
 
 
 class CountingThresholdMetricTests(unittest.TestCase):
+    def test_dataset_anchor_reuses_preregistered_id_label_pair_encoding(self) -> None:
+        input_rows = tuple(
+            sweep.SweepInputRow(
+                task_id=row.task_id,
+                label=row.label,
+                difficulty=row.difficulty,
+                probe_prediction=row.frozen_probe_prediction,
+                tool_correct=row.tool_correct,
+                input_token_count=row.input_token_count,
+                generated_token_count=row.generated_token_count,
+                generation_seconds=row.generation_seconds,
+            )
+            for row in rows()
+        )
+        expected = sweep.hashlib.sha256(
+            sweep.canonical_json_bytes(
+                [[row.task_id, row.label] for row in input_rows]
+            )
+        ).hexdigest()
+        self.assertEqual(sweep._dataset_anchor(input_rows)["id_label_pairs_sha256"], expected)
+
     def test_fixed_grid_and_threshold_half_equality_route_tool(self) -> None:
         result = sweep.compute_sweep(rows())
         self.assertEqual([item["threshold"] for item in result["points"]], list(sweep.THRESHOLDS))
