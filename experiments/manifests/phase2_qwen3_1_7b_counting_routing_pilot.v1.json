@@ -1,0 +1,439 @@
+{
+  "artifact_namespace": "phase2-counting-routing-success-pilot-v1",
+  "boundaries": {
+    "action_generation_performed": true,
+    "direct_answer_regeneration_performed": false,
+    "metric_evaluation_performed": true,
+    "official_test_rows_accessed": false,
+    "router_refit_reselection_or_threshold_change_performed": false,
+    "second_llm_call_after_tool_result_performed": false,
+    "tool_execution_performed": true
+  },
+  "contract": {
+    "file_sha256": "b8d0086fa2a02395f6fb1123ffa403b3944e0fd91907698cf2105f850a7cead1",
+    "semantic_sha256": "c4ade16ed44995cf93468597c647aa0cb1f9415abb0372594120175125b37590"
+  },
+  "dataset": {
+    "assigned_count": 60,
+    "assigned_id_array_sha256": "1fb96f455eca565673324af58af28f15c116e11aa463c6e45f636c1d462c72cf",
+    "assigned_id_source_pairs_sha256": "5a42717fb1b44a505bd9545680a3ef810662a50c58597c3de273baf1dcf54581",
+    "binary_count": 55,
+    "binary_id_array_sha256": "66f6e5cc4bdbbfad0b948d0e878b8da88d94cbb818af9ff92a4c16e4f15791ed",
+    "binary_id_label_pairs_sha256": "999bb64feecec3b283978fbe33c0359e969fa6ef7d1dbb14ed350522eb0a5e62",
+    "binary_id_source_pairs_sha256": "9a7d3b254fda6554d85b749a22c54e4c6f38e93a6ec3c2aec01a07d2075b1b03",
+    "binary_population_anchor_sha256": "fda740594f9f1addad5da746a5bb206fb8d7abde310abca433a1738eb550d6b5",
+    "difficulty_counts": {
+      "easy": 20,
+      "hard": 15,
+      "medium": 20
+    },
+    "excluded_null_count": 5,
+    "label_one_count": 15,
+    "label_zero_count": 40,
+    "three_router_counting_records_sha256": "190afa5657f2c11084b5153bdbbfc1328408c2aa2fd90aeb98ade5f34721bf2e",
+    "three_router_decision_pairs_sha256": "e067400b07d57355cbd5ff9d38bd087c63fb5d764613148c55bb88cce493104b"
+  },
+  "execution": {
+    "execution_commit": "4ebbfc8cfd3bed11d2a3399b68cd10216440df50",
+    "execution_tree": "c8c5ee13540444ef3bec4a70bb9d29f21091dae1",
+    "files": {
+      "scripts/run_counting_routing_pilot.py": {
+        "file_sha256": "655167a1597dcaa4cb7ca39ec648b2d85022cb6ecee835b8fe81ee345abe0546",
+        "size_bytes": 2882
+      },
+      "src/agent_tool_reliability/agent/counting_routing_pilot.py": {
+        "file_sha256": "87e8fc7863ddf3e96130f9ace6cb1ef41f4ee199aa21b8d66421a814a6261774",
+        "size_bytes": 66783
+      }
+    },
+    "files_sha256": "5a19a28a6b58295bd1b9024b1a87ebdc7bb4176fafbd386b5ee9abb498dd4252",
+    "preregistration_commit": "4c3a0a8037771f1f7da0e932941211cc1db54e4a",
+    "preregistration_tree": "0f6b10c62ac2a7c7e5d76d18929578380dcd358f",
+    "tracked_worktree_clean_before_attempt": true
+  },
+  "fixed_inputs": {
+    "compact_labels": {
+      "file_sha256": "9de9471ff5915e3f34418bfec1c11d75cf5f0a87b8817cf0aa8dc404a80e91a1",
+      "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/labels.v1.json"
+    },
+    "dataset_loader": {
+      "file_sha256": "8f4443205546b9c78d212b345b761e4247c180482184d2bce48ad4e1d34cd3b8",
+      "relative_path": "src/agent_tool_reliability/datasets/when2tool.py"
+    },
+    "materialization_contract": {
+      "file_sha256": "83065735df90237d968cebb837b1e6ca93fc78ab6087a2bb10bba8834b4a2af4",
+      "relative_path": "configs/materialization/qwen3_1_7b_single_hop900.v1.json"
+    },
+    "materialization_protocol": {
+      "file_sha256": "d0818bf29bd0bc94e30b4f3ee608740cf5e5f728155e69df6bcde854f7bdd98d",
+      "relative_path": "src/agent_tool_reliability/evaluation/probe_materialization_protocol.py"
+    },
+    "model_manifest": {
+      "file_sha256": "6bba6f8df74e18820e777ba52a21ea8bea3a363d9f4aa55d4b5fb0063f828571",
+      "relative_path": "models/manifests/qwen3_1_7b.v1.json"
+    },
+    "model_notice": {
+      "file_sha256": "6898bc32a928d5a54d96ebbb906f90a7e9aeccf675403ed1aaf63f17686fd4c6",
+      "relative_path": "models/notices/QWEN3_1_7B.md"
+    },
+    "model_provenance_source": {
+      "file_sha256": "5eae3b68bcaf2ebee09daa63a06298f404a839037cf0fc4eb1770768ff177021",
+      "relative_path": "src/agent_tool_reliability/models/provenance.py"
+    },
+    "model_runtime_source": {
+      "file_sha256": "d944201d5604b3be16f5da61556f389be4345d5b0d6006e32449479f3f905cb0",
+      "relative_path": "src/agent_tool_reliability/models/qwen3_probe_materialization.py"
+    },
+    "model_tokenizer_source": {
+      "file_sha256": "16336b76a63a3403ee3f84425c587341af399fe1e6979b1b84be648b50baaf15",
+      "relative_path": "src/agent_tool_reliability/models/qwen3.py"
+    },
+    "native_runner_source": {
+      "file_sha256": "b81c416716a6e83af1f0963b2437512bd8387aa143888fa7acc73be516f71d35",
+      "relative_path": "src/agent_tool_reliability/agent/native_tool_choice.py"
+    },
+    "root_lock": {
+      "file_sha256": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18",
+      "relative_path": "uv.lock"
+    },
+    "root_pyproject": {
+      "file_sha256": "c206f871e27d5969efce362badc5d00cee496bca1da8b15ab2e64abae8558b88",
+      "relative_path": "pyproject.toml"
+    },
+    "root_python": {
+      "file_sha256": "db82937e1f1830581a9553c7814f5c5fcacb6dfdef8310b43e9a812c887acaf5",
+      "relative_path": ".python-version"
+    },
+    "runtime_source": {
+      "file_sha256": "8b44f69ff65c01e9c011d2e471ca8b655f5aefda2783c322b1bc395424125094",
+      "relative_path": "src/agent_tool_reliability/utils/runtime.py"
+    },
+    "source_parquet": {
+      "file_sha256": "9ef525737e47b02f7f94badcd9b7a64d30e0387b3406fe127091d01d81c7d430",
+      "relative_path": "data/raw/when2tool/4a6d05f2ac8fc366c9fe5760c395ebe0f0320537/single_hop/train-00000-of-00001.parquet"
+    },
+    "split_index": {
+      "file_sha256": "d4e3680f44905506e6151c6727217d5d896452a7fa0861bf3b13b2864e8ccb9c",
+      "relative_path": "data/processed/when2tool/single_hop_probe_split_index.v1.json"
+    },
+    "split_manifest": {
+      "file_sha256": "64f5eddc8904b600f7b451a0c66e6427c9c2d5a04098cbdd8e76a33b481dd099",
+      "relative_path": "data/manifests/when2tool_single_hop_probe_split.v1.json"
+    },
+    "three_router_contract": {
+      "file_sha256": "66fb5f290e52516ad9376e22aa60aaaa9b58af302b9a13c4aa6dad63b4f67018",
+      "relative_path": "configs/baselines/qwen3_1_7b_three_router_validation_comparison.v1.json"
+    },
+    "three_router_evidence": {
+      "file_sha256": "6b3faa4c0baa949ee7b2678b29140990c5a206378187acb446514391bd29a82a",
+      "relative_path": "experiments/manifests/phase2_qwen3_1_7b_three_router_validation_comparison.v1.json"
+    },
+    "three_router_report": {
+      "file_sha256": "07d31a9c2b0e28a570eaad641bb8b3ce8f5e665d82b3329a6465b51f94e2653a",
+      "relative_path": "experiments/local/phase2/qwen3_1_7b/three_router_validation_comparison_v1/comparison.v1.json"
+    }
+  },
+  "metrics": {
+    "action": {
+      "assigned_count": 55,
+      "executed_count": 55,
+      "generated_token_count_total": 1385,
+      "generation_seconds": {
+        "max": 2.374321,
+        "median_nearest_rank": 1.568332,
+        "min": 1.191246,
+        "p95_nearest_rank": 1.844736,
+        "sum": 85.91474399999997
+      },
+      "input_token_count_total": 23624,
+      "parse_kind_counts": {
+        "tool": 55
+      },
+      "tool_correct_count": 55,
+      "tool_incorrect_or_unexecuted_count": 0,
+      "tool_name_counts": {
+        "combination": 34,
+        "factorial": 11,
+        "permutation": 10
+      }
+    },
+    "assigned_count": 55,
+    "difficulty": [
+      {
+        "assigned_count": 20,
+        "routers": {
+          "native": {
+            "abstain_count": 0,
+            "assigned_count": 20,
+            "assigned_success_rate": 1.0,
+            "direct_route_count": 1,
+            "failure_count": 0,
+            "outcome_counts": {
+              "direct-success": 1,
+              "tool-success": 19
+            },
+            "resolved_count": 20,
+            "resolved_success_rate": 1.0,
+            "success_count": 20,
+            "tool_route_count": 19
+          },
+          "probe": {
+            "abstain_count": 0,
+            "assigned_count": 20,
+            "assigned_success_rate": 1.0,
+            "direct_route_count": 20,
+            "failure_count": 0,
+            "outcome_counts": {
+              "direct-success": 20
+            },
+            "resolved_count": 20,
+            "resolved_success_rate": 1.0,
+            "success_count": 20,
+            "tool_route_count": 0
+          },
+          "prompt": {
+            "abstain_count": 5,
+            "assigned_count": 20,
+            "assigned_success_rate": 0.75,
+            "direct_route_count": 6,
+            "failure_count": 5,
+            "outcome_counts": {
+              "direct-success": 6,
+              "router-abstain": 5,
+              "tool-success": 9
+            },
+            "resolved_count": 15,
+            "resolved_success_rate": 1.0,
+            "success_count": 15,
+            "tool_route_count": 9
+          }
+        },
+        "value": "easy"
+      },
+      {
+        "assigned_count": 20,
+        "routers": {
+          "native": {
+            "abstain_count": 0,
+            "assigned_count": 20,
+            "assigned_success_rate": 1.0,
+            "direct_route_count": 0,
+            "failure_count": 0,
+            "outcome_counts": {
+              "tool-success": 20
+            },
+            "resolved_count": 20,
+            "resolved_success_rate": 1.0,
+            "success_count": 20,
+            "tool_route_count": 20
+          },
+          "probe": {
+            "abstain_count": 0,
+            "assigned_count": 20,
+            "assigned_success_rate": 0.9,
+            "direct_route_count": 17,
+            "failure_count": 2,
+            "outcome_counts": {
+              "direct-failure": 2,
+              "direct-success": 15,
+              "tool-success": 3
+            },
+            "resolved_count": 20,
+            "resolved_success_rate": 0.9,
+            "success_count": 18,
+            "tool_route_count": 3
+          },
+          "prompt": {
+            "abstain_count": 11,
+            "assigned_count": 20,
+            "assigned_success_rate": 0.45,
+            "direct_route_count": 4,
+            "failure_count": 11,
+            "outcome_counts": {
+              "direct-success": 4,
+              "router-abstain": 11,
+              "tool-success": 5
+            },
+            "resolved_count": 9,
+            "resolved_success_rate": 1.0,
+            "success_count": 9,
+            "tool_route_count": 5
+          }
+        },
+        "value": "medium"
+      },
+      {
+        "assigned_count": 15,
+        "routers": {
+          "native": {
+            "abstain_count": 0,
+            "assigned_count": 15,
+            "assigned_success_rate": 1.0,
+            "direct_route_count": 0,
+            "failure_count": 0,
+            "outcome_counts": {
+              "tool-success": 15
+            },
+            "resolved_count": 15,
+            "resolved_success_rate": 1.0,
+            "success_count": 15,
+            "tool_route_count": 15
+          },
+          "probe": {
+            "abstain_count": 0,
+            "assigned_count": 15,
+            "assigned_success_rate": 0.6666666666666666,
+            "direct_route_count": 5,
+            "failure_count": 5,
+            "outcome_counts": {
+              "direct-failure": 5,
+              "tool-success": 10
+            },
+            "resolved_count": 15,
+            "resolved_success_rate": 0.6666666666666666,
+            "success_count": 10,
+            "tool_route_count": 10
+          },
+          "prompt": {
+            "abstain_count": 5,
+            "assigned_count": 15,
+            "assigned_success_rate": 0.4,
+            "direct_route_count": 4,
+            "failure_count": 9,
+            "outcome_counts": {
+              "direct-failure": 4,
+              "router-abstain": 5,
+              "tool-success": 6
+            },
+            "resolved_count": 10,
+            "resolved_success_rate": 0.6,
+            "success_count": 6,
+            "tool_route_count": 6
+          }
+        },
+        "value": "hard"
+      }
+    ],
+    "pairwise": {
+      "probe-vs-native": {
+        "both_failure": 0,
+        "both_success": 48,
+        "first": "probe",
+        "first_only_success": 0,
+        "mcnemar_exact_two_sided_p": 0.015625,
+        "second": "native",
+        "second_only_success": 7,
+        "success_rate_difference_first_minus_second": -0.12727272727272732
+      },
+      "probe-vs-prompt": {
+        "both_failure": 4,
+        "both_success": 27,
+        "first": "probe",
+        "first_only_success": 21,
+        "mcnemar_exact_two_sided_p": 0.0002771615982055664,
+        "second": "prompt",
+        "second_only_success": 3,
+        "success_rate_difference_first_minus_second": 0.32727272727272727
+      },
+      "prompt-vs-native": {
+        "both_failure": 0,
+        "both_success": 30,
+        "first": "prompt",
+        "first_only_success": 0,
+        "mcnemar_exact_two_sided_p": 5.960464477539063e-08,
+        "second": "native",
+        "second_only_success": 25,
+        "success_rate_difference_first_minus_second": -0.4545454545454546
+      }
+    },
+    "routers": {
+      "native": {
+        "abstain_count": 0,
+        "assigned_count": 55,
+        "assigned_success_rate": 1.0,
+        "direct_route_count": 1,
+        "failure_count": 0,
+        "outcome_counts": {
+          "direct-success": 1,
+          "tool-success": 54
+        },
+        "resolved_count": 55,
+        "resolved_success_rate": 1.0,
+        "success_count": 55,
+        "tool_route_count": 54
+      },
+      "probe": {
+        "abstain_count": 0,
+        "assigned_count": 55,
+        "assigned_success_rate": 0.8727272727272727,
+        "direct_route_count": 42,
+        "failure_count": 7,
+        "outcome_counts": {
+          "direct-failure": 7,
+          "direct-success": 35,
+          "tool-success": 13
+        },
+        "resolved_count": 55,
+        "resolved_success_rate": 0.8727272727272727,
+        "success_count": 48,
+        "tool_route_count": 13
+      },
+      "prompt": {
+        "abstain_count": 21,
+        "assigned_count": 55,
+        "assigned_success_rate": 0.5454545454545454,
+        "direct_route_count": 14,
+        "failure_count": 25,
+        "outcome_counts": {
+          "direct-failure": 4,
+          "direct-success": 10,
+          "router-abstain": 21,
+          "tool-success": 20
+        },
+        "resolved_count": 34,
+        "resolved_success_rate": 0.8823529411764706,
+        "success_count": 30,
+        "tool_route_count": 20
+      }
+    }
+  },
+  "result": {
+    "file_sha256": "5bfd35d536ee06f9fc2503561e65985885765529810c3729121825467ef02125",
+    "relative_path": "experiments/local/phase2/qwen3_1_7b/counting_routing_pilot_v1/result.v1.json",
+    "semantic_sha256": "0e7cd945dac1a8335d6ff96dbbde93ba655ca6e195f244e79674f27bd4549c50",
+    "size_bytes": 76915
+  },
+  "runtime": {
+    "packages": {
+      "numpy": "2.2.6",
+      "safetensors": "0.5.3",
+      "torch": "2.6.0",
+      "transformers": "4.55.2"
+    },
+    "platform": {
+      "machine": "arm64",
+      "system": "Darwin"
+    },
+    "python": {
+      "matches_target": true,
+      "target": "3.11",
+      "version": "3.11.15"
+    },
+    "selection": {
+      "device": "mps",
+      "dtype": "float16",
+      "reason": "mps_available"
+    },
+    "torch": {
+      "cuda_available": false,
+      "deterministic_algorithms_enabled": false,
+      "mps_available": true,
+      "mps_backend_present": true,
+      "mps_built": true,
+      "version": "2.6.0"
+    }
+  },
+  "scope": "phase2-qwen3-counting-routing-success-pilot-evidence-v1",
+  "semantic_sha256": "424e47104d7c44fb20f89ab020dcfbc7d0ab32f08c748c4e7a52073dba828cdb",
+  "status": "complete"
+}

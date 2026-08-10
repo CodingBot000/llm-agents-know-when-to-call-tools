@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 2-O 진행 — CountingEnv routing-success pilot 실행기 구현 완료**
+**Phase 2-P 진행 — CountingEnv routing-success one-shot pilot 완료**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -290,12 +290,16 @@ DIRECT branch는 새 답변을 생성하지 않고 기존 behavioral label의 �
 재사용한다. TOOL branch는 세 router가 같은 generated action·local execution·gold score를 공유한다. Primary는
 abstain·parse/execute 실패를 숨기지 않는 assigned-task success rate(고정 분모 55)다.
 
-이 계약을 소비하는 fixed-path 실행기도 구현했다. CLI는 `verify-input`·확인이 필요한 one-shot `run`·structural
-`verify`·source/metric `strict-replay`만 제공한다. Durable marker를 model load·generation·tool execution보다 먼저
-fsync하고, warning/crash 뒤 자동 재시도와 distinct-byte overwrite를 금지한다. Local report만 row-level decision과
-action hash를 보존하고 tracked evidence는 aggregate만 담는다. Synthetic executor·transaction과 CLI 경계까지
-검증했지만, 이 단계에서는 production model generation, tool execution, pilot task-success metric, official-test
-접근을 모두 0회로 유지했다. 이는 전체 agent가 아니라 CountingEnv 한 환경의 bounded validation pilot이다.
+이 계약을 소비하는 fixed-path 실행기를 먼저 구현·커밋한 뒤 one-shot `run`을 정확히 한 번 호출했다. 55행 모두
+strict-valid tool action으로 parse·execute됐고 모두 gold와 일치했다. Shared action의 tool 분포는 combination 34,
+factorial 11, permutation 10이었다. 고정 분모 55에서 assigned-task success는 native 55/55=`1.0`, probe
+48/55=`0.8727272727`, prompt 30/55=`0.5454545455`였다. Probe−prompt 차이는 `+0.3272727273`, probe−native는
+`-0.1272727273`이며 descriptive exact McNemar p는 각각 `0.0002771616`, `0.015625`였다.
+
+이 결과는 계산 도구가 모든 행에서 맞았고 비용을 벌점으로 주지 않는 작은 CountingEnv pilot이므로 “항상 TOOL”에
+가까운 native가 유리한 구조다. 따라서 일반적인 router 우월성이나 논문 재현으로 확대 해석하지 않는다. Local report
+SHA는 `5bfd35d5…`, tracked raw-free evidence SHA는 `c5173bda…`다. One-shot process는 real 91.98초, maximum RSS
+`7,349,714,944` bytes였고, direct answer 재생성·두 번째 LLM call·router 재학습/재선택·official-test 접근은 0회다.
 
 ## 연구 질문
 
@@ -585,6 +589,7 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Phase 2 report | `experiments/baseline/result.v1.json` SHA `a4bc47eb…`, `summary.md` SHA `02a77040…`; 독립 분모와 same-row 분모 분리, tool/task-success 한계 명시 |
 | Counting routing pilot contract | Validation CountingEnv binary-valid 55행, shared action generation, bounded 3-tool executor, assigned-success 분모 55; contract SHA `b8d0086f…`, generation/tool/metric 0회 |
 | Counting routing pilot runner | Fixed 4-command CLI, marker-before-generation/tool, 3-tool bounded executor, crash/orphan no-retry, source/metric strict replay와 raw-free aggregate evidence; production generation/tool/metric 0회 |
+| Counting routing pilot result | Shared action 55/55 parse·execute·correct; assigned success native/probe/prompt `1.0 / 0.8727272727 / 0.5454545455`; report `5bfd35d5…`, evidence `c5173bda…` |
 | Tests | Root unit 485개 + integration 110개(의도된 skip 1개), NumPy 2.3.1 probe/official/comparison synthetic 묶음 70개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
