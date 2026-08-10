@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 1-H-F-G-I 종료 — official-test materialization v3 readiness 통과**
+**Phase 1-H-F-G-J 진행 — official-test evaluation v2 handoff 사전등록**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -96,6 +96,15 @@ Feature evidence commit `fc9b0f8…`의 clean descendant에서 readiness를 한 
 
 Local consolidated files는 labels `695,763` bytes, feature report `1,097,655` bytes, tensor `534,564,552` bytes, readiness report `1,893` bytes다. Tracked raw-free readiness evidence는 `5,015` bytes, file SHA-256 `3e94faa4…`, semantic SHA-256 `075c6fbd…`다. Process는 real `5.79`초, maximum RSS `2,962,522,112` bytes였고 prediction·metric·refit은 0회다. 다음 경계는 readiness evidence를 commit한 뒤, 이미 성능 관찰 전에 고정한 selected train-only probe로 official-test evaluation을 정확히 한 번 실행하는 것이다.
 
+기존 `official_test_v1` evaluator는 존재하지 않는 v1 source/readiness 경로와 `labels.v1.json`,
+`features.v1.safetensors` schema에 고정돼 있어 v3 consolidated artifact를 소비할 수 없었다. Metric을
+실행하지 않고 새 `project_independent_official_test_evaluation_v2` handoff 계약을 먼저 작성했다.
+이 계약이 바꾼 것은 입력 namespace뿐이다. Candidate 4, `C=0.0001`, train-602 scaler,
+threshold `p1>=0.5`, null 제외 규칙, overall AUROC·log loss·threshold metric과
+category/environment/difficulty subgroup, no-refit/no-reselection 규칙은 v1 평가 계약에서 exact
+copy로 상속한다. 입력은 v3 readiness evidence와 consolidated label/report/tensor/readiness의 exact
+hash·size·semantic hash에 고정됐다. 이 사전등록 단계에서도 official-test prediction·metric은 0회다.
+
 ## 연구 질문
 
 > LLM이 답변을 생성하기 직전의 hidden state에는 외부 도구의 필요성을 구분할 수 있는 신호가 존재하는가?
@@ -138,6 +147,7 @@ Local consolidated files는 labels `695,763` bytes, feature report `1,097,655` b
 │   ├── prepare_probe_warning_diagnostic.py # failure-informed diagnostic 계약 authoring·검증
 │   ├── run_probe_warning_diagnostic.py # 별도 one-shot first-warning 진단·검증
 │   ├── prepare_probe_official_test.py # official-test 접근·평가 계약 authoring·검증
+│   ├── prepare_probe_official_test_evaluation_v2.py # v3 readiness→평가 handoff 계약 authoring·검증
 │   ├── materialize_probe_official_test.py # source·preflight·label·feature·readiness runner
 │   ├── evaluate_probe_official_test.py # frozen checkpoint의 terminal 평가·replay runner
 │   ├── record_official_test_source_failure.py # 보존 marker의 raw-free 실패 evidence
