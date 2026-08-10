@@ -96,6 +96,35 @@ def _evaluation_fixture() -> tuple[pilot.EvaluationContext, dict[str, object]]:
 
 
 class ToolFailBenchRoutingPilotTests(unittest.TestCase):
+    def test_tool_sort_preserves_source_mapping_key_order(self) -> None:
+        tools = [
+            {
+                "type": "function",
+                "function": {
+                    "name": "zeta",
+                    "description": "z",
+                    "parameters": {"type": "object"},
+                },
+            },
+            {
+                "type": "function",
+                "function": {
+                    "name": "alpha",
+                    "description": "a",
+                    "parameters": {"type": "object"},
+                },
+            },
+        ]
+        observed = pilot._sorted_tools(tools)
+        self.assertEqual(
+            [item["function"]["name"] for item in observed], ["alpha", "zeta"]
+        )
+        self.assertEqual(list(observed[0]), ["type", "function"])
+        self.assertEqual(
+            list(observed[0]["function"]), ["name", "description", "parameters"]
+        )
+        self.assertIsNot(observed[0], tools[1])
+
     def test_list_tokenizer_output_accepts_mapping_not_only_plain_dict(self) -> None:
         input_ids, attention_mask = pilot._list_tokenizer_output(
             UserDict({"input_ids": [11, 12], "attention_mask": [1, 1]})

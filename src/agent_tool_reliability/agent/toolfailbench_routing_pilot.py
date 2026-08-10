@@ -9,6 +9,7 @@ small fixtures outside the repository.
 from __future__ import annotations
 
 from collections import Counter
+from copy import deepcopy
 import ctypes
 from dataclasses import asdict, dataclass
 from decimal import Decimal, ROUND_HALF_EVEN
@@ -747,7 +748,10 @@ def _sorted_tools(value: Any) -> tuple[Mapping[str, Any], ...]:
         ):
             raise ToolFailBenchRoutingPilotError("tool schema differs")
         _json_safe(tool)
-        normalized.append(json.loads(canonical_json_bytes(tool).decode("utf-8")))
+        # The Qwen chat template serializes mappings in insertion order.  Keep
+        # the pinned source object's internal key order and sort only the tool
+        # list itself, exactly as the preregistered tokenizer diagnostic did.
+        normalized.append(deepcopy(tool))
         names.append(tool["function"]["name"])
     if len(names) != len(set(names)):
         raise ToolFailBenchRoutingPilotError("tool names are duplicated")
