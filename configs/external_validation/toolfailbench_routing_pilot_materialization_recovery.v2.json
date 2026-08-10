@@ -1,0 +1,110 @@
+{
+  "boundaries": {
+    "evaluation_allowed_in_this_stage": false,
+    "generation_allowed": false,
+    "hidden_feature_forward_allowed": false,
+    "metric_allowed": false,
+    "probe_fit_or_refit_allowed": false,
+    "source_candidate_mutation_allowed": false,
+    "tool_execution_allowed": false
+  },
+  "contract_version": 2,
+  "execution_plan": {
+    "candidate_marker_before_source_read": true,
+    "corrected_full_report_tensor_verification": true,
+    "evidence_last_no_clobber": true,
+    "final_inventory": [
+      "recovery.v2.json"
+    ],
+    "marker_name": "attempt.v2.json",
+    "no_numerical_reexecution": true,
+    "source_candidate_remains_in_place": true,
+    "warning_crash_or_orphan_retry_allowed": false
+  },
+  "implementation": {
+    "authoring_files": {
+      "scripts/prepare_toolfailbench_routing_pilot_recovery.py": {
+        "file_sha256": "77693c509f9807877771046cb108edcf9737dc40b55be8dc71e9305581b8b812",
+        "size_bytes": 1846
+      },
+      "src/agent_tool_reliability/evaluation/toolfailbench_routing_pilot_recovery_contract.py": {
+        "file_sha256": "e8904160fdc217d0e4224981e5a0962765a7f09a1f594e80ac79d1b17f586fa4",
+        "size_bytes": 15796
+      }
+    },
+    "authoring_files_sha256": "f3a928a0964e46bce6ef1594f096ee2cdc8ae45c50e6e52791bebac727dcdf64",
+    "planned_runner_files": [
+      "scripts/recover_toolfailbench_routing_pilot_materialization_v2.py",
+      "src/agent_tool_reliability/agent/toolfailbench_routing_pilot_recovery_v2.py"
+    ]
+  },
+  "inherited_scientific_policy": {
+    "feature_representation_changed": false,
+    "generation_policy_changed": false,
+    "metric_policy_changed": false,
+    "pilot_population_changed": false,
+    "probe_candidate_or_threshold_changed": false,
+    "router_prompt_or_parser_changed": false
+  },
+  "outputs": {
+    "candidate_directory": "experiments/local/phase8/qwen3_1_7b/.toolfailbench_routing_pilot_materialization_recovery_v2.candidate",
+    "final_directory": "experiments/local/phase8/qwen3_1_7b/toolfailbench_routing_pilot_materialization_recovery_v2",
+    "tracked_evidence": "experiments/manifests/phase8_qwen3_1_7b_toolfailbench_routing_pilot_materialization_recovery.v2.json"
+  },
+  "predecessor": {
+    "commit": "9f2b65fdcb9b8ad536990df3313746e907696de9",
+    "failure_evidence": {
+      "file_sha256": "10964fb6a8ae3a39dcade2f43a3d46b9c5fe804adc7f35f0f9f865eff82cb9a0",
+      "relative_path": "experiments/manifests/phase8_qwen3_1_7b_toolfailbench_routing_pilot_materialization_attempt1_failure.v1.json",
+      "semantic_sha256": "ce54916f43d4d96c6887143225653624aee4dfbc5296fa99e700c4a1a32c9af8"
+    },
+    "source_candidate": {
+      "directory": "experiments/local/phase8/qwen3_1_7b/.toolfailbench_routing_pilot_materialization_v1.candidate",
+      "files": {
+        "attempt.v1.json": {
+          "file_sha256": "9350d2f2e52c6006dcb435c73c4cf5653f41d495ee526c1565363445a71af99d",
+          "size_bytes": 2532
+        },
+        "features.v1.safetensors": {
+          "file_sha256": "1728037136f55e152dc952442f85a98476233a7e14032c5fb784b88760479513",
+          "size_bytes": 9503896
+        },
+        "materialization.v1.json": {
+          "file_sha256": "df2cd6ed8032eb8d59d49714abd1704d1a664866fe689e7edf8f8162de458bc4",
+          "size_bytes": 71461
+        }
+      }
+    },
+    "tree": "ba733786f2f658bb79cc5a49028761b3f8003f88"
+  },
+  "prior_observation": {
+    "candidate_completed_before_validation_failure": true,
+    "corrected_runtime_full_candidate_verification": "pass",
+    "model_or_data_failure_established": false,
+    "performance_metric_observed": false,
+    "runtime_validator_failure": "model runtime value differs"
+  },
+  "runtime_schema_correction": {
+    "allowed_change_count": 2,
+    "loading_info_counts": {
+      "correct": {
+        "error_msgs": 0,
+        "mismatched_keys": 0,
+        "missing_keys": 0,
+        "unexpected_keys": 0
+      },
+      "incorrect_key_removed": "error_messages"
+    },
+    "parameter_devices": {
+      "correct": [
+        "mps"
+      ],
+      "incorrect_value_removed": [
+        "mps:0"
+      ]
+    }
+  },
+  "scope": "phase8-toolfailbench-routing-pilot-materialization-recovery-v2",
+  "semantic_sha256": "fb17f05f1035091b88523babf82683b313475ac692eb9fca038d46f21811f5b4",
+  "status": "preregistered-before-recovery-publish"
+}

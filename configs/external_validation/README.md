@@ -10,3 +10,7 @@ When2Tool 밖의 benchmark에서 frozen routing mechanism을 평가하기 전에
   작은 2행씩 고르는 40행 routing-only pilot을 model output 관찰 전에 고정한다. Default route, exact prompt router,
   frozen probe-v2 candidate 4를 같은 행에서 비교하되 tool execution·최종답변 failure detection·winner selection은 하지
   않는다. Materialization evidence를 별도 commit한 뒤에만 no-fit evaluation을 허용한다.
+- `toolfailbench_routing_pilot_materialization_recovery.v2.json`: v1 materialization이 공용 Qwen runtime schema와 다른
+  validator key/device를 요구해 게시 전 실패한 뒤, 보존 candidate exact bytes를 재생성 없이 검증·증거화하는 별도
+  recovery를 고정한다. 유일한 correction은 `error_msgs`와 `parameter_devices=["mps"]`이며 source candidate와
+  generation·feature·router·probe·threshold·metric 정책은 바꾸지 않는다.
