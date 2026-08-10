@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 7 완료 — frozen single-hop probe의 3-step transfer 결과와 결정적 보고서 발행**
+**Phase 8 진행 — ToolFailBench routing-only 40행 pilot을 model-output 관찰 전에 사전등록**
 
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
@@ -22,9 +22,14 @@ Clean runner commit `ca0ede91…`에서 source one-shot도 terminal success로 �
 검증됐고, 각 domain은 200행, 각 domain×mode cell은 50행, 각 domain tool schema는 9개였다. Tool-required/control은
 750/250이며 사전 노출된 `RI-FIN-001` 한 행을 제외한 primary population은 999다. Tracked raw-free manifest SHA-256은
 `714e1096…`이고 local index/report는 raw source에서 다시 재구성해 exact PASS했다. 이 source stage에서는 model·tool·
-failure classification·performance metric을 실행하지 않았다. 다음 경계는 이 manifest를 commit한 뒤, 어떤 project
-model output도 보기 전에 bounded external-evaluation pilot의 prompt·tool execution·classifier·metric 규칙을 별도
-계약으로 사전등록하는 것이다.
+failure classification·performance metric을 실행하지 않았다. 그 다음 경계로, 어떤 project model output도 보기 전에
+5 domains × 4 failure modes × 2행의 deterministic 40행 routing-only pilot을 사전등록했다. 비교 대상은 동일 Qwen의
+default tool-choice route, 고정 exact `TOOL|DIRECT` prompt router, frozen probe-v2 candidate 4(`C=0.0001`, threshold 0.5)
+세 가지다. 이 pilot에서는 tool을 실행하거나 Result-Ignore/Output-Fabrication의 최종 답변을 판정하지 않고, route
+adequacy와 null을 descriptive하게만 보고하며 winner·threshold를 고르지 않는다. 계약 authoring 전에 tokenizer-only
+길이 진단을 수행한 사실도 prior observation으로 기록했고, model weight·generation·forward·route prediction·metric은
+여전히 0회다. 다음 단계는 별도 runner를 구현·검증·commit한 후 generation과 probe feature materialization만 먼저
+one-shot으로 수행하고, 그 evidence를 별도 commit한 뒤에만 no-fit 평가를 실행하는 것이다.
 
 Phase 5의 11-point threshold trade-off는 모든 점을 보고했지만 winner를 고르지 않았다. Phase 6은 그 결과를
 보고 threshold를 바꾸지 않고, 이미 선행 pilot에서 고정했던 `0.5` decision을 그대로 LangGraph 분기에 연결한다.

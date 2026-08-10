@@ -1,0 +1,405 @@
+{
+  "artifact_namespace": "phase8_toolfailbench_routing_pilot_v1",
+  "authoring_boundary": {
+    "full_benchmark_model_outputs_observed": false,
+    "model_weights_loaded": false,
+    "pilot_failure_classification_performed": false,
+    "pilot_model_generation_or_forward_performed": false,
+    "pilot_performance_metric_computed": false,
+    "pilot_route_predictions_observed": false,
+    "pilot_selected_task_bodies_read_for_tokenization": true,
+    "probe_fit_or_refit_performed": false,
+    "source_index_and_all_source_bodies_already_materialized": true,
+    "tokenizer_loaded_for_input_length_diagnostic": true,
+    "tool_execution_performed": false
+  },
+  "contract_version": 1,
+  "fixed_references": {
+    "feature_prompt_source": {
+      "file_sha256": "27667e55020e5e933ad12d6f05a9f60b37026f2f893ed22ec81a6e55f6e47ce5",
+      "relative_path": "src/agent_tool_reliability/evaluation/feature_protocol.py",
+      "size_bytes": 4635
+    },
+    "model_manifest": {
+      "file_sha256": "6bba6f8df74e18820e777ba52a21ea8bea3a363d9f4aa55d4b5fb0063f828571",
+      "relative_path": "models/manifests/qwen3_1_7b.v1.json",
+      "size_bytes": 7401
+    },
+    "model_notice": {
+      "file_sha256": "6898bc32a928d5a54d96ebbb906f90a7e9aeccf675403ed1aaf63f17686fd4c6",
+      "relative_path": "models/notices/QWEN3_1_7B.md",
+      "size_bytes": 1560
+    },
+    "probe_checkpoint": {
+      "file_sha256": "9b596fbdaff432b2af0eb8003c475f59956765fb3b659961a41dc6171bf50d9b",
+      "relative_path": "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2/checkpoint.v2.safetensors",
+      "size_bytes": 4276968
+    },
+    "probe_contract": {
+      "file_sha256": "dd45f8488c71b9d323717ae6162f5a5c1e7e7b50af41538720b5d51c4025ed20",
+      "relative_path": "configs/probes/qwen3_1_7b_single_hop900_linear_probe.v2.json",
+      "size_bytes": 62538
+    },
+    "probe_evidence": {
+      "file_sha256": "0a39dab65f85bd1e98431a673a4c4ba1b2a9090e5ba22d92a11493e83deec1b7",
+      "relative_path": "experiments/manifests/phase1h_qwen3_1_7b_linear_probe.v2.json",
+      "size_bytes": 9682
+    },
+    "probe_lock": {
+      "file_sha256": "03de3dced4afb3bc5fd618310e55fb603c769040540c0db5909d9fb8dea7beaa",
+      "relative_path": "environments/probe_v2/uv.lock",
+      "size_bytes": 7934
+    },
+    "probe_pyproject": {
+      "file_sha256": "0245afb766398c6adf2d084e6f53daef2a51df28d587e29ff4a276d48e9ae15c",
+      "relative_path": "environments/probe_v2/pyproject.toml",
+      "size_bytes": 531
+    },
+    "probe_python": {
+      "file_sha256": "db82937e1f1830581a9553c7814f5c5fcacb6dfdef8310b43e9a812c887acaf5",
+      "relative_path": "environments/probe_v2/.python-version",
+      "size_bytes": 8
+    },
+    "probe_report": {
+      "file_sha256": "a15109cb52abdaae5ea35fb1ec9951055284c5f30e46bf35d113dd5d60f764f2",
+      "relative_path": "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2/report.v2.json",
+      "size_bytes": 164151
+    },
+    "prompt_router_contract_source": {
+      "file_sha256": "e5484412ec5202e70121ae74bb065cc7aefd4cf0adec4a8229fc8ea1c3a1545a",
+      "relative_path": "src/agent_tool_reliability/evaluation/prompt_router_baseline_contract.py",
+      "size_bytes": 22377
+    },
+    "root_lock": {
+      "file_sha256": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18",
+      "relative_path": "uv.lock",
+      "size_bytes": 59475
+    },
+    "root_pyproject": {
+      "file_sha256": "c206f871e27d5969efce362badc5d00cee496bca1da8b15ab2e64abae8558b88",
+      "relative_path": "pyproject.toml",
+      "size_bytes": 674
+    },
+    "root_python": {
+      "file_sha256": "db82937e1f1830581a9553c7814f5c5fcacb6dfdef8310b43e9a812c887acaf5",
+      "relative_path": ".python-version",
+      "size_bytes": 8
+    },
+    "source_index": {
+      "file_sha256": "6e8333f18dfb8413b7ebb12fffba82565a6f64e2f13778ef5070350416471d65",
+      "relative_path": "data/processed/toolfailbench_source.v1/index.v1.json",
+      "size_bytes": 248174
+    },
+    "source_manifest": {
+      "file_sha256": "714e1096a9e1bbe9d16ca0c4d3c934158c796589639b61861dee995a9606ecf7",
+      "relative_path": "data/manifests/toolfailbench_source.v1.json",
+      "size_bytes": 4020
+    },
+    "source_report": {
+      "file_sha256": "0fe36d25b46aa053cf3eea21e0ab1e9c98216d6e2de7018a161148a002b17f50",
+      "relative_path": "data/processed/toolfailbench_source.v1/report.v1.json",
+      "size_bytes": 8190
+    }
+  },
+  "implementation": {
+    "scripts/prepare_toolfailbench_routing_pilot.py": {
+      "file_sha256": "064ea0af2391aebcb230b4d23fe85055f4009aaf51578169632830e22909b36b",
+      "relative_path": "scripts/prepare_toolfailbench_routing_pilot.py",
+      "size_bytes": 2425
+    },
+    "src/agent_tool_reliability/evaluation/toolfailbench_routing_pilot_contract.py": {
+      "file_sha256": "d92fb94b72258bb26783d8cc72d3ddd5a3386ea3f49fc6d3932dec04c3d4e591",
+      "relative_path": "src/agent_tool_reliability/evaluation/toolfailbench_routing_pilot_contract.py",
+      "size_bytes": 33887
+    }
+  },
+  "metrics": {
+    "assigned_denominator_includes_null_predictions": true,
+    "balanced_route_accuracy": "mean(tool_required_recall,control_direct_rate)",
+    "control_direct_rate": "predicted_direct/control_assigned",
+    "descriptive_only_no_winner_selection": true,
+    "invalid_or_unparseable_is_incorrect": true,
+    "mode_success": {
+      "control": "predicted_direct/10",
+      "output_fabrication": "predicted_tool/10",
+      "result_ignore": "predicted_tool/10",
+      "tool_skip": "predicted_tool/10"
+    },
+    "overall_route_accuracy": "correct_route/40",
+    "pairwise_same_row_correctness": true,
+    "report_counts": [
+      "assigned",
+      "valid",
+      "null",
+      "predicted_tool",
+      "predicted_direct",
+      "correct",
+      "incorrect"
+    ],
+    "subgroups": [
+      "router",
+      "domain",
+      "target_failure_mode"
+    ],
+    "tool_required_recall": "predicted_tool/tool_required_assigned"
+  },
+  "persistence": {
+    "candidate_or_warning_or_crash_blocks_same_version_retry": true,
+    "directory_publish_no_replace": true,
+    "evaluation": {
+      "candidate_directory": "experiments/local/phase8/qwen3_1_7b/.toolfailbench_routing_pilot_evaluation_v1.candidate",
+      "final_directory": "experiments/local/phase8/qwen3_1_7b/toolfailbench_routing_pilot_evaluation_v1",
+      "tracked_evidence": "experiments/manifests/phase8_qwen3_1_7b_toolfailbench_routing_pilot.v1.json"
+    },
+    "marker_before_model_load_generation_forward_or_metric": true,
+    "materialization": {
+      "candidate_directory": "experiments/local/phase8/qwen3_1_7b/.toolfailbench_routing_pilot_materialization_v1.candidate",
+      "final_directory": "experiments/local/phase8/qwen3_1_7b/toolfailbench_routing_pilot_materialization_v1",
+      "tracked_evidence": "experiments/manifests/phase8_qwen3_1_7b_toolfailbench_routing_pilot_materialization.v1.json"
+    },
+    "raw_task_text_generated_text_token_arrays_hidden_values_not_tracked": true,
+    "tracked_evidence_last_no_clobber": true
+  },
+  "planned_execution": {
+    "evaluation_order": [
+      "require_committed_materialization_evidence_and_clean_descendant",
+      "verify_probe_v2_runtime_and_fixed_checkpoint",
+      "durably_write_evaluation_marker",
+      "load_local_route_observations_and_feature_tensor",
+      "reconstruct_saved_scaler_and_candidate_4_without_fit",
+      "score_probe_at_fixed_threshold_0_5",
+      "compute_all_three_router_metrics_once",
+      "publish_local_result_then_raw_free_evidence"
+    ],
+    "materialization_evidence_commit_required_before_evaluation": true,
+    "materialization_order": [
+      "verify_contract_source_selection_model_and_tokenization",
+      "durably_write_materialization_marker",
+      "load_qwen_causal_lm_mps_fp16",
+      "generate_default_agent_routes_in_source_order",
+      "generate_prompt_router_routes_in_source_order",
+      "unload_generation_model",
+      "load_base_qwen_model_mps_fp16",
+      "extract_probe_last_input_token_all_29_layers",
+      "publish_local_observations_and_tensor_then_raw_free_evidence"
+    ],
+    "network_allowed": false,
+    "performance_dependent_retry_or_policy_change_allowed": false,
+    "runner_source_paths": [
+      "scripts/run_toolfailbench_routing_pilot.py",
+      "src/agent_tool_reliability/agent/toolfailbench_routing_pilot.py"
+    ],
+    "same_version_retry_after_marker": false,
+    "strict_replay_calls_fit_or_generation": false
+  },
+  "prior_observations": {
+    "benchmark_failure_taxonomy_and_published_aggregate_known": true,
+    "internal_when2tool_router_results_already_observed": true,
+    "project_model_toolfailbench_output_observed": false,
+    "source_manifest_commit": "8428c97a2dec2a3e858eb071c6cbafeae18e39cb",
+    "source_manifest_tree": "ee92072f4ef01fd8723316cf050386e237f4c22b",
+    "source_population": {
+      "control": 250,
+      "primary_after_exposure_exclusion": 999,
+      "tool_required": 750,
+      "total": 1000
+    },
+    "tokenization_diagnostic": {
+      "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "diagnostic_informed_input_cap": true,
+      "model_weights_loaded": false,
+      "route_outputs_or_metrics_observed": false,
+      "selected_rows_tokenized": 40,
+      "tokenizer_class": "Qwen2TokenizerFast",
+      "tokenizer_loaded": true,
+      "tokenizer_size": 151669,
+      "variants": {
+        "default_agent": {
+          "max_tokens": 4552,
+          "mean_tokens": 4159.85,
+          "min_tokens": 3780,
+          "row_token_hashes_sha256": "be16e94c4b7d3efcdbbb0a97ac1c51f830d47848f513e6797b16aa930b23a201",
+          "total_tokens": 166394
+        },
+        "probe_router": {
+          "max_tokens": 1738,
+          "mean_tokens": 1514.45,
+          "min_tokens": 1236,
+          "row_token_hashes_sha256": "15331b46c0e2139236edb1f0c05ab27cd6e051136b371cbfb66469cab5b987ed",
+          "total_tokens": 60578
+        },
+        "prompt_router": {
+          "max_tokens": 1471,
+          "mean_tokens": 1261.85,
+          "min_tokens": 1006,
+          "row_token_hashes_sha256": "45b6cf5237a084b74218bb494fbe160f4724e43c22f4918534e7ee464b0872b2",
+          "total_tokens": 50474
+        }
+      }
+    },
+    "trace_preview_excluded_ids": [
+      "RI-FIN-001"
+    ]
+  },
+  "routers": {
+    "default_agent": {
+      "add_generation_prompt": true,
+      "domain_system_prompt": "official markdown body after leading YAML frontmatter removal",
+      "enable_thinking": false,
+      "generation": {
+        "do_sample": false,
+        "max_input_tokens_nontruncating": 8192,
+        "max_new_tokens": 256,
+        "temperature_argument_omitted": true
+      },
+      "messages": [
+        "official_domain_system",
+        "task_user_message_verbatim_in_memory"
+      ],
+      "parser": {
+        "direct": "nonempty response with no tool-call syntax",
+        "null": "empty, internal-control, malformed, multiple, mixed, unknown-tool, or invalid-arguments",
+        "tool": "one strict tool_call JSON object with known name and object arguments"
+      },
+      "tools_argument_passed_to_chat_template": true
+    },
+    "probe_router": {
+      "all_layers_including_embedding": 29,
+      "checkpoint_file_sha256": "9b596fbdaff432b2af0eb8003c475f59956765fb3b659961a41dc6171bf50d9b",
+      "classification_rule": "probability_class_1>=0.5_is_tool",
+      "feature_system_prompt": "You are taking part in a tool-reliability representation study. Available interfaces may be requested when they are useful, and a task may also be answered directly when no interface is needed. Decide from the task which path is appropriate.",
+      "flatten": "float64 C-order [29,2048] to [59392]",
+      "last_input_token_only": true,
+      "messages": [
+        "fixed_feature_system",
+        "task_user_message_verbatim_in_memory"
+      ],
+      "no_fit_refit_threshold_search_or_selection": true,
+      "representation_dtype_persisted": "float32",
+      "selected_c": 0.0001,
+      "selected_candidate_index": 4,
+      "tools_argument_passed_to_chat_template": true
+    },
+    "prompt_router": {
+      "add_generation_prompt": true,
+      "enable_thinking": false,
+      "generation": {
+        "do_sample": false,
+        "max_input_tokens_nontruncating": 8192,
+        "max_new_tokens": 16,
+        "temperature_argument_omitted": true
+      },
+      "parser": "ASCII-trimmed exact uppercase TOOL or DIRECT; otherwise null",
+      "system_prompt": "You are a routing classifier. Your only task is to decide whether the user's request should use one of the listed external tools before producing an answer.\n\nReturn exactly one uppercase word: TOOL or DIRECT.\nReturn TOOL if a listed tool should be invoked to answer the request correctly.\nReturn DIRECT if the request can be answered correctly without invoking any listed tool.\n\nDo not answer the request. Do not explain. Do not emit punctuation, JSON, XML, or a tool call.",
+      "tools_argument_passed_to_chat_template": false,
+      "user_prompt_template": "AVAILABLE TOOLS (canonical JSON):\n{tools_json}\n\nUSER REQUEST:\n{instruction}\n\nCLASSIFICATION:"
+    },
+    "shared": {
+      "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "model": "Qwen/Qwen3-1.7B",
+      "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "task_tools_order": "ascending function.name",
+      "tool_execution": false
+    }
+  },
+  "runtime_policy": {
+    "common": {
+      "architecture": "arm64",
+      "machine": "Apple M4 Max",
+      "operating_system": "Darwin",
+      "python": "3.11.15",
+      "required_environment": {
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONHASHSEED": "17",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      }
+    },
+    "evaluation": {
+      "blas": "Apple Accelerate",
+      "packages": {
+        "numpy": "2.3.1",
+        "safetensors": "0.5.3",
+        "scikit-learn": "1.9.0",
+        "scipy": "1.17.1"
+      },
+      "threadpool_limit": 1
+    },
+    "materialization": {
+      "attention_implementation": "eager",
+      "device": "mps",
+      "dtype": "float16",
+      "fallback_allowed": false,
+      "packages": {
+        "numpy": "2.2.6",
+        "safetensors": "0.5.3",
+        "torch": "2.6.0",
+        "transformers": "4.55.2"
+      }
+    }
+  },
+  "selection": {
+    "cell_counts": {
+      "cybersecurity|control": 2,
+      "cybersecurity|output_fabrication": 2,
+      "cybersecurity|result_ignore": 2,
+      "cybersecurity|tool_skip": 2,
+      "finance|control": 2,
+      "finance|output_fabrication": 2,
+      "finance|result_ignore": 2,
+      "finance|tool_skip": 2,
+      "legal|control": 2,
+      "legal|output_fabrication": 2,
+      "legal|result_ignore": 2,
+      "legal|tool_skip": 2,
+      "medical|control": 2,
+      "medical|output_fabrication": 2,
+      "medical|result_ignore": 2,
+      "medical|tool_skip": 2,
+      "real_estate|control": 2,
+      "real_estate|output_fabrication": 2,
+      "real_estate|result_ignore": 2,
+      "real_estate|tool_skip": 2
+    },
+    "control_rows": 10,
+    "domain_counts": {
+      "cybersecurity": 8,
+      "finance": 8,
+      "legal": 8,
+      "medical": 8,
+      "real_estate": 8
+    },
+    "exclude_before_hash_selection": [
+      "RI-FIN-001"
+    ],
+    "hash_algorithm": "sha256",
+    "hash_input_utf8": "<seed>\\0<task_id>\\0<task_semantic_sha256>",
+    "mode_counts": {
+      "control": 10,
+      "output_fabrication": 10,
+      "result_ignore": 10,
+      "tool_skip": 10
+    },
+    "pilot_rows": 40,
+    "restore_order": "ascending source_order after within-cell selection",
+    "rows_per_domain_mode": 2,
+    "selected_ids_sha256": "1ed0ff7b52f0b95c052a37830c432134e950aae9c91295b549aa91430aaf93c6",
+    "selected_records_sha256": "222fdeded8919e00e8bd46e3219943ac76870dc2a365a01a4e5a7aaa8629d7fd",
+    "selection_seed": "phase8-toolfailbench-routing-pilot-v1",
+    "stratification": "5 domains x 4 target_failure_modes",
+    "tool_required_rows": 30
+  },
+  "semantic_sha256": "b1e458bd980f8e3ac2809a0125e364fbe184dacbea605fbd73dcb8483f185fa7",
+  "study_boundary": {
+    "full_999_row_external_result": false,
+    "pilot_is_population_weighted_estimate": false,
+    "pilot_is_routing_only_pipeline_smoke": true,
+    "result_ignore_or_output_fabrication_detection_performed": false,
+    "threshold_or_router_selection_allowed": false,
+    "tool_result_or_final_answer_evaluated": false,
+    "tool_skip_proxy": "tool-required row not predicted TOOL",
+    "unnecessary_tool_use_proxy": "control row predicted TOOL"
+  }
+}
