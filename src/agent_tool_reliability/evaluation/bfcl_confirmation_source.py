@@ -465,6 +465,30 @@ def _capture_execution_files(root: Path) -> dict[str, dict[str, Any]]:
     return values
 
 
+def _capture_execution_files_at_commit(
+    root: Path, commit_sha: str
+) -> dict[str, dict[str, Any]]:
+    values = {}
+    for relative_path in IMPLEMENTATION_RELATIVE_PATHS:
+        result = subprocess.run(
+            ["git", "show", f"{commit_sha}:{relative_path}"],
+            cwd=root,
+            check=False,
+            capture_output=True,
+        )
+        if result.returncode != 0:
+            raise BFCLConfirmationSourceError(
+                "stored execution source is absent from its Git commit"
+            )
+        payload = result.stdout
+        values[relative_path] = {
+            "file_sha256": _sha256_bytes(payload),
+            "relative_path": relative_path,
+            "size_bytes": len(payload),
+        }
+    return values
+
+
 def _capture_execution(root: Path, *, require_clean: bool) -> dict[str, Any]:
     if require_clean:
         _require_clean(root)
@@ -554,8 +578,12 @@ def _validate_stored_execution(value: Mapping[str, Any]) -> None:
         raise BFCLConfirmationSourceError(
             "stored execution commit is not an ancestor"
         )
-    if _capture_execution_files(PROJECT_ROOT) != value["execution_files"]:
-        raise BFCLConfirmationSourceError("stored execution source bytes changed")
+    if _capture_execution_files_at_commit(
+        PROJECT_ROOT, value["execution_commit"]
+    ) != value["execution_files"]:
+        raise BFCLConfirmationSourceError(
+            "stored execution source differs from its Git commit"
+        )
 
 
 def _build_marker(context: SourceContext) -> dict[str, Any]:

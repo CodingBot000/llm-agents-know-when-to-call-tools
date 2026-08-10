@@ -415,6 +415,23 @@ class BFCLConfirmationSourceTests(unittest.TestCase):
             self.assertTrue(summary.source_bytes_read)
             self.assertTrue(summary.task_row_values_read)
 
+    def test_stored_execution_is_bound_to_historical_git_commit(self) -> None:
+        path = source.PROJECT_ROOT / contract.TRACKED_MANIFEST_RELATIVE_PATH
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        execution = manifest["execution"]
+        source._validate_stored_execution(execution)
+
+        forged = deepcopy(execution)
+        relative_path = source.IMPLEMENTATION_RELATIVE_PATHS[0]
+        forged["execution_files"][relative_path]["file_sha256"] = "f" * 64
+        forged["execution_files_sha256"] = source._sha256_bytes(
+            source._canonical(forged["execution_files"])
+        )
+        with self.assertRaisesRegex(
+            source.BFCLConfirmationSourceError, "differs from its Git commit"
+        ):
+            source._validate_stored_execution(forged)
+
 
 if __name__ == "__main__":
     unittest.main()
