@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 2-P 진행 — CountingEnv routing-success one-shot pilot 완료**
+**Phase 2-Q 진행 — Phase 2 decision·bounded-success 통합 보고서 v2 완료**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -301,6 +301,12 @@ factorial 11, permutation 10이었다. 고정 분모 55에서 assigned-task succ
 SHA는 `5bfd35d5…`, tracked raw-free evidence SHA는 `c5173bda…`다. One-shot process는 real 91.98초, maximum RSS
 `7,349,714,944` bytes였고, direct answer 재생성·두 번째 LLM call·router 재학습/재선택·official-test 접근은 0회다.
 
+기존 decision-only `result.v1.json`과 `summary.md`는 수정하지 않고, 커밋된 aggregate 두 개를 연결한
+`experiments/baseline/result.v2.json`과 `summary.v2.md`를 별도로 만들었다. V2는 same-row decision 103행과
+CountingEnv success 55행을 서로 다른 모집단·지표로 분리하고, single-environment·cost 미반영·development
+validation이라는 한계를 함께 보존한다. V2 file/semantic SHA는 `088ec4c6… / f2ffb2d5…`, summary SHA는
+`e45ca1a4…`다. 이 집계 단계에서는 새 row join·metric·model operation·tool execution을 수행하지 않았다.
+
 ## 연구 질문
 
 > LLM이 답변을 생성하기 직전의 hidden state에는 외부 도구의 필요성을 구분할 수 있는 신호가 존재하는가?
@@ -590,7 +596,8 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Counting routing pilot contract | Validation CountingEnv binary-valid 55행, shared action generation, bounded 3-tool executor, assigned-success 분모 55; contract SHA `b8d0086f…`, generation/tool/metric 0회 |
 | Counting routing pilot runner | Fixed 4-command CLI, marker-before-generation/tool, 3-tool bounded executor, crash/orphan no-retry, source/metric strict replay와 raw-free aggregate evidence; production generation/tool/metric 0회 |
 | Counting routing pilot result | Shared action 55/55 parse·execute·correct; assigned success native/probe/prompt `1.0 / 0.8727272727 / 0.5454545455`; report `5bfd35d5…`, evidence `c5173bda…` |
-| Tests | Root unit 485개 + integration 110개(의도된 skip 1개), NumPy 2.3.1 probe/official/comparison synthetic 묶음 70개 통과 |
+| Phase 2 aggregate v2 | Decision common 103행과 Counting success 55행을 분리한 raw-free versioned report; result `088ec4c6…`, semantic `f2ffb2d5…`, summary `e45ca1a4…` |
+| Tests | Root unit 491개 + integration 110개(의도된 skip 1개), NumPy 2.3.1 probe/official/comparison synthetic 묶음 70개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 

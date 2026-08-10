@@ -1,0 +1,485 @@
+{
+  "boundaries": {
+    "aggregate_only_no_new_row_join_or_metric": true,
+    "counting_pilot_is_single_environment_validation": true,
+    "fit_refit_reselection_or_threshold_change_performed": false,
+    "general_end_to_end_agent_baseline_complete": false,
+    "official_test_rows_accessed": false,
+    "tool_cost_or_cost_adjusted_utility_measured": false,
+    "unbiased_final_evaluation": false
+  },
+  "counting_success_pilot": {
+    "action": {
+      "assigned_count": 55,
+      "executed_count": 55,
+      "generated_token_count_total": 1385,
+      "generation_seconds": {
+        "max": 2.374321,
+        "median_nearest_rank": 1.568332,
+        "min": 1.191246,
+        "p95_nearest_rank": 1.844736,
+        "sum": 85.91474399999997
+      },
+      "input_token_count_total": 23624,
+      "parse_kind_counts": {
+        "tool": 55
+      },
+      "tool_correct_count": 55,
+      "tool_incorrect_or_unexecuted_count": 0,
+      "tool_name_counts": {
+        "combination": 34,
+        "factorial": 11,
+        "permutation": 10
+      }
+    },
+    "dataset": {
+      "assigned_count": 60,
+      "assigned_id_array_sha256": "1fb96f455eca565673324af58af28f15c116e11aa463c6e45f636c1d462c72cf",
+      "assigned_id_source_pairs_sha256": "5a42717fb1b44a505bd9545680a3ef810662a50c58597c3de273baf1dcf54581",
+      "binary_count": 55,
+      "binary_id_array_sha256": "66f6e5cc4bdbbfad0b948d0e878b8da88d94cbb818af9ff92a4c16e4f15791ed",
+      "binary_id_label_pairs_sha256": "999bb64feecec3b283978fbe33c0359e969fa6ef7d1dbb14ed350522eb0a5e62",
+      "binary_id_source_pairs_sha256": "9a7d3b254fda6554d85b749a22c54e4c6f38e93a6ec3c2aec01a07d2075b1b03",
+      "binary_population_anchor_sha256": "fda740594f9f1addad5da746a5bb206fb8d7abde310abca433a1738eb550d6b5",
+      "difficulty_counts": {
+        "easy": 20,
+        "hard": 15,
+        "medium": 20
+      },
+      "excluded_null_count": 5,
+      "label_one_count": 15,
+      "label_zero_count": 40,
+      "three_router_counting_records_sha256": "190afa5657f2c11084b5153bdbbfc1328408c2aa2fd90aeb98ade5f34721bf2e",
+      "three_router_decision_pairs_sha256": "e067400b07d57355cbd5ff9d38bd087c63fb5d764613148c55bb88cce493104b"
+    },
+    "difficulty": [
+      {
+        "assigned_count": 20,
+        "routers": {
+          "native": {
+            "abstain_count": 0,
+            "assigned_count": 20,
+            "assigned_success_rate": 1.0,
+            "direct_route_count": 1,
+            "failure_count": 0,
+            "outcome_counts": {
+              "direct-success": 1,
+              "tool-success": 19
+            },
+            "resolved_count": 20,
+            "resolved_success_rate": 1.0,
+            "success_count": 20,
+            "tool_route_count": 19
+          },
+          "probe": {
+            "abstain_count": 0,
+            "assigned_count": 20,
+            "assigned_success_rate": 1.0,
+            "direct_route_count": 20,
+            "failure_count": 0,
+            "outcome_counts": {
+              "direct-success": 20
+            },
+            "resolved_count": 20,
+            "resolved_success_rate": 1.0,
+            "success_count": 20,
+            "tool_route_count": 0
+          },
+          "prompt": {
+            "abstain_count": 5,
+            "assigned_count": 20,
+            "assigned_success_rate": 0.75,
+            "direct_route_count": 6,
+            "failure_count": 5,
+            "outcome_counts": {
+              "direct-success": 6,
+              "router-abstain": 5,
+              "tool-success": 9
+            },
+            "resolved_count": 15,
+            "resolved_success_rate": 1.0,
+            "success_count": 15,
+            "tool_route_count": 9
+          }
+        },
+        "value": "easy"
+      },
+      {
+        "assigned_count": 20,
+        "routers": {
+          "native": {
+            "abstain_count": 0,
+            "assigned_count": 20,
+            "assigned_success_rate": 1.0,
+            "direct_route_count": 0,
+            "failure_count": 0,
+            "outcome_counts": {
+              "tool-success": 20
+            },
+            "resolved_count": 20,
+            "resolved_success_rate": 1.0,
+            "success_count": 20,
+            "tool_route_count": 20
+          },
+          "probe": {
+            "abstain_count": 0,
+            "assigned_count": 20,
+            "assigned_success_rate": 0.9,
+            "direct_route_count": 17,
+            "failure_count": 2,
+            "outcome_counts": {
+              "direct-failure": 2,
+              "direct-success": 15,
+              "tool-success": 3
+            },
+            "resolved_count": 20,
+            "resolved_success_rate": 0.9,
+            "success_count": 18,
+            "tool_route_count": 3
+          },
+          "prompt": {
+            "abstain_count": 11,
+            "assigned_count": 20,
+            "assigned_success_rate": 0.45,
+            "direct_route_count": 4,
+            "failure_count": 11,
+            "outcome_counts": {
+              "direct-success": 4,
+              "router-abstain": 11,
+              "tool-success": 5
+            },
+            "resolved_count": 9,
+            "resolved_success_rate": 1.0,
+            "success_count": 9,
+            "tool_route_count": 5
+          }
+        },
+        "value": "medium"
+      },
+      {
+        "assigned_count": 15,
+        "routers": {
+          "native": {
+            "abstain_count": 0,
+            "assigned_count": 15,
+            "assigned_success_rate": 1.0,
+            "direct_route_count": 0,
+            "failure_count": 0,
+            "outcome_counts": {
+              "tool-success": 15
+            },
+            "resolved_count": 15,
+            "resolved_success_rate": 1.0,
+            "success_count": 15,
+            "tool_route_count": 15
+          },
+          "probe": {
+            "abstain_count": 0,
+            "assigned_count": 15,
+            "assigned_success_rate": 0.6666666666666666,
+            "direct_route_count": 5,
+            "failure_count": 5,
+            "outcome_counts": {
+              "direct-failure": 5,
+              "tool-success": 10
+            },
+            "resolved_count": 15,
+            "resolved_success_rate": 0.6666666666666666,
+            "success_count": 10,
+            "tool_route_count": 10
+          },
+          "prompt": {
+            "abstain_count": 5,
+            "assigned_count": 15,
+            "assigned_success_rate": 0.4,
+            "direct_route_count": 4,
+            "failure_count": 9,
+            "outcome_counts": {
+              "direct-failure": 4,
+              "router-abstain": 5,
+              "tool-success": 6
+            },
+            "resolved_count": 10,
+            "resolved_success_rate": 0.6,
+            "success_count": 6,
+            "tool_route_count": 6
+          }
+        },
+        "value": "hard"
+      }
+    ],
+    "pairwise": {
+      "probe-vs-native": {
+        "both_failure": 0,
+        "both_success": 48,
+        "first": "probe",
+        "first_only_success": 0,
+        "mcnemar_exact_two_sided_p": 0.015625,
+        "second": "native",
+        "second_only_success": 7,
+        "success_rate_difference_first_minus_second": -0.12727272727272732
+      },
+      "probe-vs-prompt": {
+        "both_failure": 4,
+        "both_success": 27,
+        "first": "probe",
+        "first_only_success": 21,
+        "mcnemar_exact_two_sided_p": 0.0002771615982055664,
+        "second": "prompt",
+        "second_only_success": 3,
+        "success_rate_difference_first_minus_second": 0.32727272727272727
+      },
+      "prompt-vs-native": {
+        "both_failure": 0,
+        "both_success": 30,
+        "first": "prompt",
+        "first_only_success": 0,
+        "mcnemar_exact_two_sided_p": 5.960464477539063e-08,
+        "second": "native",
+        "second_only_success": 25,
+        "success_rate_difference_first_minus_second": -0.4545454545454546
+      }
+    },
+    "routers": {
+      "native": {
+        "abstain_count": 0,
+        "assigned_count": 55,
+        "assigned_success_rate": 1.0,
+        "direct_route_count": 1,
+        "failure_count": 0,
+        "outcome_counts": {
+          "direct-success": 1,
+          "tool-success": 54
+        },
+        "resolved_count": 55,
+        "resolved_success_rate": 1.0,
+        "success_count": 55,
+        "tool_route_count": 54
+      },
+      "probe": {
+        "abstain_count": 0,
+        "assigned_count": 55,
+        "assigned_success_rate": 0.8727272727272727,
+        "direct_route_count": 42,
+        "failure_count": 7,
+        "outcome_counts": {
+          "direct-failure": 7,
+          "direct-success": 35,
+          "tool-success": 13
+        },
+        "resolved_count": 55,
+        "resolved_success_rate": 0.8727272727272727,
+        "success_count": 48,
+        "tool_route_count": 13
+      },
+      "prompt": {
+        "abstain_count": 21,
+        "assigned_count": 55,
+        "assigned_success_rate": 0.5454545454545454,
+        "direct_route_count": 14,
+        "failure_count": 25,
+        "outcome_counts": {
+          "direct-failure": 4,
+          "direct-success": 10,
+          "router-abstain": 21,
+          "tool-success": 20
+        },
+        "resolved_count": 34,
+        "resolved_success_rate": 0.8823529411764706,
+        "success_count": 30,
+        "tool_route_count": 20
+      }
+    },
+    "scope_note": "all 55 shared tool actions were correct; no tool-use cost penalty; do not generalize beyond this validation CountingEnv pilot"
+  },
+  "decision_validation": {
+    "dataset": {
+      "assigned_validation_count": 180,
+      "binary_label_count": 167,
+      "role": "development-model-selection-validation"
+    },
+    "independent_baselines": {
+      "native": {
+        "accuracy": 0.5414012738853503,
+        "balanced_accuracy": 0.5068493150684932,
+        "confusion_tn_fp_fn_tp": [
+          1,
+          72,
+          0,
+          84
+        ],
+        "evaluable_count": 157,
+        "router_decision_count": 167
+      },
+      "prompt": {
+        "accuracy": 0.6486486486486487,
+        "balanced_accuracy": 0.6331449468085106,
+        "confusion_tn_fp_fn_tp": [
+          25,
+          22,
+          17,
+          47
+        ],
+        "evaluable_count": 111,
+        "router_decision_count": 120
+      },
+      "warning": "independent baseline rows differ; do not subtract these metrics"
+    },
+    "same_row_comparison": {
+      "availability_slices": {
+        "native-binary-prompt-binary": {
+          "count": 103,
+          "label_one_count": 56,
+          "label_zero_count": 47,
+          "probe_correct_count": 88,
+          "probe_wrong_count": 15
+        },
+        "native-binary-prompt-null": {
+          "count": 54,
+          "label_one_count": 28,
+          "label_zero_count": 26,
+          "probe_correct_count": 46,
+          "probe_wrong_count": 8
+        },
+        "native-null-prompt-binary": {
+          "count": 8,
+          "label_one_count": 8,
+          "label_zero_count": 0,
+          "probe_correct_count": 7,
+          "probe_wrong_count": 1
+        },
+        "native-null-prompt-null": {
+          "count": 2,
+          "label_one_count": 2,
+          "label_zero_count": 0,
+          "probe_correct_count": 2,
+          "probe_wrong_count": 0
+        }
+      },
+      "common_count": 103,
+      "pairwise": {
+        "probe-vs-native": {
+          "accuracy_difference_first_minus_second": 0.30097087378640774,
+          "balanced_accuracy_difference_first_minus_second": 0.35030395136778114,
+          "correctness_cells": {
+            "both_correct": 45,
+            "both_wrong": 3,
+            "probe_correct_native_wrong": 43,
+            "probe_wrong_native_correct": 12
+          },
+          "decision_cells": {
+            "probe0_native0": 1,
+            "probe0_native1": 55,
+            "probe1_native0": 0,
+            "probe1_native1": 47
+          },
+          "first": "probe",
+          "mcnemar_exact_two_sided_p": 3.3053764732060564e-05,
+          "second": "native"
+        },
+        "probe-vs-prompt": {
+          "accuracy_difference_first_minus_second": 0.16504854368932032,
+          "balanced_accuracy_difference_first_minus_second": 0.1842705167173252,
+          "correctness_cells": {
+            "both_correct": 63,
+            "both_wrong": 7,
+            "probe_correct_prompt_wrong": 25,
+            "probe_wrong_prompt_correct": 8
+          },
+          "decision_cells": {
+            "probe0_prompt0": 29,
+            "probe0_prompt1": 27,
+            "probe1_prompt0": 6,
+            "probe1_prompt1": 41
+          },
+          "first": "probe",
+          "mcnemar_exact_two_sided_p": 0.004551384132355452,
+          "second": "prompt"
+        },
+        "prompt-vs-native": {
+          "accuracy_difference_first_minus_second": 0.13592233009708743,
+          "balanced_accuracy_difference_first_minus_second": 0.16603343465045595,
+          "correctness_cells": {
+            "both_correct": 47,
+            "both_wrong": 22,
+            "prompt_correct_native_wrong": 24,
+            "prompt_wrong_native_correct": 10
+          },
+          "decision_cells": {
+            "prompt0_native0": 1,
+            "prompt0_native1": 34,
+            "prompt1_native0": 0,
+            "prompt1_native1": 68
+          },
+          "first": "prompt",
+          "mcnemar_exact_two_sided_p": 0.024306510109454393,
+          "second": "native"
+        }
+      },
+      "routers": {
+        "native": {
+          "accuracy": 0.5533980582524272,
+          "balanced_accuracy": 0.5106382978723404,
+          "confusion_tn_fp_fn_tp": [
+            1,
+            46,
+            0,
+            56
+          ],
+          "count": 103,
+          "f1": 0.7088607594936709,
+          "precision": 0.5490196078431373,
+          "recall": 1.0,
+          "specificity": 0.02127659574468085
+        },
+        "probe": {
+          "accuracy": 0.8543689320388349,
+          "balanced_accuracy": 0.8609422492401215,
+          "confusion_tn_fp_fn_tp": [
+            44,
+            3,
+            12,
+            44
+          ],
+          "count": 103,
+          "f1": 0.8543689320388349,
+          "precision": 0.9361702127659575,
+          "recall": 0.7857142857142857,
+          "specificity": 0.9361702127659575
+        },
+        "prompt": {
+          "accuracy": 0.6893203883495146,
+          "balanced_accuracy": 0.6766717325227963,
+          "confusion_tn_fp_fn_tp": [
+            25,
+            22,
+            10,
+            46
+          ],
+          "count": 103,
+          "f1": 0.7419354838709677,
+          "precision": 0.6764705882352942,
+          "recall": 0.8214285714285714,
+          "specificity": 0.5319148936170213
+        }
+      }
+    }
+  },
+  "inputs": {
+    "counting_pilot_evidence": {
+      "file_sha256": "c5173bda6b7548a7e40dffffff74ccc4d7b30b605a5843f90975d5f45eb4f072",
+      "relative_path": "experiments/manifests/phase2_qwen3_1_7b_counting_routing_pilot.v1.json",
+      "semantic_sha256": "424e47104d7c44fb20f89ab020dcfbc7d0ab32f08c748c4e7a52073dba828cdb",
+      "size_bytes": 15520
+    },
+    "decision_report_v1": {
+      "file_sha256": "a4bc47eba7755baae407d7fa73f4cfd03a377c9001a8a402c8b5402f514d1f35",
+      "relative_path": "experiments/baseline/result.v1.json",
+      "semantic_sha256": "fdab606bb8cc73d12c9eda44358f8496ea78c067ab05048d8de9e8ce7b114024",
+      "size_bytes": 6343
+    }
+  },
+  "scope": "phase2-qwen3-decision-and-counting-success-summary-v2",
+  "semantic_sha256": "f2ffb2d5438b95cf96e1910785925a3e51b5a979d15b2c535fcf534519295165",
+  "status": "complete"
+}
