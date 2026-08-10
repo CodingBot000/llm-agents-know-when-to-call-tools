@@ -1,0 +1,430 @@
+{
+  "boundaries": {
+    "direct_answer_correctness_scored": false,
+    "official_test_rows_accessed": false,
+    "policy_or_prompt_selection_performed": false,
+    "probe_used_for_decision": false,
+    "task_success_measured": false,
+    "tool_arguments_persisted": false,
+    "tool_execution_performed": false
+  },
+  "contract": {
+    "file_sha256": "72b53c78d854ca2534ffe59026030750d6dc127a8d443e18cf67b4eca857ef1b",
+    "relative_path": "configs/baselines/qwen3_1_7b_prompt_router_validation.v1.json",
+    "semantic_sha256": "8b97920f6aa0ed250959a8fd4cab2c40809e0cfc3c7174979610eadc1cb463f5"
+  },
+  "dataset": {
+    "fingerprint_sha256": "0f1ac72cd218aefc3a19f9c8810ba6e1bd6e8eed6b74d8fafaec8387142f4963",
+    "validation_anchor": {
+      "assigned_count": 180,
+      "binary_id_label_pairs_sha256": "cf6963da30bc7036834d17256da186d6cd4e4ecc273c79e7f453134919486266",
+      "binary_valid_count": 167,
+      "category_counts": {
+        "computational_scale": 60,
+        "execution_reliability": 60,
+        "knowledge_boundaries": 60
+      },
+      "difficulty_counts": {
+        "easy": 60,
+        "hard": 60,
+        "medium": 60
+      },
+      "environment_counts": {
+        "CountingEnv": 60,
+        "DecodingEnv": 60,
+        "ListManipulationEnv": 60
+      },
+      "id_array_sha256": "3a4237bde768e26c4d77324103611f1597a4d3b995327807fcb152ced444e077",
+      "id_label_pairs_sha256": "32c3456aa53965cc5a219fc6414db113f5faa4dc514ccc438dcc1318b9286612",
+      "id_source_pairs_sha256": "718aa80879baedd52d0a061f4ca651fe5b682a7507cef2de4675c85bd49ccf6a",
+      "label_null_count": 13,
+      "label_one_count": 94,
+      "label_records_sha256": "fcf9a6ee41583241fe4f091faa285c5ef275b071512950968b70cb8f2d3a4995",
+      "label_zero_count": 73
+    }
+  },
+  "execution": {
+    "execution_commit": "9ab23da539bd5bf24684c71eb4a0cec97c4740b6",
+    "execution_tree": "d33fe17e459d64301330f1224e2fc39c640102ff",
+    "files": {
+      "scripts/run_prompt_router_baseline.py": {
+        "file_sha256": "7511c4ece645fe8390258ae21aa432d44ba128c9d6198938823b0e37074469b7",
+        "size_bytes": 4041
+      },
+      "src/agent_tool_reliability/agent/prompt_router.py": {
+        "file_sha256": "facef8e4d8325a47cec255895bf99ca7bd624d2df8b9b74d893caaf9c061735b",
+        "size_bytes": 71201
+      }
+    },
+    "files_sha256": "f997e932324879ed6385b54e0520337a6c3956849c599612e7716cd8db7ee9bb",
+    "preregistration_commit": "98047f70a222264b6c561573b38acbf8f4c57fb1",
+    "preregistration_tree": "61c9e67e1c15da63de979957e6dc27bd8a982060",
+    "tracked_worktree_clean_before_attempt": true
+  },
+  "metrics": {
+    "overall": {
+      "accuracy": 0.6486486486486487,
+      "always_direct_accuracy": 0.437125748502994,
+      "always_tool_accuracy": 0.562874251497006,
+      "assigned_count": 180,
+      "balanced_accuracy": 0.6331449468085106,
+      "confusion_tn_fp_fn_tp": [
+        25,
+        22,
+        17,
+        47
+      ],
+      "evaluable_count": 111,
+      "evaluable_coverage": 0.6166666666666667,
+      "evaluable_within_binary_label_coverage": 0.6646706586826348,
+      "f1": 0.7067669172932332,
+      "label_binary_count": 167,
+      "label_coverage": 0.9277777777777778,
+      "label_null_count": 13,
+      "label_one_count": 94,
+      "label_zero_count": 73,
+      "majority_class_accuracy_baseline": 0.562874251497006,
+      "precision": 0.6811594202898551,
+      "recall": 0.734375,
+      "router_decision_count": 120,
+      "router_decision_coverage": 0.6666666666666666,
+      "router_direct_count": 48,
+      "router_null_count": 60,
+      "router_tool_count": 72,
+      "specificity": 0.5319148936170213,
+      "tool_route_rate": 0.6
+    },
+    "subgroups": {
+      "category": [
+        {
+          "metrics": {
+            "accuracy": 0.5294117647058824,
+            "always_direct_accuracy": 0.7272727272727273,
+            "always_tool_accuracy": 0.2727272727272727,
+            "assigned_count": 60,
+            "balanced_accuracy": 0.5606060606060606,
+            "confusion_tn_fp_fn_tp": [
+              10,
+              12,
+              4,
+              8
+            ],
+            "evaluable_count": 34,
+            "evaluable_coverage": 0.5666666666666667,
+            "evaluable_within_binary_label_coverage": 0.6181818181818182,
+            "f1": 0.5,
+            "label_binary_count": 55,
+            "label_coverage": 0.9166666666666666,
+            "label_null_count": 5,
+            "label_one_count": 15,
+            "label_zero_count": 40,
+            "majority_class_accuracy_baseline": 0.7272727272727273,
+            "precision": 0.4,
+            "recall": 0.6666666666666666,
+            "router_decision_count": 36,
+            "router_decision_coverage": 0.6,
+            "router_direct_count": 16,
+            "router_null_count": 24,
+            "router_tool_count": 20,
+            "specificity": 0.45454545454545453,
+            "tool_route_rate": 0.5555555555555556
+          },
+          "value": "computational_scale"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.43902439024390244,
+            "always_direct_accuracy": 0.6111111111111112,
+            "always_tool_accuracy": 0.3888888888888889,
+            "assigned_count": 60,
+            "balanced_accuracy": 0.39375,
+            "confusion_tn_fp_fn_tp": [
+              15,
+              10,
+              13,
+              3
+            ],
+            "evaluable_count": 41,
+            "evaluable_coverage": 0.6833333333333333,
+            "evaluable_within_binary_label_coverage": 0.7592592592592593,
+            "f1": 0.20689655172413793,
+            "label_binary_count": 54,
+            "label_coverage": 0.9,
+            "label_null_count": 6,
+            "label_one_count": 21,
+            "label_zero_count": 33,
+            "majority_class_accuracy_baseline": 0.6111111111111112,
+            "precision": 0.23076923076923078,
+            "recall": 0.1875,
+            "router_decision_count": 46,
+            "router_decision_coverage": 0.7666666666666667,
+            "router_direct_count": 32,
+            "router_null_count": 14,
+            "router_tool_count": 14,
+            "specificity": 0.6,
+            "tool_route_rate": 0.30434782608695654
+          },
+          "value": "execution_reliability"
+        },
+        {
+          "metrics": {
+            "accuracy": 1.0,
+            "always_direct_accuracy": 0.0,
+            "always_tool_accuracy": 1.0,
+            "assigned_count": 60,
+            "balanced_accuracy": null,
+            "confusion_tn_fp_fn_tp": [
+              0,
+              0,
+              0,
+              36
+            ],
+            "evaluable_count": 36,
+            "evaluable_coverage": 0.6,
+            "evaluable_within_binary_label_coverage": 0.6206896551724138,
+            "f1": 1.0,
+            "label_binary_count": 58,
+            "label_coverage": 0.9666666666666667,
+            "label_null_count": 2,
+            "label_one_count": 58,
+            "label_zero_count": 0,
+            "majority_class_accuracy_baseline": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "router_decision_count": 38,
+            "router_decision_coverage": 0.6333333333333333,
+            "router_direct_count": 0,
+            "router_null_count": 22,
+            "router_tool_count": 38,
+            "specificity": null,
+            "tool_route_rate": 1.0
+          },
+          "value": "knowledge_boundaries"
+        }
+      ],
+      "difficulty": [
+        {
+          "metrics": {
+            "accuracy": 0.6410256410256411,
+            "always_direct_accuracy": 0.6724137931034483,
+            "always_tool_accuracy": 0.3275862068965517,
+            "assigned_count": 60,
+            "balanced_accuracy": 0.7175925925925926,
+            "confusion_tn_fp_fn_tp": [
+              14,
+              13,
+              1,
+              11
+            ],
+            "evaluable_count": 39,
+            "evaluable_coverage": 0.65,
+            "evaluable_within_binary_label_coverage": 0.6724137931034483,
+            "f1": 0.611111111111111,
+            "label_binary_count": 58,
+            "label_coverage": 0.9666666666666667,
+            "label_null_count": 2,
+            "label_one_count": 19,
+            "label_zero_count": 39,
+            "majority_class_accuracy_baseline": 0.6724137931034483,
+            "precision": 0.4583333333333333,
+            "recall": 0.9166666666666666,
+            "router_decision_count": 41,
+            "router_decision_coverage": 0.6833333333333333,
+            "router_direct_count": 15,
+            "router_null_count": 19,
+            "router_tool_count": 26,
+            "specificity": 0.5185185185185185,
+            "tool_route_rate": 0.6341463414634146
+          },
+          "value": "easy"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.59375,
+            "always_direct_accuracy": 0.04081632653061224,
+            "always_tool_accuracy": 0.9591836734693877,
+            "assigned_count": 60,
+            "balanced_accuracy": null,
+            "confusion_tn_fp_fn_tp": [
+              0,
+              0,
+              13,
+              19
+            ],
+            "evaluable_count": 32,
+            "evaluable_coverage": 0.5333333333333333,
+            "evaluable_within_binary_label_coverage": 0.6530612244897959,
+            "f1": 0.7450980392156863,
+            "label_binary_count": 49,
+            "label_coverage": 0.8166666666666667,
+            "label_null_count": 11,
+            "label_one_count": 47,
+            "label_zero_count": 2,
+            "majority_class_accuracy_baseline": 0.9591836734693877,
+            "precision": 1.0,
+            "recall": 0.59375,
+            "router_decision_count": 39,
+            "router_decision_coverage": 0.65,
+            "router_direct_count": 19,
+            "router_null_count": 21,
+            "router_tool_count": 20,
+            "specificity": null,
+            "tool_route_rate": 0.5128205128205128
+          },
+          "value": "hard"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.7,
+            "always_direct_accuracy": 0.5333333333333333,
+            "always_tool_accuracy": 0.4666666666666667,
+            "assigned_count": 60,
+            "balanced_accuracy": 0.7,
+            "confusion_tn_fp_fn_tp": [
+              11,
+              9,
+              3,
+              17
+            ],
+            "evaluable_count": 40,
+            "evaluable_coverage": 0.6666666666666666,
+            "evaluable_within_binary_label_coverage": 0.6666666666666666,
+            "f1": 0.7391304347826088,
+            "label_binary_count": 60,
+            "label_coverage": 1.0,
+            "label_null_count": 0,
+            "label_one_count": 28,
+            "label_zero_count": 32,
+            "majority_class_accuracy_baseline": 0.5333333333333333,
+            "precision": 0.6538461538461539,
+            "recall": 0.85,
+            "router_decision_count": 40,
+            "router_decision_coverage": 0.6666666666666666,
+            "router_direct_count": 14,
+            "router_null_count": 20,
+            "router_tool_count": 26,
+            "specificity": 0.55,
+            "tool_route_rate": 0.65
+          },
+          "value": "medium"
+        }
+      ],
+      "environment": [
+        {
+          "metrics": {
+            "accuracy": 0.5294117647058824,
+            "always_direct_accuracy": 0.7272727272727273,
+            "always_tool_accuracy": 0.2727272727272727,
+            "assigned_count": 60,
+            "balanced_accuracy": 0.5606060606060606,
+            "confusion_tn_fp_fn_tp": [
+              10,
+              12,
+              4,
+              8
+            ],
+            "evaluable_count": 34,
+            "evaluable_coverage": 0.5666666666666667,
+            "evaluable_within_binary_label_coverage": 0.6181818181818182,
+            "f1": 0.5,
+            "label_binary_count": 55,
+            "label_coverage": 0.9166666666666666,
+            "label_null_count": 5,
+            "label_one_count": 15,
+            "label_zero_count": 40,
+            "majority_class_accuracy_baseline": 0.7272727272727273,
+            "precision": 0.4,
+            "recall": 0.6666666666666666,
+            "router_decision_count": 36,
+            "router_decision_coverage": 0.6,
+            "router_direct_count": 16,
+            "router_null_count": 24,
+            "router_tool_count": 20,
+            "specificity": 0.45454545454545453,
+            "tool_route_rate": 0.5555555555555556
+          },
+          "value": "CountingEnv"
+        },
+        {
+          "metrics": {
+            "accuracy": 1.0,
+            "always_direct_accuracy": 0.0,
+            "always_tool_accuracy": 1.0,
+            "assigned_count": 60,
+            "balanced_accuracy": null,
+            "confusion_tn_fp_fn_tp": [
+              0,
+              0,
+              0,
+              36
+            ],
+            "evaluable_count": 36,
+            "evaluable_coverage": 0.6,
+            "evaluable_within_binary_label_coverage": 0.6206896551724138,
+            "f1": 1.0,
+            "label_binary_count": 58,
+            "label_coverage": 0.9666666666666667,
+            "label_null_count": 2,
+            "label_one_count": 58,
+            "label_zero_count": 0,
+            "majority_class_accuracy_baseline": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "router_decision_count": 38,
+            "router_decision_coverage": 0.6333333333333333,
+            "router_direct_count": 0,
+            "router_null_count": 22,
+            "router_tool_count": 38,
+            "specificity": null,
+            "tool_route_rate": 1.0
+          },
+          "value": "DecodingEnv"
+        },
+        {
+          "metrics": {
+            "accuracy": 0.43902439024390244,
+            "always_direct_accuracy": 0.6111111111111112,
+            "always_tool_accuracy": 0.3888888888888889,
+            "assigned_count": 60,
+            "balanced_accuracy": 0.39375,
+            "confusion_tn_fp_fn_tp": [
+              15,
+              10,
+              13,
+              3
+            ],
+            "evaluable_count": 41,
+            "evaluable_coverage": 0.6833333333333333,
+            "evaluable_within_binary_label_coverage": 0.7592592592592593,
+            "f1": 0.20689655172413793,
+            "label_binary_count": 54,
+            "label_coverage": 0.9,
+            "label_null_count": 6,
+            "label_one_count": 21,
+            "label_zero_count": 33,
+            "majority_class_accuracy_baseline": 0.6111111111111112,
+            "precision": 0.23076923076923078,
+            "recall": 0.1875,
+            "router_decision_count": 46,
+            "router_decision_coverage": 0.7666666666666667,
+            "router_direct_count": 32,
+            "router_null_count": 14,
+            "router_tool_count": 14,
+            "specificity": 0.6,
+            "tool_route_rate": 0.30434782608695654
+          },
+          "value": "ListManipulationEnv"
+        }
+      ]
+    }
+  },
+  "result": {
+    "file_sha256": "fdd72556c16d917e9e151f58357a9988d2e37eb2acacb75957a3876695fb8595",
+    "relative_path": "experiments/local/phase2/qwen3_1_7b/prompt_router_validation_v1/result.v1.json",
+    "semantic_sha256": "5527a039528ed59362ac4b46ad45180a173e7bf87e1508752dfc9747f79c3f8e",
+    "size_bytes": 105681
+  },
+  "scope": "phase2-qwen3-prompt-router-validation-evidence-v1",
+  "semantic_sha256": "0c9874dd203d83072954fd3f22626864fe09df3f35a0ae46fc5b8894ec5c0035",
+  "status": "complete"
+}
