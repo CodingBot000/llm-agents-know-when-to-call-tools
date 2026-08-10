@@ -1,0 +1,78 @@
+{
+  "aggregates": {
+    "selected_category_counts": {
+      "irrelevance": 239,
+      "multiple": 60,
+      "parallel": 60,
+      "parallel_multiple": 60,
+      "simple": 60
+    },
+    "selected_direct_rows": 239,
+    "selected_rows": 479,
+    "selected_tool_rows": 240,
+    "source_category_counts": {
+      "irrelevance": 240,
+      "multiple": 200,
+      "parallel": 200,
+      "parallel_multiple": 200,
+      "simple": 400
+    },
+    "source_rows": 1240
+  },
+  "artifact_namespace": "phase11_bfcl_failure_aware_confirmation_source_v1",
+  "boundaries": {
+    "content_values_used_for_selection": false,
+    "failure_aware_policy_selected": false,
+    "model_prompt_probe_or_metric_executed": false,
+    "prior_exposed_row_selected": false,
+    "tool_or_final_answer_evaluated": false
+  },
+  "contract": {
+    "file_sha256": "ad99adbd789d9c61d322ea66cddd8317bdc811da01e17d899a6c01e9b47c8d00",
+    "relative_path": "configs/external_validation/bfcl_failure_aware_confirmation_source.v1.json"
+  },
+  "dataset": {
+    "repository": "gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+    "revision": "61fc0608cfd831fcfbbaa676ebdfef0ed963eeda"
+  },
+  "execution": {
+    "contract_commit": "d9740507150acbf48e93f24624b3013950f188e0",
+    "execution_commit": "df163e182a69d0916969b70ace2103a13b47317e",
+    "execution_files": {
+      "scripts/materialize_bfcl_confirmation_source.py": {
+        "file_sha256": "506795cb4154508342da614b078a383563fca08714ac68aa36b7e902e3a4f491",
+        "relative_path": "scripts/materialize_bfcl_confirmation_source.py",
+        "size_bytes": 4945
+      },
+      "src/agent_tool_reliability/evaluation/bfcl_confirmation_source.py": {
+        "file_sha256": "675c5a70ba1483f6203046b2eee18d00cc31309dec67adb1bd0b5d749a68ef42",
+        "relative_path": "src/agent_tool_reliability/evaluation/bfcl_confirmation_source.py",
+        "size_bytes": 73108
+      }
+    },
+    "execution_files_sha256": "e7bf5b1e738e69e87369e3cfc0837728bbcd385aebcb9ceb9a8a59d9d1140226",
+    "execution_tree": "00fa815f9dbeb257677167c35b418fa6faf0dbb4",
+    "worktree_clean_before_attempt": true
+  },
+  "manifest_version": 1,
+  "marker": {
+    "file_sha256": "6d5b1c94519888b81fe4474373379811ad07d9a9d7f3ef338e588adfeec98a8b",
+    "relative_path": "data/processed/.bfcl_failure_aware_confirmation_source.v1.candidate/attempt.v1.json",
+    "semantic_sha256": "44e24db27df8a3cda1896c285f2131665928f3c362f0caa6e947fec98038c423",
+    "size_bytes": 1864,
+    "status": "bfcl_confirmation_source_access_boundary_armed"
+  },
+  "records_sha256": "10fa3ec62abf2352eec60c5b87dd16073304eb5b479fd5e9a91879bea25ee306",
+  "row_ids_sha256": "8fd3d42f0b50ac3c804b9e1a8d940fe881638ea2921c3723b4dfcbfc431a9d71",
+  "scope": "phase11-bfcl-confirmation-source-manifest-v1",
+  "semantic_sha256": "1f710c303caeceb15f9dd516ab8e62fc9a38f1cd6b9abd0a0c164cc31c3ba4d6",
+  "source_file_count": 5,
+  "source_files_sha256": "bdf70eccecfaaaa29d2326f640cdd0cf3bdfa47ecd3966529be7aa80ded38b40",
+  "status": "recorded",
+  "terminal_report": {
+    "file_sha256": "a737f67f787e910f34abe7e6a4d3dd1f8099f7033337708428200836f537138e",
+    "relative_path": "data/processed/bfcl_failure_aware_confirmation_source.v1/report.v1.json",
+    "semantic_sha256": "9c8a6906225aea304b8ec27962f7948549d34a3814513f59dc5be8a5e6f1eedb",
+    "size_bytes": 3300
+  }
+}

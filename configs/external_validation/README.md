@@ -24,5 +24,6 @@ When2Tool 밖의 benchmark에서 frozen routing mechanism을 평가하기 전에
   BFCL official dataset revision `61fc0608…`의 `irrelevance`와 네 tool-positive source blob을 새 독립 confirmation
   population으로 고정한다. 계약 전 검색 preview에 노출된 `irrelevance_62`는 영구 제외하고, 나머지 direct 239행
   전부와 각 positive category에서 ID 기반 SHA-256 순위 60행씩을 고르는 479행 규칙을 task body·model output·metric
-  관찰 전에 사전등록한다. 별도 runner는 committed clean descendant와 durable marker를 요구하며 synthetic fixture 검증
-  전에는 실제 BFCL source body를 열지 않는다.
+  관찰 전에 사전등록했다. Committed runner와 synthetic fixture 검증 뒤 다섯 pinned blob 1,240행을 one-shot으로
+  materialize했고, 사전등록 selection 479행과 raw-free manifest를 고정했다. 이 source 단계에서는 model·probe·failure-aware
+  policy·metric·tool/final-answer 평가는 수행하지 않았다.
