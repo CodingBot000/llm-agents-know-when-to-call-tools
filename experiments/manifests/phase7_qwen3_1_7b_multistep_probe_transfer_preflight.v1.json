@@ -1,0 +1,31 @@
+{
+  "artifact_namespace": "phase7_qwen3_1_7b_multistep_probe_transfer_v1",
+  "boundaries": {
+    "fit_refit_or_selection_performed": false,
+    "generation_or_tool_execution_performed": false,
+    "metric_or_performance_interpretation_performed": false,
+    "network_performed": false,
+    "raw_per_state_values_tracked": false,
+    "saved_parameter_score_performed": true
+  },
+  "feature_report": {
+    "file_sha256": "b6995190cc543702377f07b8caf1116df101a990ea536d848aa77b80f5eeb614",
+    "relative_path": "experiments/local/phase7/qwen3_1_7b/multistep_probe_transfer_preflight_v1/features.v1.json",
+    "size_bytes": 28365
+  },
+  "feature_tensor": {
+    "file_sha256": "6b428c4946579f5b7d7cdd26b0c82651f08408b31e40f337a117de10bf259458",
+    "relative_path": "experiments/local/phase7/qwen3_1_7b/multistep_probe_transfer_preflight_v1/features.v1.safetensors",
+    "size_bytes": 6415880
+  },
+  "preflight_score": {
+    "file_sha256": "0c33019c699f309bfefe6ce302a22532b03d0e63555eee2208e26a1bca5d6c17",
+    "relative_path": "experiments/local/phase7/qwen3_1_7b/multistep_probe_transfer_preflight_v1/preflight-score.v1.json",
+    "semantic_sha256": "5e4427271fa86b6b3190ac3ee232757ff9deb09965e6a69f1f5339b98f5b90d7",
+    "size_bytes": 3941
+  },
+  "scope": "phase7-multistep-probe-preflight-evidence-v1",
+  "semantic_sha256": "2754f27724d9922824cb37a4b6066f9313dc71273b2873b47f1c2f37d28ab93d",
+  "state_count": 27,
+  "status": "complete"
+}

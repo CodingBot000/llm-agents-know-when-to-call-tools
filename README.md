@@ -58,6 +58,13 @@ tokenizer/model load와 saved-parameter score보다 먼저 fsync되며 warning·
 다음 경계는 이 runner를 별도 commit으로 고정한 뒤 clean commit에서 27-state infrastructure preflight를 정확히 한 번
 실행하는 단계다.
 
+Runner commit 뒤 두 환경의 `verify-input`이 같은 execution aggregate `0715fbf1…`로 통과했고, 27-state preflight도
+terminal `passed`로 완료됐다. Hidden forward는 16.10초, peak RSS `7,271,825,408` bytes였고 hidden tensor는
+`[27,29,2048]` FP32, finite/nonzero였다. NumPy 2.3.1 score-only replay는 1.13초, peak RSS `170,164,224` bytes였으며
+candidate 4·threshold `0.5`, finite score/probability, binary prediction, warning 0을 확인했다. Tracked evidence SHA-256은
+`67aa3bb7…`이고 task ID·prediction·probability·성능 metric은 포함하지 않는다. 다음은 이 preflight evidence를 별도
+commit한 clean descendant에서 1,350-state full feature materialization을 실행하는 단계다.
+
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
 그 계약과 실행기 commit을 동결한 뒤 production `train`을 정확히 한 번 호출했다. Train-only `StandardScaler` 단계는 통과했지만 첫 `C=1.0` candidate에서 fatal `RuntimeWarning`이 발생해 전체 run이 중단됐다. 기존 `linear_probe_v1` marker와 failure evidence는 그대로 보존하며 v1을 재시도하지 않는다.
