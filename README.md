@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 2-K 진행 — probe/native/prompt same-row 비교 실행기 구현 완료**
+**Phase 2-L 진행 — probe/native/prompt same-row one-shot 비교 완료**
 
 900행 materialization readiness를 입력으로 삼아, 실제 probe prediction이나 metric을 보기 전에 첫 corrected independent baseline의 규칙을 executable JSON으로 고정했다. Fit은 binary-valid `train=602`, model selection은 environment holdout `validation=167`만 사용하며, `null=121`과 이미 관찰한 `development_smoke=12`는 fit·selection·metric에서 제외한다. 29개 layer를 C-order로 59,392차원에 펼치고 train-only `StandardScaler`를 한 번 fit한 뒤, L2 `LogisticRegression(lbfgs)`의 고정 C 여섯 개를 비교한다. 선택 순서는 validation AUROC와 log loss를 각각 ROUND_HALF_EVEN 12자리로 고정한 값, 더 작은 C이며 threshold는 미리 `0.5`로 고정했다. 선택 후 refit·threshold sweep·official test 접근은 금지한다.
 
@@ -250,6 +250,24 @@ McNemar, one-class null metric, crash candidate/no-retry, final-without-evidence
 production namespace 차단과 raw-free evidence를 검증했다. Root unit `458/458`, integration `107/107`
 (intentional skip 1)이 통과했다. Runner commit 단계에서 production cross-router join·metric은 0회이고
 probe prediction·native/prompt regeneration·tool execution·official-test 접근도 여전히 0회다.
+
+Clean runner commit에서 `verify-input`을 통과한 뒤 세 frozen report의 row join·metric을 정확히 한 번
+실행했다. 세 router가 모두 binary decision을 가진 공통 population은 `103/167`행이었다. 같은 103행의
+balanced accuracy는 probe `0.8609422492`, prompt `0.6766717325`, native `0.5106382979`였고,
+사전등록한 primary difference는 `probe - prompt = +0.1842705167`,
+`prompt - native = +0.1660334347`이었다. Accuracy는 각각 `0.8543689320`, `0.6893203883`,
+`0.5533980583`이다.
+
+Probe-vs-prompt correctness는 both correct 63, probe-only 25, prompt-only 8, both wrong 7이며 exact
+McNemar descriptive p-value는 `0.0045513841`이다. Prompt-vs-native는 `47/24/10/22`, p-value
+`0.0243065101`; probe-vs-native는 `45/43/12/3`, p-value `3.3053765e-05`다. 나머지 64 binary-label
+행은 native/prompt availability 네 slice `103/54/8/2`로 보존했으며 null을 대체하지 않았다.
+
+Local report SHA는 `07d31a9c…`, tracked raw-free evidence SHA는 `6b3faa4c…`다. 독립 Python 재계산이
+세 confusion과 pairwise correctness·McNemar에 일치했다. Process는 real `0.17`초, maximum RSS
+`29,245,440` bytes였다. 이 결과는 development/model-selection validation의 descriptive paired
+analysis이며 unbiased test 성능이나 end-to-end task success가 아니다. Fit/refit, probe prediction
+재계산, router regeneration, tool execution과 official-test 접근은 0회였다.
 
 ## 연구 질문
 
@@ -534,6 +552,8 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Prompt-router evidence | Local report SHA `fdd72556…`, tracked raw-free evidence SHA `ed2bc888…`; prompt 후보 탐색·task-success 채점·official-test access 0회 |
 | Three-router comparison contract | Same-row binary common population, `probe-prompt`·`prompt-native` BA differences primary, null availability 4 slices; contract SHA `66fb5f29…`, paired join·metric 0회 |
 | Three-router comparison runner | Fixed 4-command CLI, marker-before-join, source-free structural verify와 source-based strict replay, no-retry/no-clobber/raw-free persistence |
+| Three-router same-row result | Common 103행 BA probe/prompt/native `0.8609422492 / 0.6766717325 / 0.5106382979`; primary differences `+0.1842705167 / +0.1660334347` |
+| Three-router comparison evidence | Local report SHA `07d31a9c…`, tracked raw-free evidence SHA `6b3faa4c…`; fit·prediction 재계산·regeneration·tool/test access 0회 |
 | Tests | Root unit 458개 + integration 107개(의도된 skip 1개), NumPy 2.3.1 probe/official/comparison synthetic 묶음 70개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.

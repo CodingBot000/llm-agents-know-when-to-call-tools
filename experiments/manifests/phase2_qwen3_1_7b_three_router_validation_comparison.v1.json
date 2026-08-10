@@ -1,0 +1,1341 @@
+{
+  "artifact_namespace": "phase2-three-router-validation-comparison-v1",
+  "boundaries": {
+    "fit_or_refit_performed": false,
+    "native_or_prompt_regeneration_performed": false,
+    "official_test_rows_accessed": false,
+    "probe_prediction_recomputed": false,
+    "task_success_latency_or_cost_measured": false,
+    "threshold_prompt_or_parser_changed": false,
+    "tool_execution_performed": false
+  },
+  "contract": {
+    "file_sha256": "66fb5f290e52516ad9376e22aa60aaaa9b58af302b9a13c4aa6dad63b4f67018",
+    "semantic_sha256": "5a9901d9636419099e77c972acb18b945e9e3500a8df3868475e209c849d2167"
+  },
+  "execution": {
+    "execution_commit": "882f4935ae9fe2317f5f026b1abdc8faae80214e",
+    "execution_tree": "64418ebfe748f4dfc13653160d8d0b02a582e6f5",
+    "files": {
+      "scripts/compare_three_router_validation.py": {
+        "file_sha256": "6f17673eb1ca2010d3fafd2a3cb256726702797927ff064f76664e787c396907",
+        "size_bytes": 3036
+      },
+      "src/agent_tool_reliability/evaluation/three_router_comparison.py": {
+        "file_sha256": "998dbfa384099b8f31ad854dd8f0bdc5a38a9cc6a506f76d577336b26de3c28b",
+        "size_bytes": 39454
+      }
+    },
+    "files_sha256": "a63d8a174eb7cf23b600896caa5addcd7d9ca2dcee15e371c308a8710856817b",
+    "preregistration_commit": "3ce797160028fc2d30ff3c50d3382d91a47e4e26",
+    "preregistration_tree": "bdc63f51665bfe3fcbe23057de187cd68d9325ce",
+    "tracked_worktree_clean_before_attempt": true
+  },
+  "inputs": {
+    "compact_labels": {
+      "file_sha256": "9de9471ff5915e3f34418bfec1c11d75cf5f0a87b8817cf0aa8dc404a80e91a1",
+      "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/labels.v1.json"
+    },
+    "probe_native_contract": {
+      "file_sha256": "6f667166e3104a886568d94dd7dff0f239e11338bd5ec86a6d6b65c3a2c37e29",
+      "relative_path": "configs/baselines/qwen3_1_7b_probe_vs_native_validation.v1.json"
+    },
+    "probe_native_evidence": {
+      "file_sha256": "8df5d76518c912bbae22ee5b58c3436c94289528222422b6750a0bafb6bc7029",
+      "relative_path": "experiments/manifests/phase2_qwen3_1_7b_probe_vs_native_validation.v1.json"
+    },
+    "probe_native_report": {
+      "file_sha256": "b7c670e0113b2f56c8236f0f2a9ce945314e8b11d0d9f4088531af104bae3f06",
+      "relative_path": "experiments/local/phase2/qwen3_1_7b/probe_vs_native_validation_v1/comparison.v1.json"
+    },
+    "prompt_contract": {
+      "file_sha256": "72b53c78d854ca2534ffe59026030750d6dc127a8d443e18cf67b4eca857ef1b",
+      "relative_path": "configs/baselines/qwen3_1_7b_prompt_router_validation.v1.json"
+    },
+    "prompt_evidence": {
+      "file_sha256": "ed2bc888e62db7c6f0f683a46ef59bb235d4073fd7c78ae89caf5b2a8aab3550",
+      "relative_path": "experiments/manifests/phase2_qwen3_1_7b_prompt_router_validation.v1.json"
+    },
+    "prompt_report": {
+      "file_sha256": "fdd72556c16d917e9e151f58357a9988d2e37eb2acacb75957a3876695fb8595",
+      "relative_path": "experiments/local/phase2/qwen3_1_7b/prompt_router_validation_v1/result.v1.json"
+    }
+  },
+  "metrics": {
+    "availability_slices": {
+      "native-binary-prompt-binary": {
+        "count": 103,
+        "label_one_count": 56,
+        "label_zero_count": 47,
+        "probe_correct_count": 88,
+        "probe_wrong_count": 15
+      },
+      "native-binary-prompt-null": {
+        "count": 54,
+        "label_one_count": 28,
+        "label_zero_count": 26,
+        "probe_correct_count": 46,
+        "probe_wrong_count": 8
+      },
+      "native-null-prompt-binary": {
+        "count": 8,
+        "label_one_count": 8,
+        "label_zero_count": 0,
+        "probe_correct_count": 7,
+        "probe_wrong_count": 1
+      },
+      "native-null-prompt-null": {
+        "count": 2,
+        "label_one_count": 2,
+        "label_zero_count": 0,
+        "probe_correct_count": 2,
+        "probe_wrong_count": 0
+      }
+    },
+    "binary_label_count": 167,
+    "common_primary": {
+      "all_three_correctness_patterns": {
+        "probe_correct_native_correct_prompt_correct": 39,
+        "probe_correct_native_correct_prompt_wrong": 6,
+        "probe_correct_native_wrong_prompt_correct": 24,
+        "probe_correct_native_wrong_prompt_wrong": 19,
+        "probe_wrong_native_correct_prompt_correct": 8,
+        "probe_wrong_native_correct_prompt_wrong": 4,
+        "probe_wrong_native_wrong_prompt_correct": 0,
+        "probe_wrong_native_wrong_prompt_wrong": 3
+      },
+      "binary_label_count": 167,
+      "common_count": 103,
+      "pairwise": {
+        "probe-vs-native": {
+          "accuracy_difference_first_minus_second": 0.30097087378640774,
+          "balanced_accuracy_difference_first_minus_second": 0.35030395136778114,
+          "correctness_cells": {
+            "both_correct": 45,
+            "both_wrong": 3,
+            "probe_correct_native_wrong": 43,
+            "probe_wrong_native_correct": 12
+          },
+          "decision_cells": {
+            "probe0_native0": 1,
+            "probe0_native1": 55,
+            "probe1_native0": 0,
+            "probe1_native1": 47
+          },
+          "first": "probe",
+          "mcnemar_exact_two_sided_p": 3.3053764732060564e-05,
+          "second": "native"
+        },
+        "probe-vs-prompt": {
+          "accuracy_difference_first_minus_second": 0.16504854368932032,
+          "balanced_accuracy_difference_first_minus_second": 0.1842705167173252,
+          "correctness_cells": {
+            "both_correct": 63,
+            "both_wrong": 7,
+            "probe_correct_prompt_wrong": 25,
+            "probe_wrong_prompt_correct": 8
+          },
+          "decision_cells": {
+            "probe0_prompt0": 29,
+            "probe0_prompt1": 27,
+            "probe1_prompt0": 6,
+            "probe1_prompt1": 41
+          },
+          "first": "probe",
+          "mcnemar_exact_two_sided_p": 0.004551384132355452,
+          "second": "prompt"
+        },
+        "prompt-vs-native": {
+          "accuracy_difference_first_minus_second": 0.13592233009708743,
+          "balanced_accuracy_difference_first_minus_second": 0.16603343465045595,
+          "correctness_cells": {
+            "both_correct": 47,
+            "both_wrong": 22,
+            "prompt_correct_native_wrong": 24,
+            "prompt_wrong_native_correct": 10
+          },
+          "decision_cells": {
+            "prompt0_native0": 1,
+            "prompt0_native1": 34,
+            "prompt1_native0": 0,
+            "prompt1_native1": 68
+          },
+          "first": "prompt",
+          "mcnemar_exact_two_sided_p": 0.024306510109454393,
+          "second": "native"
+        }
+      },
+      "routers": {
+        "native": {
+          "accuracy": 0.5533980582524272,
+          "balanced_accuracy": 0.5106382978723404,
+          "confusion_tn_fp_fn_tp": [
+            1,
+            46,
+            0,
+            56
+          ],
+          "count": 103,
+          "f1": 0.7088607594936709,
+          "precision": 0.5490196078431373,
+          "recall": 1.0,
+          "specificity": 0.02127659574468085
+        },
+        "probe": {
+          "accuracy": 0.8543689320388349,
+          "balanced_accuracy": 0.8609422492401215,
+          "confusion_tn_fp_fn_tp": [
+            44,
+            3,
+            12,
+            44
+          ],
+          "count": 103,
+          "f1": 0.8543689320388349,
+          "precision": 0.9361702127659575,
+          "recall": 0.7857142857142857,
+          "specificity": 0.9361702127659575
+        },
+        "prompt": {
+          "accuracy": 0.6893203883495146,
+          "balanced_accuracy": 0.6766717325227963,
+          "confusion_tn_fp_fn_tp": [
+            25,
+            22,
+            10,
+            46
+          ],
+          "count": 103,
+          "f1": 0.7419354838709677,
+          "precision": 0.6764705882352942,
+          "recall": 0.8214285714285714,
+          "specificity": 0.5319148936170213
+        }
+      }
+    },
+    "subgroups": {
+      "category": [
+        {
+          "comparison": {
+            "all_three_correctness_patterns": {
+              "probe_correct_native_correct_prompt_correct": 6,
+              "probe_correct_native_correct_prompt_wrong": 1,
+              "probe_correct_native_wrong_prompt_correct": 9,
+              "probe_correct_native_wrong_prompt_wrong": 12,
+              "probe_wrong_native_correct_prompt_correct": 3,
+              "probe_wrong_native_correct_prompt_wrong": 3,
+              "probe_wrong_native_wrong_prompt_correct": 0,
+              "probe_wrong_native_wrong_prompt_wrong": 0
+            },
+            "binary_label_count": 55,
+            "common_count": 34,
+            "pairwise": {
+              "probe-vs-native": {
+                "accuracy_difference_first_minus_second": 0.4411764705882353,
+                "balanced_accuracy_difference_first_minus_second": 0.2272727272727273,
+                "correctness_cells": {
+                  "both_correct": 7,
+                  "both_wrong": 0,
+                  "probe_correct_native_wrong": 21,
+                  "probe_wrong_native_correct": 6
+                },
+                "decision_cells": {
+                  "probe0_native0": 1,
+                  "probe0_native1": 27,
+                  "probe1_native0": 0,
+                  "probe1_native1": 6
+                },
+                "first": "probe",
+                "mcnemar_exact_two_sided_p": 0.005924612283706665,
+                "second": "native"
+              },
+              "probe-vs-prompt": {
+                "accuracy_difference_first_minus_second": 0.2941176470588235,
+                "balanced_accuracy_difference_first_minus_second": 0.18939393939393945,
+                "correctness_cells": {
+                  "both_correct": 15,
+                  "both_wrong": 3,
+                  "probe_correct_prompt_wrong": 13,
+                  "probe_wrong_prompt_correct": 3
+                },
+                "decision_cells": {
+                  "probe0_prompt0": 13,
+                  "probe0_prompt1": 15,
+                  "probe1_prompt0": 1,
+                  "probe1_prompt1": 5
+                },
+                "first": "probe",
+                "mcnemar_exact_two_sided_p": 0.021270751953125,
+                "second": "prompt"
+              },
+              "prompt-vs-native": {
+                "accuracy_difference_first_minus_second": 0.1470588235294118,
+                "balanced_accuracy_difference_first_minus_second": 0.037878787878787845,
+                "correctness_cells": {
+                  "both_correct": 9,
+                  "both_wrong": 12,
+                  "prompt_correct_native_wrong": 9,
+                  "prompt_wrong_native_correct": 4
+                },
+                "decision_cells": {
+                  "prompt0_native0": 1,
+                  "prompt0_native1": 13,
+                  "prompt1_native0": 0,
+                  "prompt1_native1": 20
+                },
+                "first": "prompt",
+                "mcnemar_exact_two_sided_p": 0.266845703125,
+                "second": "native"
+              }
+            },
+            "routers": {
+              "native": {
+                "accuracy": 0.38235294117647056,
+                "balanced_accuracy": 0.5227272727272727,
+                "confusion_tn_fp_fn_tp": [
+                  1,
+                  21,
+                  0,
+                  12
+                ],
+                "count": 34,
+                "f1": 0.5333333333333333,
+                "precision": 0.36363636363636365,
+                "recall": 1.0,
+                "specificity": 0.045454545454545456
+              },
+              "probe": {
+                "accuracy": 0.8235294117647058,
+                "balanced_accuracy": 0.75,
+                "confusion_tn_fp_fn_tp": [
+                  22,
+                  0,
+                  6,
+                  6
+                ],
+                "count": 34,
+                "f1": 0.6666666666666666,
+                "precision": 1.0,
+                "recall": 0.5,
+                "specificity": 1.0
+              },
+              "prompt": {
+                "accuracy": 0.5294117647058824,
+                "balanced_accuracy": 0.5606060606060606,
+                "confusion_tn_fp_fn_tp": [
+                  10,
+                  12,
+                  4,
+                  8
+                ],
+                "count": 34,
+                "f1": 0.5,
+                "precision": 0.4,
+                "recall": 0.6666666666666666,
+                "specificity": 0.45454545454545453
+              }
+            }
+          },
+          "value": "computational_scale"
+        },
+        {
+          "comparison": {
+            "all_three_correctness_patterns": {
+              "probe_correct_native_correct_prompt_correct": 2,
+              "probe_correct_native_correct_prompt_wrong": 5,
+              "probe_correct_native_wrong_prompt_correct": 15,
+              "probe_correct_native_wrong_prompt_wrong": 7,
+              "probe_wrong_native_correct_prompt_correct": 0,
+              "probe_wrong_native_correct_prompt_wrong": 1,
+              "probe_wrong_native_wrong_prompt_correct": 0,
+              "probe_wrong_native_wrong_prompt_wrong": 3
+            },
+            "binary_label_count": 54,
+            "common_count": 33,
+            "pairwise": {
+              "probe-vs-native": {
+                "accuracy_difference_first_minus_second": 0.6363636363636364,
+                "balanced_accuracy_difference_first_minus_second": 0.37749999999999995,
+                "correctness_cells": {
+                  "both_correct": 7,
+                  "both_wrong": 3,
+                  "probe_correct_native_wrong": 22,
+                  "probe_wrong_native_correct": 1
+                },
+                "decision_cells": {
+                  "probe0_native0": 0,
+                  "probe0_native1": 23,
+                  "probe1_native0": 0,
+                  "probe1_native1": 10
+                },
+                "first": "probe",
+                "mcnemar_exact_two_sided_p": 5.7220458984375e-06,
+                "second": "native"
+              },
+              "probe-vs-prompt": {
+                "accuracy_difference_first_minus_second": 0.36363636363636365,
+                "balanced_accuracy_difference_first_minus_second": 0.45249999999999996,
+                "correctness_cells": {
+                  "both_correct": 17,
+                  "both_wrong": 4,
+                  "probe_correct_prompt_wrong": 12,
+                  "probe_wrong_prompt_correct": 0
+                },
+                "decision_cells": {
+                  "probe0_prompt0": 16,
+                  "probe0_prompt1": 7,
+                  "probe1_prompt0": 5,
+                  "probe1_prompt1": 5
+                },
+                "first": "probe",
+                "mcnemar_exact_two_sided_p": 0.00048828125,
+                "second": "prompt"
+              },
+              "prompt-vs-native": {
+                "accuracy_difference_first_minus_second": 0.2727272727272727,
+                "balanced_accuracy_difference_first_minus_second": -0.07500000000000001,
+                "correctness_cells": {
+                  "both_correct": 2,
+                  "both_wrong": 10,
+                  "prompt_correct_native_wrong": 15,
+                  "prompt_wrong_native_correct": 6
+                },
+                "decision_cells": {
+                  "prompt0_native0": 0,
+                  "prompt0_native1": 21,
+                  "prompt1_native0": 0,
+                  "prompt1_native1": 12
+                },
+                "first": "prompt",
+                "mcnemar_exact_two_sided_p": 0.0783538818359375,
+                "second": "native"
+              }
+            },
+            "routers": {
+              "native": {
+                "accuracy": 0.24242424242424243,
+                "balanced_accuracy": 0.5,
+                "confusion_tn_fp_fn_tp": [
+                  0,
+                  25,
+                  0,
+                  8
+                ],
+                "count": 33,
+                "f1": 0.3902439024390244,
+                "precision": 0.24242424242424243,
+                "recall": 1.0,
+                "specificity": 0.0
+              },
+              "probe": {
+                "accuracy": 0.8787878787878788,
+                "balanced_accuracy": 0.8775,
+                "confusion_tn_fp_fn_tp": [
+                  22,
+                  3,
+                  1,
+                  7
+                ],
+                "count": 33,
+                "f1": 0.7777777777777778,
+                "precision": 0.7,
+                "recall": 0.875,
+                "specificity": 0.88
+              },
+              "prompt": {
+                "accuracy": 0.5151515151515151,
+                "balanced_accuracy": 0.425,
+                "confusion_tn_fp_fn_tp": [
+                  15,
+                  10,
+                  6,
+                  2
+                ],
+                "count": 33,
+                "f1": 0.2,
+                "precision": 0.16666666666666666,
+                "recall": 0.25,
+                "specificity": 0.6
+              }
+            }
+          },
+          "value": "execution_reliability"
+        },
+        {
+          "comparison": {
+            "all_three_correctness_patterns": {
+              "probe_correct_native_correct_prompt_correct": 31,
+              "probe_correct_native_correct_prompt_wrong": 0,
+              "probe_correct_native_wrong_prompt_correct": 0,
+              "probe_correct_native_wrong_prompt_wrong": 0,
+              "probe_wrong_native_correct_prompt_correct": 5,
+              "probe_wrong_native_correct_prompt_wrong": 0,
+              "probe_wrong_native_wrong_prompt_correct": 0,
+              "probe_wrong_native_wrong_prompt_wrong": 0
+            },
+            "binary_label_count": 58,
+            "common_count": 36,
+            "pairwise": {
+              "probe-vs-native": {
+                "accuracy_difference_first_minus_second": -0.13888888888888884,
+                "balanced_accuracy_difference_first_minus_second": null,
+                "correctness_cells": {
+                  "both_correct": 31,
+                  "both_wrong": 0,
+                  "probe_correct_native_wrong": 0,
+                  "probe_wrong_native_correct": 5
+                },
+                "decision_cells": {
+                  "probe0_native0": 0,
+                  "probe0_native1": 5,
+                  "probe1_native0": 0,
+                  "probe1_native1": 31
+                },
+                "first": "probe",
+                "mcnemar_exact_two_sided_p": 0.0625,
+                "second": "native"
+              },
+              "probe-vs-prompt": {
+                "accuracy_difference_first_minus_second": -0.13888888888888884,
+                "balanced_accuracy_difference_first_minus_second": null,
+                "correctness_cells": {
+                  "both_correct": 31,
+                  "both_wrong": 0,
+                  "probe_correct_prompt_wrong": 0,
+                  "probe_wrong_prompt_correct": 5
+                },
+                "decision_cells": {
+                  "probe0_prompt0": 0,
+                  "probe0_prompt1": 5,
+                  "probe1_prompt0": 0,
+                  "probe1_prompt1": 31
+                },
+                "first": "probe",
+                "mcnemar_exact_two_sided_p": 0.0625,
+                "second": "prompt"
+              },
+              "prompt-vs-native": {
+                "accuracy_difference_first_minus_second": 0.0,
+                "balanced_accuracy_difference_first_minus_second": null,
+                "correctness_cells": {
+                  "both_correct": 36,
+                  "both_wrong": 0,
+                  "prompt_correct_native_wrong": 0,
+                  "prompt_wrong_native_correct": 0
+                },
+                "decision_cells": {
+                  "prompt0_native0": 0,
+                  "prompt0_native1": 0,
+                  "prompt1_native0": 0,
+                  "prompt1_native1": 36
+                },
+                "first": "prompt",
+                "mcnemar_exact_two_sided_p": 1.0,
+                "second": "native"
+              }
+            },
+            "routers": {
+              "native": {
+                "accuracy": 1.0,
+                "balanced_accuracy": null,
+                "confusion_tn_fp_fn_tp": [
+                  0,
+                  0,
+                  0,
+                  36
+                ],
+                "count": 36,
+                "f1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "specificity": null
+              },
+              "probe": {
+                "accuracy": 0.8611111111111112,
+                "balanced_accuracy": null,
+                "confusion_tn_fp_fn_tp": [
+                  0,
+                  0,
+                  5,
+                  31
+                ],
+                "count": 36,
+                "f1": 0.9253731343283582,
+                "precision": 1.0,
+                "recall": 0.8611111111111112,
+                "specificity": null
+              },
+              "prompt": {
+                "accuracy": 1.0,
+                "balanced_accuracy": null,
+                "confusion_tn_fp_fn_tp": [
+                  0,
+                  0,
+                  0,
+                  36
+                ],
+                "count": 36,
+                "f1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "specificity": null
+              }
+            }
+          },
+          "value": "knowledge_boundaries"
+        }
+      ],
+      "difficulty": [
+        {
+          "comparison": {
+            "all_three_correctness_patterns": {
+              "probe_correct_native_correct_prompt_correct": 7,
+              "probe_correct_native_correct_prompt_wrong": 0,
+              "probe_correct_native_wrong_prompt_correct": 13,
+              "probe_correct_native_wrong_prompt_wrong": 13,
+              "probe_wrong_native_correct_prompt_correct": 5,
+              "probe_wrong_native_correct_prompt_wrong": 1,
+              "probe_wrong_native_wrong_prompt_correct": 0,
+              "probe_wrong_native_wrong_prompt_wrong": 0
+            },
+            "binary_label_count": 58,
+            "common_count": 39,
+            "pairwise": {
+              "probe-vs-native": {
+                "accuracy_difference_first_minus_second": 0.5128205128205128,
+                "balanced_accuracy_difference_first_minus_second": 0.2314814814814815,
+                "correctness_cells": {
+                  "both_correct": 7,
+                  "both_wrong": 0,
+                  "probe_correct_native_wrong": 26,
+                  "probe_wrong_native_correct": 6
+                },
+                "decision_cells": {
+                  "probe0_native0": 1,
+                  "probe0_native1": 32,
+                  "probe1_native0": 0,
+                  "probe1_native1": 6
+                },
+                "first": "probe",
+                "mcnemar_exact_two_sided_p": 0.0005350527353584766,
+                "second": "native"
+              },
+              "probe-vs-prompt": {
+                "accuracy_difference_first_minus_second": 0.20512820512820507,
+                "balanced_accuracy_difference_first_minus_second": 0.03240740740740744,
+                "correctness_cells": {
+                  "both_correct": 20,
+                  "both_wrong": 1,
+                  "probe_correct_prompt_wrong": 13,
+                  "probe_wrong_prompt_correct": 5
+                },
+                "decision_cells": {
+                  "probe0_prompt0": 15,
+                  "probe0_prompt1": 18,
+                  "probe1_prompt0": 0,
+                  "probe1_prompt1": 6
+                },
+                "first": "probe",
+                "mcnemar_exact_two_sided_p": 0.09625244140625,
+                "second": "prompt"
+              },
+              "prompt-vs-native": {
+                "accuracy_difference_first_minus_second": 0.30769230769230776,
+                "balanced_accuracy_difference_first_minus_second": 0.19907407407407407,
+                "correctness_cells": {
+                  "both_correct": 12,
+                  "both_wrong": 13,
+                  "prompt_correct_native_wrong": 13,
+                  "prompt_wrong_native_correct": 1
+                },
+                "decision_cells": {
+                  "prompt0_native0": 1,
+                  "prompt0_native1": 14,
+                  "prompt1_native0": 0,
+                  "prompt1_native1": 24
+                },
+                "first": "prompt",
+                "mcnemar_exact_two_sided_p": 0.0018310546875,
+                "second": "native"
+              }
+            },
+            "routers": {
+              "native": {
+                "accuracy": 0.3333333333333333,
+                "balanced_accuracy": 0.5185185185185185,
+                "confusion_tn_fp_fn_tp": [
+                  1,
+                  26,
+                  0,
+                  12
+                ],
+                "count": 39,
+                "f1": 0.48,
+                "precision": 0.3157894736842105,
+                "recall": 1.0,
+                "specificity": 0.037037037037037035
+              },
+              "probe": {
+                "accuracy": 0.8461538461538461,
+                "balanced_accuracy": 0.75,
+                "confusion_tn_fp_fn_tp": [
+                  27,
+                  0,
+                  6,
+                  6
+                ],
+                "count": 39,
+                "f1": 0.6666666666666666,
+                "precision": 1.0,
+                "recall": 0.5,
+                "specificity": 1.0
+              },
+              "prompt": {
+                "accuracy": 0.6410256410256411,
+                "balanced_accuracy": 0.7175925925925926,
+                "confusion_tn_fp_fn_tp": [
+                  14,
+                  13,
+                  1,
+                  11
+                ],
+                "count": 39,
+                "f1": 0.6111111111111112,
+                "precision": 0.4583333333333333,
+                "recall": 0.9166666666666666,
+                "specificity": 0.5185185185185185
+              }
+            }
+          },
+          "value": "easy"
+        },
+        {
+          "comparison": {
+            "all_three_correctness_patterns": {
+              "probe_correct_native_correct_prompt_correct": 17,
+              "probe_correct_native_correct_prompt_wrong": 3,
+              "probe_correct_native_wrong_prompt_correct": 0,
+              "probe_correct_native_wrong_prompt_wrong": 0,
+              "probe_wrong_native_correct_prompt_correct": 1,
+              "probe_wrong_native_correct_prompt_wrong": 3,
+              "probe_wrong_native_wrong_prompt_correct": 0,
+              "probe_wrong_native_wrong_prompt_wrong": 0
+            },
+            "binary_label_count": 49,
+            "common_count": 24,
+            "pairwise": {
+              "probe-vs-native": {
+                "accuracy_difference_first_minus_second": -0.16666666666666663,
+                "balanced_accuracy_difference_first_minus_second": null,
+                "correctness_cells": {
+                  "both_correct": 20,
+                  "both_wrong": 0,
+                  "probe_correct_native_wrong": 0,
+                  "probe_wrong_native_correct": 4
+                },
+                "decision_cells": {
+                  "probe0_native0": 0,
+                  "probe0_native1": 4,
+                  "probe1_native0": 0,
+                  "probe1_native1": 20
+                },
+                "first": "probe",
+                "mcnemar_exact_two_sided_p": 0.125,
+                "second": "native"
+              },
+              "probe-vs-prompt": {
+                "accuracy_difference_first_minus_second": 0.08333333333333337,
+                "balanced_accuracy_difference_first_minus_second": null,
+                "correctness_cells": {
+                  "both_correct": 17,
+                  "both_wrong": 3,
+                  "probe_correct_prompt_wrong": 3,
+                  "probe_wrong_prompt_correct": 1
+                },
+                "decision_cells": {
+                  "probe0_prompt0": 3,
+                  "probe0_prompt1": 1,
+                  "probe1_prompt0": 3,
+                  "probe1_prompt1": 17
+                },
+                "first": "probe",
+                "mcnemar_exact_two_sided_p": 0.625,
+                "second": "prompt"
+              },
+              "prompt-vs-native": {
+                "accuracy_difference_first_minus_second": -0.25,
+                "balanced_accuracy_difference_first_minus_second": null,
+                "correctness_cells": {
+                  "both_correct": 18,
+                  "both_wrong": 0,
+                  "prompt_correct_native_wrong": 0,
+                  "prompt_wrong_native_correct": 6
+                },
+                "decision_cells": {
+                  "prompt0_native0": 0,
+                  "prompt0_native1": 6,
+                  "prompt1_native0": 0,
+                  "prompt1_native1": 18
+                },
+                "first": "prompt",
+                "mcnemar_exact_two_sided_p": 0.03125,
+                "second": "native"
+              }
+            },
+            "routers": {
+              "native": {
+                "accuracy": 1.0,
+                "balanced_accuracy": null,
+                "confusion_tn_fp_fn_tp": [
+                  0,
+                  0,
+                  0,
+                  24
+                ],
+                "count": 24,
+                "f1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "specificity": null
+              },
+              "probe": {
+                "accuracy": 0.8333333333333334,
+                "balanced_accuracy": null,
+                "confusion_tn_fp_fn_tp": [
+                  0,
+                  0,
+                  4,
+                  20
+                ],
+                "count": 24,
+                "f1": 0.9090909090909091,
+                "precision": 1.0,
+                "recall": 0.8333333333333334,
+                "specificity": null
+              },
+              "prompt": {
+                "accuracy": 0.75,
+                "balanced_accuracy": null,
+                "confusion_tn_fp_fn_tp": [
+                  0,
+                  0,
+                  6,
+                  18
+                ],
+                "count": 24,
+                "f1": 0.8571428571428571,
+                "precision": 1.0,
+                "recall": 0.75,
+                "specificity": null
+              }
+            }
+          },
+          "value": "hard"
+        },
+        {
+          "comparison": {
+            "all_three_correctness_patterns": {
+              "probe_correct_native_correct_prompt_correct": 15,
+              "probe_correct_native_correct_prompt_wrong": 3,
+              "probe_correct_native_wrong_prompt_correct": 11,
+              "probe_correct_native_wrong_prompt_wrong": 6,
+              "probe_wrong_native_correct_prompt_correct": 2,
+              "probe_wrong_native_correct_prompt_wrong": 0,
+              "probe_wrong_native_wrong_prompt_correct": 0,
+              "probe_wrong_native_wrong_prompt_wrong": 3
+            },
+            "binary_label_count": 60,
+            "common_count": 40,
+            "pairwise": {
+              "probe-vs-native": {
+                "accuracy_difference_first_minus_second": 0.375,
+                "balanced_accuracy_difference_first_minus_second": 0.375,
+                "correctness_cells": {
+                  "both_correct": 18,
+                  "both_wrong": 3,
+                  "probe_correct_native_wrong": 17,
+                  "probe_wrong_native_correct": 2
+                },
+                "decision_cells": {
+                  "probe0_native0": 0,
+                  "probe0_native1": 19,
+                  "probe1_native0": 0,
+                  "probe1_native1": 21
+                },
+                "first": "probe",
+                "mcnemar_exact_two_sided_p": 0.000728607177734375,
+                "second": "native"
+              },
+              "probe-vs-prompt": {
+                "accuracy_difference_first_minus_second": 0.17500000000000004,
+                "balanced_accuracy_difference_first_minus_second": 0.17500000000000004,
+                "correctness_cells": {
+                  "both_correct": 26,
+                  "both_wrong": 3,
+                  "probe_correct_prompt_wrong": 9,
+                  "probe_wrong_prompt_correct": 2
+                },
+                "decision_cells": {
+                  "probe0_prompt0": 11,
+                  "probe0_prompt1": 8,
+                  "probe1_prompt0": 3,
+                  "probe1_prompt1": 18
+                },
+                "first": "probe",
+                "mcnemar_exact_two_sided_p": 0.0654296875,
+                "second": "prompt"
+              },
+              "prompt-vs-native": {
+                "accuracy_difference_first_minus_second": 0.19999999999999996,
+                "balanced_accuracy_difference_first_minus_second": 0.19999999999999996,
+                "correctness_cells": {
+                  "both_correct": 17,
+                  "both_wrong": 9,
+                  "prompt_correct_native_wrong": 11,
+                  "prompt_wrong_native_correct": 3
+                },
+                "decision_cells": {
+                  "prompt0_native0": 0,
+                  "prompt0_native1": 14,
+                  "prompt1_native0": 0,
+                  "prompt1_native1": 26
+                },
+                "first": "prompt",
+                "mcnemar_exact_two_sided_p": 0.057373046875,
+                "second": "native"
+              }
+            },
+            "routers": {
+              "native": {
+                "accuracy": 0.5,
+                "balanced_accuracy": 0.5,
+                "confusion_tn_fp_fn_tp": [
+                  0,
+                  20,
+                  0,
+                  20
+                ],
+                "count": 40,
+                "f1": 0.6666666666666666,
+                "precision": 0.5,
+                "recall": 1.0,
+                "specificity": 0.0
+              },
+              "probe": {
+                "accuracy": 0.875,
+                "balanced_accuracy": 0.875,
+                "confusion_tn_fp_fn_tp": [
+                  17,
+                  3,
+                  2,
+                  18
+                ],
+                "count": 40,
+                "f1": 0.8780487804878049,
+                "precision": 0.8571428571428571,
+                "recall": 0.9,
+                "specificity": 0.85
+              },
+              "prompt": {
+                "accuracy": 0.7,
+                "balanced_accuracy": 0.7,
+                "confusion_tn_fp_fn_tp": [
+                  11,
+                  9,
+                  3,
+                  17
+                ],
+                "count": 40,
+                "f1": 0.7391304347826086,
+                "precision": 0.6538461538461539,
+                "recall": 0.85,
+                "specificity": 0.55
+              }
+            }
+          },
+          "value": "medium"
+        }
+      ],
+      "environment": [
+        {
+          "comparison": {
+            "all_three_correctness_patterns": {
+              "probe_correct_native_correct_prompt_correct": 6,
+              "probe_correct_native_correct_prompt_wrong": 1,
+              "probe_correct_native_wrong_prompt_correct": 9,
+              "probe_correct_native_wrong_prompt_wrong": 12,
+              "probe_wrong_native_correct_prompt_correct": 3,
+              "probe_wrong_native_correct_prompt_wrong": 3,
+              "probe_wrong_native_wrong_prompt_correct": 0,
+              "probe_wrong_native_wrong_prompt_wrong": 0
+            },
+            "binary_label_count": 55,
+            "common_count": 34,
+            "pairwise": {
+              "probe-vs-native": {
+                "accuracy_difference_first_minus_second": 0.4411764705882353,
+                "balanced_accuracy_difference_first_minus_second": 0.2272727272727273,
+                "correctness_cells": {
+                  "both_correct": 7,
+                  "both_wrong": 0,
+                  "probe_correct_native_wrong": 21,
+                  "probe_wrong_native_correct": 6
+                },
+                "decision_cells": {
+                  "probe0_native0": 1,
+                  "probe0_native1": 27,
+                  "probe1_native0": 0,
+                  "probe1_native1": 6
+                },
+                "first": "probe",
+                "mcnemar_exact_two_sided_p": 0.005924612283706665,
+                "second": "native"
+              },
+              "probe-vs-prompt": {
+                "accuracy_difference_first_minus_second": 0.2941176470588235,
+                "balanced_accuracy_difference_first_minus_second": 0.18939393939393945,
+                "correctness_cells": {
+                  "both_correct": 15,
+                  "both_wrong": 3,
+                  "probe_correct_prompt_wrong": 13,
+                  "probe_wrong_prompt_correct": 3
+                },
+                "decision_cells": {
+                  "probe0_prompt0": 13,
+                  "probe0_prompt1": 15,
+                  "probe1_prompt0": 1,
+                  "probe1_prompt1": 5
+                },
+                "first": "probe",
+                "mcnemar_exact_two_sided_p": 0.021270751953125,
+                "second": "prompt"
+              },
+              "prompt-vs-native": {
+                "accuracy_difference_first_minus_second": 0.1470588235294118,
+                "balanced_accuracy_difference_first_minus_second": 0.037878787878787845,
+                "correctness_cells": {
+                  "both_correct": 9,
+                  "both_wrong": 12,
+                  "prompt_correct_native_wrong": 9,
+                  "prompt_wrong_native_correct": 4
+                },
+                "decision_cells": {
+                  "prompt0_native0": 1,
+                  "prompt0_native1": 13,
+                  "prompt1_native0": 0,
+                  "prompt1_native1": 20
+                },
+                "first": "prompt",
+                "mcnemar_exact_two_sided_p": 0.266845703125,
+                "second": "native"
+              }
+            },
+            "routers": {
+              "native": {
+                "accuracy": 0.38235294117647056,
+                "balanced_accuracy": 0.5227272727272727,
+                "confusion_tn_fp_fn_tp": [
+                  1,
+                  21,
+                  0,
+                  12
+                ],
+                "count": 34,
+                "f1": 0.5333333333333333,
+                "precision": 0.36363636363636365,
+                "recall": 1.0,
+                "specificity": 0.045454545454545456
+              },
+              "probe": {
+                "accuracy": 0.8235294117647058,
+                "balanced_accuracy": 0.75,
+                "confusion_tn_fp_fn_tp": [
+                  22,
+                  0,
+                  6,
+                  6
+                ],
+                "count": 34,
+                "f1": 0.6666666666666666,
+                "precision": 1.0,
+                "recall": 0.5,
+                "specificity": 1.0
+              },
+              "prompt": {
+                "accuracy": 0.5294117647058824,
+                "balanced_accuracy": 0.5606060606060606,
+                "confusion_tn_fp_fn_tp": [
+                  10,
+                  12,
+                  4,
+                  8
+                ],
+                "count": 34,
+                "f1": 0.5,
+                "precision": 0.4,
+                "recall": 0.6666666666666666,
+                "specificity": 0.45454545454545453
+              }
+            }
+          },
+          "value": "CountingEnv"
+        },
+        {
+          "comparison": {
+            "all_three_correctness_patterns": {
+              "probe_correct_native_correct_prompt_correct": 31,
+              "probe_correct_native_correct_prompt_wrong": 0,
+              "probe_correct_native_wrong_prompt_correct": 0,
+              "probe_correct_native_wrong_prompt_wrong": 0,
+              "probe_wrong_native_correct_prompt_correct": 5,
+              "probe_wrong_native_correct_prompt_wrong": 0,
+              "probe_wrong_native_wrong_prompt_correct": 0,
+              "probe_wrong_native_wrong_prompt_wrong": 0
+            },
+            "binary_label_count": 58,
+            "common_count": 36,
+            "pairwise": {
+              "probe-vs-native": {
+                "accuracy_difference_first_minus_second": -0.13888888888888884,
+                "balanced_accuracy_difference_first_minus_second": null,
+                "correctness_cells": {
+                  "both_correct": 31,
+                  "both_wrong": 0,
+                  "probe_correct_native_wrong": 0,
+                  "probe_wrong_native_correct": 5
+                },
+                "decision_cells": {
+                  "probe0_native0": 0,
+                  "probe0_native1": 5,
+                  "probe1_native0": 0,
+                  "probe1_native1": 31
+                },
+                "first": "probe",
+                "mcnemar_exact_two_sided_p": 0.0625,
+                "second": "native"
+              },
+              "probe-vs-prompt": {
+                "accuracy_difference_first_minus_second": -0.13888888888888884,
+                "balanced_accuracy_difference_first_minus_second": null,
+                "correctness_cells": {
+                  "both_correct": 31,
+                  "both_wrong": 0,
+                  "probe_correct_prompt_wrong": 0,
+                  "probe_wrong_prompt_correct": 5
+                },
+                "decision_cells": {
+                  "probe0_prompt0": 0,
+                  "probe0_prompt1": 5,
+                  "probe1_prompt0": 0,
+                  "probe1_prompt1": 31
+                },
+                "first": "probe",
+                "mcnemar_exact_two_sided_p": 0.0625,
+                "second": "prompt"
+              },
+              "prompt-vs-native": {
+                "accuracy_difference_first_minus_second": 0.0,
+                "balanced_accuracy_difference_first_minus_second": null,
+                "correctness_cells": {
+                  "both_correct": 36,
+                  "both_wrong": 0,
+                  "prompt_correct_native_wrong": 0,
+                  "prompt_wrong_native_correct": 0
+                },
+                "decision_cells": {
+                  "prompt0_native0": 0,
+                  "prompt0_native1": 0,
+                  "prompt1_native0": 0,
+                  "prompt1_native1": 36
+                },
+                "first": "prompt",
+                "mcnemar_exact_two_sided_p": 1.0,
+                "second": "native"
+              }
+            },
+            "routers": {
+              "native": {
+                "accuracy": 1.0,
+                "balanced_accuracy": null,
+                "confusion_tn_fp_fn_tp": [
+                  0,
+                  0,
+                  0,
+                  36
+                ],
+                "count": 36,
+                "f1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "specificity": null
+              },
+              "probe": {
+                "accuracy": 0.8611111111111112,
+                "balanced_accuracy": null,
+                "confusion_tn_fp_fn_tp": [
+                  0,
+                  0,
+                  5,
+                  31
+                ],
+                "count": 36,
+                "f1": 0.9253731343283582,
+                "precision": 1.0,
+                "recall": 0.8611111111111112,
+                "specificity": null
+              },
+              "prompt": {
+                "accuracy": 1.0,
+                "balanced_accuracy": null,
+                "confusion_tn_fp_fn_tp": [
+                  0,
+                  0,
+                  0,
+                  36
+                ],
+                "count": 36,
+                "f1": 1.0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "specificity": null
+              }
+            }
+          },
+          "value": "DecodingEnv"
+        },
+        {
+          "comparison": {
+            "all_three_correctness_patterns": {
+              "probe_correct_native_correct_prompt_correct": 2,
+              "probe_correct_native_correct_prompt_wrong": 5,
+              "probe_correct_native_wrong_prompt_correct": 15,
+              "probe_correct_native_wrong_prompt_wrong": 7,
+              "probe_wrong_native_correct_prompt_correct": 0,
+              "probe_wrong_native_correct_prompt_wrong": 1,
+              "probe_wrong_native_wrong_prompt_correct": 0,
+              "probe_wrong_native_wrong_prompt_wrong": 3
+            },
+            "binary_label_count": 54,
+            "common_count": 33,
+            "pairwise": {
+              "probe-vs-native": {
+                "accuracy_difference_first_minus_second": 0.6363636363636364,
+                "balanced_accuracy_difference_first_minus_second": 0.37749999999999995,
+                "correctness_cells": {
+                  "both_correct": 7,
+                  "both_wrong": 3,
+                  "probe_correct_native_wrong": 22,
+                  "probe_wrong_native_correct": 1
+                },
+                "decision_cells": {
+                  "probe0_native0": 0,
+                  "probe0_native1": 23,
+                  "probe1_native0": 0,
+                  "probe1_native1": 10
+                },
+                "first": "probe",
+                "mcnemar_exact_two_sided_p": 5.7220458984375e-06,
+                "second": "native"
+              },
+              "probe-vs-prompt": {
+                "accuracy_difference_first_minus_second": 0.36363636363636365,
+                "balanced_accuracy_difference_first_minus_second": 0.45249999999999996,
+                "correctness_cells": {
+                  "both_correct": 17,
+                  "both_wrong": 4,
+                  "probe_correct_prompt_wrong": 12,
+                  "probe_wrong_prompt_correct": 0
+                },
+                "decision_cells": {
+                  "probe0_prompt0": 16,
+                  "probe0_prompt1": 7,
+                  "probe1_prompt0": 5,
+                  "probe1_prompt1": 5
+                },
+                "first": "probe",
+                "mcnemar_exact_two_sided_p": 0.00048828125,
+                "second": "prompt"
+              },
+              "prompt-vs-native": {
+                "accuracy_difference_first_minus_second": 0.2727272727272727,
+                "balanced_accuracy_difference_first_minus_second": -0.07500000000000001,
+                "correctness_cells": {
+                  "both_correct": 2,
+                  "both_wrong": 10,
+                  "prompt_correct_native_wrong": 15,
+                  "prompt_wrong_native_correct": 6
+                },
+                "decision_cells": {
+                  "prompt0_native0": 0,
+                  "prompt0_native1": 21,
+                  "prompt1_native0": 0,
+                  "prompt1_native1": 12
+                },
+                "first": "prompt",
+                "mcnemar_exact_two_sided_p": 0.0783538818359375,
+                "second": "native"
+              }
+            },
+            "routers": {
+              "native": {
+                "accuracy": 0.24242424242424243,
+                "balanced_accuracy": 0.5,
+                "confusion_tn_fp_fn_tp": [
+                  0,
+                  25,
+                  0,
+                  8
+                ],
+                "count": 33,
+                "f1": 0.3902439024390244,
+                "precision": 0.24242424242424243,
+                "recall": 1.0,
+                "specificity": 0.0
+              },
+              "probe": {
+                "accuracy": 0.8787878787878788,
+                "balanced_accuracy": 0.8775,
+                "confusion_tn_fp_fn_tp": [
+                  22,
+                  3,
+                  1,
+                  7
+                ],
+                "count": 33,
+                "f1": 0.7777777777777778,
+                "precision": 0.7,
+                "recall": 0.875,
+                "specificity": 0.88
+              },
+              "prompt": {
+                "accuracy": 0.5151515151515151,
+                "balanced_accuracy": 0.425,
+                "confusion_tn_fp_fn_tp": [
+                  15,
+                  10,
+                  6,
+                  2
+                ],
+                "count": 33,
+                "f1": 0.2,
+                "precision": 0.16666666666666666,
+                "recall": 0.25,
+                "specificity": 0.6
+              }
+            }
+          },
+          "value": "ListManipulationEnv"
+        }
+      ]
+    }
+  },
+  "result": {
+    "file_sha256": "07d31a9c2b0e28a570eaad641bb8b3ce8f5e665d82b3329a6465b51f94e2653a",
+    "relative_path": "experiments/local/phase2/qwen3_1_7b/three_router_validation_comparison_v1/comparison.v1.json",
+    "semantic_sha256": "1aef10086aaf914c48ae267c4b0d2f17091ac8c5c3969631cecc0e34215d296c",
+    "size_bytes": 91330
+  },
+  "scope": "phase2-three-router-validation-comparison-evidence-v1",
+  "semantic_sha256": "a2462e4ee2945bd1ca812d9633789b173fdcbf314601d547d11e5079a63bce8f",
+  "status": "complete"
+}
