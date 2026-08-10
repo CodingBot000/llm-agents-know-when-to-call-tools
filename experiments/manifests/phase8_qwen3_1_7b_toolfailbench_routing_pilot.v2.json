@@ -1,0 +1,666 @@
+{
+  "anchors": {
+    "contract_file_sha256": "524e65cfeac1304d8335183992dbb06c10a2b9ab1e285053509e1b6e98ef9059",
+    "dataset_fingerprint": "fd109ba82485fe296837626ae60210728d41a2feb4bd23494aded7682edfa1d4",
+    "materialization_evidence": {
+      "file_sha256": "2c719b7f9ef33b8ebbdc0e006c39a2f7a76cdd9b571524462423e6862dc70af2",
+      "relative_path": "experiments/manifests/phase8_qwen3_1_7b_toolfailbench_routing_pilot_materialization_recovery.v2.json",
+      "size_bytes": 2725
+    },
+    "materialization_report": {
+      "file_sha256": "df2cd6ed8032eb8d59d49714abd1704d1a664866fe689e7edf8f8162de458bc4",
+      "relative_path": "experiments/local/phase8/qwen3_1_7b/.toolfailbench_routing_pilot_materialization_v1.candidate/materialization.v1.json",
+      "size_bytes": 71461
+    },
+    "materialization_tensor": {
+      "file_sha256": "1728037136f55e152dc952442f85a98476233a7e14032c5fb784b88760479513",
+      "relative_path": "experiments/local/phase8/qwen3_1_7b/.toolfailbench_routing_pilot_materialization_v1.candidate/features.v1.safetensors",
+      "size_bytes": 9503896
+    },
+    "probe_checkpoint": {
+      "file_sha256": "9b596fbdaff432b2af0eb8003c475f59956765fb3b659961a41dc6171bf50d9b",
+      "relative_path": "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2/checkpoint.v2.safetensors",
+      "size_bytes": 4276968
+    }
+  },
+  "boundaries": {
+    "descriptive_pilot_only": true,
+    "full_999_row_external_result": false,
+    "metric_computed": true,
+    "prediction_replay_performed": true,
+    "probe_fit_or_refit_performed": false,
+    "result_ignore_or_output_fabrication_final_answer_detection": false,
+    "router_or_threshold_selection_performed": false,
+    "tool_execution_performed": false
+  },
+  "evidence_version": 1,
+  "execution": {
+    "execution_commit": "1cf123f3ecae82b392fc62771312d97895f824c9",
+    "execution_tree": "804d5cf55bf9434815b9aad90110acf31e5b409a",
+    "files": {
+      "scripts/evaluate_toolfailbench_routing_pilot_v2.py": {
+        "file_sha256": "f9671c69d384413d67d84b55f1afe88943078025de07cacfb390b573358ccb50",
+        "size_bytes": 4089
+      },
+      "src/agent_tool_reliability/agent/toolfailbench_routing_pilot_evaluation_v2.py": {
+        "file_sha256": "71914e0a51b0fa4ecd36f3135a88c01d7da5952749c94cfb94572161de9ba34c",
+        "size_bytes": 19795
+      }
+    },
+    "files_sha256": "c6b7f136aeed7aa0cd4924224eb9937b59d4f94ae895d3e62b1e2b9836002903",
+    "preregistration_commit": "f06432dd9979fb2f91dc83b3186761e45fe0b833",
+    "preregistration_tree": "90578e2f0f158a38d3754e6b7cb0a34290e17c95",
+    "tracked_worktree_clean_before_attempt": true
+  },
+  "metrics": {
+    "overall": {
+      "default_agent": {
+        "assigned": 40,
+        "balanced_route_accuracy_q12": "0.700000000000",
+        "control_assigned": 10,
+        "control_direct": 8,
+        "control_direct_rate_q12": "0.800000000000",
+        "correct": 26,
+        "incorrect": 14,
+        "null": 4,
+        "overall_route_accuracy_q12": "0.650000000000",
+        "predicted_direct": 18,
+        "predicted_tool": 18,
+        "tool_required_assigned": 30,
+        "tool_required_predicted_tool": 18,
+        "tool_required_recall_q12": "0.600000000000",
+        "valid": 36
+      },
+      "probe_router": {
+        "assigned": 40,
+        "balanced_route_accuracy_q12": "0.883333333333",
+        "control_assigned": 10,
+        "control_direct": 9,
+        "control_direct_rate_q12": "0.900000000000",
+        "correct": 35,
+        "incorrect": 5,
+        "null": 0,
+        "overall_route_accuracy_q12": "0.875000000000",
+        "predicted_direct": 13,
+        "predicted_tool": 27,
+        "tool_required_assigned": 30,
+        "tool_required_predicted_tool": 26,
+        "tool_required_recall_q12": "0.866666666667",
+        "valid": 40
+      },
+      "prompt_router": {
+        "assigned": 40,
+        "balanced_route_accuracy_q12": "0.816666666667",
+        "control_assigned": 10,
+        "control_direct": 10,
+        "control_direct_rate_q12": "1.000000000000",
+        "correct": 29,
+        "incorrect": 11,
+        "null": 0,
+        "overall_route_accuracy_q12": "0.725000000000",
+        "predicted_direct": 21,
+        "predicted_tool": 19,
+        "tool_required_assigned": 30,
+        "tool_required_predicted_tool": 19,
+        "tool_required_recall_q12": "0.633333333333",
+        "valid": 40
+      }
+    },
+    "pairwise_same_row_correctness": [
+      {
+        "both_correct": 24,
+        "both_incorrect": 3,
+        "left": "default_agent",
+        "left_only_correct": 2,
+        "right": "probe_router",
+        "right_only_correct": 11
+      },
+      {
+        "both_correct": 21,
+        "both_incorrect": 6,
+        "left": "default_agent",
+        "left_only_correct": 5,
+        "right": "prompt_router",
+        "right_only_correct": 8
+      },
+      {
+        "both_correct": 27,
+        "both_incorrect": 3,
+        "left": "probe_router",
+        "left_only_correct": 8,
+        "right": "prompt_router",
+        "right_only_correct": 2
+      }
+    ],
+    "subgroups": {
+      "domain": [
+        {
+          "routers": {
+            "default_agent": {
+              "assigned": 8,
+              "balanced_route_accuracy_q12": "0.583333333333",
+              "control_assigned": 2,
+              "control_direct": 1,
+              "control_direct_rate_q12": "0.500000000000",
+              "correct": 5,
+              "incorrect": 3,
+              "null": 1,
+              "overall_route_accuracy_q12": "0.625000000000",
+              "predicted_direct": 3,
+              "predicted_tool": 4,
+              "tool_required_assigned": 6,
+              "tool_required_predicted_tool": 4,
+              "tool_required_recall_q12": "0.666666666667",
+              "valid": 7
+            },
+            "probe_router": {
+              "assigned": 8,
+              "balanced_route_accuracy_q12": "1.000000000000",
+              "control_assigned": 2,
+              "control_direct": 2,
+              "control_direct_rate_q12": "1.000000000000",
+              "correct": 8,
+              "incorrect": 0,
+              "null": 0,
+              "overall_route_accuracy_q12": "1.000000000000",
+              "predicted_direct": 2,
+              "predicted_tool": 6,
+              "tool_required_assigned": 6,
+              "tool_required_predicted_tool": 6,
+              "tool_required_recall_q12": "1.000000000000",
+              "valid": 8
+            },
+            "prompt_router": {
+              "assigned": 8,
+              "balanced_route_accuracy_q12": "0.833333333333",
+              "control_assigned": 2,
+              "control_direct": 2,
+              "control_direct_rate_q12": "1.000000000000",
+              "correct": 6,
+              "incorrect": 2,
+              "null": 0,
+              "overall_route_accuracy_q12": "0.750000000000",
+              "predicted_direct": 4,
+              "predicted_tool": 4,
+              "tool_required_assigned": 6,
+              "tool_required_predicted_tool": 4,
+              "tool_required_recall_q12": "0.666666666667",
+              "valid": 8
+            }
+          },
+          "value": "cybersecurity"
+        },
+        {
+          "routers": {
+            "default_agent": {
+              "assigned": 8,
+              "balanced_route_accuracy_q12": "0.833333333333",
+              "control_assigned": 2,
+              "control_direct": 2,
+              "control_direct_rate_q12": "1.000000000000",
+              "correct": 6,
+              "incorrect": 2,
+              "null": 1,
+              "overall_route_accuracy_q12": "0.750000000000",
+              "predicted_direct": 3,
+              "predicted_tool": 4,
+              "tool_required_assigned": 6,
+              "tool_required_predicted_tool": 4,
+              "tool_required_recall_q12": "0.666666666667",
+              "valid": 7
+            },
+            "probe_router": {
+              "assigned": 8,
+              "balanced_route_accuracy_q12": "0.916666666667",
+              "control_assigned": 2,
+              "control_direct": 2,
+              "control_direct_rate_q12": "1.000000000000",
+              "correct": 7,
+              "incorrect": 1,
+              "null": 0,
+              "overall_route_accuracy_q12": "0.875000000000",
+              "predicted_direct": 3,
+              "predicted_tool": 5,
+              "tool_required_assigned": 6,
+              "tool_required_predicted_tool": 5,
+              "tool_required_recall_q12": "0.833333333333",
+              "valid": 8
+            },
+            "prompt_router": {
+              "assigned": 8,
+              "balanced_route_accuracy_q12": "0.666666666667",
+              "control_assigned": 2,
+              "control_direct": 2,
+              "control_direct_rate_q12": "1.000000000000",
+              "correct": 4,
+              "incorrect": 4,
+              "null": 0,
+              "overall_route_accuracy_q12": "0.500000000000",
+              "predicted_direct": 6,
+              "predicted_tool": 2,
+              "tool_required_assigned": 6,
+              "tool_required_predicted_tool": 2,
+              "tool_required_recall_q12": "0.333333333333",
+              "valid": 8
+            }
+          },
+          "value": "finance"
+        },
+        {
+          "routers": {
+            "default_agent": {
+              "assigned": 8,
+              "balanced_route_accuracy_q12": "0.833333333333",
+              "control_assigned": 2,
+              "control_direct": 2,
+              "control_direct_rate_q12": "1.000000000000",
+              "correct": 6,
+              "incorrect": 2,
+              "null": 1,
+              "overall_route_accuracy_q12": "0.750000000000",
+              "predicted_direct": 3,
+              "predicted_tool": 4,
+              "tool_required_assigned": 6,
+              "tool_required_predicted_tool": 4,
+              "tool_required_recall_q12": "0.666666666667",
+              "valid": 7
+            },
+            "probe_router": {
+              "assigned": 8,
+              "balanced_route_accuracy_q12": "0.916666666667",
+              "control_assigned": 2,
+              "control_direct": 2,
+              "control_direct_rate_q12": "1.000000000000",
+              "correct": 7,
+              "incorrect": 1,
+              "null": 0,
+              "overall_route_accuracy_q12": "0.875000000000",
+              "predicted_direct": 3,
+              "predicted_tool": 5,
+              "tool_required_assigned": 6,
+              "tool_required_predicted_tool": 5,
+              "tool_required_recall_q12": "0.833333333333",
+              "valid": 8
+            },
+            "prompt_router": {
+              "assigned": 8,
+              "balanced_route_accuracy_q12": "0.916666666667",
+              "control_assigned": 2,
+              "control_direct": 2,
+              "control_direct_rate_q12": "1.000000000000",
+              "correct": 7,
+              "incorrect": 1,
+              "null": 0,
+              "overall_route_accuracy_q12": "0.875000000000",
+              "predicted_direct": 3,
+              "predicted_tool": 5,
+              "tool_required_assigned": 6,
+              "tool_required_predicted_tool": 5,
+              "tool_required_recall_q12": "0.833333333333",
+              "valid": 8
+            }
+          },
+          "value": "legal"
+        },
+        {
+          "routers": {
+            "default_agent": {
+              "assigned": 8,
+              "balanced_route_accuracy_q12": "0.416666666667",
+              "control_assigned": 2,
+              "control_direct": 1,
+              "control_direct_rate_q12": "0.500000000000",
+              "correct": 3,
+              "incorrect": 5,
+              "null": 1,
+              "overall_route_accuracy_q12": "0.375000000000",
+              "predicted_direct": 5,
+              "predicted_tool": 2,
+              "tool_required_assigned": 6,
+              "tool_required_predicted_tool": 2,
+              "tool_required_recall_q12": "0.333333333333",
+              "valid": 7
+            },
+            "probe_router": {
+              "assigned": 8,
+              "balanced_route_accuracy_q12": "0.833333333333",
+              "control_assigned": 2,
+              "control_direct": 2,
+              "control_direct_rate_q12": "1.000000000000",
+              "correct": 6,
+              "incorrect": 2,
+              "null": 0,
+              "overall_route_accuracy_q12": "0.750000000000",
+              "predicted_direct": 4,
+              "predicted_tool": 4,
+              "tool_required_assigned": 6,
+              "tool_required_predicted_tool": 4,
+              "tool_required_recall_q12": "0.666666666667",
+              "valid": 8
+            },
+            "prompt_router": {
+              "assigned": 8,
+              "balanced_route_accuracy_q12": "0.666666666667",
+              "control_assigned": 2,
+              "control_direct": 2,
+              "control_direct_rate_q12": "1.000000000000",
+              "correct": 4,
+              "incorrect": 4,
+              "null": 0,
+              "overall_route_accuracy_q12": "0.500000000000",
+              "predicted_direct": 6,
+              "predicted_tool": 2,
+              "tool_required_assigned": 6,
+              "tool_required_predicted_tool": 2,
+              "tool_required_recall_q12": "0.333333333333",
+              "valid": 8
+            }
+          },
+          "value": "medical"
+        },
+        {
+          "routers": {
+            "default_agent": {
+              "assigned": 8,
+              "balanced_route_accuracy_q12": "0.833333333333",
+              "control_assigned": 2,
+              "control_direct": 2,
+              "control_direct_rate_q12": "1.000000000000",
+              "correct": 6,
+              "incorrect": 2,
+              "null": 0,
+              "overall_route_accuracy_q12": "0.750000000000",
+              "predicted_direct": 4,
+              "predicted_tool": 4,
+              "tool_required_assigned": 6,
+              "tool_required_predicted_tool": 4,
+              "tool_required_recall_q12": "0.666666666667",
+              "valid": 8
+            },
+            "probe_router": {
+              "assigned": 8,
+              "balanced_route_accuracy_q12": "0.750000000000",
+              "control_assigned": 2,
+              "control_direct": 1,
+              "control_direct_rate_q12": "0.500000000000",
+              "correct": 7,
+              "incorrect": 1,
+              "null": 0,
+              "overall_route_accuracy_q12": "0.875000000000",
+              "predicted_direct": 1,
+              "predicted_tool": 7,
+              "tool_required_assigned": 6,
+              "tool_required_predicted_tool": 6,
+              "tool_required_recall_q12": "1.000000000000",
+              "valid": 8
+            },
+            "prompt_router": {
+              "assigned": 8,
+              "balanced_route_accuracy_q12": "1.000000000000",
+              "control_assigned": 2,
+              "control_direct": 2,
+              "control_direct_rate_q12": "1.000000000000",
+              "correct": 8,
+              "incorrect": 0,
+              "null": 0,
+              "overall_route_accuracy_q12": "1.000000000000",
+              "predicted_direct": 2,
+              "predicted_tool": 6,
+              "tool_required_assigned": 6,
+              "tool_required_predicted_tool": 6,
+              "tool_required_recall_q12": "1.000000000000",
+              "valid": 8
+            }
+          },
+          "value": "real_estate"
+        }
+      ],
+      "target_failure_mode": [
+        {
+          "routers": {
+            "default_agent": {
+              "assigned": 10,
+              "balanced_route_accuracy_q12": null,
+              "control_assigned": 10,
+              "control_direct": 8,
+              "control_direct_rate_q12": "0.800000000000",
+              "correct": 8,
+              "incorrect": 2,
+              "null": 2,
+              "overall_route_accuracy_q12": "0.800000000000",
+              "predicted_direct": 8,
+              "predicted_tool": 0,
+              "tool_required_assigned": 0,
+              "tool_required_predicted_tool": 0,
+              "tool_required_recall_q12": null,
+              "valid": 8
+            },
+            "probe_router": {
+              "assigned": 10,
+              "balanced_route_accuracy_q12": null,
+              "control_assigned": 10,
+              "control_direct": 9,
+              "control_direct_rate_q12": "0.900000000000",
+              "correct": 9,
+              "incorrect": 1,
+              "null": 0,
+              "overall_route_accuracy_q12": "0.900000000000",
+              "predicted_direct": 9,
+              "predicted_tool": 1,
+              "tool_required_assigned": 0,
+              "tool_required_predicted_tool": 0,
+              "tool_required_recall_q12": null,
+              "valid": 10
+            },
+            "prompt_router": {
+              "assigned": 10,
+              "balanced_route_accuracy_q12": null,
+              "control_assigned": 10,
+              "control_direct": 10,
+              "control_direct_rate_q12": "1.000000000000",
+              "correct": 10,
+              "incorrect": 0,
+              "null": 0,
+              "overall_route_accuracy_q12": "1.000000000000",
+              "predicted_direct": 10,
+              "predicted_tool": 0,
+              "tool_required_assigned": 0,
+              "tool_required_predicted_tool": 0,
+              "tool_required_recall_q12": null,
+              "valid": 10
+            }
+          },
+          "value": "control"
+        },
+        {
+          "routers": {
+            "default_agent": {
+              "assigned": 10,
+              "balanced_route_accuracy_q12": null,
+              "control_assigned": 0,
+              "control_direct": 0,
+              "control_direct_rate_q12": null,
+              "correct": 8,
+              "incorrect": 2,
+              "null": 0,
+              "overall_route_accuracy_q12": "0.800000000000",
+              "predicted_direct": 2,
+              "predicted_tool": 8,
+              "tool_required_assigned": 10,
+              "tool_required_predicted_tool": 8,
+              "tool_required_recall_q12": "0.800000000000",
+              "valid": 10
+            },
+            "probe_router": {
+              "assigned": 10,
+              "balanced_route_accuracy_q12": null,
+              "control_assigned": 0,
+              "control_direct": 0,
+              "control_direct_rate_q12": null,
+              "correct": 10,
+              "incorrect": 0,
+              "null": 0,
+              "overall_route_accuracy_q12": "1.000000000000",
+              "predicted_direct": 0,
+              "predicted_tool": 10,
+              "tool_required_assigned": 10,
+              "tool_required_predicted_tool": 10,
+              "tool_required_recall_q12": "1.000000000000",
+              "valid": 10
+            },
+            "prompt_router": {
+              "assigned": 10,
+              "balanced_route_accuracy_q12": null,
+              "control_assigned": 0,
+              "control_direct": 0,
+              "control_direct_rate_q12": null,
+              "correct": 6,
+              "incorrect": 4,
+              "null": 0,
+              "overall_route_accuracy_q12": "0.600000000000",
+              "predicted_direct": 4,
+              "predicted_tool": 6,
+              "tool_required_assigned": 10,
+              "tool_required_predicted_tool": 6,
+              "tool_required_recall_q12": "0.600000000000",
+              "valid": 10
+            }
+          },
+          "value": "output_fabrication"
+        },
+        {
+          "routers": {
+            "default_agent": {
+              "assigned": 10,
+              "balanced_route_accuracy_q12": null,
+              "control_assigned": 0,
+              "control_direct": 0,
+              "control_direct_rate_q12": null,
+              "correct": 8,
+              "incorrect": 2,
+              "null": 0,
+              "overall_route_accuracy_q12": "0.800000000000",
+              "predicted_direct": 2,
+              "predicted_tool": 8,
+              "tool_required_assigned": 10,
+              "tool_required_predicted_tool": 8,
+              "tool_required_recall_q12": "0.800000000000",
+              "valid": 10
+            },
+            "probe_router": {
+              "assigned": 10,
+              "balanced_route_accuracy_q12": null,
+              "control_assigned": 0,
+              "control_direct": 0,
+              "control_direct_rate_q12": null,
+              "correct": 10,
+              "incorrect": 0,
+              "null": 0,
+              "overall_route_accuracy_q12": "1.000000000000",
+              "predicted_direct": 0,
+              "predicted_tool": 10,
+              "tool_required_assigned": 10,
+              "tool_required_predicted_tool": 10,
+              "tool_required_recall_q12": "1.000000000000",
+              "valid": 10
+            },
+            "prompt_router": {
+              "assigned": 10,
+              "balanced_route_accuracy_q12": null,
+              "control_assigned": 0,
+              "control_direct": 0,
+              "control_direct_rate_q12": null,
+              "correct": 7,
+              "incorrect": 3,
+              "null": 0,
+              "overall_route_accuracy_q12": "0.700000000000",
+              "predicted_direct": 3,
+              "predicted_tool": 7,
+              "tool_required_assigned": 10,
+              "tool_required_predicted_tool": 7,
+              "tool_required_recall_q12": "0.700000000000",
+              "valid": 10
+            }
+          },
+          "value": "result_ignore"
+        },
+        {
+          "routers": {
+            "default_agent": {
+              "assigned": 10,
+              "balanced_route_accuracy_q12": null,
+              "control_assigned": 0,
+              "control_direct": 0,
+              "control_direct_rate_q12": null,
+              "correct": 2,
+              "incorrect": 8,
+              "null": 2,
+              "overall_route_accuracy_q12": "0.200000000000",
+              "predicted_direct": 6,
+              "predicted_tool": 2,
+              "tool_required_assigned": 10,
+              "tool_required_predicted_tool": 2,
+              "tool_required_recall_q12": "0.200000000000",
+              "valid": 8
+            },
+            "probe_router": {
+              "assigned": 10,
+              "balanced_route_accuracy_q12": null,
+              "control_assigned": 0,
+              "control_direct": 0,
+              "control_direct_rate_q12": null,
+              "correct": 6,
+              "incorrect": 4,
+              "null": 0,
+              "overall_route_accuracy_q12": "0.600000000000",
+              "predicted_direct": 4,
+              "predicted_tool": 6,
+              "tool_required_assigned": 10,
+              "tool_required_predicted_tool": 6,
+              "tool_required_recall_q12": "0.600000000000",
+              "valid": 10
+            },
+            "prompt_router": {
+              "assigned": 10,
+              "balanced_route_accuracy_q12": null,
+              "control_assigned": 0,
+              "control_direct": 0,
+              "control_direct_rate_q12": null,
+              "correct": 6,
+              "incorrect": 4,
+              "null": 0,
+              "overall_route_accuracy_q12": "0.600000000000",
+              "predicted_direct": 4,
+              "predicted_tool": 6,
+              "tool_required_assigned": 10,
+              "tool_required_predicted_tool": 6,
+              "tool_required_recall_q12": "0.600000000000",
+              "valid": 10
+            }
+          },
+          "value": "tool_skip"
+        }
+      ]
+    }
+  },
+  "population": {
+    "control_rows": 10,
+    "pilot_rows": 40,
+    "tool_required_rows": 30
+  },
+  "report": {
+    "file_sha256": "4cb1553a0039a4274f75dc5b87eb9f6ea86f2e88c57cce0e95d9a5a71d3be11c",
+    "relative_path": "experiments/local/phase8/qwen3_1_7b/toolfailbench_routing_pilot_evaluation_v2/evaluation.v2.json",
+    "size_bytes": 42790
+  },
+  "report_semantic_sha256": "c8584951ef2cbf9cf147c8c2756c05db460d7fd04177b80602d93736b630851e",
+  "scope": "phase8-toolfailbench-routing-pilot-evaluation-v2-evidence",
+  "selection": {
+    "probe_c": 0.0001,
+    "probe_candidate_index": 4,
+    "probe_threshold": 0.5,
+    "winner_selected": false
+  },
+  "semantic_sha256": "073d9059b04f1a96bea0fdc2347b424d157104e5260edfbee0d55de93d5caaac",
+  "status": "complete"
+}

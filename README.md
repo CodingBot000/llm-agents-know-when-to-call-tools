@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 8 진행 — ToolFailBench recovered evaluation v2 runner 검증**
+**Phase 8 진행 — ToolFailBench recovered routing-only pilot 결과**
 
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
@@ -76,6 +76,16 @@ candidate 4, `C=0.0001`, threshold 0.5, null 포함 assigned denominator, 세 ro
 evidence의 exact hash를 다시 확인한 뒤 frozen probe candidate 4를 no-fit 적용한다. Warning·crash·orphan은 같은 v2
 재시도를 금지하며, report-only crash window만 prediction·metric 재실행 없이 evidence로 복구한다. 구현 단계의 테스트는
 기존 metric 함수와 fake CLI만 사용했으며 production 40행 prediction replay와 metric은 아직 실행하지 않았다.
+
+Clean runner commit `1cf123f…`에서 recovered evaluation v2를 정확히 한 번 실행해 terminal success로 끝냈다.
+Frozen probe의 saved scaler와 candidate 4(`C=0.0001`)를 refit 없이 적용했으며 structural verify와 별도 strict replay가
+같은 40행 결과를 재현했다. Overall route accuracy는 default agent `0.650`, probe router `0.875`, prompt router
+`0.725`; balanced route accuracy는 각각 `0.700`, `0.883333333333`, `0.816666666667`이었다. Tool-required recall은
+`0.600`, `0.866666666667`, `0.633333333333`, control direct rate는 `0.800`, `0.900`, `1.000`이었다.
+Default agent만 4개 null이 있었고 probe/prompt는 null 0개였다. Local report SHA는 `4cb1553a…`, tracked raw-free
+evidence SHA는 `bbf1610c…`이며 verify·strict replay 전후 bytes·inode·mtime가 같았다. 이는 사전 선택된 40행의
+routing-only descriptive pilot이다. Tool은 실행하지 않았고 Result-Ignore/Output-Fabrication의 최종 답변을 판정하지
+않았으며 full 999-row external result나 winner 선택을 뜻하지 않는다.
 
 Phase 5의 11-point threshold trade-off는 모든 점을 보고했지만 winner를 고르지 않았다. Phase 6은 그 결과를
 보고 threshold를 바꾸지 않고, 이미 선행 pilot에서 고정했던 `0.5` decision을 그대로 LangGraph 분기에 연결한다.
@@ -823,6 +833,7 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Counting threshold report | Deterministic all-point Markdown `527e5a09…` + two-panel SVG `5ceb8045…`; source exact `c362de86…`, no selection/recompute |
 | ToolFailBench routing materialization v1 | 40행 generation·feature 완료 뒤 runtime validator key/device 오타로 게시 전 fail-closed; candidate 보존, metric/tool/fit 0회, same-v1 retry 금지 |
 | ToolFailBench materialization recovery v2 | Preserved report/tensor corrected full verify PASS; source bytes 불변, report `618ba75f…`, evidence `2c719b7f…`; numerical reexecution·metric 0회 |
+| ToolFailBench recovered routing pilot | 40행 overall route accuracy default/probe/prompt `0.650 / 0.875 / 0.725`; no-fit strict replay PASS, report `4cb1553a…`, evidence `bbf1610c…`; descriptive routing-only, no winner/tool/final-answer evaluation |
 | Tests | Root unit 536개 + integration 121개(의도된 skip 1개), NumPy 2.3.1 probe/official/comparison synthetic 묶음 70개 통과 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
