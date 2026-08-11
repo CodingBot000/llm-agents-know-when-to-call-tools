@@ -87,6 +87,14 @@ same-row turnover·direct/tool·source-native subgroup·band composition만 보�
 report/evidence의 `replay_performed=true`와 달리 replay를 `false`로 표시한 출력-only 결함은 별도 기록했으며, 저장 증거와
 strict replay 결과에는 영향을 주지 않는다.
 
+다음 substantive stage인 Phase 12는 실제 single-layer score를 보기 전에 validation-only layer ablation 계약부터
+고정했다. 기존 all-layer candidate 4의 validation 결과는 이미 관찰한 reference임을 숨기지 않는다. 아직 점수화하지 않은
+hidden-state tuple index `14`와 `28`만 각각 train 602행에 별도 `StandardScaler`와 fixed `C=0.0001`을 적용하고,
+validation binary-valid 167행의 AUROC와 all-layer 대비 delta를 primary로 모두 보고한다. 29-layer sweep, 새 C·threshold,
+representation winner, train+validation refit, official-test 접근과 production policy 변경은 금지한다. 따라서 과학적 역할은
+independent confirmation이 아니라 `result-informed validation-only descriptive ablation`이다. Contract file SHA-256은
+`abb92955…`, semantic SHA-256은 `61941734…`이며 contract author/verify에서 numeric tensor decode·fit·metric은 0회다.
+
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
 사전 조사 중 Hugging Face 검색 preview에 노출된 `RI-FIN-001` 한 행은 숨기지 않고 기록하며, 이후 primary metric과
@@ -998,7 +1006,7 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Cross-benchmark divergence verified result | Corrected replay·structural verify·strict replay PASS; ToolFailBench risk-aware−probe accuracy/cost `-0.0761 / +0.3827`, BFCL `+0.1670 / -0.2985`; result `8405053f…`, report `20c71000…`, evidence `780967fa…`, pooled effect·winner 없음 |
 | Runtime observability | RSS·virtual size·current-process peak RSS·physical memory를 byte 단위로 분리; 현재 예시 RSS `20,332,544` vs VSZ `445,776,068,608`, 과거 99GB 원인 미확정 |
 | Portable CI | Clean-checkout explicit 19 modules / 116 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
-| Tests | Root unit 835개 + integration 203개(의도된 skip 1개), portfolio facts/links 4개 포함 |
+| Tests | Root unit 841개 + integration 205개(의도된 skip 1개), portfolio facts/links 4개 포함 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 

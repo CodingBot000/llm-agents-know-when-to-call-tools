@@ -112,10 +112,18 @@ replay하며, durable marker 이후 실패는 같은 version retry를 막고 성
 committed runner에서 corrected replay를 정확히 한 번 수행한 뒤 structural verify와 strict replay가 모두 PASS했으며, 성공
 evidence는 보존 result hash와 verifier execution provenance만 담는다.
 
+## Phase 12 ablation boundary
+
+다음 layer ablation은 새 hidden feature를 만들지 않는다. 기존 `[900,29,2048]` artifact에서 tuple index `14`와 `28`만
+선택해 각자 train-only scaler와 fixed linear classifier를 fit하도록 계약했다. All-layer candidate 4는 관찰된 reference로만
+사용하고 다시 fit하지 않는다. 이 분리는 representation 차이만 보려는 통제이며, validation 결과로 production representation을
+고르거나 official test를 다시 여는 권한을 주지 않는다. 현재는 contract만 존재하고 numerical runner와 결과는 아직 없다.
+
 ## 현재 범위 밖
 
 - 공식 vLLM/BF16/tensor-parallel pipeline의 exact runtime reproduction
 - 논문 Probe&Prefill downstream generation grid의 six-model/three-seed reproduction
+- Phase 12 middle/last single-layer ablation의 실제 fit·validation result
 - Multi-step live tool execution success
 - ToolFailBench Result-Ignore/Output-Fabrication 최종 answer-quality evaluation
 - Docker image와 hosted CI의 실제 성공 관찰

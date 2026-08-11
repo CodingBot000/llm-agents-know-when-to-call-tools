@@ -22,6 +22,13 @@ leaderboard 하나로 합치지 않는다.
    아니었다. BFCL 479-row confirmation에서 risk-aware는 probe보다 accuracy와 4:1 cost가 좋았지만, fixed prompt
    router보다 accuracy와 cost가 나빴다. Population을 합쳐 winner를 다시 고르지 않는다.
 
+## 다음 고정 실험 — Phase 12 layer ablation
+
+기존 all-layer validation 결과를 이미 본 상태이므로 다음 비교를 독립 확인이라고 부르지 않는다. 수치 실행 전에
+hidden-state tuple index `14`와 `28`, train-only scaler, fixed `C=0.0001`, validation 167행, AUROC primary와
+single-layer-minus-all-layer delta를 contract SHA `abb92955…`로 고정했다. 두 single-layer fit·metric, official-test 접근,
+29-layer sweep과 representation winner 선택은 아직 모두 0회다.
+
 ## 실험 지도
 
 | Stage | Population | 역할 | 대표 결과 | 해석 경계 |
@@ -76,6 +83,8 @@ uv run --locked --offline python scripts/check.py full --offline
 - Threshold·prompt·winner를 결과를 본 뒤 다시 선택하지 않는다.
 - Catalog v1은 immutable predecessor로 유지하고 v2는 committed BFCL aggregate만 추가한다.
 - ToolFailBench와 BFCL의 risk-aware 효과 방향이 달라도 cross-population ranking이나 새 policy 선택으로 바꾸지 않는다.
+- Phase 12 layer ablation은 이미 관찰한 all-layer validation을 reference로 쓰는 result-informed descriptive 비교다. Middle/last
+  single-layer 결과를 official-test confirmation이나 production representation 선택으로 바꾸지 않는다.
 - 후속 divergence 분석은 두 결과를 이미 본 post-hoc exploratory 단계로 표시하고, committed aggregate의 same-row·
   direct/tool·source-native subgroup·band composition만 고정식으로 분해한다. Pooled effect·causal claim·새 winner는 금지한다.
 - Fixed runner의 production build는 정확히 한 번 수행됐지만 최초 verify가 stored source mapping의 canonical key order와
