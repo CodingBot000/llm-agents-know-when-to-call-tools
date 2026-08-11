@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 11 완료 — cross-benchmark divergence analysis 사전등록 + fixed runner 준비**
+**Phase 11 진행 — cross-benchmark divergence one-shot 결과 보존, 최초 verify fail-closed**
 
 빠른 검토: [Portfolio](PORTFOLIO.md) · [Experiments](EXPERIMENTS.md) · [Architecture](ARCHITECTURE.md) ·
 [Failure analysis](FAILURE_ANALYSIS.md) · [Observability](OBSERVABILITY.md) ·
@@ -47,14 +47,20 @@ hash로 검증해 열 번째 `one_shot_cross_benchmark_confirmation` entry를 �
 이미 본 `result-informed post-hoc exploratory analysis`이며 blind confirmation이나 causal test가 아니다. 입력은 두
 committed raw-free evidence뿐이고, risk-aware-minus-probe / risk-aware-minus-prompt의 same-row turnover, direct/tool
 기여, 각 benchmark 고유 subgroup 기여, uncertainty-band 구성만 계산한다. Population pooling, category 강제 정렬,
-유의성·인과성 주장, 새 threshold·prompt·policy·winner 선택은 금지된다. Contract file SHA-256은 `7c9fbd7c…`이며
-현재 cross-benchmark decomposition과 row-level read는 0회다.
+유의성·인과성 주장, 새 threshold·prompt·policy·winner 선택은 금지된다. Contract file SHA-256은 `7c9fbd7c…`이다.
 
 그 계약만 소비하는 fixed analysis runner도 작은 합성 aggregate로 구현·검증했다. CLI는 offline `verify-input`, 명시적
 `build --confirm-analysis`, deterministic `verify` 세 command뿐이다. Production build는 contract commit의 clean
 descendant에서 committed runner source를 확인한 뒤에만 허용하며, q12 delta와 모든 pairwise/direct-tool/subgroup/band
-reconciliation을 fail-closed 검증한다. Runner commit 전 테스트는 8행 합성 source 두 개만 사용했고 실제 959/479
-decomposition과 result JSON/Markdown 생성은 여전히 0회다.
+reconciliation을 fail-closed 검증한다. Runner commit 전 테스트는 8행 합성 source 두 개만 사용했다.
+
+Committed runner에서 production build를 정확히 한 번 실행해 raw-free JSON/Markdown은 생성됐지만, 직후 최초 독립
+`verify`가 `stored execution value differs`로 fail-closed됐다. 원인은 canonical JSON이 source-file mapping key를
+`scripts/...`→`src/...` 순서로 저장했는데 verifier가 같은 key set을 사전등록 tuple의 `src/...`→`scripts/...` 순서와
+직접 비교한 데 있다. Git tree/blob 검증과 deterministic decomposition replay에는 도달하지 않았다. 따라서 두 result
+파일은 SHA `8405053f…` / `20c71000…`로 수정 없이 보존하며, metric을 해석하거나 결과 주장을 수용하지 않는다. 이 상태와
+원인은 raw-free failure evidence SHA `a922fd19…`로 별도 고정했다. 다음 허용 경계는 기존 result을 재계산·덮어쓰지 않는
+versioned verifier-only correction을 먼저 사전등록하는 것이다.
 
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
@@ -961,9 +967,10 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | ToolFailBench failure analysis | 180 error 중 uncertainty branch 171; probe-only/risk-only correct `121/48`; raw-free 24 categorical cases, tracked analysis SHA `94dc8ce8…` |
 | Unified evaluation catalog | 9개 committed result의 provenance·population·scientific role·metric을 표준화; JSON `7c971d97…`, Markdown `37e6c360…`; cross-population ranking/metric recomputation 없음 |
 | Unified evaluation catalog v2 | Immutable v1 + BFCL = 10개 source; JSON `231720bc…`, Markdown `91cd89a7…`; aggregate 검산만 수행하고 새 metric·ranking·selection 없음 |
+| Cross-benchmark divergence verify failure | Production build 1회 뒤 최초 verify가 source mapping key-order/tuple-order 비교에서 fail-closed; result bytes 보존, evidence `a922fd19…`, metric 해석·결과 수용 0회 |
 | Runtime observability | RSS·virtual size·current-process peak RSS·physical memory를 byte 단위로 분리; 현재 예시 RSS `20,332,544` vs VSZ `445,776,068,608`, 과거 99GB 원인 미확정 |
 | Portable CI | Clean-checkout explicit 19 modules / 116 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
-| Tests | Root unit 811개 + integration 197개(의도된 skip 1개), portfolio facts/links 4개 포함 |
+| Tests | Root unit 819개 + integration 199개(의도된 skip 1개), portfolio facts/links 4개 포함 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 

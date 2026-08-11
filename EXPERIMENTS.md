@@ -36,6 +36,7 @@ leaderboard 하나로 합치지 않는다.
 | ToolFailBench pilot | 40 rows | descriptive external pilot | accuracy default/probe/prompt `0.650 / 0.875 / 0.725` | routing-only, no winner |
 | ToolFailBench holdout | 959 rows | one-shot external holdout | probe `0.888425443170`; risk-aware `0.812304483837` | fixed extension의 부정적 결과 |
 | BFCL confirmation | 479 rows | one-shot cross-benchmark confirmation | accuracy probe/prompt/risk `0.549060542797 / 0.847599164927 / 0.716075156576` | routing-only, tool/answer correctness 없음, no winner |
+| Cross-benchmark divergence | aggregate 959 + 479 | result-informed post-hoc descriptive | build 1회, first verify fail-closed | result bytes 보존; metric 해석·결과 claim 수용 전 verifier-only correction 필요 |
 
 ## 중요한 부정적 결과
 
@@ -77,8 +78,9 @@ uv run --locked --offline python scripts/check.py full --offline
 - ToolFailBench와 BFCL의 risk-aware 효과 방향이 달라도 cross-population ranking이나 새 policy 선택으로 바꾸지 않는다.
 - 후속 divergence 분석은 두 결과를 이미 본 post-hoc exploratory 단계로 표시하고, committed aggregate의 same-row·
   direct/tool·source-native subgroup·band composition만 고정식으로 분해한다. Pooled effect·causal claim·새 winner는 금지한다.
-- Fixed runner는 합성 aggregate에서만 검증했으며 committed runner/clean-worktree gate 뒤 명시적 build만 허용한다. 현재
-  production 959/479 decomposition과 result 발행은 아직 수행하지 않았다.
+- Fixed runner의 production build는 정확히 한 번 수행됐지만 최초 verify가 stored source mapping의 canonical key order와
+  preregistered tuple order를 직접 비교해 fail-closed됐다. Result JSON/Markdown은 수정 없이 보존했고 metric을 해석하거나
+  결과 주장을 수용하지 않았다. 별도 versioned verifier-only correction 전에는 재build·overwrite·verify retry를 하지 않는다.
 - 논문의 exact vLLM/BF16/tensor-parallel Probe&Prefill reproduction을 완료했다고 주장하지 않는다.
 
 관련 문서: [PAPER_REPRODUCTION.md](PAPER_REPRODUCTION.md), [ARCHITECTURE.md](ARCHITECTURE.md),

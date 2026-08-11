@@ -61,6 +61,12 @@ ToolFailBench에서 risk-aware는 probe보다 나빴지만 BFCL에서는 probe�
 risk-aware보다 좋았다. 이 차이를 한 benchmark의 winner로 통합하지 않고 population dependence와 routing-only 경계를
 그대로 catalog v2에 보존했다.
 
+### 6. 결과 파일이 생성돼도 verifier가 끝나기 전에는 결과로 채택하지 않았다
+
+사전등록된 cross-benchmark decomposition을 한 번 실행한 뒤 최초 verifier가 provenance mapping 순서 비교에서 중단됐다.
+출력 두 파일을 재실행·덮어쓰기·해석하지 않고 exact hash로 보존했으며, 원인과 재시도 금지 경계를 raw-free failure evidence로
+남겼다. 계산 완료와 검증 완료를 서로 다른 상태로 다루는 재현성 원칙을 실제 실패에 적용했다.
+
 ## 실패에서 얻은 연구 결론
 
 - Linear decodability가 곧 robust multi-step reasoning은 아니다.
@@ -71,7 +77,7 @@ risk-aware보다 좋았다. 이 차이를 한 benchmark의 winner로 통합하�
 
 ## 검증 규모와 한계
 
-- Local full suite: unit `811`, integration `197` (intentional skip `1`)
+- Local full suite: unit `819`, integration `199` (intentional skip `1`)
 - Clean source export: portable `116` tests
 - GitHub Actions: workflow configured, hosted success는 아직 미측정
 - Exact official paper reproduction은 아님: Apple MPS/FP16 independent protocol이며 official vLLM/BF16/tensor-parallel grid를 실행하지 않음
