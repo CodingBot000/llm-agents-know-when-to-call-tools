@@ -25,6 +25,7 @@ flowchart LR
     M --> K
     K --> L["10-source unified catalog v2"]
     L --> N["Preregistered cross-benchmark descriptive decomposition"]
+    N --> O["Corrected verification + raw-free evidence"]
 ```
 
 ## Code responsibilities
@@ -107,7 +108,9 @@ subgroup·band contribution만 결정적으로 분해한다. 자세한 숫자는
 
 최초 divergence verifier의 mapping-order 오류는 원 result을 다시 만들지 않고 additive v2 verifier로 격리했다. V2는
 exact mapping key set·per-key SHA·stored Git tree/blob/ancestry를 검증한 뒤에만 기존 계산·Markdown renderer를 그대로
-replay하며, durable marker 이후 실패는 같은 version retry를 막고 성공 report에는 metric 값을 복제하지 않는다.
+replay하며, durable marker 이후 실패는 같은 version retry를 막고 성공 report에는 metric 값을 복제하지 않는다. Clean
+committed runner에서 corrected replay를 정확히 한 번 수행한 뒤 structural verify와 strict replay가 모두 PASS했으며, 성공
+evidence는 보존 result hash와 verifier execution provenance만 담는다.
 
 ## 현재 범위 밖
 

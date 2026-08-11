@@ -31,6 +31,7 @@ Qwen3-1.7B가 외부 도구의 필요성을 hidden representation에 얼마나 �
 | ToolFailBench holdout probe accuracy | `0.888425443170` | 959-row fixed holdout routing |
 | Risk-aware extension accuracy | `0.812304483837` | probe보다 나쁜 사전등록 extension |
 | BFCL risk-aware / probe / prompt accuracy | `0.716075156576 / 0.549060542797 / 0.847599164927` | 479-row routing-only cross-benchmark confirmation |
+| Risk-aware−probe cross-benchmark Δ | TFB accuracy/cost `-0.076120959333 / +0.382690302398`; BFCL `+0.167014613779 / -0.298538622129` | 효과 방향이 population에 따라 반대인 post-hoc descriptive result |
 
 ## 가장 중요한 엔지니어링 판단
 
@@ -67,7 +68,9 @@ risk-aware보다 좋았다. 이 차이를 한 benchmark의 winner로 통합하�
 출력 두 파일을 재실행·덮어쓰기·해석하지 않고 exact hash로 보존했으며, 원인과 재시도 금지 경계를 raw-free failure evidence로
 남겼다. 이어서 mapping order만 교정하고 key/hash·Git provenance·산술·renderer는 유지하는 v2 계약을 corrected replay 전에
 사전등록했다. 그 계약의 fixed four-command runner도 보존 production result을 replay하기 전에 합성 입력으로 먼저
-고정했다. 계산 완료와 검증 완료를 서로 다른 상태로 다루는 재현성 원칙을 실제 실패에 적용했다.
+고정했다. Clean runner commit에서 corrected replay를 한 번 실행해 exact key/hash·Git provenance·기존 산술·renderer를
+통과했고, structural verify와 strict replay까지 같은 보존 result을 재현했다. 계산 완료와 검증 완료를 서로 다른 상태로
+다루는 재현성 원칙을 실제 실패와 회복 모두에 적용했다.
 
 ## 실패에서 얻은 연구 결론
 

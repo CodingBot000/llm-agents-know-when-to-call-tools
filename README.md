@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 11 진행 — divergence corrected verifier v2 runner 구현 완료, production replay 전**
+**Phase 11 완료 — ToolFailBench/BFCL divergence corrected verification·결과 기록 완료**
 
 빠른 검토: [Portfolio](PORTFOLIO.md) · [Experiments](EXPERIMENTS.md) · [Architecture](ARCHITECTURE.md) ·
 [Failure analysis](FAILURE_ANALYSIS.md) · [Observability](OBSERVABILITY.md) ·
@@ -73,6 +73,19 @@ claim을 수용하지 않는다. Contract SHA는 `520c001a…`이며 현재 corr
 검증하는 것이며, marker-before-replay, crash/no-retry, final-only evidence 복구, no-clobber와 raw-free report/evidence
 경계를 별도 namespace에서 검증했다. Runner commit 뒤 clean `verify-input`이 `start`를 확인하기 전까지 production
 corrected replay와 result claim 수용은 계속 0회다.
+
+Clean runner commit `a5cb8498…`에서 `verify-input`이 `start`를 확인한 뒤 corrected production replay를 정확히 한 번
+실행했다. Exact mapping key/hash, stored Git commit/tree/blob/ancestry, 두 committed source aggregate, 기존 산술과
+Markdown renderer가 모두 일치해 result claim을 수용했다. Structural verify와 별도 read-only strict replay도 PASS했고,
+보존 JSON/Markdown SHA는 `8405053f…` / `20c71000…`, 새 raw-free evidence SHA는 `780967fa…`다. 최초 실행 실패와 v2
+교정의 순서는 그대로 남아 있으며 result bytes를 다시 만들거나 수정하지 않았다.
+
+검증된 descriptive 결과에서 risk-aware-minus-probe는 ToolFailBench에서 accuracy `-0.076120959333`, 4:1 cost/row
+`+0.382690302398`로 악화된 반면 BFCL에서는 accuracy `+0.167014613779`, cost/row `-0.298538622129`로 개선됐다.
+Risk-aware-minus-prompt도 두 benchmark에서 반대 방향이었다. 따라서 population을 합친 effect나 winner를 만들지 않고,
+same-row turnover·direct/tool·source-native subgroup·band composition만 보고한다. Fresh-run CLI terminal summary가 durable
+report/evidence의 `replay_performed=true`와 달리 replay를 `false`로 표시한 출력-only 결함은 별도 기록했으며, 저장 증거와
+strict replay 결과에는 영향을 주지 않는다.
 
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
@@ -982,6 +995,7 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Cross-benchmark divergence verify failure | Production build 1회 뒤 최초 verify가 source mapping key-order/tuple-order 비교에서 fail-closed; result bytes 보존, evidence `a922fd19…`, metric 해석·결과 수용 0회 |
 | Divergence verifier correction v2 contract | Mapping order만 비의미화하고 exact key/hash·Git provenance·기존 산술/renderer/result bytes를 고정; contract `520c001a…`, corrected replay 0회 |
 | Divergence corrected verifier v2 runner | Fixed 4-command CLI, marker-before-replay, order-insensitive exact mapping key/hash, crash/no-retry, evidence-only recovery와 raw-free evidence; production corrected replay 0회 |
+| Cross-benchmark divergence verified result | Corrected replay·structural verify·strict replay PASS; ToolFailBench risk-aware−probe accuracy/cost `-0.0761 / +0.3827`, BFCL `+0.1670 / -0.2985`; result `8405053f…`, report `20c71000…`, evidence `780967fa…`, pooled effect·winner 없음 |
 | Runtime observability | RSS·virtual size·current-process peak RSS·physical memory를 byte 단위로 분리; 현재 예시 RSS `20,332,544` vs VSZ `445,776,068,608`, 과거 99GB 원인 미확정 |
 | Portable CI | Clean-checkout explicit 19 modules / 116 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
 | Tests | Root unit 835개 + integration 203개(의도된 skip 1개), portfolio facts/links 4개 포함 |

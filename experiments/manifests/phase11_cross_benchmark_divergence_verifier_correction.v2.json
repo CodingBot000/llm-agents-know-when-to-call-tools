@@ -1,0 +1,81 @@
+{
+  "boundaries": {
+    "causal_or_significance_claim_allowed": false,
+    "corrected_aggregate_replay_allowed": true,
+    "fit_prediction_or_tool_operation_allowed": false,
+    "new_policy_prompt_threshold_or_winner_selection_allowed": false,
+    "pooled_cross_population_effect_allowed": false,
+    "result_bytes_delete_move_modify_or_overwrite_allowed": false,
+    "result_metric_interpretation_during_correction_allowed": false,
+    "row_level_values_or_manual_case_inspection_allowed": false
+  },
+  "contract": {
+    "commit": "2e1ae98a3c35ca85b7db01fcdf3f5eeec22c46d7",
+    "file_sha256": "520c001af812d7349b2e85fc8f8c346504070869b0fac7e48cdb15d67260f234",
+    "relative_path": "configs/analysis/toolfailbench_bfcl_risk_aware_divergence_verifier_correction.v2.json",
+    "semantic_sha256": "dc42ad8955095cca35a99c8f073f9108f99a049ee6c9da439fec8ca3de6be160",
+    "size_bytes": 8536
+  },
+  "corrected_verification": {
+    "deterministic_expected_json_canonical_equality": true,
+    "deterministic_markdown_byte_equality": true,
+    "fixed_source_aggregate_revalidation": true,
+    "local_report": {
+      "file_sha256": "c03fac8fffdd1514f466f283096712ac9c7478e3cfaf9d1564ea72241cd4ef0a",
+      "relative_path": "experiments/local/phase11/cross_benchmark_divergence_verifier_v2/verification.v2.json",
+      "semantic_sha256": "40345b3c58bd760acb189f7ec5a3570d45cdc2c79ebc6d30e6170a89befd0201",
+      "size_bytes": 3918
+    },
+    "mapping_entry_order_ignored": true,
+    "mapping_exact_key_set_and_per_key_sha256": true,
+    "raw_free_scan": true,
+    "replay_performed": true,
+    "result_claim_accepted": true,
+    "stored_commit_tree_blob_and_ancestry": true
+  },
+  "execution": {
+    "corrected_verifier": {
+      "execution_commit": "a5cb84981a34460bd7694bbfbae11e7b0dfcd1dd",
+      "execution_tree": "16bb442cc19a0fad409b0d9ca4aecec0a544c668",
+      "runner_source_files": {
+        "scripts/verify_cross_benchmark_divergence_v2.py": "4f5d448a931dbe712e69f1615408782f098190ac96a6a5715440580c680a9858",
+        "src/agent_tool_reliability/evaluation/cross_benchmark_divergence_verifier_v2.py": "6f9979ee922248eab49507191e9957d22d4bd92c88031b928d710b27550203a7"
+      }
+    },
+    "preserved_result": {
+      "execution_commit": "aaf4fc2c2a577d17917e88166c13293cdd5007a6",
+      "execution_tree": "4d01de1c2e5ffe0226a0f53a8b1d2c33ff1beadd",
+      "runner_source_files": {
+        "scripts/build_cross_benchmark_divergence_analysis.py": "def4996090566c5bbed30a52d2c2dc4e3c4fca5c10a3b4aaa87f70086cb9dd83",
+        "src/agent_tool_reliability/evaluation/cross_benchmark_divergence_analysis.py": "91a298a0534e4be4dd3c8f1e64d395224d7a68fa79fe62fa3beb9c676dd87d3d"
+      }
+    }
+  },
+  "fixed_results": {
+    "failure_evidence": {
+      "file_sha256": "a922fd194a8964569edda5fd901d9f874e4b04808173db4a5973c28fc8ac8ab2",
+      "relative_path": "experiments/manifests/phase11_cross_benchmark_divergence_verification_failure.v1.json",
+      "semantic_sha256": "ffabbbd414a750059a5bb5cf6042fb7425b3f0b0fc3ded4ba370a495bbf0f0ea",
+      "size_bytes": 3542
+    },
+    "result_json": {
+      "file_sha256": "8405053fecb338bb8e2b789d30f4b3952bb55a9f0d26832f19afc95d04eeeaa8",
+      "relative_path": "experiments/analysis/phase11_cross_benchmark_risk_aware_divergence.v1.json",
+      "semantic_sha256": "e29b0fb61d9fa648f17023574711299637792d6c5cec83f7cb778b598749c29b",
+      "size_bytes": 18345
+    },
+    "result_markdown": {
+      "file_sha256": "20c71000355574e07d3404c60dfc26b8197a08fee5a260d285bdbc5d55a19f79",
+      "relative_path": "experiments/analysis/phase11_cross_benchmark_risk_aware_divergence.v1.md",
+      "size_bytes": 8199
+    }
+  },
+  "raw_free": {
+    "metric_or_decomposition_values_persisted": false,
+    "raw_free": true,
+    "row_level_values_persisted": false
+  },
+  "scope": "phase11-cross-benchmark-divergence-verifier-correction-v2-evidence",
+  "semantic_sha256": "ac573afd86c04770536da9b4ae436826f701b410a86b406cf41e84979b95b255",
+  "status": "verified"
+}
