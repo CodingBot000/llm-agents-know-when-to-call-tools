@@ -40,11 +40,28 @@ process high-water mark와 wall time은 macOS에서 `/usr/bin/time -l <command>`
 세부값이 필요하면 해당 run contract에 PyTorch telemetry를 별도로 사전등록해야 하며, 이 stdlib observer는 PyTorch를 import하지
 않는다.
 
+## Agent trace contract
+
+Phase 13의 runtime trace를 쓰기 전에 [`configs/observability/agent_trace.v1.json`](configs/observability/agent_trace.v1.json)으로
+형식과 privacy boundary를 먼저 고정했다. Roadmap의 `trace_id`, `task_id`, `query`, `probe_probability`, `route`, `tool`,
+`tool_latency_ms`, `tool_result`, `verifier`, `retry_count`, `final_status`, `tokens`에 `schema_version`을 더한 13개 exact field를
+사용한다.
+
+- `direct`: `tool`, `tool_latency_ms`, `tool_result`가 모두 null
+- `tool`: non-empty `tool`, finite/non-negative latency, object `tool_result`
+- per-trace record: `experiments/local/phase13/agent_traces_v1/`에만 exclusive no-clobber 저장
+- Git: query·task ID·trace ID·tool result가 있는 개별 trace 금지; 향후 summary도 count·latency aggregate·hash만 허용
+- validation: strict JSON, NaN/Infinity 거부, bool/integer 구분, nested credential-like key 검사
+
+이 단계에서는 contract만 author/verify했으므로 production trace, 기존 local trace read, agent/model, tool, performance metric은
+모두 0회다. Runtime serializer/validator와 실제 workflow adapter는 후속 stage다. 외부 telemetry backend는 선택 사항이며
+현재는 network access나 새 dependency를 요구하지 않는다.
+
 ## 검증 경계
 
 `scripts/check.py`는 두 범위를 의도적으로 구분한다.
 
-- `portable`: clean checkout에서도 존재하는 tracked source/evidence만 사용하는 explicit module 19개, 현재 116 tests
+- `portable`: clean checkout에서도 존재하는 tracked source/evidence만 사용하는 explicit module 21개, 현재 128 tests
 - `full`: local ignored experiment artifacts까지 가진 연구 workstation에서 unit/integration discovery 전체 실행
 
 ```bash

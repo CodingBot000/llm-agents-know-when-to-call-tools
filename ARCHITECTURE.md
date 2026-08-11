@@ -36,7 +36,7 @@ flowchart LR
 | `models` | verified Qwen load, generation, hidden extraction, probe application |
 | `evaluation` | contracts, metrics, evidence validation, reports, catalog |
 | `agent` | routing decision, bounded tool action, LangGraph orchestration |
-| `observability` | RSS/VSZ/peak/physical-memory explicit-unit observation |
+| `observability` | Resource snapshot과 local agent-trace schema/privacy validation |
 | `scripts` | fixed command surface, confirmations, stdlib-first environment gates |
 
 ## Artifact state machine
@@ -97,6 +97,10 @@ Local ignored:
 
 Raw-free는 “아무 데이터도 없다”는 뜻이 아니라, 공개 검증에 필요한 aggregate와 provenance만 Git에 남긴다는 뜻이다.
 
+Agent trace는 이 일반 경계를 더 엄격하게 적용한다. `query`, `task_id`, `trace_id`, `tool_result`가 들어 있는 per-trace record는
+`experiments/local/phase13/agent_traces_v1/` 아래에만 둘 수 있고 Git에 추적하지 않는다. Tracked artifact가 나중에 필요해도
+count, latency aggregate, hash만 허용한다. 현재는 이 저장 규칙을 contract로만 고정했으며 runtime trace는 아직 쓰지 않았다.
+
 ## Evaluation boundary
 
 [`scripts/evaluate.py`](scripts/evaluate.py)는 immutable v1의 9개 committed result를, additive
@@ -142,6 +146,17 @@ final-only evidence 복구와 post-recovery no-fit strict replay를 확인했다
 상태를 정직하게 `structurally_recovered`/post-recovery replay required로 기록하며, 그 뒤 별도 strict-replay PASS를 문서와
 result commit에 결속한다.
 
+## Phase 13 agent-trace boundary
+
+[`configs/observability/agent_trace.v1.json`](configs/observability/agent_trace.v1.json)은 roadmap의 최소 12개 필드와
+`schema_version`을 exact key set으로 고정한다. `direct` route는 tool·latency·result가 모두 null이어야 하고, `tool` route는
+non-empty tool, finite non-negative latency, object result를 요구한다. Integer field에서 bool을 허용하지 않고 NaN/Infinity,
+unknown enum, credential-like nested key를 거부하도록 사전등록했다.
+
+Contract author/verify는 standard-library-only이며 기존 local trace를 읽거나 agent/model/tool/metric을 실행하지 않는다.
+Runtime serializer/validator는 contract commit 뒤 별도 stage에서 synthetic fixture로 먼저 구현한다. Langfuse/LangSmith/MLflow/
+W&B 같은 외부 backend는 선택 사항으로 남기고 현재 network dependency를 만들지 않는다.
+
 ## 현재 범위 밖
 
 - 공식 vLLM/BF16/tensor-parallel pipeline의 exact runtime reproduction
@@ -149,4 +164,5 @@ result commit에 결속한다.
 - Phase 12 model-size 또는 probe-architecture ablation의 새 production result
 - Multi-step live tool execution success
 - ToolFailBench Result-Ignore/Output-Fabrication 최종 answer-quality evaluation
+- Phase 13 agent-trace runtime serializer/validator와 실제 agent adapter
 - Docker image와 hosted CI의 실제 성공 관찰

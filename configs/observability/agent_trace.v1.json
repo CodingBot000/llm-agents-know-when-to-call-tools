@@ -1,0 +1,173 @@
+{
+  "artifact_namespace": "phase13-agent-trace-v1",
+  "authoring_boundary": {
+    "existing_local_trace_rows_read": 0,
+    "model_or_agent_invoked": false,
+    "performance_metric_computed": false,
+    "production_trace_written": false,
+    "result_or_policy_selection_performed": false,
+    "tool_executed": false
+  },
+  "contract_version": 1,
+  "field_schema": {
+    "exact_fields": [
+      "schema_version",
+      "trace_id",
+      "task_id",
+      "query",
+      "probe_probability",
+      "route",
+      "tool",
+      "tool_latency_ms",
+      "tool_result",
+      "verifier",
+      "retry_count",
+      "final_status",
+      "tokens"
+    ],
+    "fields": {
+      "final_status": {
+        "allowed": [
+          "abstained",
+          "failed",
+          "success"
+        ],
+        "type": "string"
+      },
+      "probe_probability": {
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "nullable": true,
+        "type": "finite-number"
+      },
+      "query": {
+        "local_sensitive": true,
+        "maximum_utf8_bytes": 65536,
+        "type": "string"
+      },
+      "retry_count": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "route": {
+        "allowed": [
+          "direct",
+          "tool"
+        ],
+        "type": "string"
+      },
+      "schema_version": {
+        "constant": 1,
+        "type": "integer"
+      },
+      "task_id": {
+        "local_sensitive": true,
+        "maximum_utf8_bytes": 1024,
+        "type": "string"
+      },
+      "tokens": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "tool": {
+        "maximum_utf8_bytes": 1024,
+        "nullable": true,
+        "type": "string"
+      },
+      "tool_latency_ms": {
+        "minimum": 0.0,
+        "nullable": true,
+        "type": "finite-number"
+      },
+      "tool_result": {
+        "local_sensitive": true,
+        "maximum_canonical_json_bytes": 1048576,
+        "nullable": true,
+        "type": "object"
+      },
+      "trace_id": {
+        "format": "lowercase-32-hex",
+        "local_sensitive": true,
+        "type": "string"
+      },
+      "verifier": {
+        "allowed": [
+          "failed",
+          "not_run",
+          "passed"
+        ],
+        "type": "string"
+      }
+    }
+  },
+  "implementation_plan": {
+    "planned_files": [
+      "scripts/validate_agent_trace.py",
+      "src/agent_tool_reliability/observability/agent_trace.py"
+    ],
+    "planned_files_absent_at_preregistration": true,
+    "runner_commit_must_descend_from_contract_commit": true,
+    "synthetic_only_tests_before_any_runtime_adapter": true
+  },
+  "privacy_policy": {
+    "credential_key_matching": "case-insensitive exact key or suffix after underscore",
+    "forbidden_credential_keys": [
+      "access_token",
+      "api_key",
+      "authorization",
+      "cookie",
+      "password",
+      "private_key",
+      "refresh_token",
+      "secret",
+      "session_token"
+    ],
+    "local_only_fields": [
+      "query",
+      "task_id",
+      "tool_result",
+      "trace_id"
+    ],
+    "raw_query_or_tool_result_in_git_forbidden": true,
+    "tracked_per_trace_record_forbidden": true,
+    "tracked_summary_may_contain_only_counts_latency_aggregates_and_hashes": true
+  },
+  "relation_policy": {
+    "direct_route": {
+      "tool_latency_ms": null,
+      "tool_must_be_null": true,
+      "tool_result_must_be_null": true
+    },
+    "failed_or_abstained_requires_nonpassed_verifier": true,
+    "success_requires_verifier_passed_or_not_run": true,
+    "tool_route": {
+      "tool_latency_ms_required": true,
+      "tool_must_be_nonempty": true,
+      "tool_result_object_required": true
+    }
+  },
+  "scientific_role": "operational-observability-schema-not-performance-evidence",
+  "scope": "phase13-agent-trace-schema-and-privacy-contract-v1",
+  "semantic_sha256": "3876bb0b98dac40949196930f78ae3696f56d0f627014e3b6c685c89ca8a4f16",
+  "status": "preregistered-before-agent-trace-implementation-or-runtime-write",
+  "storage_policy": {
+    "exclusive_no_clobber_per_trace_file": true,
+    "local_directory": "experiments/local/phase13/agent_traces_v1",
+    "one_trace_per_pretty_json_file": true,
+    "partial_candidate_blocks_same_trace_id_retry": true,
+    "tracked_runtime_trace_path": null
+  },
+  "telemetry_backend_policy": {
+    "external_backend_enabled": false,
+    "network_access_required": false,
+    "optional_backend_deferred": true
+  },
+  "verification_policy": {
+    "bool_is_not_integer_or_number": true,
+    "exact_key_set_required": true,
+    "nonfinite_number_rejected": true,
+    "recursive_tool_result_credential_scan_required": true,
+    "strict_json_no_nan_or_infinity": true,
+    "unknown_enum_value_rejected": true
+  }
+}

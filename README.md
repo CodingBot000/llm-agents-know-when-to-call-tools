@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 11 완료 — ToolFailBench/BFCL divergence corrected verification·결과 기록 완료**
+**Phase 13 진행 중 — 최소 agent-trace schema·privacy contract 사전등록 완료**
 
 빠른 검토: [Portfolio](PORTFOLIO.md) · [Experiments](EXPERIMENTS.md) · [Architecture](ARCHITECTURE.md) ·
 [Failure analysis](FAILURE_ANALYSIS.md) · [Observability](OBSERVABILITY.md) ·
@@ -135,6 +135,14 @@ raw-free/no-winner evidence와 별도 strict replay를 저장소 밖 synthetic f
 validation에서 all-layer reference보다 ranking과 log loss가 나빴다. 이는 result-informed validation-only descriptive
 ablation이며 representation winner, production policy 변경, causal/mechanistic claim은 만들지 않는다. Tracked evidence
 SHA-256은 `279cecb6…`, semantic SHA-256은 `81159f83…`다.
+
+Phase 12의 사전등록된 threshold·risk-policy·representation ablation 작업선을 마친 뒤, Phase 13의 runtime trace 구현 전에
+schema와 privacy boundary를 먼저 고정했다. Roadmap의 12개 필드에 `schema_version`을 더한 exact 13-field record,
+`direct`/`tool` route의 교차 필드 규칙, strict JSON·finite number·credential-key 차단, per-trace local-only 저장과 tracked
+per-trace 금지를 [`configs/observability/agent_trace.v1.json`](configs/observability/agent_trace.v1.json)에 기록했다.
+Contract author/verify는 standard library만 사용하며 기존 local trace, model/agent, tool, performance metric과 production trace를
+모두 0회 다뤘다. Runtime serializer/validator 두 파일은 contract commit의 descendant에서 synthetic trace로 구현하도록
+의도적으로 아직 만들지 않았다. 외부 telemetry backend도 이번 단계에는 붙이지 않는다.
 
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
@@ -748,7 +756,7 @@ ground truth가 아니라, **고정한 모델·prompt·backend·dtype·generatio
 .
 ├── .python-version              # uv가 선택할 CPython patch version
 ├── uv.lock                     # 정확한 transitive dependency와 artifact hash
-├── configs/                     # 재현 가능한 model·label·probe·평가 설정
+├── configs/                     # model·label·probe·평가·observability 계약
 ├── data/
 │   ├── manifests/               # source·선택 ID·hash metadata
 │   ├── notices/                 # license 선언과 재배포 경계
@@ -800,7 +808,7 @@ ground truth가 아니라, **고정한 모델·prompt·backend·dtype·generatio
 │       ├── datasets/            # source 검증, strict decode, selection
 │       ├── evaluation/          # label protocol, metrics, harness, failure analysis
 │       ├── models/              # model loading·generation, hidden state, probe
-│       ├── observability/       # RSS/VSZ/peak/physical-memory explicit-unit snapshot
+│       ├── observability/       # resource snapshot과 agent-trace schema/privacy 계약
 │       └── utils/
 │           └── runtime.py       # MPS/CPU와 dtype 선택 정책
 └── tests/
@@ -1046,9 +1054,10 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Divergence corrected verifier v2 runner | Fixed 4-command CLI, marker-before-replay, order-insensitive exact mapping key/hash, crash/no-retry, evidence-only recovery와 raw-free evidence; production corrected replay 0회 |
 | Cross-benchmark divergence verified result | Corrected replay·structural verify·strict replay PASS; ToolFailBench risk-aware−probe accuracy/cost `-0.0761 / +0.3827`, BFCL `+0.1670 / -0.2985`; result `8405053f…`, report `20c71000…`, evidence `780967fa…`, pooled effect·winner 없음 |
 | Phase 12 single-layer ablation | Corrected recovery·structural verify·no-fit strict replay PASS; validation AUROC middle-14 `0.892888370737` (vs all-layer `-0.038181288254`), last-28 `0.811570970563` (`-0.119498688429`); evidence `279cecb6…`, validation-only/no winner |
+| Phase 13 agent-trace contract | Roadmap 12 fields + `schema_version`, route invariants, strict JSON, recursive credential-key scan, local-only per-trace/no tracked row; runtime trace write·model/tool/metric 0회 |
 | Runtime observability | RSS·virtual size·current-process peak RSS·physical memory를 byte 단위로 분리; 현재 예시 RSS `20,332,544` vs VSZ `445,776,068,608`, 과거 99GB 원인 미확정 |
-| Portable CI | Clean-checkout explicit 19 modules / 116 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
-| Tests | Root unit 853개(skip 2) + integration 211개(skip 3); probe_v2 lock에서 Phase 12 original runner 13개와 recovery runner 13개 별도 PASS, portfolio facts/links 4개 포함 |
+| Portable CI | Clean-checkout explicit 21 modules / 128 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
+| Tests | Root unit 863개(skip 2) + integration 213개(skip 3); probe_v2 lock에서 Phase 12 original runner 13개와 recovery runner 13개 별도 PASS, portfolio facts/links 4개 포함 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 
