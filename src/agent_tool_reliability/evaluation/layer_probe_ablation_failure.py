@@ -190,20 +190,23 @@ def _validate_json_semantic(value: Mapping[str, Any], expected: str, label: str)
 def inspect_preserved_failure_state(
     root: Path = PROJECT_ROOT,
 ) -> dict[str, Any]:
-    """Inspect only file envelopes and hashes; never read metric values."""
+    """Inspect preserved failure inputs without replaying later output absence.
+
+    The committed failure evidence binds that result evidence was absent at the
+    failure boundary.  A later verifier-only recovery may validly publish that
+    path, so current result-evidence absence is not a permanent prerequisite.
+    Metric objects are still never traversed here.
+    """
 
     if root.absolute() != PROJECT_ROOT.absolute():
         raise LayerProbeAblationFailureError("production project root differs")
     candidate = root / CANDIDATE_BUNDLE_RELATIVE_PATH
     final = root / FINAL_BUNDLE_RELATIVE_PATH
-    result_evidence = root / RESULT_EVIDENCE_RELATIVE_PATH
     result_candidate = root / RESULT_EVIDENCE_CANDIDATE_RELATIVE_PATH
     if candidate.exists() or candidate.is_symlink():
         raise LayerProbeAblationFailureError("candidate bundle unexpectedly exists")
     if final.is_symlink() or not final.is_dir():
         raise LayerProbeAblationFailureError("preserved final bundle is missing")
-    if result_evidence.exists() or result_evidence.is_symlink():
-        raise LayerProbeAblationFailureError("result evidence unexpectedly exists")
     if result_candidate.exists() or result_candidate.is_symlink():
         raise LayerProbeAblationFailureError(
             "result evidence candidate unexpectedly exists"

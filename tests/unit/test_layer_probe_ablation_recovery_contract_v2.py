@@ -3,6 +3,7 @@ from __future__ import annotations
 from copy import deepcopy
 import hashlib
 import unittest
+from unittest import mock
 
 from agent_tool_reliability.evaluation import (
     layer_probe_ablation_recovery_contract_v2 as recovery,
@@ -93,6 +94,21 @@ class LayerProbeAblationRecoveryContractV2Tests(unittest.TestCase):
         self.assertNotEqual(
             hashlib.sha256((recovery.PROJECT_ROOT / relative).read_bytes()).hexdigest(),
             hashlib.sha256(committed).hexdigest(),
+        )
+
+    def test_contract_rebuild_does_not_replay_pre_recovery_output_absence(self) -> None:
+        with mock.patch.object(
+            recovery.failure,
+            "verify_failure_evidence_file",
+            side_effect=AssertionError("stateful failure verifier must not run"),
+        ), mock.patch.object(
+            recovery.failure,
+            "inspect_preserved_failure_state",
+            side_effect=AssertionError("output-absence check must not be permanent"),
+        ):
+            value = recovery.author_contract()
+        self.assertTrue(
+            value["preserved_bundle"]["original_result_evidence_absent"]
         )
 
 

@@ -130,6 +130,14 @@ command 재실행을 금지했다. Hash algorithm 구분만 허용하는 additiv
 Contract verifier는 authoring HEAD 자체가 아니라 failure commit ancestry와 contract commit의 preregistration Git blob을
 검사하므로 후속 clean recovery runner commit에서도 같은 contract bytes를 검증할 수 있다.
 
+Recovery runner는 original `run`을 import해 호출하지 않고 preserved bundle의 structural API와 saved checkpoint replay API만
+사용한다. 별도 marker가 fsync되기 전에는 report metric object를 순회하지 않으며, recovery 동안 source feature tensor와 fit/
+score 경로는 열지 않는다. Recovery final은 marker/report 두 파일뿐이고 aggregate-only tracked evidence를 마지막에
+hard-link no-clobber로 게시한다. Failure evidence가 기록한 result-evidence 부재는 immutable failure commit의 역사적 사실이지
+영구 current-state 조건이 아니다. 따라서 정상 evidence 게시 뒤에도 failure/contract blob과 original 세 파일을 계속
+검증할 수 있다. Synthetic transaction에서 marker-before-read, original hash·inode·mtime 불변, crash/no-retry,
+final-only evidence 복구와 post-recovery no-fit strict replay를 확인했으며 production recovery는 아직 실행하지 않았다.
+
 ## 현재 범위 밖
 
 - 공식 vLLM/BF16/tensor-parallel pipeline의 exact runtime reproduction

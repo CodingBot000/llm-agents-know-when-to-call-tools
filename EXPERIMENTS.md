@@ -36,6 +36,10 @@ command를 재실행하지 않으며 SHA algorithm 구분만 허용하는 recove
 Recovery v2 contract SHA `cccc06fc…`는 Git object 4개 field만 SHA-1/40hex로 검사하고 모든 content·semantic digest는
 SHA-256/64hex로 유지한다. Recovery 중 source tensor load·fit·score 재계산을 금지하며, preserved aggregate를 읽기 전 별도
 marker와 recovery provenance를 요구한다. Contract 시점에는 metric value read와 recovery runner 구현이 모두 0회다.
+그 contract를 소비하는 fixed recovery runner는 이제 synthetic fixture에서 구현·검증됐다. 별도 recovery marker 이후에만
+corrected structural verifier가 stored aggregate를 읽고, original 세 파일은 hash·inode·mtime까지 불변이며 recovery 중
+source tensor load·fit·score는 0회다. Final-only evidence 복구와 post-recovery no-fit strict replay도 분리했다. Production
+`recover-evidence`와 metric value read는 아직 0회이므로 이 절의 결과 표는 계속 비어 있다.
 
 ## 실험 지도
 

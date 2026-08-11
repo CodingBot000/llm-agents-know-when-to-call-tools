@@ -164,13 +164,72 @@ def _verify_fixed_inputs(root: Path) -> Mapping[str, Any]:
         raise LayerProbeAblationRecoveryContractError(
             "failure evidence file differs"
         )
-    evidence = failure.verify_failure_evidence_file(root)
+    committed_evidence = _git_bytes(
+        root,
+        "show",
+        f"{FAILURE_COMMIT}:{failure.FAILURE_EVIDENCE_RELATIVE_PATH}",
+    )
+    if evidence_path.read_bytes() != committed_evidence:
+        raise LayerProbeAblationRecoveryContractError(
+            "failure evidence Git blob differs"
+        )
+    try:
+        evidence = common._load_json(evidence_path)
+    except common.UnifiedEvalHarnessError as error:
+        raise LayerProbeAblationRecoveryContractError(str(error)) from error
     if evidence.get("semantic_sha256") != FAILURE_EVIDENCE_SEMANTIC_SHA256:
         raise LayerProbeAblationRecoveryContractError(
             "failure evidence semantic differs"
         )
-    # The failure verifier checks only envelope/hash state and metric entry count.
-    failure.inspect_preserved_failure_state(root)
+    try:
+        common._scan_raw_free(evidence)
+    except common.UnifiedEvalHarnessError as error:
+        raise LayerProbeAblationRecoveryContractError(str(error)) from error
+    if (
+        evidence.get("scope") != failure.SCOPE
+        or evidence.get("status") != "terminal_failure_preserved"
+        or evidence.get("semantic_sha256") != failure._semantic(evidence)
+    ):
+        raise LayerProbeAblationRecoveryContractError(
+            "failure evidence envelope differs"
+        )
+
+    # Result-evidence absence is a historical fact bound by the immutable
+    # failure-evidence Git blob.  It must not become a permanent post-recovery
+    # precondition.  Current preserved marker/checkpoint/report bytes remain
+    # mandatory, but a later recovered result-evidence file is allowed.
+    candidate = root / failure.CANDIDATE_BUNDLE_RELATIVE_PATH
+    final = root / failure.FINAL_BUNDLE_RELATIVE_PATH
+    result_candidate = root / failure.RESULT_EVIDENCE_CANDIDATE_RELATIVE_PATH
+    if candidate.exists() or candidate.is_symlink():
+        raise LayerProbeAblationRecoveryContractError(
+            "preserved candidate unexpectedly exists"
+        )
+    if result_candidate.exists() or result_candidate.is_symlink():
+        raise LayerProbeAblationRecoveryContractError(
+            "original result candidate unexpectedly exists"
+        )
+    if final.is_symlink() or not final.is_dir():
+        raise LayerProbeAblationRecoveryContractError(
+            "preserved final bundle is missing"
+        )
+    if {entry.name for entry in final.iterdir()} != {
+        item["name"] for item in failure.PRESERVED_FILES
+    }:
+        raise LayerProbeAblationRecoveryContractError(
+            "preserved final inventory differs"
+        )
+    for item in failure.PRESERVED_FILES:
+        path = final / item["name"]
+        if (
+            path.is_symlink()
+            or not path.is_file()
+            or path.stat().st_size != item["size_bytes"]
+            or _sha256_file(path) != item["file_sha256"]
+        ):
+            raise LayerProbeAblationRecoveryContractError(
+                f"preserved file bytes differ: {item['name']}"
+            )
     return evidence
 
 

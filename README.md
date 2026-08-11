@@ -111,10 +111,20 @@ Failure evidence commit 뒤 verifier/recovery v2 계약을 metric value 접근 �
 `runner/preregistration commit·tree` 네 field에 40자리 Git SHA-1 validator를 쓰는 것이며, contract/file/semantic hash의
 64자리 SHA-256은 바꾸지 않는다. Recovery command는 별도 durable marker 뒤 preserved report aggregate를 복사할 수 있지만
 source tensor load, fit/refit/rescore, 기존 `run` 재호출, final bundle 수정은 금지한다. Contract file SHA-256은
-`cccc06fc…`, semantic SHA-256은 `f9dd5585…`이며 recovery runner 두 파일은 아직 존재하지 않는다.
+`cccc06fc…`, semantic SHA-256은 `f9dd5585…`이며 recovery runner 두 파일은 contract commit 시점에는 존재하지 않았다.
 첫 post-commit contract verify는 verifier가 authoring HEAD를 영구 고정한 탓에 fail-closed됐다. Contract JSON은 변경하지 않고,
 failure commit의 descendant 여부와 contract commit `689ebb2…`의 preregistration blob hash를 검사하도록 verifier만 후속
 정정했다. 같은 contract hash가 clean descendant에서 다시 PASS하며 metric/result 접근은 없었다.
+
+이제 그 contract만 소비하는 별도 recovery runner도 구현했다. CLI는 metadata-only `verify-input`, 명시적 확인이 필요한
+`recover-evidence`, structural `verify`, no-fit saved-parameter `strict-replay` 네 command만 제공하며 기존 production `run`을
+호출하는 경로가 없다. Fresh recovery는 preserved report의 representation metric object를 순회하기 전에 별도 marker를
+exclusive write·fsync하고, corrected SHA-1/SHA-256 검증 뒤 aggregate만 evidence로 복사한다. Original 세 파일의 hash·inode·
+mtime 불변, source tensor load/fit/rescore 0회, crash/no-retry, two-file recovery bundle, final-only evidence 복구,
+raw-free/no-winner evidence와 별도 strict replay를 저장소 밖 synthetic fixture로 확인했다. Failure/contract verifier의
+“result evidence absent”는 이제 immutable failure Git blob에 묶인 역사적 사실로 검증되어, 정상 recovery 뒤 새 evidence가
+생겨도 preserved failure와 contract를 계속 검증할 수 있다. Production recovery와 representation metric 값 접근은 아직
+0회이며 clean runner commit 뒤 metadata-only preflight가 다음 경계다.
 
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
@@ -1027,7 +1037,7 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Cross-benchmark divergence verified result | Corrected replay·structural verify·strict replay PASS; ToolFailBench risk-aware−probe accuracy/cost `-0.0761 / +0.3827`, BFCL `+0.1670 / -0.2985`; result `8405053f…`, report `20c71000…`, evidence `780967fa…`, pooled effect·winner 없음 |
 | Runtime observability | RSS·virtual size·current-process peak RSS·physical memory를 byte 단위로 분리; 현재 예시 RSS `20,332,544` vs VSZ `445,776,068,608`, 과거 99GB 원인 미확정 |
 | Portable CI | Clean-checkout explicit 19 modules / 116 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
-| Tests | Root unit 851개(skip 1) + integration 210개(skip 2); probe_v2 lock에서 Phase 12 runner 13개 별도 PASS, portfolio facts/links 4개 포함 |
+| Tests | Root unit 853개(skip 2) + integration 211개(skip 3); probe_v2 lock에서 Phase 12 original runner 13개와 recovery runner 13개 별도 PASS, portfolio facts/links 4개 포함 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 
