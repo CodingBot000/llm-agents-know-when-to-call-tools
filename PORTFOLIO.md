@@ -18,7 +18,7 @@ Qwen3-1.7B가 외부 도구의 필요성을 hidden representation에 얼마나 �
 - Raw-free failure analysis, immutable 9-source catalog v1 + BFCL을 포함한 10-source catalog v2
 - Middle/last single-layer validation ablation과 corrected verifier-only recovery
 - Durable marker/no-clobber/no-retry artifact transactions
-- RSS/VSZ/peak memory observability와 164-test clean-export portable CI boundary
+- RSS/VSZ/peak memory observability와 164-test clean-export portable CI·local Docker boundary
 
 ## 대표 결과
 
@@ -86,13 +86,15 @@ risk-aware보다 좋았다. 이 차이를 한 benchmark의 winner로 통합하�
 
 - Local full suite: unit `892` (probe-stack isolation skip `2`), integration `220` (intentional skip `3`)
 - Locked `environments/probe_v2` targeted suite: Phase 12 original runner `13/13`, recovery runner `13/13` PASS
-- Clean source export: portable `164` tests, Phase 13 trace와 Docker scaffold의 standard-library-only 검증 포함
+- Clean source export: portable `164` tests, Phase 13 trace와 Docker contract 검증 포함
+- Local Docker: corrected context `8.58 MB`, build-time/runtime network-none portable 각각 `164/164` PASS,
+  `linux/arm64` image digest `sha256:04d8d91d…`
 - GitHub Actions: workflow configured, hosted success는 아직 미측정
 - Exact official paper reproduction은 아님: Apple MPS/FP16 independent protocol이며 official vLLM/BF16/tensor-parallel grid를 실행하지 않음
 - Phase 12 single-layer ablation production one-shot은 1회 실행됐으나 post-publish verifier의 Git SHA-1/SHA-256 길이 혼동으로
   evidence 전 fail-closed됨. Final bundle을 수정하지 않은 hash-algorithm-only recovery v2를 별도 계약·runner로 실행했고,
   corrected structural verify와 no-fit strict replay가 PASS함. 결과는 validation-only이며 새 winner/policy를 만들지 않음
-- Docker scaffold는 구현됐지만 clean commit의 local image build/run, live multi-step tool execution, final-answer ToolFailBench evaluation은 남아 있음
+- Hosted Docker/CI 관찰, live multi-step tool execution, final-answer ToolFailBench evaluation은 남아 있음
 - Phase 13 trace schema/privacy contract와 synthetic runtime serializer/validator는 완료했으며 실제 agent adapter·production trace 관찰은 남아 있음
 
 ## 빠른 검토 순서

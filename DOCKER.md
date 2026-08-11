@@ -5,13 +5,29 @@ evidence만으로 `scripts/check.py portable --offline` 경계를 Linux CPU에�
 
 ## 현재 상태
 
-Dockerfile과 수정된 build-context/privacy boundary는 구현·정적 검증됐다. 최초 clean scaffold commit의 실제 build에서는
-context가 최소 `3.86 GB`까지 증가해 dependency sync나 project `COPY` 전에 중단했다. 원인은 제한된 디렉터리의 부모를 다시
-허용하면서 그 하위 전체를 즉시 다시 제외하지 않은 whitelist 경계였다. 그 실행에서 project image는 생성되지 않았다.
+**Docker local build/run PASS.** Correction commit `19730d8a567218abefb9c7f8f1df0e94da2522b4`의 clean source로
+`linux/arm64` image를 만들었고, build-time과 runtime의 network-none portable suite가 각각 `164/164` PASS했다. Raw-free
+결과는 [`phase14_docker_portable_verification.v1.json`](experiments/manifests/phase14_docker_portable_verification.v1.json)에
+고정했다.
 
-현재 `.dockerignore`는 해당 부모 아래를 다시 제외한 다음 허용할 child만 명시하고, root Markdown도 wildcard가 아니라 파일별로
-허용한다. 이 correction commit을 대상으로 한 local image build/run은 다음 단계에서 측정한다.
-따라서 아직 “Docker build PASS”라고 주장하지 않는다.
+최초 scaffold commit의 build는 context가 최소 `3.86 GB`까지 증가해 중단했고 image가 만들어지지 않았다. 부모 whitelist
+경계를 별도 commit에서 고친 뒤 corrected context는 `8.58 MB`로 관찰됐다. 실패 commit을 amend하거나 이전 실행을 성공으로
+바꾸지 않았다.
+
+## 측정된 local 결과
+
+| 항목 | 결과 |
+|---|---|
+| Source commit / tree | `19730d8a…` / `ac22e06a…` |
+| Build context | BuildKit 표시 `8.58 MB` |
+| Build-time check | `--network=none`, portable `164/164` PASS |
+| Runtime check | `docker run --rm --network none`, portable `164/164` PASS |
+| Image | `linux/arm64`, `254,479,059` bytes, digest `sha256:04d8d91d…` |
+| Runtime identity | user `65532:65532`, fixed portable offline `CMD` |
+| Forbidden path audit | 9개 경로 모두 absent |
+
+Build-time test 뒤 image 안에 Python이 생성한 `__pycache__` directory 12개는 관찰됐다. 이는 source context에서 들어온 local
+cache가 아니라 image 안 검증 실행의 파생물이다. Sensitive/local artifact 경로 9개는 별도 filesystem audit에서 모두 absent였다.
 
 ## 고정된 build 입력
 

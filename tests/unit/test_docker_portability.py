@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import hashlib
+import json
 from pathlib import Path
 import re
 import unittest
@@ -9,6 +11,10 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DOCKERFILE = PROJECT_ROOT / "Dockerfile"
 DOCKERIGNORE = PROJECT_ROOT / ".dockerignore"
 DOCUMENT = PROJECT_ROOT / "DOCKER.md"
+EVIDENCE = (
+    PROJECT_ROOT
+    / "experiments/manifests/phase14_docker_portable_verification.v1.json"
+)
 PYTHON_REFERENCE = (
     "python:3.11.15-slim-bookworm@"
     "sha256:d29f48a31a8b408ed19272ca1e7b10ebae13b240a27e862d3d4217c528e2e0c3"
@@ -116,11 +122,42 @@ class DockerPortabilityTests(unittest.TestCase):
         ):
             self.assertIn(excluded_cache, self.ignore)
 
-    def test_document_does_not_claim_an_unmeasured_build_or_hosted_success(self) -> None:
+    def test_document_and_evidence_record_measured_local_but_not_hosted_success(self) -> None:
         text = DOCUMENT.read_text(encoding="utf-8")
-        self.assertIn("아직 “Docker build PASS”라고 주장하지 않는다", text)
+        self.assertIn("Docker local build/run PASS", text)
+        self.assertNotIn("아직 “Docker build PASS”라고 주장하지 않는다", text)
         self.assertIn("Hosted GitHub Actions의 실제 성공 관찰", text)
         self.assertIn("--network none", text)
+
+        evidence = json.loads(EVIDENCE.read_text(encoding="utf-8"))
+        self.assertEqual(evidence["status"], "verified")
+        self.assertEqual(
+            evidence["inputs"]["source_commit"],
+            "19730d8a567218abefb9c7f8f1df0e94da2522b4",
+        )
+        self.assertEqual(evidence["build"]["build_context_display"], "8.58MB")
+        self.assertEqual(evidence["build"]["build_time_verification"]["tests_run"], 164)
+        self.assertEqual(evidence["runtime_verification"]["tests_run"], 164)
+        self.assertEqual(evidence["image"]["user"], "65532:65532")
+        self.assertEqual(evidence["privacy_audit"]["forbidden_paths_present"], [])
+        self.assertFalse(evidence["boundaries"]["hosted_ci_success_observed"])
+        self.assertFalse(evidence["boundaries"]["official_test_accessed"])
+
+        semantic_payload = dict(evidence)
+        semantic_sha256 = semantic_payload.pop("semantic_sha256")
+        canonical = json.dumps(
+            semantic_payload,
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+        ).encode("utf-8")
+        self.assertEqual(hashlib.sha256(canonical).hexdigest(), semantic_sha256)
+
+        for relative_path, expected_sha256 in evidence["inputs"]["files"].items():
+            actual_sha256 = hashlib.sha256(
+                (PROJECT_ROOT / relative_path).read_bytes()
+            ).hexdigest()
+            self.assertEqual(actual_sha256, expected_sha256)
 
 
 if __name__ == "__main__":

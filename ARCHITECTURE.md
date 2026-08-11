@@ -161,6 +161,19 @@ candidate는 삭제하지 않아 같은 ID retry를 차단하고, final verify�
 filename/content ID 일치를 요구한다. CLI summary에는 trace ID, query, tool result 같은 sensitive value를 넣지 않는다.
 Langfuse/LangSmith/MLflow/W&B 같은 외부 backend는 선택 사항으로 남기고 network dependency를 만들지 않는다.
 
+## Phase 14 portable Docker boundary
+
+Docker image는 production MPS/GPU experiment나 ignored artifact를 재실행하지 않고 clean tracked source의 portable verification만
+Linux CPU에서 수행한다. Python과 uv image는 multi-platform manifest digest로, `procps` direct package와 Python dependency는
+version/committed lock으로 고정했다. Dependency install에는 network가 필요하지만 build의 마지막 verification과 runtime default
+command는 각각 network-none portable `164` tests를 실행한다. Container는 `65532:65532` non-root user다.
+
+최초 scaffold의 부모 whitelist는 child 전체를 다시 차단하지 않아 context가 최소 `3.86 GB`까지 증가했고 build를 중단했다.
+별도 correction commit에서 `data`, `experiments`, `models`의 child를 다시 제외한 뒤 허용 subtree만 재허용했다. Exact clean
+correction source에서 context는 `8.58 MB`, build/runtime checks는 각각 `164/164` PASS했다. Local image digest는
+`sha256:04d8d91d…`이며, forbidden local path 9개가 image에 없음을 별도 audit했다. 이 관찰은 local `linux/arm64` 한 건으로,
+multi-platform publish나 hosted runner 성공을 뜻하지 않는다.
+
 ## 현재 범위 밖
 
 - 공식 vLLM/BF16/tensor-parallel pipeline의 exact runtime reproduction
@@ -169,4 +182,4 @@ Langfuse/LangSmith/MLflow/W&B 같은 외부 backend는 선택 사항으로 남�
 - Multi-step live tool execution success
 - ToolFailBench Result-Ignore/Output-Fabrication 최종 answer-quality evaluation
 - Phase 13 agent-trace의 실제 agent/workflow adapter와 production trace 관찰
-- Pinned Docker scaffold의 local image build/run과 hosted CI의 실제 성공 관찰
+- Pinned Docker image의 multi-platform publish와 hosted CI의 실제 성공 관찰

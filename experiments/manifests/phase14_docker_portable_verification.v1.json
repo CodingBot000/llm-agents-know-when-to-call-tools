@@ -1,0 +1,101 @@
+{
+  "boundaries": {
+    "benchmark_production_executed": false,
+    "hosted_ci_success_observed": false,
+    "multi_platform_image_published": false,
+    "official_test_accessed": false,
+    "production_agent_trace_written": false,
+    "production_model_or_tool_executed": false,
+    "published_image_registry_push_performed": false
+  },
+  "build": {
+    "build_context_display": "8.58MB",
+    "build_time_verification": {
+      "command": "python scripts/check.py portable --offline",
+      "failures": 0,
+      "network_mode": "none",
+      "portable_test_module_count": 24,
+      "tests_run": 164
+    },
+    "corrected_build_count": 1,
+    "dependency_install_network_used": true,
+    "exact_clean_source_commit": true,
+    "initial_scaffold_attempt": {
+      "context_transfer_observed_at_least": "3.86GB",
+      "image_created": false,
+      "source_commit": "6675eae1f8497288a521e655ded307ea70600336",
+      "status": "interrupted_context_privacy_precondition"
+    },
+    "status": "success"
+  },
+  "docker_runtime": {
+    "client_version": "29.1.3",
+    "daemon_architecture": "arm64",
+    "daemon_operating_system": "linux",
+    "daemon_version": "29.1.3"
+  },
+  "image": {
+    "architecture": "arm64",
+    "attestation_manifest_sha256": "b0ff958986cedc9b02af5dee669c4c6b13a19259117a50b6ab31a57a45abd217",
+    "command": [
+      "python",
+      "scripts/check.py",
+      "portable",
+      "--offline"
+    ],
+    "config_sha256": "78d4f3f0a34d50a5d2ec3084285c7d3fe56acec5fba6a2ec9731d2145216f190",
+    "exported_manifest_sha256": "1f3d72abd827b079939e10a981a145282a76a656d6b7d31c2b9c452570974c5f",
+    "id": "sha256:04d8d91d8099b8bb05e36463ce190e36602a790295d9ec7cd551b3fa01f4cb4e",
+    "operating_system": "linux",
+    "repo_digest": "agent-research-portable@sha256:04d8d91d8099b8bb05e36463ce190e36602a790295d9ec7cd551b3fa01f4cb4e",
+    "revision_label": "19730d8a567218abefb9c7f8f1df0e94da2522b4",
+    "size_bytes": 254479059,
+    "tag": "agent-research-portable:19730d8",
+    "title_label": "agent-tool-reliability-portable",
+    "user": "65532:65532"
+  },
+  "inputs": {
+    "base_images": {
+      "python": "python:3.11.15-slim-bookworm@sha256:d29f48a31a8b408ed19272ca1e7b10ebae13b240a27e862d3d4217c528e2e0c3",
+      "uv": "ghcr.io/astral-sh/uv:0.11.19@sha256:b46b03ddfcfbf8f547af7e9eaefdf8a39c8cebcba7c98858d3162bd28cf536f6"
+    },
+    "files": {
+      ".dockerignore": "a2ddbf72c746e1ccfea5e67c4841f4b8abee64930db86f94ad1883008ff7faff",
+      "Dockerfile": "c2f462bb21f66ac629da3709f3d38f880a54bcf6b434b1060c7e734b13aa4d68",
+      "pyproject.toml": "c206f871e27d5969efce362badc5d00cee496bca1da8b15ab2e64abae8558b88",
+      "scripts/check.py": "737175e5f82ffa44a930a33898d9b1bd38b33710a4508ae05beb181d6e464ea8",
+      "uv.lock": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18"
+    },
+    "source_commit": "19730d8a567218abefb9c7f8f1df0e94da2522b4",
+    "source_tree": "ac22e06a7f869af86236631a889c6f0f04e0604b"
+  },
+  "privacy_audit": {
+    "audit_container_runs": 2,
+    "forbidden_paths_checked": [
+      ".git",
+      ".venv",
+      "docs",
+      "environments",
+      "data/raw",
+      "data/processed",
+      "data/cache",
+      "experiments/local",
+      "src/agent_tool_reliability.egg-info"
+    ],
+    "forbidden_paths_present": [],
+    "generated_python_cache_directories_after_build_check": 12,
+    "raw_or_local_artifact_path_present": false
+  },
+  "runtime_verification": {
+    "container_removed_after_exit": true,
+    "default_command_run_count": 1,
+    "failures": 0,
+    "network_mode": "none",
+    "portable_test_module_count": 24,
+    "tests_run": 164
+  },
+  "schema_version": 1,
+  "scope": "phase14-local-linux-arm64-docker-portable-verification",
+  "semantic_sha256": "b8dbad9b939515324c6c3ee227a329871f5c9cb64df5dd2c749f9f1ce957fada",
+  "status": "verified"
+}

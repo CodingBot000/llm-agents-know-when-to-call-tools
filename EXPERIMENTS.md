@@ -102,6 +102,11 @@ uv run --locked --offline python scripts/check.py portable --offline
 uv run --locked --offline python scripts/check.py full --offline
 ```
 
+Portable Docker는 clean correction source `19730d8a…`에서 `linux/arm64`로 실제 build/run했다. BuildKit context는 `8.58 MB`,
+build-time과 runtime network-none portable suite는 각각 `164/164` PASS했으며 image digest는 `sha256:04d8d91d…`다. 이는
+benchmark production run이나 official-test 접근이 아니라 재현 환경 검증이다. Exact input/output provenance는
+[`phase14_docker_portable_verification.v1.json`](experiments/manifests/phase14_docker_portable_verification.v1.json)에 있다.
+
 ## 증거 경계
 
 - Tracked result/evidence는 aggregate와 hash 중심이며 raw prompt, answer, hidden value, per-row probability를 넣지 않는다.

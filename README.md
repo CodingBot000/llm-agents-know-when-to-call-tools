@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 14 진행 중 — pinned Docker portable scaffold 구현, local build 검증 대기**
+**Phase 14 local Docker 완료 — corrected clean source의 build/runtime portable 164/164 PASS, hosted CI 미측정**
 
 빠른 검토: [Portfolio](PORTFOLIO.md) · [Experiments](EXPERIMENTS.md) · [Architecture](ARCHITECTURE.md) ·
 [Failure analysis](FAILURE_ANALYSIS.md) · [Observability](OBSERVABILITY.md) · [Docker](DOCKER.md) ·
@@ -152,11 +152,13 @@ no-clobber로 final을 게시한다. Publish 중 실패한 candidate는 삭제�
 않는다. 28개 runtime test는 모두 저장소 밖 synthetic trace만 사용했으며 production trace write, 기존 local trace read,
 agent/model/tool/metric, network는 여전히 0회다. 실제 workflow adapter는 별도 후속 stage로 남긴다.
 
-Phase 14의 남은 Docker 경계는 image build 전에 먼저 scaffold로 고정했다. Python 3.11.15와 uv 0.11.19 multi-platform image를
-manifest digest로 pin하고, Linux resource observer에 필요한 `procps=2:4.0.2-3`, committed `uv.lock`, numeric non-root user,
-build-time `--network=none` portable verification을 Dockerfile에 명시했다. `.dockerignore`는 deny-by-default whitelist로
-raw/cache/local trace/checkpoint와 ignored history를 context에서 제외한다. 이 scaffold의 정적 test만 이번 commit 전에 실행하며,
-실제 image build/run 성공은 clean scaffold commit의 후속 단계에서만 주장한다.
+Phase 14의 Docker 경계는 image build 전에 scaffold로 고정했다. Python 3.11.15와 uv 0.11.19 multi-platform image를 manifest
+digest로 pin하고, Linux resource observer에 필요한 `procps=2:4.0.2-3`, committed `uv.lock`, numeric non-root user,
+build-time `--network=none` portable verification을 Dockerfile에 명시했다. 최초 clean scaffold build는 context가 최소 `3.86 GB`로
+증가해 중단했고 image가 생성되지 않았다. 부모 whitelist의 child 재차단을 별도 correction commit으로 고친 뒤 exact clean source
+`19730d8a…`의 context는 `8.58 MB`였고, build-time과 runtime portable suite가 각각 `164/164` PASS했다. Local image는
+`linux/arm64`, `254,479,059` bytes, digest `sha256:04d8d91d…`, user `65532:65532`다. Hosted CI 성공이나 multi-platform publish는
+아직 관찰하지 않았다.
 
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
@@ -1071,7 +1073,7 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Phase 12 single-layer ablation | Corrected recovery·structural verify·no-fit strict replay PASS; validation AUROC middle-14 `0.892888370737` (vs all-layer `-0.038181288254`), last-28 `0.811570970563` (`-0.119498688429`); evidence `279cecb6…`, validation-only/no winner |
 | Phase 13 agent-trace contract | Roadmap 12 fields + `schema_version`, route invariants, strict JSON, recursive credential-key scan, local-only per-trace/no tracked row; runtime trace write·model/tool/metric 0회 |
 | Phase 13 agent-trace runtime | Standard-library validator + `0700` root/`0600` file, fsync·hard-link no-clobber·partial candidate retry block; synthetic 28/28, production trace/agent/tool/metric 0회 |
-| Phase 14 Docker scaffold | Python/uv manifest digest, procps direct version, locked deps, deny-by-default context, non-root, build-time network-none portable check; image build/run은 아직 미측정 |
+| Phase 14 Docker portable | 최초 context ≥`3.86 GB` 실패 보존 뒤 whitelist correction; corrected `8.58 MB`, build/runtime network-none portable 각 `164/164` PASS; image `sha256:04d8d91d…`, hosted CI 미측정 |
 | Runtime observability | RSS·virtual size·current-process peak RSS·physical memory를 byte 단위로 분리; 현재 예시 RSS `20,332,544` vs VSZ `445,776,068,608`, 과거 99GB 원인 미확정 |
 | Portable CI | Clean-checkout explicit 24 modules / 164 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
 | Tests | Root unit 892개(skip 2) + integration 220개(skip 3); probe_v2 lock에서 Phase 12 original runner 13개와 recovery runner 13개 별도 PASS, portfolio facts/links 4개 포함 |
