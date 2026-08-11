@@ -1,7 +1,7 @@
 # Experiment portfolio
 
 이 문서는 프로젝트의 대표 실험을 reviewer가 빠르게 읽을 수 있게 정리한 **결과 지도**다. 숫자의 canonical source는
-[`experiments/evaluation/catalog.v1.json`](experiments/evaluation/catalog.v1.json)이며, 아래 표는 서로 다른 population을
+[`experiments/evaluation/catalog.v2.json`](experiments/evaluation/catalog.v2.json)이며, 아래 표는 서로 다른 population을
 leaderboard 하나로 합치지 않는다.
 
 ## 핵심 질문과 답
@@ -18,6 +18,9 @@ leaderboard 하나로 합치지 않는다.
    `0.299270072993`였다.
 5. **Uncertainty band에서 prompt secondary를 쓰면 더 안전한가?**  
    아니었다. 사전 고정한 risk-aware extension은 accuracy `0.812304483837`, cost `0.681960375391`로 probe보다 나빴다.
+6. **그 부정적 결과가 다른 benchmark에서도 같은 방향으로 재현되는가?**
+   아니었다. BFCL 479-row confirmation에서 risk-aware는 probe보다 accuracy와 4:1 cost가 좋았지만, fixed prompt
+   router보다 accuracy와 cost가 나빴다. Population을 합쳐 winner를 다시 고르지 않는다.
 
 ## 실험 지도
 
@@ -32,6 +35,7 @@ leaderboard 하나로 합치지 않는다.
 | Multi-step transfer | 1,350 states / 450 chains | external transfer | step `0.281481481481`, chain `0.026666666667` | teacher-forced routing, end-to-end tool success 아님 |
 | ToolFailBench pilot | 40 rows | descriptive external pilot | accuracy default/probe/prompt `0.650 / 0.875 / 0.725` | routing-only, no winner |
 | ToolFailBench holdout | 959 rows | one-shot external holdout | probe `0.888425443170`; risk-aware `0.812304483837` | fixed extension의 부정적 결과 |
+| BFCL confirmation | 479 rows | one-shot cross-benchmark confirmation | accuracy probe/prompt/risk `0.549060542797 / 0.847599164927 / 0.716075156576` | routing-only, tool/answer correctness 없음, no winner |
 
 ## 중요한 부정적 결과
 
@@ -53,6 +57,8 @@ Risk-aware router는 uncertainty band에서 fixed prompt router가 probe 결정�
 # Exact committed source 검증과 catalog 읽기
 uv run --locked --offline python scripts/evaluate.py verify --offline
 uv run --locked --offline python scripts/evaluate.py list --offline
+uv run --locked --offline python scripts/evaluate_v2.py verify --offline
+uv run --locked --offline python scripts/evaluate_v2.py list --offline
 
 # Clean checkout에서 가능한 portable checks
 uv run --locked --offline python scripts/check.py portable --offline
@@ -67,6 +73,8 @@ uv run --locked --offline python scripts/check.py full --offline
 - Local ignored artifact는 strict replay와 forensic verification에 사용하지만 Git에 게시하지 않는다.
 - Validation, official test, pilot, holdout, post-hoc analysis의 역할을 바꾸지 않는다.
 - Threshold·prompt·winner를 결과를 본 뒤 다시 선택하지 않는다.
+- Catalog v1은 immutable predecessor로 유지하고 v2는 committed BFCL aggregate만 추가한다.
+- ToolFailBench와 BFCL의 risk-aware 효과 방향이 달라도 cross-population ranking이나 새 policy 선택으로 바꾸지 않는다.
 - 논문의 exact vLLM/BF16/tensor-parallel Probe&Prefill reproduction을 완료했다고 주장하지 않는다.
 
 관련 문서: [PAPER_REPRODUCTION.md](PAPER_REPRODUCTION.md), [ARCHITECTURE.md](ARCHITECTURE.md),

@@ -15,7 +15,7 @@ Qwen3-1.7B가 외부 도구의 필요성을 hidden representation에 얼마나 �
 - Native/prompt/probe paired validation, threshold trade-off, LangGraph routing replay
 - 450 three-step chain에 대한 teacher-forced multi-step transfer evaluation
 - ToolFailBench 40-row pilot와 unseen 959-row risk-aware holdout
-- Raw-free failure analysis, 9-source unified evaluation catalog
+- Raw-free failure analysis, immutable 9-source catalog v1 + BFCL을 포함한 10-source catalog v2
 - Durable marker/no-clobber/no-retry artifact transactions
 - RSS/VSZ/peak memory observability와 116-test clean-export portable CI boundary
 
@@ -30,6 +30,7 @@ Qwen3-1.7B가 외부 도구의 필요성을 hidden representation에 얼마나 �
 | Multi-step step recall / chain success | `0.281481481481 / 0.026666666667` | single-hop representation의 transfer 실패 |
 | ToolFailBench holdout probe accuracy | `0.888425443170` | 959-row fixed holdout routing |
 | Risk-aware extension accuracy | `0.812304483837` | probe보다 나쁜 사전등록 extension |
+| BFCL risk-aware / probe / prompt accuracy | `0.716075156576 / 0.549060542797 / 0.847599164927` | 479-row routing-only cross-benchmark confirmation |
 
 ## 가장 중요한 엔지니어링 판단
 
@@ -54,6 +55,12 @@ Validation 167, official-test 1,959 binary-valid, Counting 55, multi-step 1,350 
 64GiB Mac의 짧은 Python process에서도 VSZ 약 446GB, RSS 약 20MB가 동시에 관찰됐다. 따라서 과거 Activity Monitor 99GB를
 resident RAM으로 단정하지 않고 다음 run부터 RSS/VSZ/peak/physical counters를 별도로 남기게 했다.
 
+### 5. 외부 결과의 방향이 달라도 숨기지 않았다
+
+ToolFailBench에서 risk-aware는 probe보다 나빴지만 BFCL에서는 probe보다 나았다. 반면 BFCL의 fixed prompt router는
+risk-aware보다 좋았다. 이 차이를 한 benchmark의 winner로 통합하지 않고 population dependence와 routing-only 경계를
+그대로 catalog v2에 보존했다.
+
 ## 실패에서 얻은 연구 결론
 
 - Linear decodability가 곧 robust multi-step reasoning은 아니다.
@@ -64,7 +71,7 @@ resident RAM으로 단정하지 않고 다음 run부터 RSS/VSZ/peak/physical co
 
 ## 검증 규모와 한계
 
-- Local full suite: unit `739`, integration `180` (intentional skip `1`)
+- Local full suite: unit `798`, integration `194` (intentional skip `1`)
 - Clean source export: portable `116` tests
 - GitHub Actions: workflow configured, hosted success는 아직 미측정
 - Exact official paper reproduction은 아님: Apple MPS/FP16 independent protocol이며 official vLLM/BF16/tensor-parallel grid를 실행하지 않음
@@ -77,4 +84,4 @@ resident RAM으로 단정하지 않고 다음 run부터 RSS/VSZ/peak/physical co
 3. [ARCHITECTURE.md](ARCHITECTURE.md) — pipeline과 durable artifact 설계
 4. [PAPER_REPRODUCTION.md](PAPER_REPRODUCTION.md) — 논문과 독립 구현의 차이
 5. [OBSERVABILITY.md](OBSERVABILITY.md) — memory와 CI 경계
-6. [Unified catalog](experiments/evaluation/catalog.v1.md) — canonical normalized inventory
+6. [Unified catalog v2](experiments/evaluation/catalog.v2.md) — canonical 10-source normalized inventory

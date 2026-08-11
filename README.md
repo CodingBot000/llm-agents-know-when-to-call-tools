@@ -4,11 +4,11 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 10 완료 — unified evaluation catalog + runtime observability + portable CI 경계 발행**
+**Phase 11 완료 — BFCL independent confirmation + 10-source unified evaluation catalog v2 발행**
 
 빠른 검토: [Portfolio](PORTFOLIO.md) · [Experiments](EXPERIMENTS.md) · [Architecture](ARCHITECTURE.md) ·
 [Failure analysis](FAILURE_ANALYSIS.md) · [Observability](OBSERVABILITY.md) ·
-[Unified catalog](experiments/evaluation/catalog.v1.md) ·
+[Unified catalog v2](experiments/evaluation/catalog.v2.md) ·
 [BFCL confirmation report](experiments/external_validation/qwen3_1_7b_bfcl_failure_aware_confirmation.v1.md)
 
 후속 독립 확인은 BFCL revision `61fc0608…`에서 content-blind하게 고정한 direct 239 + tool 240 = 479행을
@@ -37,6 +37,11 @@ Committed evidence만 읽는 deterministic Markdown 보고서도 발행했다. O
 routing-label aggregate와 해석 경계를 byte-for-byte 재현하며 output SHA는 `00d138ff…`이다. Builder는 source
 evidence hash·semantic과 count/confusion/cost/pairwise/subgroup 대수를 fail-closed 검증하고 새 prediction·metric·fit·
 tool operation 또는 policy/winner selection을 하지 않는다.
+
+기존 9-source unified catalog v1은 bytes를 바꾸지 않고 보존했다. 새 catalog v2는 그 v1 전체와 BFCL evidence를 exact
+hash로 검증해 열 번째 `one_shot_cross_benchmark_confirmation` entry를 추가한다. JSON/Markdown SHA-256은 각각
+`231720bc…` / `91cd89a7…`이며, ToolFailBench와 BFCL의 상반된 risk-aware 효과를 하나의 winner ranking으로 합치거나
+새 performance metric을 만들지 않는다.
 
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
@@ -173,11 +178,12 @@ secondary branch에서 발생했고, probe-correct를 잃은 121행은 secondary
 원문, row hash, probability/logit는 넣지 않았다. 이는 사후 기술 분석이며 새 수정안을 채택하거나 unbiased confirmation을
 주장하지 않는다.
 
-Phase 10의 `scripts/evaluate.py`는 지금까지의 대표 결과 9개를 같은 read-only interface로 검증하고
+Phase 10의 `scripts/evaluate.py`는 당시 대표 결과 9개를 같은 read-only interface로 검증하고
 `experiments/evaluation/catalog.v1.json`과 `.md`로 렌더링한다. 각 metric에는 원래 population과 denominator,
 `model-selection validation`, `official test`, `descriptive pilot`, `post-hoc holdout` 같은 과학적 역할을 붙인다.
 서로 다른 population을 하나의 순위로 합치거나 metric을 다시 계산하지 않으며 model prediction·fit·tool operation,
 threshold·prompt·winner 선택도 수행하지 않는다. Catalog JSON/Markdown SHA-256은 각각 `7c971d97…` / `37e6c360…`이다.
+Phase 11의 additive `scripts/evaluate_v2.py`는 v1 bytes를 predecessor로 고정하고 BFCL result만 열 번째 source로 더한다.
 
 긴 Python/MPS 실행의 memory 표시는 [OBSERVABILITY.md](OBSERVABILITY.md)의 explicit-unit observer로 구분한다. 현재 RSS,
 virtual address size, 현재 process peak RSS, installed physical memory를 별도 field로 기록하며 과거 Activity Monitor의
@@ -941,9 +947,10 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | BFCL failure-aware report | Committed evidence-only Markdown SHA `00d138ff…`; overall/category/routing-label/same-row/band와 no-retuning 경계, 새 metric·prediction·selection 0회 |
 | ToolFailBench failure analysis | 180 error 중 uncertainty branch 171; probe-only/risk-only correct `121/48`; raw-free 24 categorical cases, tracked analysis SHA `94dc8ce8…` |
 | Unified evaluation catalog | 9개 committed result의 provenance·population·scientific role·metric을 표준화; JSON `7c971d97…`, Markdown `37e6c360…`; cross-population ranking/metric recomputation 없음 |
+| Unified evaluation catalog v2 | Immutable v1 + BFCL = 10개 source; JSON `231720bc…`, Markdown `91cd89a7…`; aggregate 검산만 수행하고 새 metric·ranking·selection 없음 |
 | Runtime observability | RSS·virtual size·current-process peak RSS·physical memory를 byte 단위로 분리; 현재 예시 RSS `20,332,544` vs VSZ `445,776,068,608`, 과거 99GB 원인 미확정 |
 | Portable CI | Clean-checkout explicit 19 modules / 116 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
-| Tests | Root unit 793개 + integration 193개(의도된 skip 1개), portfolio facts/links 4개 포함 |
+| Tests | Root unit 798개 + integration 194개(의도된 skip 1개), portfolio facts/links 4개 포함 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 
