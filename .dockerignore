@@ -5,18 +5,31 @@
 !/.python-version
 !/pyproject.toml
 !/uv.lock
-!/*.md
+!/AGENTS.md
+!/ARCHITECTURE.md
+!/DOCKER.md
+!/EXPERIMENTS.md
+!/FAILURE_ANALYSIS.md
+!/OBSERVABILITY.md
+!/OFFICIAL_CODE_ANALYSIS.md
+!/PAPER_REPRODUCTION.md
+!/PORTFOLIO.md
+!/README.md
 
 !/configs/
 !/configs/**
 
 !/data/
+data/**
+!/data/README.md
 !/data/manifests/
 !/data/manifests/**
 !/data/notices/
 !/data/notices/**
 
 !/experiments/
+experiments/**
+!/experiments/README.md
 !/experiments/analysis/
 !/experiments/analysis/**
 !/experiments/baseline/
@@ -35,6 +48,7 @@
 !/experiments/workflows/**
 
 !/models/
+models/**
 !/models/README.md
 !/models/manifests/
 !/models/manifests/**
@@ -47,3 +61,11 @@
 !/src/**
 !/tests/
 !/tests/**
+
+**/__pycache__/
+**/__pycache__/**
+**/.pytest_cache/
+**/.pytest_cache/**
+**/*.py[cod]
+src/*.egg-info/
+src/*.egg-info/**

@@ -70,16 +70,31 @@ class DockerPortabilityTests(unittest.TestCase):
         ]
         self.assertEqual(meaningful[0], "**")
         for forbidden_exception in (
+            "!/*.md",
             "!/docs/",
             "!/.git/",
             "!/.venv/",
             "!/environments/",
+            "!/data/**",
             "!/data/raw/",
             "!/data/processed/",
             "!/data/cache/",
+            "!/experiments/**",
             "!/experiments/local/",
+            "!/models/**",
         ):
             self.assertNotIn(forbidden_exception, meaningful)
+
+        for parent, child_boundary, first_allowed_child in (
+            ("!/data/", "data/**", "!/data/README.md"),
+            ("!/experiments/", "experiments/**", "!/experiments/README.md"),
+            ("!/models/", "models/**", "!/models/README.md"),
+        ):
+            self.assertLess(meaningful.index(parent), meaningful.index(child_boundary))
+            self.assertLess(
+                meaningful.index(child_boundary),
+                meaningful.index(first_allowed_child),
+            )
 
     def test_context_explicitly_allows_only_portable_source_and_raw_free_evidence(self) -> None:
         for required in (
@@ -93,6 +108,13 @@ class DockerPortabilityTests(unittest.TestCase):
             "!/tests/**",
         ):
             self.assertIn(required, self.ignore)
+        for excluded_cache in (
+            "**/__pycache__/**",
+            "**/.pytest_cache/**",
+            "**/*.py[cod]",
+            "src/*.egg-info/**",
+        ):
+            self.assertIn(excluded_cache, self.ignore)
 
     def test_document_does_not_claim_an_unmeasured_build_or_hosted_success(self) -> None:
         text = DOCUMENT.read_text(encoding="utf-8")
