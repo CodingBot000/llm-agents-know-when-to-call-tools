@@ -18,7 +18,7 @@ Qwen3-1.7B가 외부 도구의 필요성을 hidden representation에 얼마나 �
 - Raw-free failure analysis, immutable 9-source catalog v1 + BFCL을 포함한 10-source catalog v2
 - Middle/last single-layer validation ablation과 corrected verifier-only recovery
 - Durable marker/no-clobber/no-retry artifact transactions
-- RSS/VSZ/peak memory observability와 116-test clean-export portable CI boundary
+- RSS/VSZ/peak memory observability와 156-test clean-export portable CI boundary
 
 ## 대표 결과
 
