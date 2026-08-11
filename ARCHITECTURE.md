@@ -123,8 +123,10 @@ scaler·classifier state 8개씩, 총 16 tensor를 Safetensors에 저장한다. 
 복구하고, structural verify와 saved-parameter strict replay를 분리한다. Runner 합성 검증 뒤 production one-shot도 한 번
 호출됐다. Numeric fit·candidate strict replay·final directory publish 뒤 structural verifier가 Git commit
 SHA-1을 SHA-256 형식으로 검사해 evidence 전에 fail-closed됐다. 따라서 final 3파일은 수정 없이 보존하고 기존 production
-command 재실행을 금지했다. Hash algorithm 구분만 허용하는 additive verifier/recovery v2 계약을 별도 clean commit하기 전에는
-evidence 복구와 결과 해석을 진행하지 않는다.
+command 재실행을 금지했다. Hash algorithm 구분만 허용하는 additive verifier/recovery v2 계약을 recovery 구현보다 먼저
+고정했다. 이 v2 계약은 Git commit/tree에만 SHA-1/40hex를 쓰고 content·semantic에는
+기존 SHA-256/64hex를 유지한다. Recovery는 별도 two-file local transaction으로 provenance를 남기고 tracked result evidence를
+마지막에 게시하지만, original final bundle과 source tensor를 수정·load하지 않고 fit·score도 다시 계산하지 않는다.
 
 ## 현재 범위 밖
 

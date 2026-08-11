@@ -33,6 +33,9 @@ saved-state replay를 검증한 뒤 clean commit에서 metadata-only `verify-inp
 한 번 실행돼 fit·saved-state replay·final publish까지 끝났지만, structural verifier가 Git SHA-1과 SHA-256 길이를 혼동해
 tracked result evidence 게시 전에 fail-closed됐다. Final 3파일은 보존했고 metric 값은 아직 읽거나 해석하지 않았다. 같은
 command를 재실행하지 않으며 SHA algorithm 구분만 허용하는 recovery v2 계약과 검증이 끝날 때까지 결과를 표에 추가하지 않는다.
+Recovery v2 contract SHA `cccc06fc…`는 Git object 4개 field만 SHA-1/40hex로 검사하고 모든 content·semantic digest는
+SHA-256/64hex로 유지한다. Recovery 중 source tensor load·fit·score 재계산을 금지하며, preserved aggregate를 읽기 전 별도
+marker와 recovery provenance를 요구한다. Contract 시점에는 metric value read와 recovery runner 구현이 모두 0회다.
 
 ## 실험 지도
 

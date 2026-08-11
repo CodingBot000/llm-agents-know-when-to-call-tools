@@ -8,3 +8,6 @@
   hidden-state tuple index `14`와 `28`을 각각 train-only `StandardScaler` + fixed `C=0.0001` linear probe로 비교하는
   Phase 12 validation-only contract. Validation 167행만 사용하며 29-layer sweep, C/threshold 재선택, official-test 접근과
   production router 변경을 금지한다.
+- `qwen3_1_7b_layer_probe_ablation_recovery.v2.json`: production final publish 뒤 structural verifier가 40자리 Git SHA-1을
+  64자리 SHA-256으로 검사한 terminal failure를 위한 verifier-only recovery contract. Git object/content hash algorithm 구분만
+  허용하며 original production command retry, final 수정, source tensor load, fit/refit/rescore와 metric/policy 변경을 금지한다.
