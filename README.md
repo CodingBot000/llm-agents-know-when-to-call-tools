@@ -100,7 +100,12 @@ independent confirmation이 아니라 `result-informed validation-only descripti
 Durable marker를 feature tensor decode보다 먼저 fsync하고, index `14`·`28` 각각의 독립 scaler/classifier를 정확히 2회
 fit하며, checkpoint tensor는 16개로 고정한다. Warning/crash 뒤 같은 version 재시도 차단, exclusive final publish,
 final-only evidence 복구, aggregate-only evidence와 no-fit strict replay를 검증했다. Clean runner commit의 metadata-only
-`verify-input=start`를 통과하기 전까지 production 602/167 decode·fit·metric은 계속 0회다.
+`verify-input=start`를 통과한 뒤 production one-shot을 정확히 한 번 호출했다. Fit·saved-state replay·final bundle publish까지
+끝났지만, post-publish structural verifier가 40자리 Git commit SHA-1을 64자리 content SHA-256 validator에 넣어
+fail-closed됐다. Candidate는 없고 final marker/checkpoint/report는 그대로 보존됐으며 tracked result evidence는 없다. Metric
+값은 아직 읽거나 해석하지 않았고 result claim도 수용하지 않았다. Failure evidence `715816ed…`는 세 보존 파일 hash와 이
+hash-algorithm mismatch만 기록한다. 같은 production command는 재실행하지 않으며, 별도 verifier/recovery v2 계약 전에는
+evidence 복구나 결과 해석을 하지 않는다.
 
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
@@ -1013,7 +1018,7 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Cross-benchmark divergence verified result | Corrected replay·structural verify·strict replay PASS; ToolFailBench risk-aware−probe accuracy/cost `-0.0761 / +0.3827`, BFCL `+0.1670 / -0.2985`; result `8405053f…`, report `20c71000…`, evidence `780967fa…`, pooled effect·winner 없음 |
 | Runtime observability | RSS·virtual size·current-process peak RSS·physical memory를 byte 단위로 분리; 현재 예시 RSS `20,332,544` vs VSZ `445,776,068,608`, 과거 99GB 원인 미확정 |
 | Portable CI | Clean-checkout explicit 19 modules / 116 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
-| Tests | Root unit 842개(skip 1) + integration 206개(skip 2); probe_v2 lock에서 Phase 12 runner 13개 별도 PASS, portfolio facts/links 4개 포함 |
+| Tests | Root unit 845개(skip 1) + integration 208개(skip 2); probe_v2 lock에서 Phase 12 runner 13개 별도 PASS, portfolio facts/links 4개 포함 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 

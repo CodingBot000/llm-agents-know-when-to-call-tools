@@ -120,8 +120,11 @@ evidence는 보존 result hash와 verifier execution provenance만 담는다.
 고르거나 official test를 다시 여는 권한을 주지 않는다. Numerical runner는 두 representation만 순서대로 실행하고 각각의
 scaler·classifier state 8개씩, 총 16 tensor를 Safetensors에 저장한다. Production transaction은 marker를 source tensor decode
 전에 내구화하며 candidate/final/evidence를 순서대로 no-clobber 게시한다. Final bundle만 남은 중단은 fit·score 없이 evidence만
-복구하고, structural verify와 saved-parameter strict replay를 분리한다. 현재 runner의 합성 검증까지 완료됐고 production 결과는
-아직 없다.
+복구하고, structural verify와 saved-parameter strict replay를 분리한다. Runner 합성 검증 뒤 production one-shot도 한 번
+호출됐다. Numeric fit·candidate strict replay·final directory publish 뒤 structural verifier가 Git commit
+SHA-1을 SHA-256 형식으로 검사해 evidence 전에 fail-closed됐다. 따라서 final 3파일은 수정 없이 보존하고 기존 production
+command 재실행을 금지했다. Hash algorithm 구분만 허용하는 additive verifier/recovery v2 계약을 별도 clean commit하기 전에는
+evidence 복구와 결과 해석을 진행하지 않는다.
 
 ## 현재 범위 밖
 

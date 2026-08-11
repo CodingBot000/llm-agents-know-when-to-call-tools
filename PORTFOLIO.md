@@ -82,13 +82,13 @@ risk-aware보다 좋았다. 이 차이를 한 benchmark의 winner로 통합하�
 
 ## 검증 규모와 한계
 
-- Local full suite: unit `842` (probe-stack isolation skip `1`), integration `206` (intentional skip `2`)
+- Local full suite: unit `845` (probe-stack isolation skip `1`), integration `208` (intentional skip `2`)
 - Locked `environments/probe_v2` targeted suite: Phase 12 runner unit/integration `13/13` PASS
 - Clean source export: portable `116` tests
 - GitHub Actions: workflow configured, hosted success는 아직 미측정
 - Exact official paper reproduction은 아님: Apple MPS/FP16 independent protocol이며 official vLLM/BF16/tensor-parallel grid를 실행하지 않음
-- Phase 12 single-layer ablation은 middle/last 규칙과 fixed runner까지 고정했으며 합성 두-fit·artifact lifecycle만 검증함.
-  Production 602/167 fit·metric은 아직 실행하지 않음
+- Phase 12 single-layer ablation production one-shot은 1회 실행됐으나 post-publish verifier의 Git SHA-1/SHA-256 길이 혼동으로
+  evidence 전 fail-closed됨. Final bundle은 보존했고 metric 해석·result claim은 아직 없음
 - Docker, live multi-step tool execution, final-answer ToolFailBench evaluation은 남아 있음
 
 ## 빠른 검토 순서

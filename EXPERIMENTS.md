@@ -27,9 +27,12 @@ leaderboard 하나로 합치지 않는다.
 기존 all-layer validation 결과를 이미 본 상태이므로 다음 비교를 독립 확인이라고 부르지 않는다. 수치 실행 전에
 hidden-state tuple index `14`와 `28`, train-only scaler, fixed `C=0.0001`, validation 167행, AUROC primary와
 single-layer-minus-all-layer delta를 contract SHA `abb92955…`로 고정했다. 두 single-layer fit·metric, official-test 접근,
-29-layer sweep과 representation winner 선택은 아직 모두 0회다. Fixed runner는 합성 `[rows,29,2048]` tensor로 두 fit과
-saved-state replay를 검증했지만 production 602/167 tensor는 아직 decode하거나 fit하지 않았다. Production 실행 전 남은
-gate는 runner를 clean commit으로 고정한 뒤 metadata-only `verify-input`이 `resume_action=start`를 반환하는지 확인하는 것이다.
+29-layer sweep과 representation winner 선택은 contract 시점에 모두 0회였다. 현재도 official-test 접근, 29-layer sweep,
+representation winner 선택은 0회다. Fixed runner는 합성 `[rows,29,2048]` tensor로 두 fit과
+saved-state replay를 검증한 뒤 clean commit에서 metadata-only `verify-input=start`를 통과했다. Production one-shot은 정확히
+한 번 실행돼 fit·saved-state replay·final publish까지 끝났지만, structural verifier가 Git SHA-1과 SHA-256 길이를 혼동해
+tracked result evidence 게시 전에 fail-closed됐다. Final 3파일은 보존했고 metric 값은 아직 읽거나 해석하지 않았다. 같은
+command를 재실행하지 않으며 SHA algorithm 구분만 허용하는 recovery v2 계약과 검증이 끝날 때까지 결과를 표에 추가하지 않는다.
 
 ## 실험 지도
 
