@@ -136,13 +136,17 @@ score 경로는 열지 않는다. Recovery final은 marker/report 두 파일뿐�
 hard-link no-clobber로 게시한다. Failure evidence가 기록한 result-evidence 부재는 immutable failure commit의 역사적 사실이지
 영구 current-state 조건이 아니다. 따라서 정상 evidence 게시 뒤에도 failure/contract blob과 original 세 파일을 계속
 검증할 수 있다. Synthetic transaction에서 marker-before-read, original hash·inode·mtime 불변, crash/no-retry,
-final-only evidence 복구와 post-recovery no-fit strict replay를 확인했으며 production recovery는 아직 실행하지 않았다.
+final-only evidence 복구와 post-recovery no-fit strict replay를 확인했다. Clean runner commit에서 production recovery를 정확히
+한 번 실행한 뒤 structural verify와 saved-parameter strict replay가 모두 PASS했다. Recovery 중 source tensor·fit·rescore는
+0회였고 strict replay에서만 source tensor와 saved-parameter rescore를 read-only로 수행했다. Result evidence는 recovery 전
+상태를 정직하게 `structurally_recovered`/post-recovery replay required로 기록하며, 그 뒤 별도 strict-replay PASS를 문서와
+result commit에 결속한다.
 
 ## 현재 범위 밖
 
 - 공식 vLLM/BF16/tensor-parallel pipeline의 exact runtime reproduction
 - 논문 Probe&Prefill downstream generation grid의 six-model/three-seed reproduction
-- Phase 12 middle/last single-layer ablation의 production fit·validation result
+- Phase 12 model-size 또는 probe-architecture ablation의 새 production result
 - Multi-step live tool execution success
 - ToolFailBench Result-Ignore/Output-Fabrication 최종 answer-quality evaluation
 - Docker image와 hosted CI의 실제 성공 관찰

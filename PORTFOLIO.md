@@ -16,6 +16,7 @@ Qwen3-1.7B가 외부 도구의 필요성을 hidden representation에 얼마나 �
 - 450 three-step chain에 대한 teacher-forced multi-step transfer evaluation
 - ToolFailBench 40-row pilot와 unseen 959-row risk-aware holdout
 - Raw-free failure analysis, immutable 9-source catalog v1 + BFCL을 포함한 10-source catalog v2
+- Middle/last single-layer validation ablation과 corrected verifier-only recovery
 - Durable marker/no-clobber/no-retry artifact transactions
 - RSS/VSZ/peak memory observability와 116-test clean-export portable CI boundary
 
@@ -32,6 +33,7 @@ Qwen3-1.7B가 외부 도구의 필요성을 hidden representation에 얼마나 �
 | Risk-aware extension accuracy | `0.812304483837` | probe보다 나쁜 사전등록 extension |
 | BFCL risk-aware / probe / prompt accuracy | `0.716075156576 / 0.549060542797 / 0.847599164927` | 479-row routing-only cross-benchmark confirmation |
 | Risk-aware−probe cross-benchmark Δ | TFB accuracy/cost `-0.076120959333 / +0.382690302398`; BFCL `+0.167014613779 / -0.298538622129` | 효과 방향이 population에 따라 반대인 post-hoc descriptive result |
+| Single-layer validation AUROC | middle-14 `0.892888370737`, last-28 `0.811570970563` | all-layer 대비 각각 `-0.038181288254`, `-0.119498688429`; validation-only/no winner |
 
 ## 가장 중요한 엔지니어링 판단
 
@@ -88,8 +90,8 @@ risk-aware보다 좋았다. 이 차이를 한 benchmark의 winner로 통합하�
 - GitHub Actions: workflow configured, hosted success는 아직 미측정
 - Exact official paper reproduction은 아님: Apple MPS/FP16 independent protocol이며 official vLLM/BF16/tensor-parallel grid를 실행하지 않음
 - Phase 12 single-layer ablation production one-shot은 1회 실행됐으나 post-publish verifier의 Git SHA-1/SHA-256 길이 혼동으로
-  evidence 전 fail-closed됨. Final bundle은 보존했고 metric 해석·result claim은 아직 없으며 hash-algorithm-only recovery v2
-  계약과 synthetic-tested recovery runner까지 준비했지만 production recovery는 아직 0회임
+  evidence 전 fail-closed됨. Final bundle을 수정하지 않은 hash-algorithm-only recovery v2를 별도 계약·runner로 실행했고,
+  corrected structural verify와 no-fit strict replay가 PASS함. 결과는 validation-only이며 새 winner/policy를 만들지 않음
 - Docker, live multi-step tool execution, final-answer ToolFailBench evaluation은 남아 있음
 
 ## 빠른 검토 순서

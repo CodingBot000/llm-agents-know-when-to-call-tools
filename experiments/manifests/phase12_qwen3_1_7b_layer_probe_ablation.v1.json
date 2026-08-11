@@ -1,0 +1,263 @@
+{
+  "artifact_namespace": "phase12_qwen3_single_layer_probe_ablation_v1",
+  "boundaries": {
+    "corrected_structural_recovery_verified": true,
+    "fit_refit_or_score_recalculated_during_recovery": false,
+    "official_test_rows_accessed": false,
+    "original_prepublication_saved_parameter_strict_replay_recorded": true,
+    "per_row_values_persisted": false,
+    "post_recovery_read_only_strict_replay_completed": false,
+    "post_recovery_read_only_strict_replay_required": true,
+    "production_command_retried": false,
+    "representation_or_hyperparameter_winner_selected": false,
+    "source_tensor_loaded_during_recovery": false
+  },
+  "contract": {
+    "file_sha256": "abb929554b2db03b01d95c2c1b8d2e8a645f22e2b6c831e0840b6aeef458e84b",
+    "relative_path": "configs/ablations/qwen3_1_7b_single_layer_probe_validation.v1.json",
+    "scope": "phase12-qwen3-single-layer-probe-validation-ablation-v1-contract",
+    "semantic_sha256": "619417344c9b4bc42e45257931ca84180056f0c58e52e7b28bd3b8eac5e073f5"
+  },
+  "evidence_version": 2,
+  "execution_provenance": {
+    "implementation_files": [
+      {
+        "file_sha256": "3a10eae703452f716336a04ced2d8a00e3007eef597cf2672be00d9673ad9de3",
+        "relative_path": "scripts/run_layer_probe_ablation.py",
+        "size_bytes": 6979
+      },
+      {
+        "file_sha256": "f4fb7c384ddb26edaf95f4a9c57b3b8f1fd99c4cadbec0427839303e7b458b39",
+        "relative_path": "src/agent_tool_reliability/models/layer_probe_ablation.py",
+        "size_bytes": 93037
+      }
+    ],
+    "preregistration_commit_sha": "624dac329c5728223e33fc73d397a437f88a9db4",
+    "preregistration_tree_sha": "7fdd3b51190c299cf79ee53ccf5b21a1c4e01424",
+    "runner_commit_sha": "61d20bbc346a85df273bcce02db779fc03b33764",
+    "runner_tree_sha": "54c5d54d39a86665371a0eb44af5a9bf7b312a30",
+    "semantic_sha256": "b45559c4c2b653a1092ab62e198872100e224d1bbacedb0fa24157b74c8a4dc7",
+    "status_at_attempt_start": "clean"
+  },
+  "local_bundle": {
+    "attempt_marker": {
+      "file_sha256": "94a39bccacf521ffe995a7d04b3af2c6891c5b0e320b963eff75744bf1f4d732",
+      "relative_path": "experiments/local/phase12/qwen3_1_7b/layer_probe_ablation_v1/attempt.v1.json",
+      "semantic_sha256": "f0bd7d3f2716e79e2147d15fc5efff2d2d7a365a4573fb2a90ed5947d89e2ba7",
+      "size_bytes": 2746
+    },
+    "checkpoint": {
+      "file_sha256": "0971b8aa0d99a8cb4655746bc80c617ba1c60d9caedc0f6b146822b7aeac868d",
+      "relative_path": "experiments/local/phase12/qwen3_1_7b/layer_probe_ablation_v1/checkpoint.v1.safetensors",
+      "semantic_sha256": "fac0cad85746e0745921cd26a3d0542005ac65645efaeeb719145f08518e517b",
+      "size_bytes": 132424
+    },
+    "report": {
+      "file_sha256": "a790971a8617f4e7356d7626c19f74f13ec5f347963b5a370be0f2e828578c44",
+      "relative_path": "experiments/local/phase12/qwen3_1_7b/layer_probe_ablation_v1/report.v1.json",
+      "semantic_sha256": "75aa04bf94dea0de7a27f19ecda824162915e501b4d62e58ca4a584c02a84162",
+      "size_bytes": 13006
+    }
+  },
+  "recovery_bundle": {
+    "attempt_marker": {
+      "file_sha256": "dea4927760d17dcee0ceecedb867e94a3963717015d7d13bb7af8bea0fffa509",
+      "relative_path": "experiments/local/phase12/qwen3_1_7b/layer_probe_ablation_recovery_v2/attempt.v2.json",
+      "semantic_sha256": "169414ee5052cabfd49959248e70085c090069fea44cc6267d9103885f55c416",
+      "size_bytes": 3350
+    },
+    "report": {
+      "file_sha256": "08657a4e0e2dbe22cf625b3ef3828fabf652407c8d0ac6c052c5e5b3c2a4d4db",
+      "relative_path": "experiments/local/phase12/qwen3_1_7b/layer_probe_ablation_recovery_v2/report.v2.json",
+      "semantic_sha256": "eecee7b67e8f1b487ecef458312acaa83ea60bb33da066209c5acaa56a8f3c3e",
+      "size_bytes": 4115
+    }
+  },
+  "recovery_contract": {
+    "file_sha256": "cccc06fcc1b4bb858ffd0c42ca307a883e2bef344427eb31a387e32b0c929938",
+    "relative_path": "configs/ablations/qwen3_1_7b_layer_probe_ablation_recovery.v2.json",
+    "scope": "phase12-qwen3-layer-probe-ablation-verifier-recovery-v2-contract",
+    "semantic_sha256": "f9dd5585a5198869debebbd2cd61de8829fca304322addde010e650b4b36b691"
+  },
+  "recovery_provenance": {
+    "contract_commit_sha1": "689ebb2f6b7a0d6b5d6816a957da109216684adf",
+    "contract_tree_sha1": "1c8ab9f659142811d809837f2edada659f65744c",
+    "descendant_verifier_commit_sha1": "f33f6471364fc8e709966c28b207d01b099acdf6",
+    "descendant_verifier_tree_sha1": "a00137f00483612ce99dcb4f8174a9ce02bd6f01",
+    "implementation_files": [
+      {
+        "file_sha256": "d671c9350b0f909c224358caec242b76cd6b46fd8ceea18cf9ec3831112aee21",
+        "relative_path": "scripts/recover_layer_probe_ablation_v2.py",
+        "size_bytes": 7231
+      },
+      {
+        "file_sha256": "785f1f70fbb799c99224c9b4f3a1b5dd5abfa4da675b786d2f605cc459419182",
+        "relative_path": "src/agent_tool_reliability/models/layer_probe_ablation_recovery_v2.py",
+        "size_bytes": 61754
+      }
+    ],
+    "recovery_commit_sha1": "5e9bd7d8fd067e348562cd70ce35c387626063d4",
+    "recovery_tree_sha1": "73d1a09d9e57b57b80f35d668324ce002d689ec5",
+    "semantic_sha256": "e12f9c23d0d66ca4d3cead53020eb769777f48edd5ced5565bc26fef7ba9652a",
+    "status_at_recovery_start": "clean"
+  },
+  "representation_metrics": [
+    {
+      "c": 0.0001,
+      "feature_dimension": 2048,
+      "n_iter": 22,
+      "representation_id": "middle_hidden_tuple_index_14",
+      "tuple_index": 14,
+      "validation_accuracy": 0.5748502994011976,
+      "validation_auroc_delta_vs_all_layer_q12": "-0.038181288254",
+      "validation_auroc_q12": "0.892888370737",
+      "validation_balanced_accuracy": 0.5136986301369864,
+      "validation_confusion_tn_fp_fn_tp": [
+        2,
+        71,
+        0,
+        94
+      ],
+      "validation_log_loss_delta_vs_all_layer_q12": "0.202119853389",
+      "validation_log_loss_q12": "0.617497909766"
+    },
+    {
+      "c": 0.0001,
+      "feature_dimension": 2048,
+      "n_iter": 20,
+      "representation_id": "last_hidden_tuple_index_28",
+      "tuple_index": 28,
+      "validation_accuracy": 0.6047904191616766,
+      "validation_auroc_delta_vs_all_layer_q12": "-0.119498688429",
+      "validation_auroc_q12": "0.811570970563",
+      "validation_balanced_accuracy": 0.547945205479452,
+      "validation_confusion_tn_fp_fn_tp": [
+        7,
+        66,
+        0,
+        94
+      ],
+      "validation_log_loss_delta_vs_all_layer_q12": "0.205400316507",
+      "validation_log_loss_q12": "0.620778372885"
+    }
+  ],
+  "runtime_identity": {
+    "blas_lapack": "Apple Accelerate",
+    "environment_variables": {
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "PYTHONHASHSEED": "17",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "machine_model": "Apple M4 Max",
+    "network_access_allowed": false,
+    "offline": true,
+    "packages": {
+      "joblib": "1.5.3",
+      "narwhals": "2.24.0",
+      "numpy": "2.3.1",
+      "safetensors": "0.5.3",
+      "scikit-learn": "1.9.0",
+      "scipy": "1.17.1",
+      "threadpoolctl": "3.6.0"
+    },
+    "platform_machine": "arm64",
+    "python": "3.11.15",
+    "sys_platform": "darwin",
+    "threadpools": [
+      {
+        "architecture": null,
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libomp",
+        "user_api": "openmp",
+        "version": null
+      }
+    ],
+    "uv": "0.11.19"
+  },
+  "scientific_role": "result_informed_validation_only_descriptive_ablation",
+  "scope": "phase12-qwen3-single-layer-probe-ablation-recovered-evidence-v2",
+  "semantic_sha256": "81159f8316914e8c6143c6082de7eadb38551f84a1b79277723011b773e3e7dd",
+  "source_references": [
+    {
+      "file_sha256": "dd45f8488c71b9d323717ae6162f5a5c1e7e7b50af41538720b5d51c4025ed20",
+      "reference_id": "linear_probe_v2_contract",
+      "relative_path": "configs/probes/qwen3_1_7b_single_hop900_linear_probe.v2.json",
+      "size_bytes": 62538
+    },
+    {
+      "file_sha256": "0a39dab65f85bd1e98431a673a4c4ba1b2a9090e5ba22d92a11493e83deec1b7",
+      "reference_id": "linear_probe_v2_evidence",
+      "relative_path": "experiments/manifests/phase1h_qwen3_1_7b_linear_probe.v2.json",
+      "semantic_sha256": "01895289a1f1d643c28b972213e8291cd1a9d096c5064a4dadf143e9212cf504",
+      "size_bytes": 9682
+    },
+    {
+      "file_sha256": "a15109cb52abdaae5ea35fb1ec9951055284c5f30e46bf35d113dd5d60f764f2",
+      "reference_id": "linear_probe_v2_report",
+      "relative_path": "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2/report.v2.json",
+      "semantic_sha256": "84c5f85179cb3ce23802b9eed43934d3c1594e6a60aa47a2f9d33467451c6771",
+      "size_bytes": 164151
+    },
+    {
+      "file_sha256": "9b596fbdaff432b2af0eb8003c475f59956765fb3b659961a41dc6171bf50d9b",
+      "reference_id": "linear_probe_v2_checkpoint",
+      "relative_path": "experiments/local/phase1h/qwen3_1_7b/linear_probe_v2/checkpoint.v2.safetensors",
+      "size_bytes": 4276968
+    },
+    {
+      "file_sha256": "e8ee4719d460d4b8f6c62dc71dbc3cb5eff76f04998892148ef24b33c2d19407",
+      "reference_id": "compact_feature_tensor",
+      "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/features.v1.safetensors",
+      "size_bytes": 213826144
+    },
+    {
+      "file_sha256": "e15a7cc504fecf185113618cf89fffb30c6c5045f26fce792f3011e244d852c2",
+      "reference_id": "compact_feature_report",
+      "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/features.v1.json",
+      "size_bytes": 436521
+    },
+    {
+      "file_sha256": "9de9471ff5915e3f34418bfec1c11d75cf5f0a87b8817cf0aa8dc404a80e91a1",
+      "reference_id": "compact_target_outcomes",
+      "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/labels.v1.json",
+      "size_bytes": 304444
+    },
+    {
+      "file_sha256": "6087f83038a0dfeccd05f21d6c94bb76dc0ff65327ce2b8ca045311b35c74e47",
+      "reference_id": "materialization_readiness_evidence",
+      "relative_path": "experiments/manifests/phase1g_qwen3_1_7b_readiness.v1.json",
+      "semantic_sha256": "426b90d9938b0dda30032314f84712191fc315c04024e9c27df7077f45021b36",
+      "size_bytes": 4487
+    },
+    {
+      "file_sha256": "423c73c8f7af509617ff4fd375edf8d5a6debf75d1eef2653a85453743930798",
+      "reference_id": "materialization_readiness_report",
+      "relative_path": "experiments/local/phase1g/qwen3_1_7b/consolidated/readiness.v1.json",
+      "semantic_sha256": "c914bd84bd8d549cccd8b78b2bd9b0d0b0861c0291a27a3d4975b8d39e628648",
+      "size_bytes": 11743
+    },
+    {
+      "file_sha256": "0245afb766398c6adf2d084e6f53daef2a51df28d587e29ff4a276d48e9ae15c",
+      "reference_id": "probe_v2_project",
+      "relative_path": "environments/probe_v2/pyproject.toml",
+      "size_bytes": 531
+    },
+    {
+      "file_sha256": "03de3dced4afb3bc5fd618310e55fb603c769040540c0db5909d9fb8dea7beaa",
+      "reference_id": "probe_v2_lock",
+      "relative_path": "environments/probe_v2/uv.lock",
+      "size_bytes": 7934
+    },
+    {
+      "file_sha256": "db82937e1f1830581a9553c7814f5c5fcacb6dfdef8310b43e9a812c887acaf5",
+      "reference_id": "probe_v2_python_version",
+      "relative_path": "environments/probe_v2/.python-version",
+      "size_bytes": 8
+    }
+  ],
+  "status": "structurally_recovered"
+}

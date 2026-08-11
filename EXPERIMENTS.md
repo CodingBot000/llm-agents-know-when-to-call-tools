@@ -22,7 +22,7 @@ leaderboard 하나로 합치지 않는다.
    아니었다. BFCL 479-row confirmation에서 risk-aware는 probe보다 accuracy와 4:1 cost가 좋았지만, fixed prompt
    router보다 accuracy와 cost가 나빴다. Population을 합쳐 winner를 다시 고르지 않는다.
 
-## 다음 고정 실험 — Phase 12 layer ablation
+## Phase 12 fixed layer ablation 결과
 
 기존 all-layer validation 결과를 이미 본 상태이므로 다음 비교를 독립 확인이라고 부르지 않는다. 수치 실행 전에
 hidden-state tuple index `14`와 `28`, train-only scaler, fixed `C=0.0001`, validation 167행, AUROC primary와
@@ -39,7 +39,21 @@ marker와 recovery provenance를 요구한다. Contract 시점에는 metric valu
 그 contract를 소비하는 fixed recovery runner는 이제 synthetic fixture에서 구현·검증됐다. 별도 recovery marker 이후에만
 corrected structural verifier가 stored aggregate를 읽고, original 세 파일은 hash·inode·mtime까지 불변이며 recovery 중
 source tensor load·fit·score는 0회다. Final-only evidence 복구와 post-recovery no-fit strict replay도 분리했다. Production
-`recover-evidence`와 metric value read는 아직 0회이므로 이 절의 결과 표는 계속 비어 있다.
+`recover-evidence`는 clean runner commit에서 정확히 한 번 성공했고 structural verify와 saved-parameter strict replay도
+PASS했다. Recovery 중 original production command 재호출, source tensor load, fit, rescore는 0회였다.
+
+| Representation | Tuple index | Validation AUROC | Δ vs all-layer | Validation log loss | Δ vs all-layer | Accuracy | Balanced accuracy | Confusion `(TN,FP,FN,TP)` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Middle single layer | 14 | `0.892888370737` | `-0.038181288254` | `0.617497909766` | `+0.202119853389` | `0.574850299401` | `0.513698630137` | `(2,71,0,94)` |
+| Last single layer | 28 | `0.811570970563` | `-0.119498688429` | `0.620778372885` | `+0.205400316507` | `0.604790419162` | `0.547945205479` | `(7,66,0,94)` |
+
+두 single-layer는 fixed validation에서 all-layer reference보다 AUROC가 낮고 log loss가 높았다. 두 confusion 모두 FN이 0인
+대신 FP가 많아 threshold `0.5`에서 tool 쪽으로 강하게 치우쳤다. AUROC ranking과 thresholded accuracy는 서로 다른 성질이므로
+last layer의 accuracy가 조금 높다는 사실을 더 좋은 representation이라는 winner 선택으로 바꾸지 않는다. 이 결과는 이미 본
+validation을 다시 사용한 `result_informed_validation_only_descriptive_ablation`이며 official-test confirmation, production
+representation 변경, causal/mechanistic claim이 아니다. Evidence file SHA-256은
+`279cecb691ad63d46ba75e4ba32ac8a04b5409b9405754ec7399f6d734155768`, semantic SHA-256은
+`81159f8316914e8c6143c6082de7eadb38551f84a1b79277723011b773e3e7dd`다.
 
 ## 실험 지도
 
@@ -56,6 +70,7 @@ source tensor load·fit·score는 0회다. Final-only evidence 복구와 post-re
 | ToolFailBench holdout | 959 rows | one-shot external holdout | probe `0.888425443170`; risk-aware `0.812304483837` | fixed extension의 부정적 결과 |
 | BFCL confirmation | 479 rows | one-shot cross-benchmark confirmation | accuracy probe/prompt/risk `0.549060542797 / 0.847599164927 / 0.716075156576` | routing-only, tool/answer correctness 없음, no winner |
 | Cross-benchmark divergence | aggregate 959 + 479 | result-informed post-hoc descriptive | first verify fail-closed 뒤 mapping-order-only v2 corrected replay PASS | risk-aware−probe accuracy/cost Δ: TFB `-0.076120959333 / +0.382690302398`, BFCL `+0.167014613779 / -0.298538622129`; pooled effect·winner 없음 |
+| Phase 12 single-layer ablation | validation binary-valid 167 | result-informed validation-only descriptive | middle-14 AUROC `0.892888370737`, last-28 `0.811570970563` | all-layer 대비 각각 `-0.038181288254` / `-0.119498688429`; no winner/policy change |
 
 ## 중요한 부정적 결과
 
