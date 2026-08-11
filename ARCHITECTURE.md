@@ -127,6 +127,8 @@ command 재실행을 금지했다. Hash algorithm 구분만 허용하는 additiv
 고정했다. 이 v2 계약은 Git commit/tree에만 SHA-1/40hex를 쓰고 content·semantic에는
 기존 SHA-256/64hex를 유지한다. Recovery는 별도 two-file local transaction으로 provenance를 남기고 tracked result evidence를
 마지막에 게시하지만, original final bundle과 source tensor를 수정·load하지 않고 fit·score도 다시 계산하지 않는다.
+Contract verifier는 authoring HEAD 자체가 아니라 failure commit ancestry와 contract commit의 preregistration Git blob을
+검사하므로 후속 clean recovery runner commit에서도 같은 contract bytes를 검증할 수 있다.
 
 ## 현재 범위 밖
 

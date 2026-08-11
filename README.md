@@ -112,6 +112,9 @@ Failure evidence commit 뒤 verifier/recovery v2 계약을 metric value 접근 �
 64자리 SHA-256은 바꾸지 않는다. Recovery command는 별도 durable marker 뒤 preserved report aggregate를 복사할 수 있지만
 source tensor load, fit/refit/rescore, 기존 `run` 재호출, final bundle 수정은 금지한다. Contract file SHA-256은
 `cccc06fc…`, semantic SHA-256은 `f9dd5585…`이며 recovery runner 두 파일은 아직 존재하지 않는다.
+첫 post-commit contract verify는 verifier가 authoring HEAD를 영구 고정한 탓에 fail-closed됐다. Contract JSON은 변경하지 않고,
+failure commit의 descendant 여부와 contract commit `689ebb2…`의 preregistration blob hash를 검사하도록 verifier만 후속
+정정했다. 같은 contract hash가 clean descendant에서 다시 PASS하며 metric/result 접근은 없었다.
 
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
@@ -1024,7 +1027,7 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Cross-benchmark divergence verified result | Corrected replay·structural verify·strict replay PASS; ToolFailBench risk-aware−probe accuracy/cost `-0.0761 / +0.3827`, BFCL `+0.1670 / -0.2985`; result `8405053f…`, report `20c71000…`, evidence `780967fa…`, pooled effect·winner 없음 |
 | Runtime observability | RSS·virtual size·current-process peak RSS·physical memory를 byte 단위로 분리; 현재 예시 RSS `20,332,544` vs VSZ `445,776,068,608`, 과거 99GB 원인 미확정 |
 | Portable CI | Clean-checkout explicit 19 modules / 116 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
-| Tests | Root unit 850개(skip 1) + integration 210개(skip 2); probe_v2 lock에서 Phase 12 runner 13개 별도 PASS, portfolio facts/links 4개 포함 |
+| Tests | Root unit 851개(skip 1) + integration 210개(skip 2); probe_v2 lock에서 Phase 12 runner 13개 별도 PASS, portfolio facts/links 4개 포함 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 

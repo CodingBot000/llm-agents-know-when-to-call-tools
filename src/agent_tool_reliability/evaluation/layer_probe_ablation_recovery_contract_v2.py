@@ -30,6 +30,8 @@ CONTRACT_VERSION = 2
 
 FAILURE_COMMIT = "d0540f6748232118f2a1582e615b3411bc6aad4d"
 FAILURE_TREE = "f4e0faff6b6dafc93096e638d535faf7754a8f37"
+CONTRACT_COMMIT = "689ebb2f6b7a0d6b5d6816a957da109216684adf"
+CONTRACT_TREE = "1c8ab9f659142811d809837f2edada659f65744c"
 FAILURE_EVIDENCE_FILE_SHA256 = (
     "715816ed4350c54d336a6c14ed86e8dea0c540d9ec52eaa6618944cd168f56fb"
 )
@@ -112,15 +114,46 @@ def _git_text(root: Path, *arguments: str) -> str:
     return result.stdout.rstrip("\n")
 
 
+def _git_bytes(root: Path, *arguments: str) -> bytes:
+    try:
+        result = subprocess.run(
+            ["git", *arguments],
+            cwd=root,
+            check=True,
+            capture_output=True,
+            timeout=30,
+        )
+    except (OSError, subprocess.SubprocessError) as error:
+        raise LayerProbeAblationRecoveryContractError(
+            "Git prerequisite file lookup failed"
+        ) from error
+    if result.stderr:
+        raise LayerProbeAblationRecoveryContractError(
+            "Git prerequisite file lookup wrote stderr"
+        )
+    return result.stdout
+
+
 def _verify_fixed_inputs(root: Path) -> Mapping[str, Any]:
     if root.absolute() != PROJECT_ROOT.absolute():
         raise LayerProbeAblationRecoveryContractError("project root differs")
-    if _git_text(root, "rev-parse", "HEAD") != FAILURE_COMMIT:
+    if _git_text(root, "rev-parse", f"{FAILURE_COMMIT}^{{tree}}") != FAILURE_TREE:
         raise LayerProbeAblationRecoveryContractError(
-            "recovery contract must be authored at the failure commit"
+            "failure Git tree differs"
         )
-    if _git_text(root, "rev-parse", "HEAD^{tree}") != FAILURE_TREE:
-        raise LayerProbeAblationRecoveryContractError("failure Git tree differs")
+    head = _git_text(root, "rev-parse", "HEAD")
+    try:
+        subprocess.run(
+            ["git", "merge-base", "--is-ancestor", FAILURE_COMMIT, head],
+            cwd=root,
+            check=True,
+            capture_output=True,
+            timeout=30,
+        )
+    except (OSError, subprocess.SubprocessError) as error:
+        raise LayerProbeAblationRecoveryContractError(
+            "current HEAD does not descend from the failure commit"
+        ) from error
     evidence_path = root / failure.FAILURE_EVIDENCE_RELATIVE_PATH
     if (
         evidence_path.is_symlink()
@@ -143,13 +176,29 @@ def _verify_fixed_inputs(root: Path) -> Mapping[str, Any]:
 
 def _implementation_hashes(root: Path) -> dict[str, str]:
     result: dict[str, str] = {}
+    head = _git_text(root, "rev-parse", "HEAD")
+    contract_commit_available = subprocess.run(
+        ["git", "merge-base", "--is-ancestor", CONTRACT_COMMIT, head],
+        cwd=root,
+        check=False,
+        capture_output=True,
+        timeout=30,
+    ).returncode == 0
+    if contract_commit_available and _git_text(
+        root, "rev-parse", f"{CONTRACT_COMMIT}^{{tree}}"
+    ) != CONTRACT_TREE:
+        raise LayerProbeAblationRecoveryContractError("contract Git tree differs")
     for relative in PREREGISTRATION_FILES:
-        path = root / relative
-        if path.is_symlink() or not path.is_file():
-            raise LayerProbeAblationRecoveryContractError(
-                f"preregistration file is missing: {relative}"
-            )
-        result[relative] = _sha256_file(path)
+        if contract_commit_available:
+            payload = _git_bytes(root, "show", f"{CONTRACT_COMMIT}:{relative}")
+            result[relative] = hashlib.sha256(payload).hexdigest()
+        else:
+            path = root / relative
+            if path.is_symlink() or not path.is_file():
+                raise LayerProbeAblationRecoveryContractError(
+                    f"preregistration file is missing: {relative}"
+                )
+            result[relative] = _sha256_file(path)
     return result
 
 

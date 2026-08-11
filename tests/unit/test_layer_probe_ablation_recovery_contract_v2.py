@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from copy import deepcopy
+import hashlib
 import unittest
 
 from agent_tool_reliability.evaluation import (
@@ -73,6 +74,26 @@ class LayerProbeAblationRecoveryContractV2Tests(unittest.TestCase):
         value = recovery.verify_contract_file()
         self.assertEqual(value, recovery.author_contract())
         self.assertEqual(len(recovery.contract_file_sha256()), 64)
+
+    def test_preregistration_hash_comes_from_contract_commit_blob(self) -> None:
+        value = recovery.author_contract()
+        relative = (
+            "src/agent_tool_reliability/evaluation/"
+            "layer_probe_ablation_recovery_contract_v2.py"
+        )
+        committed = recovery._git_bytes(
+            recovery.PROJECT_ROOT,
+            "show",
+            f"{recovery.CONTRACT_COMMIT}:{relative}",
+        )
+        self.assertEqual(
+            value["implementation"]["preregistration_files"][relative],
+            hashlib.sha256(committed).hexdigest(),
+        )
+        self.assertNotEqual(
+            hashlib.sha256((recovery.PROJECT_ROOT / relative).read_bytes()).hexdigest(),
+            hashlib.sha256(committed).hexdigest(),
+        )
 
 
 if __name__ == "__main__":

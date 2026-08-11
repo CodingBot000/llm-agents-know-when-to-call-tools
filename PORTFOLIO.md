@@ -82,7 +82,7 @@ risk-aware보다 좋았다. 이 차이를 한 benchmark의 winner로 통합하�
 
 ## 검증 규모와 한계
 
-- Local full suite: unit `850` (probe-stack isolation skip `1`), integration `210` (intentional skip `2`)
+- Local full suite: unit `851` (probe-stack isolation skip `1`), integration `210` (intentional skip `2`)
 - Locked `environments/probe_v2` targeted suite: Phase 12 runner unit/integration `13/13` PASS
 - Clean source export: portable `116` tests
 - GitHub Actions: workflow configured, hosted success는 아직 미측정
