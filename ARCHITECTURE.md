@@ -17,11 +17,14 @@ flowchart LR
     F --> H["Validation and routing pilots"]
     F --> I["Multi-step transfer"]
     F --> J["ToolFailBench holdout"]
+    F --> M["BFCL confirmation"]
     G --> K["Raw-free committed evidence"]
     H --> K
     I --> K
     J --> K
-    K --> L["Unified evaluation catalog"]
+    M --> K
+    K --> L["10-source unified catalog v2"]
+    L --> N["Preregistered cross-benchmark descriptive decomposition"]
 ```
 
 ## Code responsibilities
@@ -95,9 +98,12 @@ Raw-free는 “아무 데이터도 없다”는 뜻이 아니라, 공개 검증�
 
 ## Evaluation boundary
 
-[`scripts/evaluate.py`](scripts/evaluate.py)는 9개 committed result를 source-specific adapter로 읽는다. Metric 이름을 통일하지만
-population과 scientific role을 함께 보존하고 cross-population leaderboard를 만들지 않는다. 자세한 숫자는
-[EXPERIMENTS.md](EXPERIMENTS.md), failure mechanism은 [FAILURE_ANALYSIS.md](FAILURE_ANALYSIS.md)에 있다.
+[`scripts/evaluate.py`](scripts/evaluate.py)는 immutable v1의 9개 committed result를, additive
+[`scripts/evaluate_v2.py`](scripts/evaluate_v2.py)는 BFCL을 포함한 10개 result를 source-specific adapter로 읽는다. Metric
+이름을 통일하지만 population과 scientific role을 함께 보존하고 cross-population leaderboard를 만들지 않는다.
+사전등록된 `build_cross_benchmark_divergence_analysis.py`도 두 aggregate를 합치지 않고 source별 same-row·direct/tool·native
+subgroup·band contribution만 결정적으로 분해한다. 자세한 숫자는 [EXPERIMENTS.md](EXPERIMENTS.md), failure mechanism은
+[FAILURE_ANALYSIS.md](FAILURE_ANALYSIS.md)에 있다.
 
 ## 현재 범위 밖
 
