@@ -80,7 +80,7 @@ trace ID·query·task ID·tool result를 되돌려 출력하지 않는다. 위 `
 
 `scripts/check.py`는 두 범위를 의도적으로 구분한다.
 
-- `portable`: clean checkout에서도 존재하는 tracked source/evidence만 사용하는 explicit module 23개, 현재 156 tests
+- `portable`: clean checkout에서도 존재하는 tracked source/evidence만 사용하는 explicit module 24개, 현재 164 tests
 - `full`: local ignored experiment artifacts까지 가진 연구 workstation에서 unit/integration discovery 전체 실행
 
 ```bash

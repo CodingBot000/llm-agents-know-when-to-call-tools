@@ -169,4 +169,4 @@ Langfuse/LangSmith/MLflow/W&B 같은 외부 backend는 선택 사항으로 남�
 - Multi-step live tool execution success
 - ToolFailBench Result-Ignore/Output-Fabrication 최종 answer-quality evaluation
 - Phase 13 agent-trace의 실제 agent/workflow adapter와 production trace 관찰
-- Docker image와 hosted CI의 실제 성공 관찰
+- Pinned Docker scaffold의 local image build/run과 hosted CI의 실제 성공 관찰

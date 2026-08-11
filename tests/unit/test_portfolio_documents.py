@@ -12,6 +12,7 @@ PORTFOLIO_DOCUMENTS = (
     "ARCHITECTURE.md",
     "FAILURE_ANALYSIS.md",
     "OBSERVABILITY.md",
+    "DOCKER.md",
 )
 
 

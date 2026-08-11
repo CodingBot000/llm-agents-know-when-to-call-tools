@@ -26,6 +26,7 @@ PORTABLE_TEST_MODULES = (
     "tests.unit.test_resource_snapshot",
     "tests.unit.test_agent_trace_contract",
     "tests.unit.test_agent_trace",
+    "tests.unit.test_docker_portability",
     "tests.unit.test_project_checks",
     "tests.unit.test_portfolio_documents",
     "tests.integration.test_unified_eval_harness_cli",

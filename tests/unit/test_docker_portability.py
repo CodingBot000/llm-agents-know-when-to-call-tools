@@ -1,0 +1,105 @@
+from __future__ import annotations
+
+from pathlib import Path
+import re
+import unittest
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+DOCKERFILE = PROJECT_ROOT / "Dockerfile"
+DOCKERIGNORE = PROJECT_ROOT / ".dockerignore"
+DOCUMENT = PROJECT_ROOT / "DOCKER.md"
+PYTHON_REFERENCE = (
+    "python:3.11.15-slim-bookworm@"
+    "sha256:d29f48a31a8b408ed19272ca1e7b10ebae13b240a27e862d3d4217c528e2e0c3"
+)
+UV_REFERENCE = (
+    "ghcr.io/astral-sh/uv:0.11.19@"
+    "sha256:b46b03ddfcfbf8f547af7e9eaefdf8a39c8cebcba7c98858d3162bd28cf536f6"
+)
+
+
+class DockerPortabilityTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.dockerfile = DOCKERFILE.read_text(encoding="utf-8")
+        self.ignore = DOCKERIGNORE.read_text(encoding="utf-8")
+
+    def test_python_and_uv_images_are_version_and_manifest_digest_pinned(self) -> None:
+        self.assertIn(PYTHON_REFERENCE, self.dockerfile)
+        self.assertIn(UV_REFERENCE, self.dockerfile)
+        self.assertNotIn(":latest", self.dockerfile)
+        self.assertEqual(len(re.findall(r"@sha256:[0-9a-f]{64}", self.dockerfile)), 2)
+
+    def test_linux_process_observer_dependency_is_direct_version_pinned(self) -> None:
+        self.assertIn("procps=2:4.0.2-3", self.dockerfile)
+        self.assertIn("rm -rf /var/lib/apt/lists/*", self.dockerfile)
+
+    def test_python_dependencies_use_the_committed_lock_without_project_install(self) -> None:
+        self.assertIn(
+            "uv sync --locked --no-install-project --python /usr/local/bin/python",
+            self.dockerfile,
+        )
+        self.assertIn("UV_PYTHON_DOWNLOADS=never", self.dockerfile)
+        self.assertNotIn("pip install", self.dockerfile)
+        self.assertNotIn("curl ", self.dockerfile)
+
+    def test_build_and_runtime_execute_the_exact_portable_boundary_offline(self) -> None:
+        self.assertIn(
+            "RUN --network=none python scripts/check.py portable --offline",
+            self.dockerfile,
+        )
+        self.assertIn(
+            'CMD ["python", "scripts/check.py", "portable", "--offline"]',
+            self.dockerfile,
+        )
+        for variable in ("UV_OFFLINE=1", "HF_HUB_OFFLINE=1", "TRANSFORMERS_OFFLINE=1"):
+            self.assertIn(variable, self.dockerfile)
+
+    def test_container_drops_root_before_verification_and_runtime(self) -> None:
+        user_index = self.dockerfile.index("USER 65532:65532")
+        check_index = self.dockerfile.index("RUN --network=none")
+        command_index = self.dockerfile.index("CMD [")
+        self.assertLess(user_index, check_index)
+        self.assertLess(user_index, command_index)
+
+    def test_context_is_deny_by_default_and_excludes_local_artifact_roots(self) -> None:
+        meaningful = [
+            line.strip()
+            for line in self.ignore.splitlines()
+            if line.strip() and not line.lstrip().startswith("#")
+        ]
+        self.assertEqual(meaningful[0], "**")
+        for forbidden_exception in (
+            "!/docs/",
+            "!/.git/",
+            "!/.venv/",
+            "!/environments/",
+            "!/data/raw/",
+            "!/data/processed/",
+            "!/data/cache/",
+            "!/experiments/local/",
+        ):
+            self.assertNotIn(forbidden_exception, meaningful)
+
+    def test_context_explicitly_allows_only_portable_source_and_raw_free_evidence(self) -> None:
+        for required in (
+            "!/configs/**",
+            "!/data/manifests/**",
+            "!/data/notices/**",
+            "!/experiments/manifests/**",
+            "!/models/manifests/**",
+            "!/scripts/**",
+            "!/src/**",
+            "!/tests/**",
+        ):
+            self.assertIn(required, self.ignore)
+
+    def test_document_does_not_claim_an_unmeasured_build_or_hosted_success(self) -> None:
+        text = DOCUMENT.read_text(encoding="utf-8")
+        self.assertIn("아직 “Docker build PASS”라고 주장하지 않는다", text)
+        self.assertIn("Hosted GitHub Actions의 실제 성공 관찰", text)
+        self.assertIn("--network none", text)
+
+
+if __name__ == "__main__":
+    unittest.main()
