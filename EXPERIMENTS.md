@@ -75,6 +75,8 @@ uv run --locked --offline python scripts/check.py full --offline
 - Threshold·prompt·winner를 결과를 본 뒤 다시 선택하지 않는다.
 - Catalog v1은 immutable predecessor로 유지하고 v2는 committed BFCL aggregate만 추가한다.
 - ToolFailBench와 BFCL의 risk-aware 효과 방향이 달라도 cross-population ranking이나 새 policy 선택으로 바꾸지 않는다.
+- 후속 divergence 분석은 두 결과를 이미 본 post-hoc exploratory 단계로 표시하고, committed aggregate의 same-row·
+  direct/tool·source-native subgroup·band composition만 고정식으로 분해한다. Pooled effect·causal claim·새 winner는 금지한다.
 - 논문의 exact vLLM/BF16/tensor-parallel Probe&Prefill reproduction을 완료했다고 주장하지 않는다.
 
 관련 문서: [PAPER_REPRODUCTION.md](PAPER_REPRODUCTION.md), [ARCHITECTURE.md](ARCHITECTURE.md),
