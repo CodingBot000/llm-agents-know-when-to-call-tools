@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 11 진행 — cross-benchmark divergence one-shot 결과 보존, 최초 verify fail-closed**
+**Phase 11 진행 — divergence verifier-only correction v2 사전등록 완료**
 
 빠른 검토: [Portfolio](PORTFOLIO.md) · [Experiments](EXPERIMENTS.md) · [Architecture](ARCHITECTURE.md) ·
 [Failure analysis](FAILURE_ANALYSIS.md) · [Observability](OBSERVABILITY.md) ·
@@ -59,8 +59,13 @@ Committed runner에서 production build를 정확히 한 번 실행해 raw-free 
 `scripts/...`→`src/...` 순서로 저장했는데 verifier가 같은 key set을 사전등록 tuple의 `src/...`→`scripts/...` 순서와
 직접 비교한 데 있다. Git tree/blob 검증과 deterministic decomposition replay에는 도달하지 않았다. 따라서 두 result
 파일은 SHA `8405053f…` / `20c71000…`로 수정 없이 보존하며, metric을 해석하거나 결과 주장을 수용하지 않는다. 이 상태와
-원인은 raw-free failure evidence SHA `a922fd19…`로 별도 고정했다. 다음 허용 경계는 기존 result을 재계산·덮어쓰지 않는
-versioned verifier-only correction을 먼저 사전등록하는 것이다.
+원인은 raw-free failure evidence SHA `a922fd19…`로 별도 고정했다.
+
+그 failure evidence를 predecessor로 하는 verifier-only correction v2도 corrected replay 전에 별도 계약으로 고정했다.
+유일한 허용 변경은 stored source mapping을 order-sensitive tuple로 비교하지 않고 exact key set과 per-key SHA로 검증하는
+것이다. Stored commit/tree/blob/ancestry, 원래 산술·reconciliation·Markdown renderer와 result bytes는 그대로 유지한다.
+Corrected verify는 별도 committed runner에서 durable marker 뒤에만 실행할 수 있고, 성공 evidence가 생기기 전에는 result
+claim을 수용하지 않는다. Contract SHA는 `520c001a…`이며 현재 corrected replay·metric 해석은 여전히 0회다.
 
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
@@ -968,9 +973,10 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Unified evaluation catalog | 9개 committed result의 provenance·population·scientific role·metric을 표준화; JSON `7c971d97…`, Markdown `37e6c360…`; cross-population ranking/metric recomputation 없음 |
 | Unified evaluation catalog v2 | Immutable v1 + BFCL = 10개 source; JSON `231720bc…`, Markdown `91cd89a7…`; aggregate 검산만 수행하고 새 metric·ranking·selection 없음 |
 | Cross-benchmark divergence verify failure | Production build 1회 뒤 최초 verify가 source mapping key-order/tuple-order 비교에서 fail-closed; result bytes 보존, evidence `a922fd19…`, metric 해석·결과 수용 0회 |
+| Divergence verifier correction v2 contract | Mapping order만 비의미화하고 exact key/hash·Git provenance·기존 산술/renderer/result bytes를 고정; contract `520c001a…`, corrected replay 0회 |
 | Runtime observability | RSS·virtual size·current-process peak RSS·physical memory를 byte 단위로 분리; 현재 예시 RSS `20,332,544` vs VSZ `445,776,068,608`, 과거 99GB 원인 미확정 |
 | Portable CI | Clean-checkout explicit 19 modules / 116 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
-| Tests | Root unit 819개 + integration 199개(의도된 skip 1개), portfolio facts/links 4개 포함 |
+| Tests | Root unit 827개 + integration 201개(의도된 skip 1개), portfolio facts/links 4개 포함 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 

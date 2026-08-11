@@ -1,0 +1,193 @@
+{
+  "boundaries": {
+    "causal_or_significance_claim_allowed": false,
+    "corrected_aggregate_replay_allowed": true,
+    "fit_prediction_or_tool_operation_allowed": false,
+    "new_policy_prompt_threshold_or_winner_selection_allowed": false,
+    "pooled_cross_population_effect_allowed": false,
+    "result_bytes_delete_move_modify_or_overwrite_allowed": false,
+    "result_metric_interpretation_during_correction_allowed": false,
+    "row_level_values_or_manual_case_inspection_allowed": false
+  },
+  "contract_version": 2,
+  "correction": {
+    "allowed_change_count": 1,
+    "exact_expected_key_set": [
+      "src/agent_tool_reliability/evaluation/cross_benchmark_divergence_analysis.py",
+      "scripts/build_cross_benchmark_divergence_analysis.py"
+    ],
+    "exact_per_key_sha256_required": true,
+    "mapping_entry_order_is_semantic": false,
+    "new_validation": "mapping type and exact key set, then exact per-key SHA-256",
+    "old_validation": "tuple(source_files) equals preregistered runner tuple",
+    "scope": "stored_runner_source_mapping_order_only",
+    "stored_commit_tree_blob_and_ancestry_checks_required": true
+  },
+  "failure_on_corrected_verification": {
+    "automatic_result_rebuild_allowed": false,
+    "existing_result_or_failure_evidence_mutation_allowed": false,
+    "result_claim_accepted": false,
+    "versioned_failure_record_required_before_further_correction": true
+  },
+  "fixed_inputs": {
+    "failure_evidence": {
+      "file_sha256": "a922fd194a8964569edda5fd901d9f874e4b04808173db4a5973c28fc8ac8ab2",
+      "relative_path": "experiments/manifests/phase11_cross_benchmark_divergence_verification_failure.v1.json",
+      "size_bytes": 3542
+    },
+    "original_contract": {
+      "file_sha256": "7c9fbd7c3404612e312ba381a0b0f038db66a61620d99b9341e671705b49c04a",
+      "relative_path": "configs/analysis/toolfailbench_bfcl_risk_aware_divergence.v1.json",
+      "size_bytes": 7502
+    },
+    "original_runner_files": {
+      "scripts/build_cross_benchmark_divergence_analysis.py": {
+        "file_sha256": "def4996090566c5bbed30a52d2c2dc4e3c4fca5c10a3b4aaa87f70086cb9dd83",
+        "relative_path": "scripts/build_cross_benchmark_divergence_analysis.py",
+        "size_bytes": 3696
+      },
+      "src/agent_tool_reliability/evaluation/cross_benchmark_divergence_analysis.py": {
+        "file_sha256": "91a298a0534e4be4dd3c8f1e64d395224d7a68fa79fe62fa3beb9c676dd87d3d",
+        "relative_path": "src/agent_tool_reliability/evaluation/cross_benchmark_divergence_analysis.py",
+        "size_bytes": 40660
+      }
+    },
+    "preserved_result_files": {
+      "experiments/analysis/phase11_cross_benchmark_risk_aware_divergence.v1.json": {
+        "file_sha256": "8405053fecb338bb8e2b789d30f4b3952bb55a9f0d26832f19afc95d04eeeaa8",
+        "relative_path": "experiments/analysis/phase11_cross_benchmark_risk_aware_divergence.v1.json",
+        "size_bytes": 18345
+      },
+      "experiments/analysis/phase11_cross_benchmark_risk_aware_divergence.v1.md": {
+        "file_sha256": "20c71000355574e07d3404c60dfc26b8197a08fee5a260d285bdbc5d55a19f79",
+        "relative_path": "experiments/analysis/phase11_cross_benchmark_risk_aware_divergence.v1.md",
+        "size_bytes": 8199
+      }
+    }
+  },
+  "future_evidence_schema": {
+    "exact_top_level_fields": [
+      "boundaries",
+      "contract",
+      "corrected_verification",
+      "execution",
+      "fixed_results",
+      "raw_free",
+      "scope",
+      "semantic_sha256",
+      "status"
+    ],
+    "metric_or_decomposition_values_persisted": false,
+    "raw_free": true,
+    "scope": "phase11-cross-benchmark-divergence-verifier-correction-v2-evidence",
+    "status": "verified"
+  },
+  "future_local_report_schema": {
+    "exact_top_level_fields": [
+      "boundaries",
+      "contract",
+      "corrected_verification",
+      "execution",
+      "fixed_results",
+      "marker_reference",
+      "raw_free",
+      "scope",
+      "semantic_sha256",
+      "status"
+    ],
+    "metric_or_decomposition_values_persisted": false,
+    "report_leaf": "verification.v2.json",
+    "scope": "phase11-cross-benchmark-divergence-verifier-correction-v2-local-report",
+    "status": "verified"
+  },
+  "implementation": {
+    "authoring_files": {
+      "scripts/prepare_cross_benchmark_divergence_verifier_v2.py": {
+        "file_sha256": "17165eaaf9e0e7a9839f8ab2f7e1fd70fa6803dd0d308bcbe316c90e63f7bdc9",
+        "relative_path": "scripts/prepare_cross_benchmark_divergence_verifier_v2.py",
+        "size_bytes": 2134
+      },
+      "src/agent_tool_reliability/evaluation/cross_benchmark_divergence_verifier_contract_v2.py": {
+        "file_sha256": "d1ff5d54db31e184737ae89459aa8e09be3f348da437a5da4651699bd6066265",
+        "relative_path": "src/agent_tool_reliability/evaluation/cross_benchmark_divergence_verifier_contract_v2.py",
+        "size_bytes": 25927
+      }
+    },
+    "planned_runner_files": [
+      "scripts/verify_cross_benchmark_divergence_v2.py",
+      "src/agent_tool_reliability/evaluation/cross_benchmark_divergence_verifier_v2.py"
+    ],
+    "runner_files_present_during_authoring": false
+  },
+  "lifecycle": {
+    "commands": [
+      "verify-input",
+      "verify-result",
+      "verify",
+      "strict-replay"
+    ],
+    "contract_commit_required_before_corrected_verification": true,
+    "corrected_verification_confirmation_required": true,
+    "durable_marker_before_source_aggregate_load_or_replay": true,
+    "evidence_only_recovery_replays_aggregate": false,
+    "final_directory": "experiments/local/phase11/cross_benchmark_divergence_verifier_v2",
+    "final_inventory": [
+      "verification.v2.json"
+    ],
+    "future_evidence_path": "experiments/manifests/phase11_cross_benchmark_divergence_verifier_correction.v2.json",
+    "marker_candidate_directory": "experiments/local/phase11/.cross_benchmark_divergence_verifier_v2.candidate",
+    "marker_leaf": "attempt.v2.json",
+    "marker_unlink_after_report_fsync_and_strict_verify": true,
+    "no_clobber_directory_publish": true,
+    "preserved_result_files_must_remain_untracked_until_verified": true,
+    "result_acceptance_requires": [
+      "corrected stored execution provenance validation",
+      "fixed source aggregate revalidation",
+      "deterministic expected JSON canonical equality",
+      "deterministic Markdown byte equality",
+      "raw-free scan",
+      "exclusive verification evidence publication"
+    ],
+    "runner_commit_must_be_clean_descendant_of_contract_commit": true,
+    "runner_files_must_be_absent_in_contract_commit": true,
+    "state_machine": {
+      "candidate_present": "terminal-fail-preserve-no-retry",
+      "final_and_evidence_present": "skip-structural-verify",
+      "final_present_evidence_absent": "evidence-only-finalize-no-replay",
+      "nothing_present": "start",
+      "tracked_evidence_present_final_absent": "terminal-fail-preserve"
+    },
+    "strict_replay_requires_verified_evidence": true,
+    "strict_replay_writes_allowed": false,
+    "verification_evidence_published_last": true,
+    "verify_input_replay_allowed": false,
+    "verify_result_evidence_no_clobber": true,
+    "verify_structural_replay_allowed": false
+  },
+  "predecessor": {
+    "commit": "99cc61beaa72aa0e7b137ffd46780af74f7cf8a9",
+    "tree": "a6945b53c5a92c2eead0b757d444c12ceb3a3ec9"
+  },
+  "predecessor_result_files_tracked": false,
+  "preservation": {
+    "decomposition_formula_or_reconciliation_change_allowed": false,
+    "markdown_renderer_change_allowed": false,
+    "original_analysis_contract_semantic_sha256": "150952caf57ba5a380480b8e0cbcf27402d938a68c9bc6d029c1b416897900ab",
+    "original_result_scope_or_semantic_change_allowed": false,
+    "original_runner_source_hash_change_allowed": false,
+    "source_aggregate_or_population_change_allowed": false
+  },
+  "prior_observation": {
+    "downstream_git_tree_or_blob_checks_reached": false,
+    "downstream_result_recomputation_reached": false,
+    "failure_evidence_semantic_sha256": "ffabbbd414a750059a5bb5cf6042fb7425b3f0b0fc3ded4ba370a495bbf0f0ea",
+    "first_verification_failure_kind": "canonical_json_sorted_mapping_order_compared_to_preregistered_tuple_order",
+    "preserved_result_semantic_sha256": "e29b0fb61d9fa648f17023574711299637792d6c5cec83f7cb778b598749c29b",
+    "result_claim_accepted": false,
+    "same_key_set": true,
+    "same_tuple": false
+  },
+  "scope": "phase11-cross-benchmark-divergence-verifier-correction-v2",
+  "semantic_sha256": "dc42ad8955095cca35a99c8f073f9108f99a049ee6c9da439fec8ca3de6be160",
+  "status": "preregistered-before-corrected-verification"
+}

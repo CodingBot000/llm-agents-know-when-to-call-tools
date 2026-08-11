@@ -65,7 +65,8 @@ risk-aware보다 좋았다. 이 차이를 한 benchmark의 winner로 통합하�
 
 사전등록된 cross-benchmark decomposition을 한 번 실행한 뒤 최초 verifier가 provenance mapping 순서 비교에서 중단됐다.
 출력 두 파일을 재실행·덮어쓰기·해석하지 않고 exact hash로 보존했으며, 원인과 재시도 금지 경계를 raw-free failure evidence로
-남겼다. 계산 완료와 검증 완료를 서로 다른 상태로 다루는 재현성 원칙을 실제 실패에 적용했다.
+남겼다. 이어서 mapping order만 교정하고 key/hash·Git provenance·산술·renderer는 유지하는 v2 계약을 corrected replay 전에
+사전등록했다. 계산 완료와 검증 완료를 서로 다른 상태로 다루는 재현성 원칙을 실제 실패에 적용했다.
 
 ## 실패에서 얻은 연구 결론
 
@@ -77,7 +78,7 @@ risk-aware보다 좋았다. 이 차이를 한 benchmark의 winner로 통합하�
 
 ## 검증 규모와 한계
 
-- Local full suite: unit `819`, integration `199` (intentional skip `1`)
+- Local full suite: unit `827`, integration `201` (intentional skip `1`)
 - Clean source export: portable `116` tests
 - GitHub Actions: workflow configured, hosted success는 아직 미측정
 - Exact official paper reproduction은 아님: Apple MPS/FP16 independent protocol이며 official vLLM/BF16/tensor-parallel grid를 실행하지 않음
