@@ -105,6 +105,10 @@ Raw-free는 “아무 데이터도 없다”는 뜻이 아니라, 공개 검증�
 subgroup·band contribution만 결정적으로 분해한다. 자세한 숫자는 [EXPERIMENTS.md](EXPERIMENTS.md), failure mechanism은
 [FAILURE_ANALYSIS.md](FAILURE_ANALYSIS.md)에 있다.
 
+최초 divergence verifier의 mapping-order 오류는 원 result을 다시 만들지 않고 additive v2 verifier로 격리했다. V2는
+exact mapping key set·per-key SHA·stored Git tree/blob/ancestry를 검증한 뒤에만 기존 계산·Markdown renderer를 그대로
+replay하며, durable marker 이후 실패는 같은 version retry를 막고 성공 report에는 metric 값을 복제하지 않는다.
+
 ## 현재 범위 밖
 
 - 공식 vLLM/BF16/tensor-parallel pipeline의 exact runtime reproduction

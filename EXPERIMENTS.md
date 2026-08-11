@@ -36,7 +36,7 @@ leaderboard 하나로 합치지 않는다.
 | ToolFailBench pilot | 40 rows | descriptive external pilot | accuracy default/probe/prompt `0.650 / 0.875 / 0.725` | routing-only, no winner |
 | ToolFailBench holdout | 959 rows | one-shot external holdout | probe `0.888425443170`; risk-aware `0.812304483837` | fixed extension의 부정적 결과 |
 | BFCL confirmation | 479 rows | one-shot cross-benchmark confirmation | accuracy probe/prompt/risk `0.549060542797 / 0.847599164927 / 0.716075156576` | routing-only, tool/answer correctness 없음, no winner |
-| Cross-benchmark divergence | aggregate 959 + 479 | result-informed post-hoc descriptive | build 1회, first verify fail-closed; v2 correction contract preregistered | result bytes 보존; corrected replay·metric 해석·결과 claim 수용 0회 |
+| Cross-benchmark divergence | aggregate 959 + 479 | result-informed post-hoc descriptive | build 1회, first verify fail-closed; v2 contract+runner committed before replay | result bytes 보존; production corrected replay·metric 해석·결과 claim 수용 0회 |
 
 ## 중요한 부정적 결과
 
@@ -81,7 +81,8 @@ uv run --locked --offline python scripts/check.py full --offline
 - Fixed runner의 production build는 정확히 한 번 수행됐지만 최초 verify가 stored source mapping의 canonical key order와
   preregistered tuple order를 직접 비교해 fail-closed됐다. Result JSON/Markdown은 수정 없이 보존했고 metric을 해석하거나
   결과 주장을 수용하지 않았다. Verifier-only v2 계약은 mapping order만 비의미화하고 exact key/hash와 나머지 검증을
-  보존하도록 사전등록했다. 그 계약을 소비하는 runner가 별도 commit되기 전에는 corrected verify를 실행하지 않는다.
+  보존하도록 사전등록했다. 그 계약을 소비하는 runner도 합성 상태 머신만으로 별도 commit하며, 해당 clean commit의
+  `verify-input`이 `start`를 확인하기 전에는 corrected verify를 실행하지 않는다.
 - 논문의 exact vLLM/BF16/tensor-parallel Probe&Prefill reproduction을 완료했다고 주장하지 않는다.
 
 관련 문서: [PAPER_REPRODUCTION.md](PAPER_REPRODUCTION.md), [ARCHITECTURE.md](ARCHITECTURE.md),
