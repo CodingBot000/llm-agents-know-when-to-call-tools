@@ -53,15 +53,34 @@ Phase 13의 runtime trace를 쓰기 전에 [`configs/observability/agent_trace.v
 - Git: query·task ID·trace ID·tool result가 있는 개별 trace 금지; 향후 summary도 count·latency aggregate·hash만 허용
 - validation: strict JSON, NaN/Infinity 거부, bool/integer 구분, nested credential-like key 검사
 
-이 단계에서는 contract만 author/verify했으므로 production trace, 기존 local trace read, agent/model, tool, performance metric은
-모두 0회다. Runtime serializer/validator와 실제 workflow adapter는 후속 stage다. 외부 telemetry backend는 선택 사항이며
-현재는 network access나 새 dependency를 요구하지 않는다.
+Contract 사전등록 단계에서는 production trace, 기존 local trace read, agent/model, tool, performance metric이 모두 0회였다.
+그 clean contract commit의 descendant에서 validator와 local persistence를 구현했지만 실제 workflow adapter는 아직 연결하지
+않았다. 구현 테스트는 저장소 밖 synthetic trace만 사용하므로 production trace write와 기존 local trace read도 계속 0회다.
+외부 telemetry backend는 선택 사항이며 현재는 network access나 새 dependency를 요구하지 않는다.
+
+```bash
+# stdin의 trace 한 건을 검증만 하고 raw field를 출력하지 않는다.
+uv run --locked --offline python scripts/validate_agent_trace.py validate --offline < trace.json
+
+# 같은 입력을 fixed ignored local root에 한 번만 저장한다.
+uv run --locked --offline python scripts/validate_agent_trace.py \
+  store --offline --confirm-store < trace.json
+
+# trace ID에 대응하는 local final을 수정 없이 검증한다.
+uv run --locked --offline python scripts/validate_agent_trace.py \
+  verify --offline --trace-id 0123456789abcdef0123456789abcdef
+```
+
+`store`는 trace root `0700`, final file `0600`을 요구한다. Candidate를 fsync한 뒤 hard link로 final을 exclusive publish하며,
+중간 실패 candidate와 기존 final을 자동 삭제하거나 덮어쓰지 않는다. CLI 성공 summary는 file hash와 operation flag만 출력하고
+trace ID·query·task ID·tool result를 되돌려 출력하지 않는다. 위 `trace.json`도 설명용 이름일 뿐이며 실제 입력 파일은 Git에
+추적하지 않는 임시/private 위치에 두거나 stdin pipe로 바로 전달해야 한다.
 
 ## 검증 경계
 
 `scripts/check.py`는 두 범위를 의도적으로 구분한다.
 
-- `portable`: clean checkout에서도 존재하는 tracked source/evidence만 사용하는 explicit module 21개, 현재 128 tests
+- `portable`: clean checkout에서도 존재하는 tracked source/evidence만 사용하는 explicit module 23개, 현재 156 tests
 - `full`: local ignored experiment artifacts까지 가진 연구 workstation에서 unit/integration discovery 전체 실행
 
 ```bash

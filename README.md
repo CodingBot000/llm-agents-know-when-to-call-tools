@@ -4,7 +4,7 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 13 진행 중 — 최소 agent-trace schema·privacy contract 사전등록 완료**
+**Phase 13 진행 중 — 최소 agent-trace validator·local persistence 구현 완료**
 
 빠른 검토: [Portfolio](PORTFOLIO.md) · [Experiments](EXPERIMENTS.md) · [Architecture](ARCHITECTURE.md) ·
 [Failure analysis](FAILURE_ANALYSIS.md) · [Observability](OBSERVABILITY.md) ·
@@ -141,8 +141,16 @@ schema와 privacy boundary를 먼저 고정했다. Roadmap의 12개 필드에 `s
 `direct`/`tool` route의 교차 필드 규칙, strict JSON·finite number·credential-key 차단, per-trace local-only 저장과 tracked
 per-trace 금지를 [`configs/observability/agent_trace.v1.json`](configs/observability/agent_trace.v1.json)에 기록했다.
 Contract author/verify는 standard library만 사용하며 기존 local trace, model/agent, tool, performance metric과 production trace를
-모두 0회 다뤘다. Runtime serializer/validator 두 파일은 contract commit의 descendant에서 synthetic trace로 구현하도록
-의도적으로 아직 만들지 않았다. 외부 telemetry backend도 이번 단계에는 붙이지 않는다.
+모두 0회 다뤘다. Contract commit 시점에는 runtime serializer/validator 두 파일을 의도적으로 만들지 않았고, 외부 telemetry
+backend도 붙이지 않았다.
+
+그 clean contract commit의 descendant에서 standard-library-only validator와 local serializer를 구현했다. Strict loader는
+duplicate key·NaN/Infinity·type/range drift·nested credential-like key를 거부하고, direct/tool 및 final-status/verifier 관계를
+검증한다. Store는 ignored fixed root에 `0700` directory와 `0600` pretty-JSON candidate를 만든 뒤 fsync하고 hard-link
+no-clobber로 final을 게시한다. Publish 중 실패한 candidate는 삭제하지 않아 같은 trace ID retry를 막는다. Offline CLI는 stdin
+`validate`, 명시적 확인이 필요한 `store`, trace ID 기반 read-only `verify`만 제공하고 summary에 raw/sensitive 값을 내보내지
+않는다. 28개 runtime test는 모두 저장소 밖 synthetic trace만 사용했으며 production trace write, 기존 local trace read,
+agent/model/tool/metric, network는 여전히 0회다. 실제 workflow adapter는 별도 후속 stage로 남긴다.
 
 다음 Phase 8은 ToolFailBench external validation이다. 첫 source contract는 official GitHub commit
 `c8be7fb0…`의 v5 task/tool/system-prompt 15개 blob과 1,000행 기대 population을 task body 접근 전에 고정한다.
@@ -801,6 +809,7 @@ ground truth가 아니라, **고정한 모델·prompt·backend·dtype·generatio
 │   ├── materialize_probe_official_test_v2.py # fixed v2 preflight·labels·features·readiness runner
 │   ├── record_probe_official_test_materialization_failure_v2.py # terminal v2 preflight failure evidence
 │   ├── prepare_probe_official_test_materialization_v3.py # ID-domain adapter v3 계약 authoring·검증
+│   ├── validate_agent_trace.py # Phase 13 trace validate/local-store/verify CLI
 │   └── materialize_probe_official_test_v3.py # fixed v3 adapter·preflight·materialization runner
 ├── src/
 │   └── agent_tool_reliability/
@@ -1055,9 +1064,10 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Cross-benchmark divergence verified result | Corrected replay·structural verify·strict replay PASS; ToolFailBench risk-aware−probe accuracy/cost `-0.0761 / +0.3827`, BFCL `+0.1670 / -0.2985`; result `8405053f…`, report `20c71000…`, evidence `780967fa…`, pooled effect·winner 없음 |
 | Phase 12 single-layer ablation | Corrected recovery·structural verify·no-fit strict replay PASS; validation AUROC middle-14 `0.892888370737` (vs all-layer `-0.038181288254`), last-28 `0.811570970563` (`-0.119498688429`); evidence `279cecb6…`, validation-only/no winner |
 | Phase 13 agent-trace contract | Roadmap 12 fields + `schema_version`, route invariants, strict JSON, recursive credential-key scan, local-only per-trace/no tracked row; runtime trace write·model/tool/metric 0회 |
+| Phase 13 agent-trace runtime | Standard-library validator + `0700` root/`0600` file, fsync·hard-link no-clobber·partial candidate retry block; synthetic 28/28, production trace/agent/tool/metric 0회 |
 | Runtime observability | RSS·virtual size·current-process peak RSS·physical memory를 byte 단위로 분리; 현재 예시 RSS `20,332,544` vs VSZ `445,776,068,608`, 과거 99GB 원인 미확정 |
-| Portable CI | Clean-checkout explicit 21 modules / 128 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
-| Tests | Root unit 863개(skip 2) + integration 213개(skip 3); probe_v2 lock에서 Phase 12 original runner 13개와 recovery runner 13개 별도 PASS, portfolio facts/links 4개 포함 |
+| Portable CI | Clean-checkout explicit 23 modules / 156 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
+| Tests | Root unit 884개(skip 2) + integration 220개(skip 3); probe_v2 lock에서 Phase 12 original runner 13개와 recovery runner 13개 별도 PASS, portfolio facts/links 4개 포함 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 

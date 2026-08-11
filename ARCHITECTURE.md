@@ -99,7 +99,8 @@ Raw-free는 “아무 데이터도 없다”는 뜻이 아니라, 공개 검증�
 
 Agent trace는 이 일반 경계를 더 엄격하게 적용한다. `query`, `task_id`, `trace_id`, `tool_result`가 들어 있는 per-trace record는
 `experiments/local/phase13/agent_traces_v1/` 아래에만 둘 수 있고 Git에 추적하지 않는다. Tracked artifact가 나중에 필요해도
-count, latency aggregate, hash만 허용한다. 현재는 이 저장 규칙을 contract로만 고정했으며 runtime trace는 아직 쓰지 않았다.
+count, latency aggregate, hash만 허용한다. Contract commit에서는 저장 규칙만 먼저 고정했고, 그 descendant에서 local
+validator/persistence를 구현했다. 실제 agent run의 production trace는 아직 쓰지 않았다.
 
 ## Evaluation boundary
 
@@ -154,8 +155,11 @@ non-empty tool, finite non-negative latency, object result를 요구한다. Inte
 unknown enum, credential-like nested key를 거부하도록 사전등록했다.
 
 Contract author/verify는 standard-library-only이며 기존 local trace를 읽거나 agent/model/tool/metric을 실행하지 않는다.
-Runtime serializer/validator는 contract commit 뒤 별도 stage에서 synthetic fixture로 먼저 구현한다. Langfuse/LangSmith/MLflow/
-W&B 같은 외부 backend는 선택 사항으로 남기고 현재 network dependency를 만들지 않는다.
+그 contract commit의 descendant에서 runtime serializer/validator를 저장소 밖 synthetic fixture로 구현했다. Strict load 뒤
+`0700` local root와 `0600` candidate를 쓰고 fsync한 다음 hard-link no-clobber로 final을 게시한다. Publish 실패나 stale
+candidate는 삭제하지 않아 같은 ID retry를 차단하고, final verify는 candidate 부재·private permission·exact pretty bytes·
+filename/content ID 일치를 요구한다. CLI summary에는 trace ID, query, tool result 같은 sensitive value를 넣지 않는다.
+Langfuse/LangSmith/MLflow/W&B 같은 외부 backend는 선택 사항으로 남기고 network dependency를 만들지 않는다.
 
 ## 현재 범위 밖
 
@@ -164,5 +168,5 @@ W&B 같은 외부 backend는 선택 사항으로 남기고 현재 network depend
 - Phase 12 model-size 또는 probe-architecture ablation의 새 production result
 - Multi-step live tool execution success
 - ToolFailBench Result-Ignore/Output-Fabrication 최종 answer-quality evaluation
-- Phase 13 agent-trace runtime serializer/validator와 실제 agent adapter
+- Phase 13 agent-trace의 실제 agent/workflow adapter와 production trace 관찰
 - Docker image와 hosted CI의 실제 성공 관찰

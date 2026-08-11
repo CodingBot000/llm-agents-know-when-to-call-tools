@@ -25,6 +25,7 @@ PORTABLE_TEST_MODULES = (
     "tests.unit.test_unified_eval_harness",
     "tests.unit.test_resource_snapshot",
     "tests.unit.test_agent_trace_contract",
+    "tests.unit.test_agent_trace",
     "tests.unit.test_project_checks",
     "tests.unit.test_portfolio_documents",
     "tests.integration.test_unified_eval_harness_cli",
@@ -33,6 +34,7 @@ PORTABLE_TEST_MODULES = (
     "tests.integration.test_qwen3_probe_materialization",
     "tests.integration.test_observe_resources_cli",
     "tests.integration.test_agent_trace_contract_cli",
+    "tests.integration.test_agent_trace_cli",
     "tests.integration.test_project_check_cli",
 )
 
