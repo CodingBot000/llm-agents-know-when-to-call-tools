@@ -39,6 +39,7 @@ Qwen3-1.7B가 외부 도구의 필요성을 hidden representation에 얼마나 �
 | BFCL risk-aware / probe / prompt accuracy | `0.716075156576 / 0.549060542797 / 0.847599164927` | 479-row routing-only cross-benchmark confirmation |
 | Risk-aware−probe cross-benchmark Δ | TFB accuracy/cost `-0.076120959333 / +0.382690302398`; BFCL `+0.167014613779 / -0.298538622129` | 효과 방향이 population에 따라 반대인 post-hoc descriptive result |
 | Single-layer validation AUROC | middle-14 `0.892888370737`, last-28 `0.811570970563` | all-layer 대비 각각 `-0.038181288254`, `-0.119498688429`; validation-only/no winner |
+| Calculator live multi-step pilot | task `0/3`, completed steps `2/9`, actual tool correct `2/2` | Frozen routing이 step 1/2에서 terminal skip; calculator-only N=3/no generalization |
 
 ## 가장 중요한 엔지니어링 판단
 
@@ -102,6 +103,7 @@ risk-aware보다 좋았다. 이 차이를 한 benchmark의 winner로 통합하�
 - Hosted Docker/CI 관찰, live multi-step tool execution, final-answer ToolFailBench evaluation은 남아 있음
 - Phase 13 trace schema/privacy/runtime와 synthetic adapter 구현은 완료했으며 workflow-specific binding·production trace 관찰은 남아 있음
 - 과거 Counting replay에는 runtime event field가 없어 trace를 소급 합성하지 않으며, 새 bounded run contract가 필요함
+- Bounded live Calculator pilot은 완료했으나 N=3이며 final-answer generation과 cross-environment confirmation은 남아 있음
 
 ## 빠른 검토 순서
 

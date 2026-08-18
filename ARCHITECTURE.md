@@ -195,6 +195,10 @@ Runner는 marker를 먼저 fsync한 뒤 source/tensor loader를 호출한다. Gr
 3 step 실행하고 attempted step마다 adapter/store를 호출한다. Synthetic suite에서 loader-before-marker와 same-version retry가
 차단됨을 확인했다.
 
+Production pilot은 attempted-step trace 5개를 저장했다. Actual tool output 2개는 모두 verifier를 통과했지만 route가 easy step 1,
+medium/hard step 2에서 direct로 바뀌어 later node/trace가 생성되지 않았다. Structural verify와 frozen-value/tool strict replay가
+동일 aggregate를 재현했다.
+
 ## Phase 14 portable Docker boundary
 
 Docker image는 production MPS/GPU experiment나 ignored artifact를 재실행하지 않고 clean tracked source의 portable verification만

@@ -85,6 +85,9 @@ Phase7 fixed tensor, output token 0은 새 generation이 실제로 없다는 의
 
 Live runner는 terminal route 이후 later trace를 만들지 않으며, synthetic all-tool/direct/mismatch 경로에서 trace count와 fixed
 denominator가 분리됨을 검증했다. Production trace는 runner clean commit 전 0회다.
+
+Live one-shot은 attempted step 5개에 trace 5개를 추가했다. Terminal skip 뒤 later trace가 없는 것이 contract와 일치하며 기존
+integration trace 3개와 함께 private root에는 총 8개가 있다. Raw-free evidence에는 aggregate와 hash만 남는다.
 외부 telemetry backend는 선택 사항이며 현재는 network access나 새 dependency를 요구하지 않는다.
 
 ```bash

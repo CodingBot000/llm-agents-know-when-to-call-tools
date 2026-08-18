@@ -197,6 +197,11 @@ Contract descendant runner는 safe AST, sequential LangGraph, attempted-step tra
 구현했다. Synthetic suite는 all-tool success, step-2 direct termination, tool mismatch, marker-before-input-read, crash/no-retry,
 raw-free report/evidence와 strict replay를 `12/12` 검증했다. Production values와 source rows는 아직 읽지 않았고 state는 `start`다.
 
+Clean runner `659652c…`에서 live pilot을 정확히 한 번 실행했고 structural verify와 strict replay가 PASS했다. Task success는 `0/3`,
+assigned-step completion은 `2/9`(`0.222222222222`)였다. 실제 호출된 arithmetic tool은 `2/2` 모두 expected와 일치했지만 세 task
+모두 frozen route의 terminal tool-skip으로 실패했다. First skip은 step 1에서 1건, step 2에서 2건이다. 이는 routing survival
+병목을 보여주는 N=3 calculator-only result-informed pilot이며 final-answer generation이나 일반화 성능을 뜻하지 않는다.
+
 Phase 14의 Docker 경계는 image build 전에 scaffold로 고정했다. Python 3.11.15와 uv 0.11.19 multi-platform image를 manifest
 digest로 pin하고, Linux resource observer에 필요한 `procps=2:4.0.2-3`, committed `uv.lock`, numeric non-root user,
 build-time `--network=none` portable verification을 Dockerfile에 명시했다. 최초 clean scaffold build는 context가 최소 `3.86 GB`로
@@ -1126,6 +1131,7 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Integration-smoke verified result | One-shot exact direct/tool/fallback paths `1/2/1`, trace 3개 private store, structural verify + strict replay PASS; evidence `bd0abd20…`, performance claim 없음 |
 | Calculator live multi-step contract | Fixed preflight IDs 3, frozen Phase7 probability/input-token tensors, threshold 0.5, safe AST live tool, assigned 3 tasks/9 steps, direct terminal skip; value read·tool·metric 0회 |
 | Calculator live multi-step runner | Sequential LangGraph + safe AST + attempted-step private trace + fixed-denominator metrics/no-retry; isolated synthetic `12/12`, production state `start` |
+| Calculator live multi-step result | One-shot task success `0/3`, completed steps `2/9`, actual tool correctness `2/2`; all tasks terminal tool-skip, trace 5, structural + strict replay PASS; evidence `4ae1ffbb…` |
 | Phase 14 Docker portable | 최초 context ≥`3.86 GB` 실패 보존 뒤 whitelist correction; corrected `8.58 MB`, build/runtime network-none portable 각 `164/164` PASS; image `sha256:04d8d91d…`, hosted CI 미측정 |
 | Runtime observability | RSS·virtual size·current-process peak RSS·physical memory를 byte 단위로 분리; 현재 예시 RSS `20,332,544` vs VSZ `445,776,068,608`, 과거 99GB 원인 미확정 |
 | Portable CI | Clean-checkout explicit 34 modules / 233 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |

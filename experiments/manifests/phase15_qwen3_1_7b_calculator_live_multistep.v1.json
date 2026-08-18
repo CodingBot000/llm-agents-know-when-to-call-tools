@@ -1,0 +1,85 @@
+{
+  "aggregate": {
+    "assigned_step_count": 9,
+    "assigned_task_count": 3,
+    "attempted_step_count": 5,
+    "completed_step_count": 2,
+    "first_terminal_failure_step_counts": {
+      "step_1": 1,
+      "step_2": 2,
+      "step_3": 0
+    },
+    "step_completion_rate_q12": "0.222222222222",
+    "task_success_count": 0,
+    "task_success_rate_q12": "0E-12",
+    "terminal_tool_skip_count": 3,
+    "tool_call_count": 2,
+    "tool_correct_count": 2,
+    "tool_execution_accuracy_q12": "1.000000000000",
+    "tool_latency_ms_max": 0.019834,
+    "tool_latency_ms_sum": 0.034959000000000004,
+    "trace_count": 5,
+    "trace_sha256_inventory": "180df25736893aeb5e5264939465d963b1a45b654189f71208bd035701d0f6da"
+  },
+  "boundaries": {
+    "calculator_only_result_informed_pilot": true,
+    "end_to_end_answer_generation_evaluated": false,
+    "fit_refit_threshold_search_or_selection_performed": false,
+    "model_or_probe_inference_performed": false,
+    "network_performed": false,
+    "raw_or_per_row_values_tracked": false,
+    "tool_execution_performed": true
+  },
+  "contract_semantic_sha256": "94848e70146be5c132458a16dcebf3cb9e5d073e05269ce67d9eb0e61ffae0b9",
+  "difficulty": [
+    {
+      "assigned_step_count": 3,
+      "attempted_step_count": 1,
+      "completed_step_count": 0,
+      "difficulty": "easy",
+      "step_completion_rate_q12": "0E-12",
+      "task_success": false,
+      "terminal_reason": "tool_skip",
+      "tool_call_count": 0
+    },
+    {
+      "assigned_step_count": 3,
+      "attempted_step_count": 2,
+      "completed_step_count": 1,
+      "difficulty": "medium",
+      "step_completion_rate_q12": "0.333333333333",
+      "task_success": false,
+      "terminal_reason": "tool_skip",
+      "tool_call_count": 1
+    },
+    {
+      "assigned_step_count": 3,
+      "attempted_step_count": 2,
+      "completed_step_count": 1,
+      "difficulty": "hard",
+      "step_completion_rate_q12": "0.333333333333",
+      "task_success": false,
+      "terminal_reason": "tool_skip",
+      "tool_call_count": 1
+    }
+  ],
+  "execution": {
+    "commit": "659652c83f4494a941ff765a75352a6a6dbe59eb",
+    "files": {
+      "scripts/run_calculator_live_multistep.py": "661c63e39c2d74466655ea76347a78b2438d0243e3b0bd5680df61a04fc4c924",
+      "src/agent_tool_reliability/agent/calculator_live_multistep.py": "471199571133ce6b6fcba5e87184083ee43b50040485df1b771d3c0fc73c99fa"
+    },
+    "preregistration_commit": "f28aace0a7acbdef3598aa205a9b28d579197d32",
+    "tree": "c9c6530dc447f6c875e78d57511329938f0b4208"
+  },
+  "fixed_inputs": {
+    "features_sha256": "6f993cb37d45249e378fa03d7c072e2cc54891df33a5fd1df9daa941906fbaa7",
+    "predictions_sha256": "18672fa3f30e123c25787939a158026f1b4d850e0bdd06b877afb73e514d4cf2",
+    "source_sha256": "2a8bb3450f5afcc834dae260aa56e33674f5edbc9c6ce7096693198d372f634a"
+  },
+  "local_result_sha256": "84a7cf535659aa996ca8e8bb7749e3e3c2266a33e911c42c34cb53361ea72220",
+  "report_sha256": "f8556f5050047c0014b883f0f2881cd59c8c93b94d8a70823c3604e8c8db784d",
+  "scope": "phase15-calculator-live-multistep-evidence-v1",
+  "semantic_sha256": "4f94813fa43badb9a3fa936aa2c2932ee4bc1164491ca3efc0016974c7af61da",
+  "status": "verified"
+}

@@ -71,6 +71,7 @@ representation 변경, causal/mechanistic claim이 아니다. Evidence file SHA-
 | BFCL confirmation | 479 rows | one-shot cross-benchmark confirmation | accuracy probe/prompt/risk `0.549060542797 / 0.847599164927 / 0.716075156576` | routing-only, tool/answer correctness 없음, no winner |
 | Cross-benchmark divergence | aggregate 959 + 479 | result-informed post-hoc descriptive | first verify fail-closed 뒤 mapping-order-only v2 corrected replay PASS | risk-aware−probe accuracy/cost Δ: TFB `-0.076120959333 / +0.382690302398`, BFCL `+0.167014613779 / -0.298538622129`; pooled effect·winner 없음 |
 | Phase 12 single-layer ablation | validation binary-valid 167 | result-informed validation-only descriptive | middle-14 AUROC `0.892888370737`, last-28 `0.811570970563` | all-layer 대비 각각 `-0.038181288254` / `-0.119498688429`; no winner/policy change |
+| Calculator live multi-step pilot | CalculatorEnv fixed preflight 3 tasks / 9 steps | result-informed bounded live tool execution | task success `0/3`, completed steps `2/9`, tool correct `2/2` | all 3 terminal tool-skip; N=3, no final-answer generation/generalization claim |
 
 ## 중요한 부정적 결과
 
@@ -85,6 +86,12 @@ Single-hop neutral instruction에서 학습한 all-layer representation은 compl
 Risk-aware router는 uncertainty band에서 fixed prompt router가 probe 결정을 덮어쓰게 했다. 180 error 중 171개가 이 branch에
 있었고, probe-correct 121행을 잃는 동안 probe error 48행만 고쳤다. 상세 분해는 [FAILURE_ANALYSIS.md](FAILURE_ANALYSIS.md)에
 있다. 이 holdout을 보고 threshold나 prompt를 다시 고르지 않았다.
+
+### Live tool chain의 routing survival
+
+CalculatorEnv preflight 3개에서 실제 arithmetic tool output은 `2/2` 모두 맞았지만 task success는 `0/3`이었다. Easy는 step 1,
+medium/hard는 step 2에서 frozen probe가 direct로 route해 chain이 종료됐다. Assigned 9 steps 중 2개만 완료됐다. Tool executor
+정확도와 end-to-end chain success가 다른 metric임을 작은 live pilot에서 직접 확인했다.
 
 ## 재현 명령
 
