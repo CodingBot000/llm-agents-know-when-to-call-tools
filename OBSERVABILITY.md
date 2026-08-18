@@ -64,6 +64,10 @@ adapter implementation과 production trace가 없다.
 Contract descendant의 adapter는 exact event field·bounded counter·timestamp order를 검사하고 latency/token을 고정식으로 계산한 뒤
 기존 trace validator에 위임한다. Direct/tool/abstain synthetic event와 repository 밖 `0700`/`0600` private store 연결을
 검증했다. Adapter 자체는 file write를 하지 않으며 production trace root는 계속 absent다.
+
+과거 CountingEnv replay에는 새 event contract가 요구하는 query, 실제 probability, monotonic timestamp와 input/output token이
+없다. 이를 `0` 또는 추정값으로 소급 채우면 측정 trace가 아니므로 금지한다. Production trace는 event를 실행 시점에 capture하는
+새 workload contract 뒤에만 허용한다.
 외부 telemetry backend는 선택 사항이며 현재는 network access나 새 dependency를 요구하지 않는다.
 
 ```bash

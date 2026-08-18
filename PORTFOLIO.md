@@ -98,6 +98,7 @@ risk-aware보다 좋았다. 이 차이를 한 benchmark의 winner로 통합하�
   corrected structural verify와 no-fit strict replay가 PASS함. 결과는 validation-only이며 새 winner/policy를 만들지 않음
 - Hosted Docker/CI 관찰, live multi-step tool execution, final-answer ToolFailBench evaluation은 남아 있음
 - Phase 13 trace schema/privacy/runtime와 synthetic adapter 구현은 완료했으며 workflow-specific binding·production trace 관찰은 남아 있음
+- 과거 Counting replay에는 runtime event field가 없어 trace를 소급 합성하지 않으며, 새 bounded run contract가 필요함
 
 ## 빠른 검토 순서
 

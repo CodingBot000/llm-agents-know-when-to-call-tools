@@ -169,6 +169,10 @@ production trace는 contract commit 뒤 별도 단계다. Contract descendant의
 latency/token만 계산한 뒤 base validator와 canonical round-trip을 사용한다. 저장소 밖 synthetic integration에서 direct/tool/
 abstain output을 기존 private store에 연결했지만 adapter 자체와 production namespace는 write하지 않았다.
 
+기존 CountingEnv replay result에는 query·실제 probability·monotonic timestamp·input/output token이 없다. 이 결손값을 사후에
+발명해 production trace로 표시하지 않는다. Past evidence는 immutable하게 유지하고, workflow-specific binding은 필요한 field를
+실행 중 capture하는 새 run contract와 새 namespace에서만 수행한다.
+
 ## Phase 14 portable Docker boundary
 
 Docker image는 production MPS/GPU experiment나 ignored artifact를 재실행하지 않고 clean tracked source의 portable verification만

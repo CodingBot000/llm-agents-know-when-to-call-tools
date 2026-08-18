@@ -164,6 +164,11 @@ round-trip으로 nested output도 input과 분리한다. Synthetic direct/tool/t
 serializer까지 연결해 검증했지만, adapter 자체는 write를 하지 않고 production root도 생성하지 않았다. 실제 workflow invocation,
 model/tool/metric과 production trace는 여전히 0회다.
 
+완료된 CountingEnv LangGraph replay에는 query, 실제 probe probability, monotonic tool timestamps, input/output token count가 저장돼
+있지 않다. 따라서 새 adapter를 과거 result에 소급 적용하면서 이 값을 `0`이나 추정치로 채우지 않는다. 기존 result/evidence는
+그대로 보존한다. Production trace는 모든 event field를 실행 시점에 실제 capture하도록 설계한 새 bounded workflow run에서만
+만들며, 대상 workload와 tool side effect를 별도 run contract로 먼저 고정한다.
+
 Phase 14의 Docker 경계는 image build 전에 scaffold로 고정했다. Python 3.11.15와 uv 0.11.19 multi-platform image를 manifest
 digest로 pin하고, Linux resource observer에 필요한 `procps=2:4.0.2-3`, committed `uv.lock`, numeric non-root user,
 build-time `--network=none` portable verification을 Dockerfile에 명시했다. 최초 clean scaffold build는 context가 최소 `3.86 GB`로
