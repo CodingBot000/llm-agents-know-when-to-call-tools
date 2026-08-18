@@ -56,6 +56,10 @@ Phase 13의 runtime trace를 쓰기 전에 [`configs/observability/agent_trace.v
 Contract 사전등록 단계에서는 production trace, 기존 local trace read, agent/model, tool, performance metric이 모두 0회였다.
 그 clean contract commit의 descendant에서 validator와 local persistence를 구현했지만 실제 workflow adapter는 아직 연결하지
 않았다. 구현 테스트는 저장소 밖 synthetic trace만 사용하므로 production trace write와 기존 local trace read도 계속 0회다.
+
+후속 adapter contract는 workflow event를 trace로 바꾸는 의미도 구현 전에 고정한다. Caller가 trace ID와 monotonic timestamp를
+제공하고 adapter가 latency/token 합만 계산하도록 해 clock·UUID·workflow·persistence dependency를 넣지 않는다. Contract 단계에는
+adapter implementation과 production trace가 없다.
 외부 telemetry backend는 선택 사항이며 현재는 network access나 새 dependency를 요구하지 않는다.
 
 ```bash
@@ -80,7 +84,7 @@ trace ID·query·task ID·tool result를 되돌려 출력하지 않는다. 위 `
 
 `scripts/check.py`는 두 범위를 의도적으로 구분한다.
 
-- `portable`: clean checkout에서도 존재하는 tracked source/evidence만 사용하는 explicit module 24개, 현재 164 tests
+- `portable`: clean checkout에서도 존재하는 tracked source/evidence만 사용하는 explicit module 26개, 현재 178 tests
 - `full`: local ignored experiment artifacts까지 가진 연구 workstation에서 unit/integration discovery 전체 실행
 
 ```bash

@@ -161,6 +161,12 @@ candidate는 삭제하지 않아 같은 ID retry를 차단하고, final verify�
 filename/content ID 일치를 요구한다. CLI summary에는 trace ID, query, tool result 같은 sensitive value를 넣지 않는다.
 Langfuse/LangSmith/MLflow/W&B 같은 외부 backend는 선택 사항으로 남기고 network dependency를 만들지 않는다.
 
+Workflow integration도 runtime core에 바로 넣지 않는다. 별도 adapter contract가 caller-owned 15-field event를 기존 13-field
+trace로 변환하는 규칙을 고정한다. Caller가 trace ID, monotonic nanosecond timestamp, input/output token count를 제공하고 adapter는
+tool latency와 total token만 결정적으로 유도한다. Adapter는 agent/workflow module, clock, UUID, filesystem을 import하거나
+호출하지 않는다. 따라서 workflow 실행, trace validation, local persistence의 책임이 서로 분리된다. 실제 adapter file과
+production trace는 contract commit 뒤 별도 단계다.
+
 ## Phase 14 portable Docker boundary
 
 Docker image는 production MPS/GPU experiment나 ignored artifact를 재실행하지 않고 clean tracked source의 portable verification만

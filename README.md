@@ -150,7 +150,13 @@ duplicate key·NaN/Infinity·type/range drift·nested credential-like key를 거
 no-clobber로 final을 게시한다. Publish 중 실패한 candidate는 삭제하지 않아 같은 trace ID retry를 막는다. Offline CLI는 stdin
 `validate`, 명시적 확인이 필요한 `store`, trace ID 기반 read-only `verify`만 제공하고 summary에 raw/sensitive 값을 내보내지
 않는다. 28개 runtime test는 모두 저장소 밖 synthetic trace만 사용했으며 production trace write, 기존 local trace read,
-agent/model/tool/metric, network는 여전히 0회다. 실제 workflow adapter는 별도 후속 stage로 남긴다.
+agent/model/tool/metric, network는 여전히 0회다.
+
+실제 workflow에 연결하기 전 adapter mapping도 별도 계약으로 고정했다. Exact 15-field event는 caller가 trace ID와 monotonic
+tool start/finish timestamp, input/output token count를 제공하고, adapter는 `(finish-start)/1_000_000` latency와 token 합을
+결정적으로 계산해 기존 13-field validator에 넘긴다. Fallback은 새 route enum을 만들지 않고 시도한 `direct|tool` route와
+`final_status=abstained`로 표현한다. Adapter는 workflow module, clock, UUID, filesystem을 직접 사용하지 않으며 production trace는
+별도 run contract 없이는 금지된다. 이 계약 commit에는 실제 adapter 구현 파일이 존재하지 않는다.
 
 Phase 14의 Docker 경계는 image build 전에 scaffold로 고정했다. Python 3.11.15와 uv 0.11.19 multi-platform image를 manifest
 digest로 pin하고, Linux resource observer에 필요한 `procps=2:4.0.2-3`, committed `uv.lock`, numeric non-root user,
@@ -305,7 +311,7 @@ Phase 11의 additive `scripts/evaluate_v2.py`는 v1 bytes를 predecessor로 고�
 긴 Python/MPS 실행의 memory 표시는 [OBSERVABILITY.md](OBSERVABILITY.md)의 explicit-unit observer로 구분한다. 현재 RSS,
 virtual address size, 현재 process peak RSS, installed physical memory를 별도 field로 기록하며 과거 Activity Monitor의
 `99GB` 원인은 당시 counters가 없으므로 확정하지 않는다. `scripts/check.py portable`은 tracked source/evidence만 사용하는
-164-test clean-checkout 경계를, `full`은 local ignored artifact까지 필요한 전체 연구 검증을 실행한다. GitHub Actions는
+178-test clean-checkout 경계를, `full`은 local ignored artifact까지 필요한 전체 연구 검증을 실행한다. GitHub Actions는
 portable 경계만 구성했으며 hosted run 성공을 아직 측정했다고 주장하지 않는다.
 
 Phase 5의 11-point threshold trade-off는 모든 점을 보고했지만 winner를 고르지 않았다. Phase 6은 그 결과를
@@ -1073,10 +1079,11 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Phase 12 single-layer ablation | Corrected recovery·structural verify·no-fit strict replay PASS; validation AUROC middle-14 `0.892888370737` (vs all-layer `-0.038181288254`), last-28 `0.811570970563` (`-0.119498688429`); evidence `279cecb6…`, validation-only/no winner |
 | Phase 13 agent-trace contract | Roadmap 12 fields + `schema_version`, route invariants, strict JSON, recursive credential-key scan, local-only per-trace/no tracked row; runtime trace write·model/tool/metric 0회 |
 | Phase 13 agent-trace runtime | Standard-library validator + `0700` root/`0600` file, fsync·hard-link no-clobber·partial candidate retry block; synthetic 28/28, production trace/agent/tool/metric 0회 |
+| Phase 13 trace-adapter contract | Exact 15-field event→13-field trace mapping, monotonic-ns latency·token sum, no clock/UUID/persistence/workflow import, separate production run contract required; implementation·runtime 0회 |
 | Phase 14 Docker portable | 최초 context ≥`3.86 GB` 실패 보존 뒤 whitelist correction; corrected `8.58 MB`, build/runtime network-none portable 각 `164/164` PASS; image `sha256:04d8d91d…`, hosted CI 미측정 |
 | Runtime observability | RSS·virtual size·current-process peak RSS·physical memory를 byte 단위로 분리; 현재 예시 RSS `20,332,544` vs VSZ `445,776,068,608`, 과거 99GB 원인 미확정 |
-| Portable CI | Clean-checkout explicit 24 modules / 164 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
-| Tests | Root unit 892개(skip 2) + integration 220개(skip 3); probe_v2 lock에서 Phase 12 original runner 13개와 recovery runner 13개 별도 PASS, portfolio facts/links 4개 포함 |
+| Portable CI | Clean-checkout explicit 26 modules / 178 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
+| Tests | Root unit 904개(skip 2) + integration 222개(skip 3); probe_v2 lock에서 Phase 12 original runner 13개와 recovery runner 13개 별도 PASS, portfolio facts/links 4개 포함 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 

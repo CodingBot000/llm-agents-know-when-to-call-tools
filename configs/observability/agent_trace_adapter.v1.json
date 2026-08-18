@@ -1,0 +1,227 @@
+{
+  "adapter_boundary": {
+    "caller_provides_monotonic_timestamps": true,
+    "caller_provides_trace_id": true,
+    "event_input_is_not_mutated": true,
+    "external_telemetry_enabled": false,
+    "filesystem_or_trace_persistence_performed": false,
+    "randomness_clock_or_uuid_calls_allowed": false,
+    "runtime_adapter_imports_agent_or_workflow_module": false
+  },
+  "artifact_namespace": "phase13-agent-trace-adapter-v1",
+  "authoring_boundary": {
+    "existing_local_trace_rows_read": 0,
+    "model_or_agent_invoked": false,
+    "performance_metric_computed": false,
+    "production_trace_written": false,
+    "result_or_policy_selection_performed": false,
+    "tool_executed": false,
+    "workflow_invoked": false
+  },
+  "base_trace_boundary": {
+    "contract_file_sha256": "63fc9fb8554d8d96f88a53ed846366e5f19dc61101a1a2a7313b77509f4eb3d5",
+    "contract_relative_path": "configs/observability/agent_trace.v1.json",
+    "contract_semantic_sha256": "3876bb0b98dac40949196930f78ae3696f56d0f627014e3b6c685c89ca8a4f16",
+    "runtime_commit": "e96f7c5d959a41fceb0a2393bae7b04267dc8de3",
+    "runtime_file_sha256": {
+      "src/agent_tool_reliability/observability/agent_trace.py": "164e7b2555bfbed9e94d6ef557232488075b8e5a0a1f32d3739d31680f39bc54",
+      "src/agent_tool_reliability/observability/agent_trace_contract.py": "bce872d51d487d4252fa1602513c4f0db5ecbf4b12bb954411674dc3a82c40df"
+    },
+    "runtime_tree": "142de7640fcbdbabebc6ba5b45d18655f546906b"
+  },
+  "contract_version": 1,
+  "event_schema": {
+    "exact_fields": [
+      "adapter_schema_version",
+      "trace_id",
+      "task_id",
+      "query",
+      "probe_probability",
+      "route",
+      "tool",
+      "tool_started_monotonic_ns",
+      "tool_finished_monotonic_ns",
+      "tool_result",
+      "verifier",
+      "retry_count",
+      "final_status",
+      "input_tokens",
+      "output_tokens"
+    ],
+    "fields": {
+      "adapter_schema_version": {
+        "constant": 1,
+        "type": "integer"
+      },
+      "final_status": {
+        "allowed": [
+          "abstained",
+          "failed",
+          "success"
+        ],
+        "type": "string"
+      },
+      "input_tokens": {
+        "maximum": 9223372036854775807,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "output_tokens": {
+        "maximum": 9223372036854775807,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "probe_probability": {
+        "maximum": 1.0,
+        "minimum": 0.0,
+        "nullable": true,
+        "type": "finite-number"
+      },
+      "query": {
+        "base_trace_field": true,
+        "type": "string"
+      },
+      "retry_count": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "route": {
+        "allowed": [
+          "direct",
+          "tool"
+        ],
+        "type": "string"
+      },
+      "task_id": {
+        "base_trace_field": true,
+        "type": "string"
+      },
+      "tool": {
+        "nullable": true,
+        "type": "string"
+      },
+      "tool_finished_monotonic_ns": {
+        "maximum": 9223372036854775807,
+        "minimum": 0,
+        "nullable": true,
+        "type": "integer"
+      },
+      "tool_result": {
+        "base_trace_privacy_validation_required": true,
+        "nullable": true,
+        "type": "object"
+      },
+      "tool_started_monotonic_ns": {
+        "maximum": 9223372036854775807,
+        "minimum": 0,
+        "nullable": true,
+        "type": "integer"
+      },
+      "trace_id": {
+        "base_trace_field": true,
+        "format": "lowercase-32-hex",
+        "type": "string"
+      },
+      "verifier": {
+        "allowed": [
+          "failed",
+          "not_run",
+          "passed"
+        ],
+        "type": "string"
+      }
+    }
+  },
+  "implementation_plan": {
+    "implementation_commit_must_descend_from_contract_commit": true,
+    "planned_files": [
+      "src/agent_tool_reliability/observability/agent_trace_adapter.py"
+    ],
+    "planned_files_absent_at_preregistration": true,
+    "production_trace_requires_a_separate_preregistered_run_contract": true,
+    "synthetic_only_tests_before_any_production_trace": true
+  },
+  "mapping_policy": {
+    "fallback_representation": {
+      "abstention_uses_final_status_abstained": true,
+      "fallback_does_not_create_a_new_route_enum": true,
+      "route_preserves_the_attempted_direct_or_tool_decision": true
+    },
+    "output_exact_fields": [
+      "schema_version",
+      "trace_id",
+      "task_id",
+      "query",
+      "probe_probability",
+      "route",
+      "tool",
+      "tool_latency_ms",
+      "tool_result",
+      "verifier",
+      "retry_count",
+      "final_status",
+      "tokens"
+    ],
+    "output_schema_version": 1,
+    "output_validation_uses_base_trace_validator": true,
+    "passthrough_fields": [
+      "trace_id",
+      "task_id",
+      "query",
+      "probe_probability",
+      "route",
+      "tool",
+      "tool_result",
+      "verifier",
+      "retry_count",
+      "final_status"
+    ],
+    "tokens": {
+      "formula": "input_tokens + output_tokens",
+      "maximum": 9223372036854775807,
+      "overflow_rejected": true
+    },
+    "tool_latency_ms": {
+      "direct_route_output": null,
+      "formula": "(tool_finished_monotonic_ns - tool_started_monotonic_ns) / 1000000",
+      "tool_finish_must_not_precede_start": true,
+      "tool_route_requires_both_timestamps": true
+    }
+  },
+  "privacy_policy": {
+    "event_or_output_may_not_be_written_by_adapter": true,
+    "exceptions_may_not_echo_event_values": true,
+    "local_sensitive_fields": [
+      "query",
+      "task_id",
+      "tool_result",
+      "trace_id"
+    ],
+    "raw_event_or_trace_in_git_forbidden": true,
+    "tracked_per_event_or_trace_record_forbidden": true
+  },
+  "relation_policy": {
+    "base_trace_cross_field_validation_required": true,
+    "direct_route": {
+      "tool_must_be_null": true,
+      "tool_result_must_be_null": true,
+      "tool_timestamps_must_be_null": true
+    },
+    "tool_route": {
+      "tool_must_be_nonempty": true,
+      "tool_result_object_required": true,
+      "tool_timestamps_required": true
+    }
+  },
+  "scientific_role": "operational-adapter-contract-not-performance-evidence",
+  "scope": "phase13-agent-event-to-trace-adapter-contract-v1",
+  "semantic_sha256": "3bddd840113fd74601e76bf2db44a609ad7cd66410e78c09b11b9f4f8ab33a5a",
+  "status": "preregistered-before-agent-trace-adapter-implementation",
+  "verification_policy": {
+    "bool_is_not_integer_or_number": true,
+    "exact_event_key_set_required": true,
+    "nonfinite_number_rejected": true,
+    "strict_base_trace_validation_required": true,
+    "unknown_enum_value_rejected": true
+  }
+}
