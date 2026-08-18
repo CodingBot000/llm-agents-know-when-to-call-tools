@@ -1,0 +1,19 @@
+[project]
+name = "agent-tool-reliability-live-multistep-environment"
+version = "0.1.0"
+description = "Isolated runtime for the bounded live multi-step tool pilot"
+requires-python = "==3.11.15"
+dependencies = [
+    "langgraph==1.2.9",
+    "numpy==2.3.1",
+    "pyarrow==21.0.0",
+    "safetensors==0.5.3",
+]
+
+[tool.uv]
+package = false
+no-build = true
+required-version = "==0.11.19"
+environments = [
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+]

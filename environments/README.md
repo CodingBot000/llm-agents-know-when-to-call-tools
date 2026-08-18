@@ -92,3 +92,25 @@ Runner와 synthetic workflow suite는 다음처럼 이 환경에서 실행한다
 PYTHONPATH=src uv run --project environments/workflow --locked --offline --no-build \
   --python 3.11.15 python -m unittest discover -s tests/workflow -p 'test_*.py' -v
 ```
+
+## `live_multistep/` — bounded live tool pilot 환경
+
+`live_multistep/`는 frozen Phase 7 probability/feature metadata를 읽으면서 LangGraph로 actual bounded Calculator tool을 실행하는
+후속 pilot 전용이다. 기존 root·probe_v2·workflow lock을 합치거나 변경하지 않는다.
+
+- Python `3.11.15`, uv `0.11.19`
+- LangGraph `1.2.9`
+- NumPy `2.3.1` — Phase 7 saved-probe scoring runtime과 일치
+- PyArrow `21.0.0`, Safetensors `0.5.3` — fixed source/tensor read
+- macOS arm64, wheel-only, project package 미설치
+
+Environment 생성 자체는 source row와 prediction value를 읽지 않는다. Live population, metric, tool policy는 이 lock의 clean commit
+뒤 별도 preregistration에서 고정한다.
+
+```bash
+uv lock --project environments/live_multistep --check --offline --no-build \
+  --python 3.11.15
+uv sync --project environments/live_multistep --locked --offline --no-build \
+  --python 3.11.15 --check
+uv pip check --python environments/live_multistep/.venv/bin/python
+```
