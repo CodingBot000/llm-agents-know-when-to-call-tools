@@ -217,6 +217,9 @@ unverified report/evidence bytes는 ignored local namespace로 이동해 exact h
 V2 correction은 `TOKENIZERS_PARALLELISM=false`와 stderr warning 0 조건만 추가했다. Task/tool/prompt/parser/model parameters/metric은
 변경하지 않았고 fresh V2 namespace를 사용한다.
 
+V2 runner synthetic transaction `3/3`은 environment pre-set, exact category result, stderr warning count 0 evidence와 no-generation
+strict replay를 검증했다. Production state는 `start`다.
+
 Phase 14의 Docker 경계는 image build 전에 scaffold로 고정했다. Python 3.11.15와 uv 0.11.19 multi-platform image를 manifest
 digest로 pin하고, Linux resource observer에 필요한 `procps=2:4.0.2-3`, committed `uv.lock`, numeric non-root user,
 build-time `--network=none` portable verification을 Dockerfile에 명시했다. 최초 clean scaffold build는 context가 최소 `3.86 GB`로
@@ -1152,8 +1155,8 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Oracle final-answer V1 failure | Generation 완료 뒤 tokenizers fork warning 4회로 warning-fatal fail-closed; result 해석·채택 0회, same V1 retry 금지 |
 | Phase 14 Docker portable | 최초 context ≥`3.86 GB` 실패 보존 뒤 whitelist correction; corrected `8.58 MB`, build/runtime network-none portable 각 `164/164` PASS; image `sha256:04d8d91d…`, hosted CI 미측정 |
 | Runtime observability | RSS·virtual size·current-process peak RSS·physical memory를 byte 단위로 분리; 현재 예시 RSS `20,332,544` vs VSZ `445,776,068,608`, 과거 99GB 원인 미확정 |
-| Portable CI | Clean-checkout explicit 40 modules / 262 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
-| Tests | Root unit 975개(skip 2) + integration 235개(skip 3); workflow runtime tests는 isolated lock에서 별도 실행; portfolio facts/links 4개 포함 |
+| Portable CI | Clean-checkout explicit 41 modules / 265 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
+| Tests | Root unit 978개(skip 2) + integration 235개(skip 3); workflow runtime tests는 isolated lock에서 별도 실행; portfolio facts/links 4개 포함 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 

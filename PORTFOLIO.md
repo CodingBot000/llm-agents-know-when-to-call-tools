@@ -18,7 +18,7 @@ Qwen3-1.7B가 외부 도구의 필요성을 hidden representation에 얼마나 �
 - Raw-free failure analysis, immutable 9-source catalog v1 + BFCL을 포함한 10-source catalog v2
 - Middle/last single-layer validation ablation과 corrected verifier-only recovery
 - Durable marker/no-clobber/no-retry artifact transactions
-- RSS/VSZ/peak memory observability와 262-test clean-export portable CI·local Docker boundary
+- RSS/VSZ/peak memory observability와 265-test clean-export portable CI·local Docker boundary
 - Agent event→trace 변환을 별도 preregistered adapter contract로 분리
 - Workflow를 import하지 않는 deterministic trace adapter와 private-store synthetic integration
 - Isolated LangGraph integration proof runner: marker/no-retry, pure tool, adapter/store, strict replay synthetic 14/14
@@ -90,9 +90,9 @@ risk-aware보다 좋았다. 이 차이를 한 benchmark의 winner로 통합하�
 
 ## 검증 규모와 한계
 
-- Local full suite: unit `975` (probe-stack isolation skip `2`), integration `235` (intentional skip `3`)
+- Local full suite: unit `978` (probe-stack isolation skip `2`), integration `235` (intentional skip `3`)
 - Locked `environments/probe_v2` targeted suite: Phase 12 original runner `13/13`, recovery runner `13/13` PASS
-- Clean source export: portable `262` tests, integration/live/final-answer V1/V2 contracts 및 Docker 검증 포함
+- Clean source export: portable `265` tests, integration/live/final-answer V2 runner 및 Docker 검증 포함
 - Local Docker: corrected context `8.58 MB`, build-time/runtime network-none portable 각각 `164/164` PASS,
   `linux/arm64` image digest `sha256:04d8d91d…`
 - GitHub Actions: workflow configured, hosted success는 아직 미측정

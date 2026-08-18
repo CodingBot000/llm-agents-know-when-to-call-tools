@@ -34,6 +34,7 @@ PORTABLE_TEST_MODULES = (
     "tests.unit.test_oracle_final_answer_contract",
     "tests.unit.test_oracle_final_answer_diagnostic",
     "tests.unit.test_oracle_final_answer_contract_v2",
+    "tests.unit.test_oracle_final_answer_diagnostic_v2",
     "tests.unit.test_docker_portability",
     "tests.unit.test_project_checks",
     "tests.unit.test_portfolio_documents",

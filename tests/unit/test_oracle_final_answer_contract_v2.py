@@ -39,7 +39,7 @@ class OracleFinalAnswerContractV2Tests(unittest.TestCase):
         with self.assertRaisesRegex(contract.OracleFinalAnswerContractV2Error, "contract differs"):
             contract.validate_contract(value)
 
-    def test_anchors_and_committed_bytes(self) -> None:
+    def test_anchors_and_committed_bytes_after_runner(self) -> None:
         contract.verify_anchors()
         self.assertEqual(contract.verify(), contract.build_contract())
 
