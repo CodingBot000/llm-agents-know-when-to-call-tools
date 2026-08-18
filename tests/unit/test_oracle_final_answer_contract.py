@@ -51,10 +51,8 @@ class OracleFinalAnswerContractTests(unittest.TestCase):
         self.assertFalse(boundary["final_answer_generation_performed"])
         self.assertFalse(boundary["tool_executed"])
 
-    def test_anchors_match_and_runner_absent(self) -> None:
+    def test_anchors_match_after_planned_runner_implementation(self) -> None:
         contract.verify_anchors()
-        for relative in contract.PLANNED_IMPLEMENTATION_FILES:
-            self.assertFalse((contract.PROJECT_ROOT / relative).exists())
 
     def test_tamper_rejected_after_rehash(self) -> None:
         forged = deepcopy(contract.build_contract())

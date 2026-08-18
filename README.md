@@ -206,6 +206,10 @@ assigned-step completion은 `2/9`(`0.222222222222`)였다. 실제 호출된 arit
 완료한 뒤 Qwen3-1.7B가 strict `<final>INTEGER</final>`을 생성하고 exact/result-ignore/output-fabrication/format-failure만 분류한다.
 Oracle route는 deployable policy나 winner가 아니며 이 계약 단계의 source/model/tool/generation/metric은 모두 0회다.
 
+Contract descendant runner는 bounded tools 9회→verified observations→Qwen final generation→strict parser→private trace를 하나의
+no-clobber transaction으로 구현했다. Fake generator synthetic suite `10/10`에서 네 category, marker/no-retry, raw-free evidence와
+no-regeneration strict replay를 검증했다. Production model/source는 아직 열지 않았고 state는 `start`다.
+
 Phase 14의 Docker 경계는 image build 전에 scaffold로 고정했다. Python 3.11.15와 uv 0.11.19 multi-platform image를 manifest
 digest로 pin하고, Linux resource observer에 필요한 `procps=2:4.0.2-3`, committed `uv.lock`, numeric non-root user,
 build-time `--network=none` portable verification을 Dockerfile에 명시했다. 최초 clean scaffold build는 context가 최소 `3.86 GB`로
@@ -1137,10 +1141,11 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Calculator live multi-step runner | Sequential LangGraph + safe AST + attempted-step private trace + fixed-denominator metrics/no-retry; isolated synthetic `12/12`, production state `start` |
 | Calculator live multi-step result | One-shot task success `0/3`, completed steps `2/9`, actual tool correctness `2/2`; all tasks terminal tool-skip, trace 5, structural + strict replay PASS; evidence `4ae1ffbb…` |
 | Oracle final-answer contract | Same Calculator 3 tasks, all-tool diagnostic control, Qwen greedy 32 tokens, strict tag parser와 4 failure categories; runtime operation 0회, deployable policy 아님 |
+| Oracle final-answer runner | Actual bounded tool chain + Qwen lazy generation + strict parser/private trace transaction; synthetic `10/10`, production state `start` |
 | Phase 14 Docker portable | 최초 context ≥`3.86 GB` 실패 보존 뒤 whitelist correction; corrected `8.58 MB`, build/runtime network-none portable 각 `164/164` PASS; image `sha256:04d8d91d…`, hosted CI 미측정 |
 | Runtime observability | RSS·virtual size·current-process peak RSS·physical memory를 byte 단위로 분리; 현재 예시 RSS `20,332,544` vs VSZ `445,776,068,608`, 과거 99GB 원인 미확정 |
-| Portable CI | Clean-checkout explicit 36 modules / 246 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
-| Tests | Root unit 961개(skip 2) + integration 233개(skip 3); workflow runtime tests는 isolated lock에서 별도 실행; portfolio facts/links 4개 포함 |
+| Portable CI | Clean-checkout explicit 38 modules / 256 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
+| Tests | Root unit 970개(skip 2) + integration 234개(skip 3); workflow runtime tests는 isolated lock에서 별도 실행; portfolio facts/links 4개 포함 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 
