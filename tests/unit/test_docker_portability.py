@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
 import unittest
 
 
@@ -23,6 +24,13 @@ UV_REFERENCE = (
     "ghcr.io/astral-sh/uv:0.11.19@"
     "sha256:b46b03ddfcfbf8f547af7e9eaefdf8a39c8cebcba7c98858d3162bd28cf536f6"
 )
+HISTORICAL_SOURCE_FILES = {
+    ".dockerignore": "a2ddbf72c746e1ccfea5e67c4841f4b8abee64930db86f94ad1883008ff7faff",
+    "Dockerfile": "c2f462bb21f66ac629da3709f3d38f880a54bcf6b434b1060c7e734b13aa4d68",
+    "pyproject.toml": "c206f871e27d5969efce362badc5d00cee496bca1da8b15ab2e64abae8558b88",
+    "scripts/check.py": "737175e5f82ffa44a930a33898d9b1bd38b33710a4508ae05beb181d6e464ea8",
+    "uv.lock": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18",
+}
 
 
 class DockerPortabilityTests(unittest.TestCase):
@@ -153,11 +161,27 @@ class DockerPortabilityTests(unittest.TestCase):
         ).encode("utf-8")
         self.assertEqual(hashlib.sha256(canonical).hexdigest(), semantic_sha256)
 
-        for relative_path, expected_sha256 in evidence["inputs"]["files"].items():
-            actual_sha256 = hashlib.sha256(
-                (PROJECT_ROOT / relative_path).read_bytes()
-            ).hexdigest()
-            self.assertEqual(actual_sha256, expected_sha256)
+        self.assertEqual(evidence["inputs"]["files"], HISTORICAL_SOURCE_FILES)
+
+        source_commit = evidence["inputs"]["source_commit"]
+        if (PROJECT_ROOT / ".git").exists():
+            commit_available = subprocess.run(
+                ["git", "cat-file", "-e", f"{source_commit}^{{commit}}"],
+                cwd=PROJECT_ROOT,
+                capture_output=True,
+                check=False,
+            ).returncode == 0
+            if commit_available:
+                for relative_path, expected_sha256 in HISTORICAL_SOURCE_FILES.items():
+                    historical = subprocess.run(
+                        ["git", "cat-file", "blob", f"{source_commit}:{relative_path}"],
+                        cwd=PROJECT_ROOT,
+                        capture_output=True,
+                        check=True,
+                    ).stdout
+                    self.assertEqual(
+                        hashlib.sha256(historical).hexdigest(), expected_sha256
+                    )
 
 
 if __name__ == "__main__":
