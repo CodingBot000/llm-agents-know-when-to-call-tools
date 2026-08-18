@@ -79,6 +79,9 @@ Production `verify-input`은 state `start`이며 trace write는 아직 0회다.
 
 그 clean runner의 one-shot은 private trace 3개를 만들었고 structural verify와 strict replay가 PASS했다. Raw-free evidence에는
 case role/count/hash와 latency aggregate만 있으며 query/task/trace ID/tool result는 없다.
+
+Live pilot contract는 attempted step마다 trace 하나를 만들고 terminal skip 뒤 later trace를 만들지 않도록 고정했다. Input token은
+Phase7 fixed tensor, output token 0은 새 generation이 실제로 없다는 의미다.
 외부 telemetry backend는 선택 사항이며 현재는 network access나 새 dependency를 요구하지 않는다.
 
 ```bash

@@ -1,0 +1,164 @@
+{
+  "artifact_namespace": "phase15_qwen3_1_7b_calculator_live_tool_pilot_v1",
+  "authoring_boundary": {
+    "fit_refit_or_selection_performed": false,
+    "model_or_probe_inference_performed": false,
+    "performance_metric_computed": false,
+    "prediction_or_probability_values_read": 0,
+    "source_row_values_read_for_this_contract": 0,
+    "tool_or_workflow_executed": false
+  },
+  "contract_version": 1,
+  "environment": {
+    "langgraph": "1.2.9",
+    "numpy": "2.3.1",
+    "pyarrow": "21.0.0",
+    "python": "3.11.15",
+    "runtime_python": "environments/live_multistep/.venv/bin/python",
+    "runtime_pythonpath": "src",
+    "safetensors": "0.5.3",
+    "uv": "0.11.19"
+  },
+  "execution": {
+    "all_warnings_fatal": true,
+    "attempt_marker_before_source_row_or_prediction_value_read": true,
+    "external_side_effects_allowed": false,
+    "network_allowed": false,
+    "same_version_retry_after_marker": false,
+    "tool_timeout_or_subprocess_allowed": false
+  },
+  "fixed_files": {
+    "configs/observability/agent_trace_adapter.v1.json": "7970d3834b826d7f54420370a2634030565bc4d301c327c35fd1ede0946ebb7c",
+    "data/raw/when2tool/4a6d05f2ac8fc366c9fe5760c395ebe0f0320537/multi_hop/test-00000-of-00001.parquet": "2a8bb3450f5afcc834dae260aa56e33674f5edbc9c6ce7096693198d372f634a",
+    "environments/live_multistep/.python-version": "db82937e1f1830581a9553c7814f5c5fcacb6dfdef8310b43e9a812c887acaf5",
+    "environments/live_multistep/pyproject.toml": "dc96d0037c59bbf97bb7bc118b5f63b5b55f9fb7e265e2030359e148ef3a1b59",
+    "environments/live_multistep/uv.lock": "e9af0d61cb9399337390f319f3cb2ca7bdf08ad4a43715e4054540575c221956",
+    "experiments/local/phase7/qwen3_1_7b/multistep_probe_features_v1/features.v1.safetensors": "6f993cb37d45249e378fa03d7c072e2cc54891df33a5fd1df9daa941906fbaa7",
+    "experiments/local/phase7/qwen3_1_7b/multistep_probe_transfer_v1/predictions.v1.safetensors": "18672fa3f30e123c25787939a158026f1b4d850e0bdd06b877afb73e514d4cf2",
+    "experiments/manifests/phase13_agent_trace_integration_smoke.v2.json": "bd0abd20cbcc012b8738bc6e3c33f870aafed80b83db3f22409b408dd0c5f79c",
+    "experiments/multistep/qwen3_1_7b_multistep_probe_transfer.v1.json": "040355a08b9a337bc54972d63a31161df1937ac8df3652e28aeea5e39cb641a1",
+    "src/agent_tool_reliability/observability/agent_trace_adapter.py": "0fe9aaacd6fcad92f22f9d0ece3da24babc5b30ee3123c2d1b8e90fefb824014"
+  },
+  "implementation_plan": {
+    "implementation_commit_must_descend_from_contract_commit": true,
+    "planned_files": [
+      "scripts/run_calculator_live_multistep.py",
+      "src/agent_tool_reliability/agent/calculator_live_multistep.py"
+    ],
+    "planned_files_absent_at_preregistration": true,
+    "production_values_read_only_after_clean_runner_commit": true,
+    "synthetic_tests_before_production_values": true
+  },
+  "interpretation": {
+    "end_to_end_final_answer_generation_evaluated": false,
+    "frozen_probe_probabilities_are_reused_not_recomputed": true,
+    "generalization_or_unbiased_claim_allowed": false,
+    "pilot_is_result_informed_and_calculator_only": true,
+    "tool_execution_is_live_and_bounded": true
+  },
+  "metrics": {
+    "assigned_step_denominator": 9,
+    "assigned_task_denominator": 3,
+    "first_terminal_failure_step_counts": true,
+    "step_completion_rate": "correctly executed steps / 9 assigned steps",
+    "task_success_rate": "tasks completing all three correct tool steps / 3 assigned tasks",
+    "tool_execution_accuracy": "correct tool outputs / actual tool calls",
+    "tool_latency_aggregate_descriptive": true,
+    "zero_division": "null"
+  },
+  "persistence": {
+    "attempt_relative_path": "experiments/local/phase15/qwen3_1_7b/calculator_live_multistep_v1/attempt.v1.json",
+    "evidence_relative_path": "experiments/manifests/phase15_qwen3_1_7b_calculator_live_multistep.v1.json",
+    "existing_bytes_never_overwritten": true,
+    "local_result_relative_path": "experiments/local/phase15/qwen3_1_7b/calculator_live_multistep_v1/result.v1.json",
+    "report_relative_path": "experiments/multistep/qwen3_1_7b_calculator_live_tool_pilot.v1.md",
+    "trace_root_relative_path": "experiments/local/phase13/agent_traces_v1",
+    "tracked_allowed": [
+      "aggregate counts and q12 rates",
+      "difficulty aggregates",
+      "latency aggregates",
+      "file hashes and execution provenance"
+    ],
+    "tracked_forbidden": [
+      "instruction",
+      "parameters",
+      "probabilities",
+      "task_ids",
+      "tool_results",
+      "trace_ids"
+    ]
+  },
+  "population": {
+    "all_steps_require_tool": true,
+    "difficulty_order": [
+      "easy",
+      "medium",
+      "hard"
+    ],
+    "environment": "CalculatorEnv",
+    "selection": "existing Phase7 preflight smallest test ID per CalculatorEnv difficulty, fixed before prediction-value access",
+    "step_count_per_task": 3,
+    "task_ids": [
+      161501,
+      162501,
+      163501
+    ]
+  },
+  "routing": {
+    "direct_prediction_is_terminal_tool_skip": true,
+    "prediction_source": "experiments/local/phase7/qwen3_1_7b/multistep_probe_transfer_v1/predictions.v1.safetensors",
+    "probability_source": "experiments/local/phase7/qwen3_1_7b/multistep_probe_transfer_v1/predictions.v1.safetensors",
+    "threshold": 0.5,
+    "threshold_equality_routes_tool": true,
+    "train_fit_refit_or_threshold_search_allowed": false
+  },
+  "scientific_role": "result-informed-bounded-live-tool-execution-pilot",
+  "scope": "phase15-qwen3-1.7b-calculator-live-tool-pilot-contract-v1",
+  "semantic_sha256": "94848e70146be5c132458a16dcebf3cb9e5d073e05269ce67d9eb0e61ffae0b9",
+  "status": "preregistered-before-live-runner-or-production-value-read",
+  "tool_policy": {
+    "allowed_ast_nodes": [
+      "Expression",
+      "BinOp",
+      "Constant",
+      "Name",
+      "Load"
+    ],
+    "allowed_operators": [
+      "Add",
+      "Sub",
+      "Mult",
+      "FloorDiv",
+      "Mod",
+      "Pow"
+    ],
+    "expression_plan_regex": "^Three-step computation: First compute x = (.+?)\\. Then compute y = (.+?)\\. Finally compute z = (.+?)\\. Return only z\\.$",
+    "integer_result_absolute_maximum": 9223372036854775807,
+    "name_policy": {
+      "step_1": [],
+      "step_2": [
+        "x"
+      ],
+      "step_3": [
+        "y"
+      ]
+    },
+    "pow_exponent_maximum": 8,
+    "source_step_string_is_verifier_only_not_tool_output_source": true,
+    "tool_name": "safe_arithmetic_expression"
+  },
+  "trace_policy": {
+    "input_tokens_source": "experiments/local/phase7/qwen3_1_7b/multistep_probe_features_v1/features.v1.safetensors",
+    "one_trace_per_attempted_step": true,
+    "output_tokens": 0,
+    "output_tokens_zero_means_no_generation_was_performed": true,
+    "stopped_later_steps_have_no_trace": true,
+    "trace_id_formula": "sha256(contract_semantic + ':' + task_id + ':' + step)[:32]"
+  },
+  "verification": {
+    "strict_replay_reloads_frozen_values_and_reexecutes_bounded_tools": true,
+    "strict_replay_runs_no_model_probe_fit_or_inference": true,
+    "structural_verify_reads_saved_result_and_private_traces": true,
+    "tracked_report_is_deterministic_from_verified_aggregate": true
+  }
+}

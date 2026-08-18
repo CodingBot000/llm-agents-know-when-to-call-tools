@@ -188,6 +188,11 @@ failure→abstain 1의 exact path가 저장됐고 trace 3개는 `0600`, 두 loca
 Structural verify와 pure-tool strict replay가 모두 PASS했다. Model/probe/performance metric/network는 0회이며 이 count는 synthetic
 engineering acceptance criterion이지 agent 성능이 아니다. Raw-free evidence SHA-256은 `bd0abd20…`다.
 
+Integration prerequisite 통과 뒤 live pilot은 CalculatorEnv preflight ID 3개로 사전등록했다. Phase7 saved probability와 input-token
+metadata를 exact tensor hash로 고정하고 model/probe inference·fit 없이 threshold 0.5 route를 순차 적용한다. Tool route에서만
+safe AST arithmetic을 실제 실행하고 source step은 output 생성이 아니라 verifier로만 사용한다. Direct는 terminal tool-skip이다.
+이 계약 단계에서는 source/prediction value read, workflow/tool/metric이 모두 0회이며 calculator-only result-informed pilot로 제한한다.
+
 Phase 14의 Docker 경계는 image build 전에 scaffold로 고정했다. Python 3.11.15와 uv 0.11.19 multi-platform image를 manifest
 digest로 pin하고, Linux resource observer에 필요한 `procps=2:4.0.2-3`, committed `uv.lock`, numeric non-root user,
 build-time `--network=none` portable verification을 Dockerfile에 명시했다. 최초 clean scaffold build는 context가 최소 `3.86 GB`로
@@ -341,7 +346,7 @@ Phase 11의 additive `scripts/evaluate_v2.py`는 v1 bytes를 predecessor로 고�
 긴 Python/MPS 실행의 memory 표시는 [OBSERVABILITY.md](OBSERVABILITY.md)의 explicit-unit observer로 구분한다. 현재 RSS,
 virtual address size, 현재 process peak RSS, installed physical memory를 별도 field로 기록하며 과거 Activity Monitor의
 `99GB` 원인은 당시 counters가 없으므로 확정하지 않는다. `scripts/check.py portable`은 tracked source/evidence만 사용하는
-218-test clean-checkout 경계를, `full`은 local ignored artifact까지 필요한 전체 연구 검증을 실행한다. GitHub Actions는
+233-test clean-checkout 경계를, `full`은 local ignored artifact까지 필요한 전체 연구 검증을 실행한다. GitHub Actions는
 portable 경계만 구성했으며 hosted run 성공을 아직 측정했다고 주장하지 않는다.
 
 Phase 5의 11-point threshold trade-off는 모든 점을 보고했지만 winner를 고르지 않았다. Phase 6은 그 결과를
@@ -1115,10 +1120,11 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Integration-smoke environment correction v2 | V1 root `langgraph` import failure 보존; behavior 불변, isolated workflow Python 3.11.15/LangGraph 1.2.9/lock와 `tests/workflow`만 추가 고정; production operation 0회 |
 | Integration-smoke v2 runner | Exact 3-path LangGraph, pure tool, adapter/private store, marker/no-retry, raw-free evidence/strict replay; isolated synthetic `14/14`, production state `start` |
 | Integration-smoke verified result | One-shot exact direct/tool/fallback paths `1/2/1`, trace 3개 private store, structural verify + strict replay PASS; evidence `bd0abd20…`, performance claim 없음 |
+| Calculator live multi-step contract | Fixed preflight IDs 3, frozen Phase7 probability/input-token tensors, threshold 0.5, safe AST live tool, assigned 3 tasks/9 steps, direct terminal skip; value read·tool·metric 0회 |
 | Phase 14 Docker portable | 최초 context ≥`3.86 GB` 실패 보존 뒤 whitelist correction; corrected `8.58 MB`, build/runtime network-none portable 각 `164/164` PASS; image `sha256:04d8d91d…`, hosted CI 미측정 |
 | Runtime observability | RSS·virtual size·current-process peak RSS·physical memory를 byte 단위로 분리; 현재 예시 RSS `20,332,544` vs VSZ `445,776,068,608`, 과거 99GB 원인 미확정 |
-| Portable CI | Clean-checkout explicit 32 modules / 218 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
-| Tests | Root unit 937개(skip 2) + integration 229개(skip 3); workflow runtime tests는 isolated lock에서 별도 실행; portfolio facts/links 4개 포함 |
+| Portable CI | Clean-checkout explicit 34 modules / 233 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
+| Tests | Root unit 950개(skip 2) + integration 231개(skip 3); workflow runtime tests는 isolated lock에서 별도 실행; portfolio facts/links 4개 포함 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 

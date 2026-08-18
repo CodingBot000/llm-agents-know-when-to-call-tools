@@ -187,6 +187,10 @@ transaction에서 result/evidence/trace no-clobber와 strict replay를 확인했
 Clean runner에서 one-shot을 실행해 direct 1, tool 2, controlled abstain 1과 private trace 3개를 게시했다. Structural verify와
 pure-tool strict replay가 PASS했으며 이 결과는 graph wiring proof이지 task performance estimate가 아니다.
 
+후속 live pilot은 Phase7 frozen probability를 sequential route에 적용하고 Calculator expression만 bounded AST로 실제 실행한다.
+Source expected step은 verifier 전용이며 tool output source가 아니다. Direct route는 terminal skip이고 later step은 실행·trace하지 않는다.
+Assigned denominator는 task 3, step 9로 결과 전 고정했다.
+
 ## Phase 14 portable Docker boundary
 
 Docker image는 production MPS/GPU experiment나 ignored artifact를 재실행하지 않고 clean tracked source의 portable verification만
