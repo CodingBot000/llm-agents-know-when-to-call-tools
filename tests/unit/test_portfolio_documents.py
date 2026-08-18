@@ -7,6 +7,7 @@ import unittest
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PORTFOLIO_DOCUMENTS = (
+    "PROJECT_CLOSEOUT.md",
     "PORTFOLIO.md",
     "EXPERIMENTS.md",
     "ARCHITECTURE.md",

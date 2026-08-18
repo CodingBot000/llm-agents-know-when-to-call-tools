@@ -217,7 +217,6 @@ multi-platform publish나 hosted runner 성공을 뜻하지 않는다.
 - 공식 vLLM/BF16/tensor-parallel pipeline의 exact runtime reproduction
 - 논문 Probe&Prefill downstream generation grid의 six-model/three-seed reproduction
 - Phase 12 model-size 또는 probe-architecture ablation의 새 production result
-- Multi-step live tool execution success
-- ToolFailBench Result-Ignore/Output-Fabrication 최종 answer-quality evaluation
-- Phase 13 agent-trace의 workflow-specific binding과 production trace 관찰
+- CodeExecutor/Retriever까지 확장한 live multi-step confirmation
+- ToolFailBench 전체 Result-Ignore/Output-Fabrication answer-quality benchmark
 - Pinned Docker image의 multi-platform publish와 hosted CI의 실제 성공 관찰

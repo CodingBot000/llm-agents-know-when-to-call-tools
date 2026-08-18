@@ -101,10 +101,10 @@ risk-aware보다 좋았다. 이 차이를 한 benchmark의 winner로 통합하�
 - Phase 12 single-layer ablation production one-shot은 1회 실행됐으나 post-publish verifier의 Git SHA-1/SHA-256 길이 혼동으로
   evidence 전 fail-closed됨. Final bundle을 수정하지 않은 hash-algorithm-only recovery v2를 별도 계약·runner로 실행했고,
   corrected structural verify와 no-fit strict replay가 PASS함. 결과는 validation-only이며 새 winner/policy를 만들지 않음
-- Hosted Docker/CI 관찰, live multi-step tool execution, final-answer ToolFailBench evaluation은 남아 있음
-- Phase 13 trace schema/privacy/runtime와 synthetic adapter 구현은 완료했으며 workflow-specific binding·production trace 관찰은 남아 있음
+- Hosted Docker/CI와 full ToolFailBench final-answer 평가는 선택적 후속으로 남김
+- Phase 13 trace schema/privacy/runtime, adapter, workflow binding과 bounded production trace 관찰 완료
 - 과거 Counting replay에는 runtime event field가 없어 trace를 소급 합성하지 않으며, 새 bounded run contract가 필요함
-- Bounded live Calculator pilot은 완료했으나 N=3이며 final-answer generation과 cross-environment confirmation은 남아 있음
+- Bounded live Calculator와 Oracle final-answer diagnostic은 완료했으며 N=3/cross-environment 미확장을 limitation으로 명시
 
 ## 빠른 검토 순서
 

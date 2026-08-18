@@ -4,9 +4,9 @@ LLM의 hidden state로 외부 도구가 필요한지를 예측하고, 그 판단
 
 ## 현재 상태
 
-**Phase 14 local Docker 완료 — corrected clean source의 build/runtime portable 164/164 PASS, hosted CI 미측정**
+**프로젝트 완료 — `complete-with-declared-limitations`**
 
-빠른 검토: [Portfolio](PORTFOLIO.md) · [Experiments](EXPERIMENTS.md) · [Architecture](ARCHITECTURE.md) ·
+빠른 검토: [Closeout](PROJECT_CLOSEOUT.md) · [Portfolio](PORTFOLIO.md) · [Experiments](EXPERIMENTS.md) · [Architecture](ARCHITECTURE.md) ·
 [Failure analysis](FAILURE_ANALYSIS.md) · [Observability](OBSERVABILITY.md) · [Docker](DOCKER.md) ·
 [Unified catalog v2](experiments/evaluation/catalog.v2.md) ·
 [BFCL confirmation report](experiments/external_validation/qwen3_1_7b_bfcl_failure_aware_confirmation.v1.md)
