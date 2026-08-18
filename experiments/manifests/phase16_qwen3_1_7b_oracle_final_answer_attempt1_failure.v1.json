@@ -1,0 +1,33 @@
+{
+  "boundaries": {
+    "metric_interpretation_allowed": false,
+    "result_claim_accepted": false,
+    "same_v1_retry_allowed": false,
+    "stored_output_bytes_modified": false
+  },
+  "contract": {
+    "commit": "02475d8df6c7eef7d4e97b53904e4acc33de3813",
+    "semantic_sha256": "05995013933714bdf5d6c0958d515c3f90c99c376dd91674c856eeeb5a106eb7"
+  },
+  "execution": {
+    "commit": "3094de8deca1f8e78814b2bbd2d7563a746cf783",
+    "exit_code_zero": true,
+    "final_answer_generation_performed": true,
+    "oracle_tool_call_count": 9,
+    "stderr_warning_count": 4
+  },
+  "failure": {
+    "contract_rule": "all_warnings_fatal",
+    "stage": "generation-runtime",
+    "type": "tokenizers_parallelism_after_fork_warning"
+  },
+  "preserved_local_outputs": {
+    "attempt_sha256": "bc1a025cf148bda6b499983b7747ca111023a74a5e0ae8178398f78d584923f4",
+    "result_sha256": "a277a72a7332bb5b631d89aea39438db55eb88380cd804e8b91e36ce54552b79",
+    "unverified_evidence_sha256": "54ac6d60fcdbaaf92eb398be5884e8d8ded3cf03c9e75e998d17c4574ccd2c02",
+    "unverified_report_sha256": "ff5fb8ffa024649bddc4b2ae8b07ca663a62361cd1c9388b15012a7034570630"
+  },
+  "scope": "phase16-oracle-final-answer-attempt1-warning-failure-v1",
+  "semantic_sha256": "6dc465cf110eb72ab27448993574ae537ad9b0d151b55aa532ed63d32c7d6191",
+  "status": "terminal-failure"
+}
