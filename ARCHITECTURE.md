@@ -191,6 +191,10 @@ pure-tool strict replay가 PASS했으며 이 결과는 graph wiring proof이지 
 Source expected step은 verifier 전용이며 tool output source가 아니다. Direct route는 terminal skip이고 later step은 실행·trace하지 않는다.
 Assigned denominator는 task 3, step 9로 결과 전 고정했다.
 
+Runner는 marker를 먼저 fsync한 뒤 source/tensor loader를 호출한다. Graph는 route→direct terminal 또는 tool→advance loop를 최대
+3 step 실행하고 attempted step마다 adapter/store를 호출한다. Synthetic suite에서 loader-before-marker와 same-version retry가
+차단됨을 확인했다.
+
 ## Phase 14 portable Docker boundary
 
 Docker image는 production MPS/GPU experiment나 ignored artifact를 재실행하지 않고 clean tracked source의 portable verification만

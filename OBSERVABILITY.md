@@ -82,6 +82,9 @@ case role/count/hash와 latency aggregate만 있으며 query/task/trace ID/tool 
 
 Live pilot contract는 attempted step마다 trace 하나를 만들고 terminal skip 뒤 later trace를 만들지 않도록 고정했다. Input token은
 Phase7 fixed tensor, output token 0은 새 generation이 실제로 없다는 의미다.
+
+Live runner는 terminal route 이후 later trace를 만들지 않으며, synthetic all-tool/direct/mismatch 경로에서 trace count와 fixed
+denominator가 분리됨을 검증했다. Production trace는 runner clean commit 전 0회다.
 외부 telemetry backend는 선택 사항이며 현재는 network access나 새 dependency를 요구하지 않는다.
 
 ```bash

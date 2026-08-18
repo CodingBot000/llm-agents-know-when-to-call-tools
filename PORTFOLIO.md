@@ -23,6 +23,7 @@ Qwen3-1.7B가 외부 도구의 필요성을 hidden representation에 얼마나 �
 - Workflow를 import하지 않는 deterministic trace adapter와 private-store synthetic integration
 - Isolated LangGraph integration proof runner: marker/no-retry, pure tool, adapter/store, strict replay synthetic 14/14
 - Integration proof one-shot: direct/tool/abstain exact 1/2/1, private trace 3개, structural + strict replay PASS
+- Calculator live runner synthetic 12/12: frozen route, safe AST tool, terminal skip, trace, fixed denominator, strict replay
 
 ## 대표 결과
 

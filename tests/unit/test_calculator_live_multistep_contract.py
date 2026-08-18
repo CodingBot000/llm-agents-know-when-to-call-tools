@@ -61,10 +61,8 @@ class CalculatorLiveMultiStepContractTests(unittest.TestCase):
         for key in ("instruction", "probabilities", "task_ids", "tool_results", "trace_ids"):
             self.assertIn(key, forbidden)
 
-    def test_fixed_files_match_and_planned_runner_absent(self) -> None:
+    def test_fixed_files_match_after_planned_runner_implementation(self) -> None:
         contract.verify_anchors()
-        for relative in contract.PLANNED_IMPLEMENTATION_FILES:
-            self.assertFalse((contract.PROJECT_ROOT / relative).exists())
 
     def test_tamper_rejected_after_rehash(self) -> None:
         forged = deepcopy(contract.build_contract())
