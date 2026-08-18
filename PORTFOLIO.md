@@ -40,6 +40,7 @@ Qwen3-1.7B가 외부 도구의 필요성을 hidden representation에 얼마나 �
 | Risk-aware−probe cross-benchmark Δ | TFB accuracy/cost `-0.076120959333 / +0.382690302398`; BFCL `+0.167014613779 / -0.298538622129` | 효과 방향이 population에 따라 반대인 post-hoc descriptive result |
 | Single-layer validation AUROC | middle-14 `0.892888370737`, last-28 `0.811570970563` | all-layer 대비 각각 `-0.038181288254`, `-0.119498688429`; validation-only/no winner |
 | Calculator live multi-step pilot | task `0/3`, completed steps `2/9`, actual tool correct `2/2` | Frozen routing이 step 1/2에서 terminal skip; calculator-only N=3/no generalization |
+| Oracle final-answer diagnostic | exact `0/3`, format failure `3/3` | Oracle tools 9회 뒤 strict output protocol 실패; routing 외 downstream format 병목, N=3 |
 
 ## 가장 중요한 엔지니어링 판단
 

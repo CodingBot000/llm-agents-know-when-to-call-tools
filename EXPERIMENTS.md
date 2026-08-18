@@ -72,6 +72,7 @@ representation 변경, causal/mechanistic claim이 아니다. Evidence file SHA-
 | Cross-benchmark divergence | aggregate 959 + 479 | result-informed post-hoc descriptive | first verify fail-closed 뒤 mapping-order-only v2 corrected replay PASS | risk-aware−probe accuracy/cost Δ: TFB `-0.076120959333 / +0.382690302398`, BFCL `+0.167014613779 / -0.298538622129`; pooled effect·winner 없음 |
 | Phase 12 single-layer ablation | validation binary-valid 167 | result-informed validation-only descriptive | middle-14 AUROC `0.892888370737`, last-28 `0.811570970563` | all-layer 대비 각각 `-0.038181288254` / `-0.119498688429`; no winner/policy change |
 | Calculator live multi-step pilot | CalculatorEnv fixed preflight 3 tasks / 9 steps | result-informed bounded live tool execution | task success `0/3`, completed steps `2/9`, tool correct `2/2` | all 3 terminal tool-skip; N=3, no final-answer generation/generalization claim |
+| Oracle final-answer diagnostic | Same Calculator 3 tasks, oracle all-tool | downstream diagnostic control | exact `0/3`, format failure `3/3`, Result-Ignore/Fabrication `0/0` | strict tag protocol result; oracle is not deployable policy, N=3 |
 
 ## 중요한 부정적 결과
 

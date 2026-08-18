@@ -39,9 +39,12 @@ class OracleFinalAnswerDiagnosticV2Tests(unittest.TestCase):
             self.assertEqual(v2.verify_result(paths, strict_replay=True, task_loader=tasks), result)
             self.assertEqual(paths.evidence.read_text().count('"stderr_warning_count": 0'), 1)
 
-    def test_verify_input_is_start_without_runtime(self):
+    def test_verify_input_reports_current_state_without_runtime(self):
         value = v2.verify_input()
-        self.assertEqual(value["production_state"], "start")
+        self.assertEqual(
+            value["production_state"],
+            v2.inspect_state(v2.DiagnosticPaths.production_paths()),
+        )
         self.assertFalse(value["runtime_operation_performed"])
 
 

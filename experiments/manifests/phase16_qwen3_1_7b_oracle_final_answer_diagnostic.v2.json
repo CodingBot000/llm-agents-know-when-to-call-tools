@@ -1,0 +1,41 @@
+{
+  "aggregate": {
+    "assigned_count": 3,
+    "category_counts": {
+      "exact_match": 0,
+      "format_failure": 3,
+      "output_fabrication": 0,
+      "result_ignore": 0
+    },
+    "exact_match_rate_q12": "0.000000000000",
+    "generation_seconds_sum": 9.335505833,
+    "input_tokens_sum": 336,
+    "output_tokens_sum": 48,
+    "tool_call_count": 9,
+    "trace_count": 3,
+    "trace_sha256_inventory": "fc7f0a9699fac4ea6760d8d2f677c22affd8d9751cfbcd459bd96c36f45f0927"
+  },
+  "boundaries": {
+    "generalization_or_unbiased_claim": false,
+    "oracle_is_deployable_policy": false,
+    "raw_or_per_row_values_tracked": false,
+    "stderr_warning_count": 0,
+    "strict_replay_regenerates_model_output": false,
+    "tokenizers_parallelism": "false"
+  },
+  "contract_semantic_sha256": "8d3e65054c0fb7d27ccf78e7700d615fca28731369d3eb1f16e188f743690e66",
+  "execution": {
+    "commit": "868d59bf093166fbb3aa91485737a29db3ee4198",
+    "files": {
+      "scripts/run_oracle_final_answer_diagnostic_v2.py": "9a8cba5396a0a5c1deccdce20ed58af3330a5a71b43415dc4972eb8da2977ae1",
+      "src/agent_tool_reliability/agent/oracle_final_answer_diagnostic_v2.py": "9cd233073efa2b60c5a7da08f62fc4d7d0c1bb1001055db72b5fcc807b195720"
+    },
+    "preregistration_commit": "b2143d0cdb48bfaaf4b91e76085a99d5546fe587",
+    "tree": "1af72efe3befb7fee2843e5099b27addd881cc58"
+  },
+  "local_result_sha256": "c6720e7d3bb9d5339862f20cbc7bec22fa66ad4b041683a5bb93351b1435bc16",
+  "report_sha256": "ff5fb8ffa024649bddc4b2ae8b07ca663a62361cd1c9388b15012a7034570630",
+  "scope": "phase16-oracle-final-answer-evidence-v2",
+  "semantic_sha256": "da4b05bf7b777ae29151bb58482454ba6eccb57790b866ff4cd268eafe897984",
+  "status": "verified"
+}

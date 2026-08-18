@@ -220,6 +220,10 @@ V2 correction은 `TOKENIZERS_PARALLELISM=false`와 stderr warning 0 조건만 �
 V2 runner synthetic transaction `3/3`은 environment pre-set, exact category result, stderr warning count 0 evidence와 no-generation
 strict replay를 검증했다. Production state는 `start`다.
 
+Clean V2 runner에서 warning-free one-shot과 structural/strict replay가 PASS했다. Oracle tool 9회 뒤 final-answer exact match는 `0/3`,
+strict format failure는 `3/3`, Result-Ignore와 Output-Fabrication은 각각 0이었다. 따라서 frozen routing뿐 아니라 strict final-answer
+protocol/format 계층도 이 작은 control의 병목이었다. Prompt/parser를 결과에 맞춰 수정하지 않고 이 부정적 결과로 진단을 종료한다.
+
 Phase 14의 Docker 경계는 image build 전에 scaffold로 고정했다. Python 3.11.15와 uv 0.11.19 multi-platform image를 manifest
 digest로 pin하고, Linux resource observer에 필요한 `procps=2:4.0.2-3`, committed `uv.lock`, numeric non-root user,
 build-time `--network=none` portable verification을 Dockerfile에 명시했다. 최초 clean scaffold build는 context가 최소 `3.86 GB`로
@@ -1153,6 +1157,7 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Oracle final-answer contract | Same Calculator 3 tasks, all-tool diagnostic control, Qwen greedy 32 tokens, strict tag parser와 4 failure categories; runtime operation 0회, deployable policy 아님 |
 | Oracle final-answer runner | Actual bounded tool chain + Qwen lazy generation + strict parser/private trace transaction; synthetic `10/10`, production state `start` |
 | Oracle final-answer V1 failure | Generation 완료 뒤 tokenizers fork warning 4회로 warning-fatal fail-closed; result 해석·채택 0회, same V1 retry 금지 |
+| Oracle final-answer V2 result | Warning-free Oracle tools 9 + Qwen generation 3; exact `0/3`, format failure `3/3`, Result-Ignore/Fabrication 0; structural + no-generation strict replay PASS |
 | Phase 14 Docker portable | 최초 context ≥`3.86 GB` 실패 보존 뒤 whitelist correction; corrected `8.58 MB`, build/runtime network-none portable 각 `164/164` PASS; image `sha256:04d8d91d…`, hosted CI 미측정 |
 | Runtime observability | RSS·virtual size·current-process peak RSS·physical memory를 byte 단위로 분리; 현재 예시 RSS `20,332,544` vs VSZ `445,776,068,608`, 과거 99GB 원인 미확정 |
 | Portable CI | Clean-checkout explicit 41 modules / 265 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
