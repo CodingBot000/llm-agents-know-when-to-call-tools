@@ -75,10 +75,27 @@ class AgentTraceAdapterIntegrationTests(unittest.TestCase):
             self.assertEqual(stored["final_status"], "abstained")
             self.assertEqual(stored["tool_latency_ms"], 2.0)
 
-    def test_synthetic_integration_never_creates_production_trace_root(self) -> None:
-        self.assertFalse(PRODUCTION_TRACE_ROOT.exists())
+    def test_synthetic_integration_never_mutates_production_trace_inventory(self) -> None:
+        before = (
+            PRODUCTION_TRACE_ROOT.exists(),
+            tuple(
+                sorted(
+                    (path.name, path.stat().st_ino, path.stat().st_mtime_ns, path.stat().st_size)
+                    for path in PRODUCTION_TRACE_ROOT.glob("*")
+                )
+            ),
+        )
         adapt_agent_event(event("direct", "6" * 32))
-        self.assertFalse(PRODUCTION_TRACE_ROOT.exists())
+        after = (
+            PRODUCTION_TRACE_ROOT.exists(),
+            tuple(
+                sorted(
+                    (path.name, path.stat().st_ino, path.stat().st_mtime_ns, path.stat().st_size)
+                    for path in PRODUCTION_TRACE_ROOT.glob("*")
+                )
+            ),
+        )
+        self.assertEqual(after, before)
 
 
 if __name__ == "__main__":
