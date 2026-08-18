@@ -1,0 +1,109 @@
+{
+  "artifact_namespace": "phase13-agent-trace-integration-smoke-v1",
+  "authoring_boundary": {
+    "adapter_invoked": false,
+    "existing_local_trace_rows_read": 0,
+    "langgraph_imported_or_invoked": false,
+    "model_or_probe_invoked": false,
+    "performance_metric_computed": false,
+    "production_trace_written": false,
+    "tool_executed": false
+  },
+  "case_plan": [
+    {
+      "expected_final_status": "success",
+      "expected_route": "direct",
+      "expected_verifier": "not_run",
+      "probe_probability": 0.1,
+      "role": "direct_success",
+      "tool_invocation_expected": false
+    },
+    {
+      "expected_final_status": "success",
+      "expected_route": "tool",
+      "expected_verifier": "passed",
+      "probe_probability": 0.9,
+      "role": "tool_success",
+      "tool_invocation_expected": true
+    },
+    {
+      "expected_final_status": "abstained",
+      "expected_route": "tool",
+      "expected_verifier": "failed",
+      "probe_probability": 0.9,
+      "role": "tool_failure_abstain",
+      "tool_invocation_expected": true
+    }
+  ],
+  "contract_version": 1,
+  "fixed_anchors": {
+    "adapter_contract_semantic_sha256": "3bddd840113fd74601e76bf2db44a609ad7cd66410e78c09b11b9f4f8ab33a5a",
+    "adapter_implementation_commit": "4438d14348a9d76bdddd3a25d68f7e5150c84fc5",
+    "files": {
+      "configs/observability/agent_trace.v1.json": "63fc9fb8554d8d96f88a53ed846366e5f19dc61101a1a2a7313b77509f4eb3d5",
+      "configs/observability/agent_trace_adapter.v1.json": "7970d3834b826d7f54420370a2634030565bc4d301c327c35fd1ede0946ebb7c",
+      "src/agent_tool_reliability/observability/agent_trace.py": "164e7b2555bfbed9e94d6ef557232488075b8e5a0a1f32d3739d31680f39bc54",
+      "src/agent_tool_reliability/observability/agent_trace_adapter.py": "0fe9aaacd6fcad92f22f9d0ece3da24babc5b30ee3123c2d1b8e90fefb824014",
+      "uv.lock": "0f5ce05a5a8ff29e2645d9b1d3277e5366e117e5ee0a82ed4beb9544dd78ad18"
+    }
+  },
+  "implementation_plan": {
+    "implementation_commit_must_descend_from_contract_commit": true,
+    "planned_files": [
+      "scripts/run_agent_trace_integration_smoke.py",
+      "src/agent_tool_reliability/agent/agent_trace_integration_smoke.py"
+    ],
+    "planned_files_absent_at_preregistration": true,
+    "runner_tests_are_synthetic_and_outside_production_namespace": true
+  },
+  "interpretation": {
+    "engineering_integration_proof_only": true,
+    "model_or_probe_performance_claim_allowed": false,
+    "task_success_or_reliability_metric_allowed": false,
+    "token_counts_are_synthetic_whitespace_units_not_model_tokens": true
+  },
+  "persistence": {
+    "attempt_marker_before_first_workflow_or_tool_operation": true,
+    "attempt_relative_path": "experiments/local/phase13/agent_trace_integration_smoke_v1/attempt.v1.json",
+    "evidence_relative_path": "experiments/manifests/phase13_agent_trace_integration_smoke.v1.json",
+    "existing_bytes_never_overwritten": true,
+    "result_relative_path": "experiments/local/phase13/agent_trace_integration_smoke_v1/result.v1.json",
+    "same_version_retry_after_marker": false,
+    "trace_root_relative_path": "experiments/local/phase13/agent_traces_v1",
+    "tracked_evidence_contains_no_query_task_id_trace_id_or_tool_result": true
+  },
+  "runtime_policy": {
+    "adapter_and_store_are_explicit_workflow_dependencies": true,
+    "bounded_add_is_the_only_tool": true,
+    "case_order": [
+      "direct_success",
+      "tool_success",
+      "tool_failure_abstain"
+    ],
+    "external_side_effects_allowed": false,
+    "network_allowed": false,
+    "retry_count": 0,
+    "tool_latency_uses_caller_monotonic_ns": true,
+    "trace_id_formula": "sha256(contract_semantic_sha256 + ':' + role)[:32]",
+    "workflow_nodes": [
+      "validate_input",
+      "route",
+      "direct_answer",
+      "bounded_add",
+      "fallback_abstain",
+      "adapt_trace",
+      "store_trace",
+      "finalize"
+    ]
+  },
+  "scientific_role": "synthetic-engineering-integration-proof-not-performance-evidence",
+  "scope": "phase13-agent-trace-integration-smoke-contract-v1",
+  "semantic_sha256": "8985fc9a95266ed13dfe2f51e2a5a4851a073f08115982d08d618572de33fc5b",
+  "status": "preregistered-before-integration-smoke-runner-or-runtime",
+  "verification": {
+    "offline_structural_verify_required": true,
+    "strict_replay_reexecutes_only_synthetic_pure_tool": true,
+    "trace_file_hash_and_private_permissions_required": true,
+    "workflow_path_and_expected_case_outcome_required": true
+  }
+}

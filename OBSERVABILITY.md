@@ -68,6 +68,9 @@ Contract descendant의 adapter는 exact event field·bounded counter·timestamp 
 과거 CountingEnv replay에는 새 event contract가 요구하는 query, 실제 probability, monotonic timestamp와 input/output token이
 없다. 이를 `0` 또는 추정값으로 소급 채우면 측정 trace가 아니므로 금지한다. Production trace는 event를 실행 시점에 capture하는
 새 workload contract 뒤에만 허용한다.
+
+첫 workflow binding contract는 direct success, tool success, tool failure→abstain 세 synthetic path만 다룬다. 실제 pure tool과
+LangGraph를 사용하지만 task/reliability 성능을 주장하지 않으며, marker가 first workflow/tool operation보다 먼저 내구화돼야 한다.
 외부 telemetry backend는 선택 사항이며 현재는 network access나 새 dependency를 요구하지 않는다.
 
 ```bash
@@ -92,7 +95,7 @@ trace ID·query·task ID·tool result를 되돌려 출력하지 않는다. 위 `
 
 `scripts/check.py`는 두 범위를 의도적으로 구분한다.
 
-- `portable`: clean checkout에서도 존재하는 tracked source/evidence만 사용하는 explicit module 28개, 현재 195 tests
+- `portable`: clean checkout에서도 존재하는 tracked source/evidence만 사용하는 explicit module 30개, 현재 208 tests
 - `full`: local ignored experiment artifacts까지 가진 연구 workstation에서 unit/integration discovery 전체 실행
 
 ```bash

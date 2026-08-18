@@ -173,6 +173,10 @@ abstain output을 기존 private store에 연결했지만 adapter 자체와 prod
 발명해 production trace로 표시하지 않는다. Past evidence는 immutable하게 유지하고, workflow-specific binding은 필요한 field를
 실행 중 capture하는 새 run contract와 새 namespace에서만 수행한다.
 
+첫 binding은 performance와 분리한 세 synthetic path integration proof다. Contract는 `validate_input → route → direct/tool →
+fallback → adapt_trace → store_trace → finalize` node 의미와 bounded pure tool, monotonic latency, marker-before-operation,
+same-version no-retry를 runner 구현 전에 고정한다. Tracked evidence에는 query/task/trace ID/tool result를 넣지 않는다.
+
 ## Phase 14 portable Docker boundary
 
 Docker image는 production MPS/GPU experiment나 ignored artifact를 재실행하지 않고 clean tracked source의 portable verification만

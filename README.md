@@ -169,6 +169,11 @@ model/tool/metric과 production trace는 여전히 0회다.
 그대로 보존한다. Production trace는 모든 event field를 실행 시점에 실제 capture하도록 설계한 새 bounded workflow run에서만
 만들며, 대상 workload와 tool side effect를 별도 run contract로 먼저 고정한다.
 
+첫 workflow binding은 성능 실험 전에 synthetic integration proof로 분리했다. Direct success, tool success, tool failure→abstain
+세 경로와 `bounded_add` pure tool, exact LangGraph node order, monotonic latency, synthetic whitespace token 단위, marker-before-operation,
+same-version no-retry를 contract로 고정했다. 이 계약 단계에서는 runner file, LangGraph import/invoke, adapter/tool/trace write와
+performance metric이 모두 0회다.
+
 Phase 14의 Docker 경계는 image build 전에 scaffold로 고정했다. Python 3.11.15와 uv 0.11.19 multi-platform image를 manifest
 digest로 pin하고, Linux resource observer에 필요한 `procps=2:4.0.2-3`, committed `uv.lock`, numeric non-root user,
 build-time `--network=none` portable verification을 Dockerfile에 명시했다. 최초 clean scaffold build는 context가 최소 `3.86 GB`로
@@ -322,7 +327,7 @@ Phase 11의 additive `scripts/evaluate_v2.py`는 v1 bytes를 predecessor로 고�
 긴 Python/MPS 실행의 memory 표시는 [OBSERVABILITY.md](OBSERVABILITY.md)의 explicit-unit observer로 구분한다. 현재 RSS,
 virtual address size, 현재 process peak RSS, installed physical memory를 별도 field로 기록하며 과거 Activity Monitor의
 `99GB` 원인은 당시 counters가 없으므로 확정하지 않는다. `scripts/check.py portable`은 tracked source/evidence만 사용하는
-195-test clean-checkout 경계를, `full`은 local ignored artifact까지 필요한 전체 연구 검증을 실행한다. GitHub Actions는
+208-test clean-checkout 경계를, `full`은 local ignored artifact까지 필요한 전체 연구 검증을 실행한다. GitHub Actions는
 portable 경계만 구성했으며 hosted run 성공을 아직 측정했다고 주장하지 않는다.
 
 Phase 5의 11-point threshold trade-off는 모든 점을 보고했지만 winner를 고르지 않았다. Phase 6은 그 결과를
@@ -1092,10 +1097,11 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Phase 13 agent-trace runtime | Standard-library validator + `0700` root/`0600` file, fsync·hard-link no-clobber·partial candidate retry block; synthetic 28/28, production trace/agent/tool/metric 0회 |
 | Phase 13 trace-adapter contract | Exact 15-field event→13-field trace mapping, monotonic-ns latency·token sum, no clock/UUID/persistence/workflow import, separate production run contract required; implementation·runtime 0회 |
 | Phase 13 trace-adapter runtime | Standard-library deterministic mapper, base validator delegation, nested output isolation; synthetic direct/tool/abstain + private-store integration 17/17, production workflow/trace 0회 |
+| Phase 13 integration-smoke contract | Synthetic direct/tool/abstain 3경로, bounded pure tool, exact graph nodes, marker-before-operation/no-retry, raw-free evidence; runner/workflow/tool/trace 0회 |
 | Phase 14 Docker portable | 최초 context ≥`3.86 GB` 실패 보존 뒤 whitelist correction; corrected `8.58 MB`, build/runtime network-none portable 각 `164/164` PASS; image `sha256:04d8d91d…`, hosted CI 미측정 |
 | Runtime observability | RSS·virtual size·current-process peak RSS·physical memory를 byte 단위로 분리; 현재 예시 RSS `20,332,544` vs VSZ `445,776,068,608`, 과거 99GB 원인 미확정 |
-| Portable CI | Clean-checkout explicit 28 modules / 195 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
-| Tests | Root unit 918개(skip 2) + integration 225개(skip 3); probe_v2 lock에서 Phase 12 original runner 13개와 recovery runner 13개 별도 PASS, portfolio facts/links 4개 포함 |
+| Portable CI | Clean-checkout explicit 30 modules / 208 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |
+| Tests | Root unit 929개(skip 2) + integration 227개(skip 3); probe_v2 lock에서 Phase 12 original runner 13개와 recovery runner 13개 별도 PASS, portfolio facts/links 4개 포함 |
 
 Phase 1-A의 tensor smoke는 작은 tensor의 allocation과 덧셈만 확인했다. Phase 1-C에서는 Qwen3-1.7B의 짧은 입력 1개에 대한 전체 model forward를 확인했고, Phase 1-D에서는 최대 1,024 new tokens의 실제 generation을 확인했다. Phase 1-E에서는 task마다 full-sequence hidden tuple을 계산한 뒤 마지막 input-token vector만 CPU로 옮겨 보존하고 나머지는 즉시 해제했다. 그래도 긴 context 전반·모든 operator 조합·probe 학습·성능을 검증한 결과는 아니다. Model tensor footprint `3,441,150,208` bytes는 parameter와 buffer 크기이지 MPS peak memory나 benchmark가 아니다.
 
