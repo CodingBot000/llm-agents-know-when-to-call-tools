@@ -71,6 +71,8 @@ Contract descendant의 adapter는 exact event field·bounded counter·timestamp 
 
 첫 workflow binding contract는 direct success, tool success, tool failure→abstain 세 synthetic path만 다룬다. 실제 pure tool과
 LangGraph를 사용하지만 task/reliability 성능을 주장하지 않으며, marker가 first workflow/tool operation보다 먼저 내구화돼야 한다.
+Root에 LangGraph가 없는 import failure 뒤 V2가 isolated workflow environment와 runtime test 위치를 고정했으며 behavior policy는
+변경하지 않았다.
 외부 telemetry backend는 선택 사항이며 현재는 network access나 새 dependency를 요구하지 않는다.
 
 ```bash
@@ -95,7 +97,7 @@ trace ID·query·task ID·tool result를 되돌려 출력하지 않는다. 위 `
 
 `scripts/check.py`는 두 범위를 의도적으로 구분한다.
 
-- `portable`: clean checkout에서도 존재하는 tracked source/evidence만 사용하는 explicit module 30개, 현재 208 tests
+- `portable`: clean checkout에서도 존재하는 tracked source/evidence만 사용하는 explicit module 32개, 현재 218 tests
 - `full`: local ignored experiment artifacts까지 가진 연구 workstation에서 unit/integration discovery 전체 실행
 
 ```bash

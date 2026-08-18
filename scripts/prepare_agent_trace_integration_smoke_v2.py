@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Author or verify the workflow-environment-corrected integration contract v2."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import sys
+from typing import Sequence
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+SRC_ROOT = PROJECT_ROOT / "src"
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=("author", "verify"))
+    parser.add_argument("--offline", action="store_true")
+    arguments = parser.parse_args(argv)
+    if not arguments.offline:
+        parser.error("every v2 integration-smoke contract command requires --offline")
+    if str(SRC_ROOT) not in sys.path:
+        sys.path.insert(0, str(SRC_ROOT))
+    try:
+        from agent_tool_reliability.observability.agent_trace_integration_smoke_contract_v2 import (
+            CASE_ROLES,
+            CONTRACT_RELATIVE_PATH,
+            PLANNED_IMPLEMENTATION_FILES,
+            author,
+            verify,
+        )
+
+        value = author() if arguments.command == "author" else verify()
+    except Exception as error:
+        parser.error(str(error))
+    print(
+        json.dumps(
+            {
+                "action": "authored" if arguments.command == "author" else "verified",
+                "case_count": len(CASE_ROLES),
+                "contract": CONTRACT_RELATIVE_PATH,
+                "langgraph_imported_or_invoked": False,
+                "planned_implementation_file_count": len(PLANNED_IMPLEMENTATION_FILES),
+                "production_marker_trace_or_result_created": False,
+                "semantic_sha256": value["semantic_sha256"],
+                "status": "success",
+                "workflow_environment_anchored": True,
+            },
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

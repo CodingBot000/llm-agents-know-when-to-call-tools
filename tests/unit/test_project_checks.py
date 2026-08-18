@@ -16,6 +16,7 @@ class ProjectChecksTests(unittest.TestCase):
         self.assertIn("tests.unit.test_agent_trace_adapter_contract", test_command)
         self.assertIn("tests.unit.test_agent_trace_adapter", test_command)
         self.assertIn("tests.unit.test_agent_trace_integration_smoke_contract", test_command)
+        self.assertIn("tests.unit.test_agent_trace_integration_smoke_contract_v2", test_command)
         self.assertIn("tests.integration.test_unified_eval_harness_cli", test_command)
         self.assertIn(
             "tests.integration.test_agent_trace_adapter_contract_cli", test_command
@@ -23,6 +24,10 @@ class ProjectChecksTests(unittest.TestCase):
         self.assertIn("tests.integration.test_agent_trace_adapter", test_command)
         self.assertIn(
             "tests.integration.test_agent_trace_integration_smoke_contract_cli",
+            test_command,
+        )
+        self.assertIn(
+            "tests.integration.test_agent_trace_integration_smoke_contract_v2_cli",
             test_command,
         )
         self.assertFalse(any(command[0] == "git" for command in commands))
