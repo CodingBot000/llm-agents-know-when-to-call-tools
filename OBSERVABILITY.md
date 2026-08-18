@@ -76,6 +76,9 @@ Root에 LangGraph가 없는 import failure 뒤 V2가 isolated workflow environme
 
 V2 runner synthetic tests는 actual LangGraph와 pure tool을 사용해 3 trace를 temporary private root에 저장하고 strict replay했다.
 Production `verify-input`은 state `start`이며 trace write는 아직 0회다.
+
+그 clean runner의 one-shot은 private trace 3개를 만들었고 structural verify와 strict replay가 PASS했다. Raw-free evidence에는
+case role/count/hash와 latency aggregate만 있으며 query/task/trace ID/tool result는 없다.
 외부 telemetry backend는 선택 사항이며 현재는 network access나 새 dependency를 요구하지 않는다.
 
 ```bash

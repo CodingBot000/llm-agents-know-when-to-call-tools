@@ -184,6 +184,9 @@ Root environment에는 LangGraph가 없으므로 첫 runner import는 operation 
 V2 runner는 graph가 adapter와 store를 explicit dependency로 받으며, local marker를 먼저 fsync한 뒤 세 path를 실행한다. Synthetic
 transaction에서 result/evidence/trace no-clobber와 strict replay를 확인했지만 production state는 아직 `start`다.
 
+Clean runner에서 one-shot을 실행해 direct 1, tool 2, controlled abstain 1과 private trace 3개를 게시했다. Structural verify와
+pure-tool strict replay가 PASS했으며 이 결과는 graph wiring proof이지 task performance estimate가 아니다.
+
 ## Phase 14 portable Docker boundary
 
 Docker image는 production MPS/GPU experiment나 ignored artifact를 재실행하지 않고 clean tracked source의 portable verification만

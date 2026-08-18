@@ -161,13 +161,13 @@ class AgentTraceIntegrationSmokeWorkflowTests(unittest.TestCase):
             )
             self.assertNotEqual(result.returncode, 0)
 
-    def test_verify_input_is_read_only_and_reports_start(self) -> None:
+    def test_verify_input_is_read_only_and_reports_current_state(self) -> None:
         paths = smoke.SmokePaths.production_paths()
-        self.assertEqual(smoke.inspect_state(paths), "start")
+        before = smoke.inspect_state(paths)
         value = smoke.verify_input()
-        self.assertEqual(value["production_state"], "start")
+        self.assertEqual(value["production_state"], before)
         self.assertFalse(value["integration_or_tool_performed"])
-        self.assertEqual(smoke.inspect_state(paths), "start")
+        self.assertEqual(smoke.inspect_state(paths), before)
 
     def test_cli_gates_precede_runtime_import(self) -> None:
         for arguments in (
@@ -195,7 +195,10 @@ class AgentTraceIntegrationSmokeWorkflowTests(unittest.TestCase):
         )
         summary = json.loads(result.stdout)
         self.assertEqual(summary["action"], "verified-input")
-        self.assertEqual(summary["production_state"], "start")
+        self.assertEqual(
+            summary["production_state"],
+            smoke.inspect_state(smoke.SmokePaths.production_paths()),
+        )
         self.assertFalse(summary["trace_persisted"])
         self.assertFalse(summary["raw_or_sensitive_value_emitted"])
 

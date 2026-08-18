@@ -22,6 +22,7 @@ Qwen3-1.7B가 외부 도구의 필요성을 hidden representation에 얼마나 �
 - Agent event→trace 변환을 별도 preregistered adapter contract로 분리
 - Workflow를 import하지 않는 deterministic trace adapter와 private-store synthetic integration
 - Isolated LangGraph integration proof runner: marker/no-retry, pure tool, adapter/store, strict replay synthetic 14/14
+- Integration proof one-shot: direct/tool/abstain exact 1/2/1, private trace 3개, structural + strict replay PASS
 
 ## 대표 결과
 

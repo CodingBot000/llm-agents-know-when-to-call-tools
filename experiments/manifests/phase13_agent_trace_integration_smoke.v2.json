@@ -1,0 +1,60 @@
+{
+  "aggregate": {
+    "abstained_count": 1,
+    "case_count": 3,
+    "direct_count": 1,
+    "success_count": 2,
+    "tool_count": 2,
+    "tool_latency_ms_max": 0.001042,
+    "tool_latency_ms_min": 0.000667,
+    "tool_latency_ms_sum": 0.001709,
+    "trace_sha256_inventory": "138a65910c3cd22f95a7f46ab949885be34370f8dcb0f1f009e1f42a76625033"
+  },
+  "boundaries": {
+    "engineering_integration_proof_only": true,
+    "model_or_probe_invoked": false,
+    "network_performed": false,
+    "performance_metric_computed": false,
+    "raw_query_task_trace_or_tool_result_tracked": false
+  },
+  "cases": [
+    {
+      "final_status": "success",
+      "role": "direct_success",
+      "route": "direct",
+      "tool_invoked": false,
+      "trace_sha256": "90c8962c5394e43430b7e3bdcbc22238f72d5fa9e4beb3c4fd4a273eaf4c8aa2",
+      "verifier": "not_run"
+    },
+    {
+      "final_status": "success",
+      "role": "tool_success",
+      "route": "tool",
+      "tool_invoked": true,
+      "trace_sha256": "7cde6aed5bf5f110f4d93fc9bf621b0e97723d22a21b74671a0c5ddb437d72d5",
+      "verifier": "passed"
+    },
+    {
+      "final_status": "abstained",
+      "role": "tool_failure_abstain",
+      "route": "tool",
+      "tool_invoked": true,
+      "trace_sha256": "ad43d6d00811c10fcf8b2b726ee27e4f773aa2e0713fd6fa608f8e9d93ed5a99",
+      "verifier": "failed"
+    }
+  ],
+  "contract_semantic_sha256": "b986f008cfc732a73e4e12e29ca0f7e3d040141313882bbca49898279233d681",
+  "execution": {
+    "commit": "9a9abac8768b66115dcfbc7282fd90953bf753d5",
+    "files": {
+      "scripts/run_agent_trace_integration_smoke.py": "cfa6b2ed5c5bf624276b67d2fc47f6730ac65bdceda69d1239e1ac103c6afc62",
+      "src/agent_tool_reliability/agent/agent_trace_integration_smoke.py": "3c26d77e7a1276df280ae102e91201ce90ecc76f2791a87aa86f6476e0601347"
+    },
+    "preregistration_commit": "8aaaf0f9876cc54ea42ee6a4e9f0a5fabf6f168b",
+    "tree": "de68fadd76f9cb20e6f586c53659e98625b3894b"
+  },
+  "local_result_sha256": "21984f8c108bfec1896926cf38ce81ce80587d5c087e093649031a6b512d7b3b",
+  "scope": "phase13-agent-trace-integration-smoke-evidence-v2",
+  "semantic_sha256": "4d09fb44aa0711fc69d6060c298c6ec22b40d04bd974a22e6ace4506784b6b2c",
+  "status": "verified"
+}
