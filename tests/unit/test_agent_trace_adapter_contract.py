@@ -152,9 +152,7 @@ class AgentTraceAdapterContractTests(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 module.main(("verify",))
 
-    def test_planned_adapter_is_absent_and_contract_matches_fresh_derivation(self) -> None:
-        for relative in contract.PLANNED_IMPLEMENTATION_FILES:
-            self.assertFalse((contract.PROJECT_ROOT / relative).exists())
+    def test_contract_matches_fresh_derivation_after_planned_implementation(self) -> None:
         self.assertEqual(contract.verify(), contract.build_contract())
 
 

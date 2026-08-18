@@ -165,7 +165,9 @@ Workflow integration도 runtime core에 바로 넣지 않는다. 별도 adapter 
 trace로 변환하는 규칙을 고정한다. Caller가 trace ID, monotonic nanosecond timestamp, input/output token count를 제공하고 adapter는
 tool latency와 total token만 결정적으로 유도한다. Adapter는 agent/workflow module, clock, UUID, filesystem을 import하거나
 호출하지 않는다. 따라서 workflow 실행, trace validation, local persistence의 책임이 서로 분리된다. 실제 adapter file과
-production trace는 contract commit 뒤 별도 단계다.
+production trace는 contract commit 뒤 별도 단계다. Contract descendant의 runtime adapter는 exact event를 새 dict로 옮기고
+latency/token만 계산한 뒤 base validator와 canonical round-trip을 사용한다. 저장소 밖 synthetic integration에서 direct/tool/
+abstain output을 기존 private store에 연결했지만 adapter 자체와 production namespace는 write하지 않았다.
 
 ## Phase 14 portable Docker boundary
 
@@ -187,5 +189,5 @@ multi-platform publish나 hosted runner 성공을 뜻하지 않는다.
 - Phase 12 model-size 또는 probe-architecture ablation의 새 production result
 - Multi-step live tool execution success
 - ToolFailBench Result-Ignore/Output-Fabrication 최종 answer-quality evaluation
-- Phase 13 agent-trace의 실제 agent/workflow adapter와 production trace 관찰
+- Phase 13 agent-trace의 workflow-specific binding과 production trace 관찰
 - Pinned Docker image의 multi-platform publish와 hosted CI의 실제 성공 관찰

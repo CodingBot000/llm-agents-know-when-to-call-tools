@@ -27,6 +27,7 @@ PORTABLE_TEST_MODULES = (
     "tests.unit.test_agent_trace_contract",
     "tests.unit.test_agent_trace",
     "tests.unit.test_agent_trace_adapter_contract",
+    "tests.unit.test_agent_trace_adapter",
     "tests.unit.test_docker_portability",
     "tests.unit.test_project_checks",
     "tests.unit.test_portfolio_documents",
@@ -38,6 +39,7 @@ PORTABLE_TEST_MODULES = (
     "tests.integration.test_agent_trace_contract_cli",
     "tests.integration.test_agent_trace_cli",
     "tests.integration.test_agent_trace_adapter_contract_cli",
+    "tests.integration.test_agent_trace_adapter",
     "tests.integration.test_project_check_cli",
 )
 

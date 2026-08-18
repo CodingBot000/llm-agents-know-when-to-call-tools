@@ -18,8 +18,9 @@ Qwen3-1.7B가 외부 도구의 필요성을 hidden representation에 얼마나 �
 - Raw-free failure analysis, immutable 9-source catalog v1 + BFCL을 포함한 10-source catalog v2
 - Middle/last single-layer validation ablation과 corrected verifier-only recovery
 - Durable marker/no-clobber/no-retry artifact transactions
-- RSS/VSZ/peak memory observability와 178-test clean-export portable CI·local Docker boundary
+- RSS/VSZ/peak memory observability와 195-test clean-export portable CI·local Docker boundary
 - Agent event→trace 변환을 별도 preregistered adapter contract로 분리
+- Workflow를 import하지 않는 deterministic trace adapter와 private-store synthetic integration
 
 ## 대표 결과
 
@@ -85,9 +86,9 @@ risk-aware보다 좋았다. 이 차이를 한 benchmark의 winner로 통합하�
 
 ## 검증 규모와 한계
 
-- Local full suite: unit `904` (probe-stack isolation skip `2`), integration `222` (intentional skip `3`)
+- Local full suite: unit `918` (probe-stack isolation skip `2`), integration `225` (intentional skip `3`)
 - Locked `environments/probe_v2` targeted suite: Phase 12 original runner `13/13`, recovery runner `13/13` PASS
-- Clean source export: portable `178` tests, Phase 13 trace·adapter와 Docker contract 검증 포함
+- Clean source export: portable `195` tests, Phase 13 trace·adapter와 Docker contract 검증 포함
 - Local Docker: corrected context `8.58 MB`, build-time/runtime network-none portable 각각 `164/164` PASS,
   `linux/arm64` image digest `sha256:04d8d91d…`
 - GitHub Actions: workflow configured, hosted success는 아직 미측정
@@ -96,7 +97,7 @@ risk-aware보다 좋았다. 이 차이를 한 benchmark의 winner로 통합하�
   evidence 전 fail-closed됨. Final bundle을 수정하지 않은 hash-algorithm-only recovery v2를 별도 계약·runner로 실행했고,
   corrected structural verify와 no-fit strict replay가 PASS함. 결과는 validation-only이며 새 winner/policy를 만들지 않음
 - Hosted Docker/CI 관찰, live multi-step tool execution, final-answer ToolFailBench evaluation은 남아 있음
-- Phase 13 trace schema/privacy/runtime와 adapter mapping contract는 완료했으며 실제 adapter 구현·production trace 관찰은 남아 있음
+- Phase 13 trace schema/privacy/runtime와 synthetic adapter 구현은 완료했으며 workflow-specific binding·production trace 관찰은 남아 있음
 
 ## 빠른 검토 순서
 

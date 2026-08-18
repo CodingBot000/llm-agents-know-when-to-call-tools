@@ -60,6 +60,10 @@ Contract 사전등록 단계에서는 production trace, 기존 local trace read,
 후속 adapter contract는 workflow event를 trace로 바꾸는 의미도 구현 전에 고정한다. Caller가 trace ID와 monotonic timestamp를
 제공하고 adapter가 latency/token 합만 계산하도록 해 clock·UUID·workflow·persistence dependency를 넣지 않는다. Contract 단계에는
 adapter implementation과 production trace가 없다.
+
+Contract descendant의 adapter는 exact event field·bounded counter·timestamp order를 검사하고 latency/token을 고정식으로 계산한 뒤
+기존 trace validator에 위임한다. Direct/tool/abstain synthetic event와 repository 밖 `0700`/`0600` private store 연결을
+검증했다. Adapter 자체는 file write를 하지 않으며 production trace root는 계속 absent다.
 외부 telemetry backend는 선택 사항이며 현재는 network access나 새 dependency를 요구하지 않는다.
 
 ```bash
@@ -84,7 +88,7 @@ trace ID·query·task ID·tool result를 되돌려 출력하지 않는다. 위 `
 
 `scripts/check.py`는 두 범위를 의도적으로 구분한다.
 
-- `portable`: clean checkout에서도 존재하는 tracked source/evidence만 사용하는 explicit module 26개, 현재 178 tests
+- `portable`: clean checkout에서도 존재하는 tracked source/evidence만 사용하는 explicit module 28개, 현재 195 tests
 - `full`: local ignored experiment artifacts까지 가진 연구 workstation에서 unit/integration discovery 전체 실행
 
 ```bash
