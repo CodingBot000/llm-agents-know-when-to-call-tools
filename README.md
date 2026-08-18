@@ -178,6 +178,11 @@ performance metric이 모두 0회다.
 `environments/workflow`의 Python 3.11.15, LangGraph 1.2.9, project/lock hash와 `tests/workflow/` 실행 경계를 추가로 고정했다.
 V1 prototype은 commit되지 않았고 marker/trace/result도 생성되지 않았다.
 
+V2 contract descendant에서 runner를 isolated workflow environment로 구현했다. Repository 밖 synthetic transaction에서 세 graph
+path, 실제 pure tool 2회, adapter/private store, `0700`/`0600`, marker-before-operation, crash/no-retry, raw-free evidence와
+read-only strict replay가 `14/14` PASS했다. Production `verify-input`은 state `start`만 확인했으며 아직 marker/tool/trace를 만들지
+않았다.
+
 Phase 14의 Docker 경계는 image build 전에 scaffold로 고정했다. Python 3.11.15와 uv 0.11.19 multi-platform image를 manifest
 digest로 pin하고, Linux resource observer에 필요한 `procps=2:4.0.2-3`, committed `uv.lock`, numeric non-root user,
 build-time `--network=none` portable verification을 Dockerfile에 명시했다. 최초 clean scaffold build는 context가 최소 `3.86 GB`로
@@ -1103,6 +1108,7 @@ uv run --locked --offline python scripts/materialize_probe_official_test_v3.py v
 | Phase 13 trace-adapter runtime | Standard-library deterministic mapper, base validator delegation, nested output isolation; synthetic direct/tool/abstain + private-store integration 17/17, production workflow/trace 0회 |
 | Phase 13 integration-smoke contract | Synthetic direct/tool/abstain 3경로, bounded pure tool, exact graph nodes, marker-before-operation/no-retry, raw-free evidence; runner/workflow/tool/trace 0회 |
 | Integration-smoke environment correction v2 | V1 root `langgraph` import failure 보존; behavior 불변, isolated workflow Python 3.11.15/LangGraph 1.2.9/lock와 `tests/workflow`만 추가 고정; production operation 0회 |
+| Integration-smoke v2 runner | Exact 3-path LangGraph, pure tool, adapter/private store, marker/no-retry, raw-free evidence/strict replay; isolated synthetic `14/14`, production state `start` |
 | Phase 14 Docker portable | 최초 context ≥`3.86 GB` 실패 보존 뒤 whitelist correction; corrected `8.58 MB`, build/runtime network-none portable 각 `164/164` PASS; image `sha256:04d8d91d…`, hosted CI 미측정 |
 | Runtime observability | RSS·virtual size·current-process peak RSS·physical memory를 byte 단위로 분리; 현재 예시 RSS `20,332,544` vs VSZ `445,776,068,608`, 과거 99GB 원인 미확정 |
 | Portable CI | Clean-checkout explicit 32 modules / 218 tests; GitHub Actions configured, local ignored artifact-dependent full suite와 구분 |

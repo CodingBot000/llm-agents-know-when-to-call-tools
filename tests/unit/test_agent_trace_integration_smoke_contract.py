@@ -70,10 +70,8 @@ class AgentTraceIntegrationSmokeContractTests(unittest.TestCase):
             self.assertFalse(boundary[key])
         self.assertEqual(boundary["existing_local_trace_rows_read"], 0)
 
-    def test_anchor_files_match_and_planned_runner_is_absent(self) -> None:
+    def test_v1_anchors_remain_exact_after_v2_runner_implementation(self) -> None:
         contract.verify_anchors()
-        for relative in contract.PLANNED_IMPLEMENTATION_FILES:
-            self.assertFalse((contract.PROJECT_ROOT / relative).exists())
 
     def test_policy_tamper_is_rejected_after_rehash(self) -> None:
         forged = deepcopy(contract.build_contract())

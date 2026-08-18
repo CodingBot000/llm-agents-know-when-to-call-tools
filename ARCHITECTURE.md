@@ -181,6 +181,9 @@ Root environment에는 LangGraph가 없으므로 첫 runner import는 operation 
 `environments/workflow` Python/LangGraph/lock과 `tests/workflow/` execution만 추가로 anchor한다. Graph behavior와 세 case policy는
 바꾸지 않는다.
 
+V2 runner는 graph가 adapter와 store를 explicit dependency로 받으며, local marker를 먼저 fsync한 뒤 세 path를 실행한다. Synthetic
+transaction에서 result/evidence/trace no-clobber와 strict replay를 확인했지만 production state는 아직 `start`다.
+
 ## Phase 14 portable Docker boundary
 
 Docker image는 production MPS/GPU experiment나 ignored artifact를 재실행하지 않고 clean tracked source의 portable verification만

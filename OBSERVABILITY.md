@@ -73,6 +73,9 @@ Contract descendant의 adapter는 exact event field·bounded counter·timestamp 
 LangGraph를 사용하지만 task/reliability 성능을 주장하지 않으며, marker가 first workflow/tool operation보다 먼저 내구화돼야 한다.
 Root에 LangGraph가 없는 import failure 뒤 V2가 isolated workflow environment와 runtime test 위치를 고정했으며 behavior policy는
 변경하지 않았다.
+
+V2 runner synthetic tests는 actual LangGraph와 pure tool을 사용해 3 trace를 temporary private root에 저장하고 strict replay했다.
+Production `verify-input`은 state `start`이며 trace write는 아직 0회다.
 외부 telemetry backend는 선택 사항이며 현재는 network access나 새 dependency를 요구하지 않는다.
 
 ```bash
